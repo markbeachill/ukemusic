@@ -109,7 +109,7 @@ function renderStrum(text, ctx = {}) {
   const ownName = ctx.strumName ? String(ctx.strumName) : '';
   if (style === 'plain') {
     if (ctx.stop) return '<div class="rhythm">Stop: one strum, let it ring</div>';
-    if (ctx.recall) return `<div class="rhythm">Strum ${escapeHtml(ownName)}</div>`;
+    if (ctx.recall) return ownName ? `<div class="rhythm">Strum ${escapeHtml(ownName)}</div>` : `<div class="rhythm">Strum: ${escapeHtml(text)}</div>`;   // 4.99.28: a reminder (strum-plus)
     const shown = ctx.notation === 'arrows'
       ? String(text).replace(/[DdUuXxMm]/g, (ch) => ARROWS[ch.toUpperCase()])
       : String(text);

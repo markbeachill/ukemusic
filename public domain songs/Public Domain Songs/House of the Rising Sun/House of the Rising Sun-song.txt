@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 60}
+{time: 6/8}
 {D>DDD>DD}
 
 There [Am]is a [C]house in [D]New Or[F]leans,

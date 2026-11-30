@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 112}
+{time: 4/4}
 {D-DUD-DU}
 [[Verse 1]]
 [C]Up to mighty London came an [G7]Irishman one [C]day,

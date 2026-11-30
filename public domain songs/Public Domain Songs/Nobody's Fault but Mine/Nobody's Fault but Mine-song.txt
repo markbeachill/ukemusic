@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 90}
+{time: 4/4}
 {D-DU-UDU}
 [[Chorus]]
 [Am]Nobody's fault but mine, [Am]nobody's fault but [E7]mine,

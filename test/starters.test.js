@@ -45,9 +45,9 @@ try {
   test('adds the starter songs once, with settings and notes', () => {
     assert.deepStrictEqual(addStarterSongs(root), ['Oh! Susanna', 'Amazing Grace', 'Clementine']);
     assert.deepStrictEqual(addStarterSongs(root), []);
-    const settings = lib.readSongSettings(path.join(root, 'Clementine'));
-    assert.strictEqual(settings.song.beats_per_bar, 3);
-    assert.strictEqual(settings.song.tempo, 100);
+    const head = require('../src/song-header').readSongHeader(lib.readSong(path.join(root, 'Clementine')).content);   // 4.99.28
+    assert.strictEqual(head.beats, 3);
+    assert.strictEqual(head.tempo, 100);
     assert.ok(isStarterNotes(lib.readNotes(path.join(root, 'Clementine'))));
   });
 

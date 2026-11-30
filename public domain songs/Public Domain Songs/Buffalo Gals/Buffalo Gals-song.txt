@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 100}
+{time: 4/4}
 {DDDD}
 [[Verse]]
 [Cx2]As I was walking down the street,

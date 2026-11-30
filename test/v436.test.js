@@ -15,7 +15,8 @@ const ROOT = path.join(__dirname, '..');
 const PD = path.join(ROOT, 'public domain songs', 'Public Domain Songs');
 const schedule = (title) => {
   const r = lib.readSong(path.join(PD, title));
-  return buildSchedule(parse(r.content), { library: lc.getBuiltInLibrary('soprano'), tempo: Number(r.settings.song.tempo), beatsPerBar: Number(r.settings.song.beats_per_bar), defaultStrum: 'island' });
+  const head = require('../src/song-header').readSongHeader(r.content);   // 4.99.28: in the song's text
+  return buildSchedule(parse(r.content), { library: lc.getBuiltInLibrary('soprano'), tempo: head.tempo, beatsPerBar: head.beats, defaultStrum: 'island' });
 };
 
 test('the sampled sound borrows A4 for G4 and C#5 for B4 (they die away too soon)', () => {
@@ -38,7 +39,7 @@ test('Amazing Grace: a waltz, one strong down then two lighter', () => {
 
 test('House of the Rising Sun: 6/8, strong on 1 and 4, a bar every two pulses', () => {
   const r = lib.readSong(path.join(PD, 'House of the Rising Sun'));
-  assert.strictEqual(Number(r.settings.song.beats_per_bar), 6);
+  assert.strictEqual(require('../src/song-header').readSongHeader(r.content).beats, 6);
   assert.ok(/^\{D>DDD>DD\}$/m.test(r.content));
   const strums = schedule('House of the Rising Sun').events.filter((e) => e.kind === 'strum').slice(0, 7);
   assert.deepStrictEqual(strums.slice(0, 6).map((e) => e.velocity >= 0.99), [true, false, false, true, false, false]);

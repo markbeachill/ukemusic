@@ -5068,9 +5068,61 @@
 
         // General settings with the open song's settings on top
         function effectiveConfig() {
-          return state.songSettings // a new song not saved yet can have its own settings too (4.57)
+          const config = state.songSettings // a new song not saved yet can have its own settings too (4.57)
             ? mergeConfig(state.config, state.songSettings)
             : state.config;
+          return withSongText(config);
+        }
+
+        // 4.99.28: the song's tempo and time are lines in its text ({tempo: 84}, {time: 3/4}), and
+        // its strum is its first {pattern} (src/song-header.js). The text is the one place they're
+        // kept: what's read here comes from it, and the controls rewrite it (setSongText).
+        const TEXT_SETTINGS = { 'song.tempo': 'tempo', 'song.beats_per_bar': 'time' };
+        let songHeadCache = { text: null, head: null };
+        function songHead() {
+          let text = '';
+          try { text = getEditorValue(); } catch (_e) { return null; }
+          if (songHeadCache.text !== text) songHeadCache = { text, head: window.ukemusic.songHeader.read(text) };
+          return songHeadCache.head;
+        }
+        function withSongText(config) {
+          const head = songHead();
+          if (!head || (head.tempo === null && head.beats === null)) return config;
+          const out = { ...(config || {}), song: { ...(config?.song || {}) } };
+          if (head.tempo !== null) out.song.tempo = head.tempo;
+          if (head.beats !== null) out.song.beats_per_bar = head.beats;
+          return out;
+        }
+        function refreshSongTextControls() {
+          const config = effectiveConfig();
+          document.querySelectorAll('[data-scope="song"][data-config-path]').forEach((element) => {
+            const dotted = element.getAttribute('data-config-path');
+            if (!TEXT_SETTINGS[dotted] || element === document.activeElement) return;
+            element.value = String(getAt(config, dotted) ?? '');
+          });
+          try { refreshSongStrum(config); } catch (_e) { /* the ribbon isn't ready yet */ }
+        }
+        /** Settings from elsewhere (an AI chat, an older copy): a tempo or time in them goes in the text */
+        function takeTextSettings(settings) {
+          const out = clone(settings || {});
+          const changes = {};
+          if (out.song?.tempo) changes.tempo = out.song.tempo;
+          if (out.song?.beats_per_bar) changes.time = out.song.beats_per_bar;
+          if (out.song) { delete out.song.tempo; delete out.song.beats_per_bar; }
+          if (out.playback) { delete out.playback.default_strum; delete out.playback.custom_strum; }
+          if (Object.keys(changes).length) setSongText(changes);
+          return out;
+        }
+        /** Change the song's own lines: { tempo, time, strum, display } (null takes one out) */
+        function setSongText(changes) {
+          const before = getEditorValue();
+          const after = window.ukemusic.songHeader.set(before, changes);
+          if (after === before) return false;
+          state.keepPreviewScroll = preview.contentWindow ? preview.contentWindow.scrollY : null;
+          setEditorProgrammatically(after);
+          updateDirtyState();
+          renderPreviewNow();
+          return true;
         }
 
         function updateSongsFolderLabel() {
@@ -5479,6 +5531,7 @@
           state.debounceId = window.setTimeout(() => {
             updateEditorTheme();
             renderPreviewNow();
+            refreshSongTextControls();   // 4.99.28: a {tempo} or {time} typed in the song shows in its controls
           }, 300);
         }
 
@@ -5518,13 +5571,15 @@
         // ── Documents and songs ─────────────────────────────────
         // A new song starts from a short example: it shows how songs are written and is easy to type over
         const NEW_SONG_TEMPLATE = `--START MUSIC--
+{tempo: 100}
+{time: 4/4}
 {D-DU-UDU}
 [[Verse 1]]
 [C]Type your words here, with [Am]chords in square brackets
 [F]just before the word where they [G]change.
 
 [[Chorus]]
-The [F]curly brackets at the top set the [C]strum: D down, U up.
+The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
 [G]Delete these lines when you're [C]ready.
 --END MUSIC--
 `;
@@ -5871,9 +5926,8 @@ The [F]curly brackets at the top set the [C]strum: D down, U up.
           const title = await askForTitle({ heading: 'New song', okLabel: 'Create', songsFolder });
           if (!title) return;
           const settings = window.ukemusic.pickSongSettings(newSongFacts());
-          // A new song starts in 4/4 with the Island strum (the template's {D-DU-UDU})
-          settings.song.beats_per_bar = 4;
-          settings.playback = { ...(settings.playback || {}), default_strum: 'island' };
+          // A new song starts at 100 in 4/4 with the Island strum: the template's {tempo: 100}, {time: 4/4}
+          // and {D-DU-UDU} lines (4.99.28: they're in the song's text, not song.ini)
           settings.song.instrument = defaultInstrumentId(); // 4.59: made for your instrument, and stays so
           const song = await window.ukemusic.createSong({ songsFolder, title, content: NEW_SONG_TEMPLATE, settings });
           adoptSong(song);
@@ -5898,6 +5952,7 @@ The [F]curly brackets at the top set the [C]strum: D down, U up.
           adoptSong(song);
           await upgradeSongSettings();
           setDocumentContent(song.content);
+          refreshSongTextControls();   // 4.99.28: its tempo and time are in its text
           setEditing(keepEditing ?? Boolean(state.config?.general?.open_editing)); // 4.93
           setStatusMessage(`Opened "${song.title}"`);
         }
@@ -6023,6 +6078,7 @@ The [F]curly brackets at the top set the [C]strum: D down, U up.
           const importedFrom = state.importSource;
           const song = await window.ukemusic.createSong({ songsFolder, title, content: getEditorValue(), settings });
           adoptSong(song);
+          if (song.content !== getEditorValue()) setEditorProgrammatically(song.content);   // 4.99.28: a tempo or time moved into the text
           showTab('song');
           state.importSource = '';
           if (saveAsNew && previousTitle) await addHistory(`Copied from "${previousTitle}"`);
@@ -7003,6 +7059,13 @@ The [F]curly brackets at the top set the [C]strum: D down, U up.
 
           element.addEventListener('change', async () => {
             const path = dotted.split('.');
+            if (songScoped && TEXT_SETTINGS[dotted]) {
+              // 4.99.28: tempo and time: a line in the song's text, not song.ini
+              const value = element.type === 'number' ? Number(element.value) : element.value;
+              setSongText({ [TEXT_SETTINGS[dotted]]: value });
+              populateSettingsForm();
+              return;
+            }
             const saveToSong = songScoped; // 4.57: a new song keeps its own settings too (it used to change the defaults)
             if (saveToSong && !state.songSettings) state.songSettings = {};
             let target = saveToSong ? state.songSettings : state.config;
@@ -7568,6 +7631,13 @@ The [F]curly brackets at the top set the [C]strum: D down, U up.
           // artist, tempo, writers, album, year, tags, and {define} shapes for each instrument
           const imported = window.ukemusic.chordProImportSettings(meta, songInstrument().id);
           const settings = imported.song;
+          // 4.99.28: the file's tempo and time go in the song's text ({tempo: 84}, {time: 3/4})
+          const fromFile = {};
+          if (settings.tempo) fromFile.tempo = settings.tempo;
+          if (settings.beats_per_bar) fromFile.time = settings.beats_per_bar;
+          delete settings.tempo;
+          delete settings.beats_per_bar;
+          if (Object.keys(fromFile).length) setSongText(fromFile);
           const extra = imported.shapes ? { shapes: imported.shapes } : {};
           const newLinks = meta.links || [];
           // Everything else in the file is kept on the song's ChordPro tab (4.27)
@@ -7892,17 +7962,15 @@ The [F]curly brackets at the top set the [C]strum: D down, U up.
           });
         }
         async function useStrumForSong(strum) {
-          if (!state.song) { setStatusMessage('Save the song first: the strum is kept with the song.'); return; }
           const songBeats = Number(effectiveConfig()?.song?.beats_per_bar) || 4;
           if (strum.beats !== songBeats) {
             setStatusMessage(`"${strum.name}" is in ${timeLabel(strum.beats)} and this song is in ${timeLabel(songBeats)}: change the song's time first (Tempo and time), or use Add to the words, which changes the time where it goes.`);
             return;
           }
-          setAt(state.songSettings, 'playback.default_strum', 'custom');
-          setAt(state.songSettings, 'playback.custom_strum', strum.pattern);
-          await saveSongSettingChange();
-          const own = window.ukemusic.parseSong(getEditorValue(), getParserOptions()).some((n) => n.type === 'rhythm' && !n.stop && !n.feelOnly && n.content);
-          setStatusMessage(`"${strum.name}" (${strum.pattern}) is this song's strum where none is written${own ? '; its own {…} lines still play where they are' : ''}. Save keeps it.`);
+          // 4.99.28: written in the song, as its first {pattern} line
+          setSongText({ strum: strum.pattern });
+          refreshSongStrum(effectiveConfig());
+          setStatusMessage(`"${strum.name}" (${strum.pattern}) is this song's strum: {${strum.pattern}} at the top of the song. Save keeps it.`);
         }
         let strumBuilder = null;
         function openStrumBuilder(start) {
@@ -8100,9 +8168,7 @@ The [F]curly brackets at the top set the [C]strum: D down, U up.
           { path: 'export.stage_diagrams', label: 'Stage: chord diagrams' },
           { path: 'diagrams.enable', label: 'Show chord diagrams' },
           { path: 'diagrams.placement', label: 'Where the diagrams go' },
-          { path: 'playback.default_strum', label: 'Strum when the song has no {pattern}' },
           { path: 'playback.swing', label: 'Feel (straight or swing)' },
-          { path: 'playback.custom_strum', label: 'My own strum' },
           { path: 'export.markdown_rhythm_style', label: 'Markdown exports: strum patterns in' }
         ];
         const FONT_PATHS = ['font.family', 'font.size', 'font.bold'];
@@ -11701,6 +11767,11 @@ function showTab(tab) {
                 const [path, v] = link.set ? link.set(value) : [link.path, value];
                 if (v === null) { input.setCustomValidity('Not understood'); input.reportValidity(); return; }
                 input.setCustomValidity('');
+                if (TEXT_SETTINGS[path]) {   // 4.99.28: tempo and time are lines in the song's text
+                  setSongText({ [TEXT_SETTINGS[path]]: v === '' || v === 0 ? null : v });
+                  populateSettingsForm();
+                  return;
+                }
                 state.songSettings = state.songSettings || {};
                 if (v === '' || v === 0) deleteAt(state.songSettings, path); else setAt(state.songSettings, path, v);
                 await persistSongSettings();
@@ -13515,7 +13586,7 @@ function showTab(tab) {
           flashHint(`Tempo set to ${clamped} bpm. Keep tapping to fine-tune it, or stop: it's saved with the song.`);
         });
 
-        // ── This song: its own strum (an override of playback.default_strum) ──
+        // ── This song: its own strum: 4.99.28: the song's first {pattern} line, in its text ──
         const songStrumSelect = document.getElementById('songStrumSelect');
         function strumLabel(id) {
           if (id === 'custom') return `My own (${state.config?.playback?.custom_strum || ''})`;
@@ -13530,15 +13601,20 @@ function showTab(tab) {
           sections.value = selected;
           sections.disabled = !state.song;
           const beats = Number(config?.song?.beats_per_bar) || 4;
-          const own = state.song ? getAt(state.songSettings || {}, 'playback.default_strum') : undefined;
+          // the song's strum is its first pattern, written before the words (src/song-header.js)
+          const head = songHead() || {};
+          const written = String(head.strum || '').replace(/^\s*\d{1,2}\s*\/\s*\d{1,2}\s+/, '').replace(/^(light\s+swing|swing|shuffle|straight)\s+/i, '').trim();
+          const fromLibrary = written ? window.ukemusic.strums.find((s) => s.beats === beats && s.pattern === written) : null;
+          const own = fromLibrary ? fromLibrary.id : (written ? 'written' : undefined);
+          const songCustom = written;
           const ids = window.ukemusic.strums.filter((s) => s.beats === beats).map((s) => s.id);
-          if (own && !ids.includes(own)) ids.push(own);
           if (!ids.includes('custom')) ids.push('custom');
           songStrumSelect.replaceChildren();
           const fallback = document.createElement('option');
           fallback.value = '';
-          fallback.textContent = `Fallback: ${strumLabel(state.config?.playback?.default_strum || 'simple')}`;
+          fallback.textContent = `None written: ${strumLabel(state.config?.playback?.default_strum || 'simple')}`;
           songStrumSelect.appendChild(fallback);
+          if (own === 'written') songStrumSelect.appendChild(new Option(`As written  ${window.ukemusic.strumArrows(written)}`, 'written'));
           for (const id of ids) {
             const option = document.createElement('option');
             option.value = id;
@@ -13546,8 +13622,7 @@ function showTab(tab) {
             option.textContent = found ? `${found.name}  ${window.ukemusic.strumArrows(found.pattern)}` : strumLabel(id);   // 4.99.16: with its accents (↓>↓↓)
             songStrumSelect.appendChild(option);
           }
-          // 4.99.4: My strums (the strum builder): choosing one keeps its pattern with the song
-          const songCustom = state.song ? getAt(state.songSettings || {}, 'playback.custom_strum') : '';
+          // 4.99.4: My strums (the strum builder): choosing one writes its pattern in the song
           const mine = myStrums().filter((s) => s.beats === beats);
           if (mine.length) {
             const group = document.createElement('optgroup');
@@ -13555,30 +13630,30 @@ function showTab(tab) {
             for (const s of mine) group.append(new Option(`${s.name}  ${window.ukemusic.strumArrows(s.pattern)}`, `mine:${s.name}`));
             songStrumSelect.appendChild(group);
           }
-          const mineNow = own === 'custom' && songCustom ? mine.find((s) => s.pattern === songCustom) : null;
-          const customOption = [...songStrumSelect.options].find((o) => o.value === 'custom');
-          if (customOption && own === 'custom' && songCustom) customOption.textContent = `My own (${songCustom})`;
+          const mineNow = own === 'written' && songCustom ? mine.find((s) => s.pattern === songCustom) : null;
           songStrumSelect.append(new Option('Build a strum…', 'build'));
           songStrumSelect.value = mineNow ? `mine:${mineNow.name}` : (own || '');
-          songStrumSelect.disabled = !state.song;
-          let written = document.getElementById('writtenAccompaniment');
-          if (!written) { written = document.createElement('small'); written.id = 'writtenAccompaniment'; (document.querySelector('.rib-strum-row') || songStrumSelect.closest('.rib-col') || songStrumSelect.parentElement).append(written); }
+          songStrumSelect.disabled = false;   // 4.99.28: it changes the song's text, so a new song can have one too
+          let writtenLabel = document.getElementById('writtenAccompaniment');
+          if (!writtenLabel) { writtenLabel = document.createElement('small'); writtenLabel.id = 'writtenAccompaniment'; (document.querySelector('.rib-strum-row') || songStrumSelect.closest('.rib-col') || songStrumSelect.parentElement).append(writtenLabel); }
           const rhythm = window.ukemusic.parseSong(getEditorValue(), getParserOptions()).find(n => n.type === 'rhythm' && !n.stop && !n.feelOnly && n.content);
-          written.textContent = rhythm ? 'As written: ' + (rhythm.strumName || rhythm.content) : 'No explicit pattern; uses fallback';
+          writtenLabel.textContent = rhythm ? 'As written: ' + (rhythm.strumName || rhythm.content) : 'No pattern written; uses your default';
           document.getElementById('rekeyButton').disabled = !state.song || !state.transpose;
 
         }
         songStrumSelect.addEventListener('change', async () => {
-          if (!state.song) return;
           // 4.99.4: the strum builder, and My strums
           if (songStrumSelect.value === 'build') { refreshSongStrum(effectiveConfig()); document.getElementById('strumBuildButton').click(); return; }
+          if (songStrumSelect.value === 'written') return;
           if (songStrumSelect.value.startsWith('mine:')) {
             const strum = myStrums().find((s) => `mine:${s.name}` === songStrumSelect.value);
             if (strum) { await useStrumForSong(strum); return; }
           }
-          if (songStrumSelect.value) setAt(state.songSettings, 'playback.default_strum', songStrumSelect.value);
-          else deleteAt(state.songSettings, 'playback.default_strum');
-          await saveSongSettingChange();
+          // 4.99.28: the song's strum is its first {pattern} line: change it there (none: take it out)
+          const beats = Number(effectiveConfig()?.song?.beats_per_bar) || 4;
+          const pattern = songStrumSelect.value ? window.ukemusic.defaultStrumPattern(beats, songStrumSelect.value, state.config?.playback?.custom_strum || '') : null;
+          setSongText({ strum: pattern });
+          refreshSongStrum(effectiveConfig());
         });
 
         // ── Ribbon and status bar follow the song ──
@@ -15667,7 +15742,7 @@ ${entries.some((e) => e.missing) ? `<p class="missing">Not found (renamed or del
           const { use, changes } = aiReviewView.chosen();
           const done = [];
           if (changes.text !== undefined) { setEditorProgrammatically(changes.text); done.push('the song'); }
-          if (changes.settings) { state.songSettings = changes.settings; await persistSongSettings(); populateSettingsForm(); done.push('its settings'); }
+          if (changes.settings) { state.songSettings = takeTextSettings(changes.settings); await persistSongSettings(); populateSettingsForm(); done.push('its settings'); }
           if (changes.notes !== undefined) { notesEditor.value = changes.notes; state.notes = changes.notes; notesPending = true; await flushNotes(); done.push('the notes'); }
           if (changes.plan !== undefined) { planText.value = changes.plan; await savePlan(changes.plan); await renderPlanTab(); done.push('the practice plan'); }
           aiReviewDialog.close();

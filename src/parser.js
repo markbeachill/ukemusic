@@ -2,6 +2,7 @@ const { parseTab } = require('./tab');
 const { melodyLine } = require('./melody');
 const { scanMarkers } = require('./rich-text');
 const { parseChordToken, splitRepeat, parseGridLine, gridNodes, resolveStrums } = require('./song-syntax');
+const { isHeaderDirective, isCustomDirective, readSongHeader } = require('./song-header');
 const INFORMAL_LABEL_RE = /^\s*((?:intro|verse|chorus|refrain|pre-?chorus|bridge|middle 8|solo|instrumental|interlude|break|riff|outro|ending|coda|tag)\b[^:[\]\n]{0,40}:)\s*(?=\[|\||$)/i;
 const STRUCTURE_RE = /^\s*\[\[(.*?)\]\]\s*$/; // 4.26: spaces around a heading line are ignored
 const RHYTHM_RE = /^\{([^}]*)\}$/;
@@ -121,6 +122,10 @@ function parseLineContent(lineText, lineNumber, nodes, options) {
     nodes.push({ ...createNode('melody', tune.text, lineNumber, null, []), format: tune.format });
     return;
   }
+
+  // 4.99.28: {tempo: 84}, {time: 3/4}, {x_display: …} and other {x_…} lines are the song's own
+  // settings (src/song-header.js): they take no room on the sheet
+  if (isHeaderDirective(lineText) || isCustomDirective(lineText)) return;
 
   const rhythmMatch = options.rhythmEnabled ? lineText.match(RHYTHM_RE) : null;
   if (rhythmMatch) {
@@ -293,6 +298,40 @@ function parseLineContent(lineText, lineNumber, nodes, options) {
   nodes.push(createNode('linebreak', '', lineNumber, null, []));
 }
 
+/**
+ * A reminder of the strum in force after each section heading that has none of its own: a
+ * rhythm node like a named strum's {A} (recall), marked reminder. Not straight after the strum
+ * itself (nothing has been played since it was shown).
+ */
+function strumReminders(nodes) {
+  const out = [];
+  let current = null;
+  let playedSince = false;
+  for (let i = 0; i < nodes.length; i += 1) {
+    const node = nodes[i];
+    out.push(node);
+    if (node.type === 'rhythm' && !node.stop && !node.feelOnly && !node.inlineStop && !node.reminder && node.content) {
+      current = node;
+      playedSince = false;
+      continue;
+    }
+    if (node.type === 'chord' || node.type === 'lyric' || node.type === 'tab') playedSince = true;
+    if (node.type !== 'structure' || !current || !playedSince) continue;
+    // a heading on a line of its own: the reminder goes on the next line, unless a strum's there
+    if (!nodes[i + 1] || nodes[i + 1].type !== 'linebreak' || nodes[i + 1].line !== node.line) continue;
+    const after = nodes.slice(i + 2).find((n) => n.type !== 'linebreak');
+    if (after && after.type === 'rhythm') continue;
+    out.push(nodes[i + 1]);
+    i += 1;
+    const reminder = createNode('rhythm', current.content, node.line, null, []);
+    Object.assign(reminder, { recall: true, reminder: true, strumName: current.strumName || '' });
+    if (current.feel) reminder.feel = current.feel;
+    out.push(reminder, createNode('linebreak', '', node.line, null, []));
+    playedSince = false;
+  }
+  return out;
+}
+
 function parse(input, options = {}) {
   const text = normalizeInput(input);
   const normalizedOptions = normalizeOptions(options);
@@ -312,7 +351,11 @@ function parse(input, options = {}) {
     parseLineContent(content, lineNumber, nodes, normalizedOptions);
   }
 
-  return resolveStrums(nodes);
+  resolveStrums(nodes);
+  // 4.99.28: {x_display: strum-plus} in the song's head: each section shows the strum it's
+  // played with, as a small reminder under its heading (only where strums are shown at all)
+  if (normalizedOptions.rhythmEnabled && readSongHeader(text).display.includes('strum-plus')) return strumReminders(nodes);
+  return nodes;
 }
 
 module.exports = parse;

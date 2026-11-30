@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 100}
+{time: 4/4}
 [[Verse 1]]
 Words and chords still to add: copy them from a source you trust
 (File → Paste from website tidies a chord sheet as it comes in).

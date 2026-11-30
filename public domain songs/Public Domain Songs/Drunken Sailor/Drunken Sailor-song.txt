@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 120}
+{time: 4/4}
 {D>DD>D}
 [[Verse 1]]
 [Am]What shall we do with the drunken sailor?

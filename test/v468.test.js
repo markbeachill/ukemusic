@@ -65,7 +65,7 @@ test('4.68.2: the beginner songs play in the shape of their tunes (whole bars), 
   const lc = require('../src/chord-library');
   const bars = (title) => {
     const r = lib.readSong(path.join(ROOT, 'public domain songs', 'Public Domain Songs', title));
-    const st = r.settings.song;
+    const st = require('../src/song-header').readSongHeader(r.content);   // 4.99.28: in the song's text
     const s = buildSchedule(parse(r.content), { library: lc.getBuiltInLibrary('soprano'), tempo: Number(st.tempo), beatsPerBar: 4, countIn: false });
     assert.deepStrictEqual(s.warnings, [], title);
     return { st, list: s.bars.map((b) => `${b.chord}${Math.round(b.duration / (60 / st.tempo)) === 4 ? '' : `:${Math.round(b.duration / (60 / st.tempo))}`}`) };

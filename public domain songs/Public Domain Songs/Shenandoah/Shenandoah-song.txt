@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 72}
+{time: 4/4}
 {D-D-D-DU}
 [[Verse 1]]
 Oh [C]Shenan[F]doah, I [C]long to [Am]see you,

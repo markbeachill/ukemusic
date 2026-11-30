@@ -19,6 +19,9 @@ A song is plain text. Chords go in square brackets inside the words, and a few o
 | `[N.C.]` | No chord: a bar of silence (`[N.C.:2]` for two beats) |
 | `\| C \| G C \| % \|` | A line of bars: one chord per bar, two in a shared bar, `%` repeats the bar before |
 | `… (x2)` | At the end of a line: play the line twice |
+| `{tempo: 96}` | The song's tempo, in beats a minute (at the top of the song) |
+| `{time: 3/4}` | The song's time: 2/4, 3/4, 4/4 or 6/8 (at the top of the song) |
+| `{x_display: strum-plus}` | Show the strum again under each section's heading (see The song's tempo, time and strum) |
 | `{D-DU-UDU}` | Strum pattern from here on |
 | `{3/4 D-DUDU}` | Strum pattern, and the song is in 3/4 from here on |
 | `{swing D-DU-UDU}` | Strum pattern, played swung (also `light swing`, `shuffle`, `straight`) |
@@ -46,6 +49,31 @@ Everything between these two lines is the song:
 ```
 
 Anything above or below them is ignored, so it's a safe place for notes to yourself. (If a song has no such lines, the whole file is read. This can be changed in Settings → How the chord sheet looks.)
+
+---
+
+## The song's tempo, time and strum
+
+The lines at the top of the song say how it goes. They're kept in the song itself, so the sheet, playback and the buttons always agree, and the song takes them with it when you share it:
+
+```
+--START MUSIC--
+{tempo: 84}
+{time: 3/4}
+{D>DD}
+[[Verse 1]]
+…
+```
+
+- `{tempo: 84}` is the tempo, from 40 to 240 beats a minute.
+- `{time: 3/4}` is the time: 2/4, 3/4, 4/4 or 6/8.
+- The first strum pattern before the words is the song's strum.
+
+The **Tempo** and **Time** boxes and **This song → Strum** change these lines for you, and a line you type changes the boxes, so it doesn't matter which you use. With no `{tempo}` line the song plays at 100; with no `{time}`, in the time of its first pattern (`{3/4 D-DUDU}`), or 4/4. `{tempo}` and `{time}` are ChordPro's own, so other ChordPro apps read them the same way.
+
+### The strum under every section
+
+Put `{x_display: strum-plus}` at the top of the song and each section shows the strum it's played with, as a small reminder under its heading. It shows only where strum patterns are shown at all, and not where a section has its own pattern. It's for the whole song: put it at the top. (Other ChordPro apps ignore lines that start `{x_`.)
 
 ---
 
@@ -418,7 +446,7 @@ Some songs move up partway through ("Folsom Prison Blues" goes from G up to A fo
 
 ## The song's details
 
-Artist, year, written by, album, source, tags and difficulty go on the **Info** tab beside the song, not in the song text, with the song's original key, time and tempo. Notes and history go on the **Notes** tab. How you play it (the key you play in, saved keys, capo, instrument, strum) is on the **This song** tab.
+Artist, year, written by, album, source, tags and difficulty go on the **Info** tab beside the song, not in the song text, with the song's original key. The tempo and time are lines at the top of the song (see The song's tempo, time and strum); the Info tab's boxes change them there. Notes and history go on the **Notes** tab. How you play it (the key you play in, saved keys, capo, instrument, strum) is on the **This song** tab.
 
 ---
 

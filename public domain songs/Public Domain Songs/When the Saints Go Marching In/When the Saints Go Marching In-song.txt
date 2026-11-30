@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 100}
+{time: 4/4}
 {DDDD}
 [[Verse 1]]
 Oh, when the [Cx4]saints go marching in,

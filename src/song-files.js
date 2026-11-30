@@ -181,7 +181,7 @@ async function songsFromFiles(files) {
 }
 
 /** The song facts compared when deciding whether two copies of a song differ */
-const FACTS = ['artist', 'year', 'writer', 'key', 'tempo', 'beats_per_bar', 'capo', 'tags', 'instrument', 'transpose'];
+const FACTS = ['artist', 'year', 'writer', 'key', 'capo', 'tags', 'instrument', 'transpose'];
 function sameSong(a, b) {
   const t = (s) => String(s || '').replace(/\r\n?/g, '\n').replace(/\s+$/, '');
   if (t(a.text) !== t(b.text)) return false;

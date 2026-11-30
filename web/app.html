@@ -1216,9 +1216,10 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     for (let n = 2; titleTaken(t); n += 1) t = `${title} ${n}`;
     return t;
   }
-  const NEW_SONG_TEXT = '--START MUSIC--\n{D-DU-UDU}\n[[Verse 1]]\n[C]Type your words here, with [Am]chords in square brackets\n[F]just before the word where they [G]change.\n\n[[Chorus]]\nThe [F]curly brackets at the top set the [C]strum: D down, U up.\n[G]Delete these lines when you\'re [C]ready.\n--END MUSIC--\n';
+  const NEW_SONG_TEXT = '--START MUSIC--\n{tempo: 100}\n{time: 4/4}\n{D-DU-UDU}\n[[Verse 1]]\n[C]Type your words here, with [Am]chords in square brackets\n[F]just before the word where they [G]change.\n\n[[Chorus]]\nThe [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.\n[G]Delete these lines when you\'re [C]ready.\n--END MUSIC--\n';
   async function createSong(title, text = NEW_SONG_TEXT, settings = { song: { tempo: 100, beats_per_bar: 4, instrument: myInstrument() } }, notes = '') { // 4.62: made for your instrument
     const song = { id: uniqueId(title), title: freeTitle(title), text, settings, notes }; // 4.67: notes from a ChordPro file's comments
+    moveSettingsIntoText(song);   // 4.99.28: its tempo and time are lines in the words
     await store.save(song, { edited: true });
     renderLibrary();
     openSong(song.id);
@@ -1844,8 +1845,38 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
   $('featuresReset').addEventListener('click', () => { delete look.featureLevels; local.set('look', look); applyFeatures(); });
   applyFeatures();
   const S = () => (devicePrefs[view.song.id] = devicePrefs[view.song.id] || {});
+  // 4.99.28: the song's tempo, time and strum are lines in its text ({tempo: 84}, {time: 3/4}, its
+  // first {pattern}: src/song-header.js), as on the desktop. This device's own tempo (+ and −) still wins.
+  let headCache = { text: null, head: null };
+  const songHead = (song = view.song) => {
+    const text = (song && song.text) || '';
+    if (headCache.text !== text) headCache = { text, head: U.songHeader.read(text) };
+    return headCache.head;
+  };
+  const fromText = () => {
+    const head = songHead();
+    const out = {};
+    if (head.tempo !== null) out.tempo = head.tempo;
+    if (head.beats !== null) out.beats_per_bar = head.beats;
+    return out;
+  };
+  // An older song (song.ini had its tempo, time and strum): moved into its text when it's opened
+  function moveSettingsIntoText(song) {
+    if (!song || !song.settings) return;
+    const r = U.songHeader.move(song.text || '', song.settings, { pattern: U.defaultStrumPattern });
+    song.text = r.text;
+    song.settings = r.settings;
+  }
+  // Change the song's own lines: { tempo, time, strum } (in the words being edited, if they're open)
+  function setSongText(changes) {
+    const before = edit.open ? editorText() : (view.song.text || '');
+    const after = U.songHeader.set(before, changes);
+    if (after === before) return;
+    if (edit.open) { if (edit.usingCM) U.editorSetValue(after); else $('editorFallback').value = after; onEditorChange(); }
+    else { view.song.text = after; keyCache.clear(); editChanged(); }
+  }
   const prefs = () => {
-    const s = { ...(view.song.settings?.song || {}), ...S() };
+    const s = { ...(view.song.settings?.song || {}), ...fromText(), ...S() };
     return {
       transpose: Number(s.transpose) || 0,
       capo: Math.max(0, Math.min(11, Number(s.capo) || 0)),
@@ -1887,6 +1918,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     if (!song) return;
     stop();
     play.selectedLine = 0;
+    moveSettingsIntoText(song);   // 4.99.28
     view.song = song;
     $('songTitle').textContent = song.title;
     $('songArtist').textContent = [song.settings?.song?.artist, song.settings?.song?.year].filter(Boolean).join(', ');
@@ -1965,7 +1997,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
       $('aiReviewPasteBox').hidden = true;
       const song = view.song || {};
       const current = { chart: editorText(), notes: song.notes || '', ini: R.iniText(song.settings), plan: song.practicePlan || '' };
-      aiReviewView = R.show($('aiReviewBody'), { got, current, beatsPerBar: Number(song.settings?.song?.beats_per_bar) || 4 });
+      aiReviewView = R.show($('aiReviewBody'), { got, current, beatsPerBar: songHead(song).beats || Number(song.settings?.song?.beats_per_bar) || 4 });
       if (aiReviewView.ignored.length) $('aiReviewBody').appendChild(Object.assign(document.createElement('p'), { className: 'note', textContent: `Left out: ${aiReviewView.ignored.join(', ')}` }));
       $('aiReviewUse').disabled = false;
       if (!$('aiReviewDialog').open) $('aiReviewDialog').showModal();
@@ -2077,8 +2109,9 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     $('fWriter').value = f.writer || '';
     $('fKey').value = f.key && [...$('fKey').options].some((o) => o.value === f.key) ? f.key : 'auto';
     $('fCapo').value = String(Math.max(0, Math.min(11, Number(f.capo) || 0)));
-    $('fTempo').value = String(Number(f.tempo) || 100);
-    $('fTime').value = String([2, 3, 4, 6].includes(Number(f.beats_per_bar)) ? Number(f.beats_per_bar) : 4);
+    const head = songHead();   // 4.99.28: from the song's {tempo} and {time} lines
+    $('fTempo').value = String(head.tempo || Number(f.tempo) || 100);
+    $('fTime').value = String(head.beats || ([2, 3, 4, 6].includes(Number(f.beats_per_bar)) ? Number(f.beats_per_bar) : 4));
     $('fTags').value = f.tags || '';
   }
   const songFacts = () => {
@@ -2109,8 +2142,9 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
   $('fKey').addEventListener('change', () => setFact('key', $('fKey').value));
   // tempo, time and capo: the song's own now, so this device's own changes to them give way
   const forgetMine = (key) => { const own = devicePrefs[view.song.id]; if (own) { delete own[key]; saveSoon(); } };
-  $('fTempo').addEventListener('change', () => { const t = Math.round(Number($('fTempo').value)); if (t >= 40 && t <= 240) { setFact('tempo', t); forgetMine('tempo'); } else $('fTempo').value = String(Number(songFacts().tempo) || 100); });
-  $('fTime').addEventListener('change', () => { setFact('beats_per_bar', Number($('fTime').value)); forgetMine('beats_per_bar'); forgetMine('strum'); renderEditPreview(); });
+  // 4.99.28: tempo and time are the {tempo} and {time} lines in the song's words
+  $('fTempo').addEventListener('change', () => { const t = Math.round(Number($('fTempo').value)); if (t >= 40 && t <= 240) { setSongText({ tempo: t }); forgetMine('tempo'); } else $('fTempo').value = String(songHead().tempo || 100); });
+  $('fTime').addEventListener('change', () => { setSongText({ time: Number($('fTime').value) }); forgetMine('beats_per_bar'); forgetMine('strum'); renderEditPreview(); });
   $('fCapo').addEventListener('change', () => { setFact('capo', Number($('fCapo').value) || ''); forgetMine('capo'); renderEditPreview(); });
   $('fNotes').addEventListener('input', () => { view.song.notes = $('fNotes').value; editChanged(); });
 
@@ -2470,7 +2504,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     const beats = Number($('timeSel').value);
     S().beats_per_bar = beats;
     // back to the song's own time: its own strum; another time: the first strum that fits it
-    if (beats === (Number(view.song.settings?.song?.beats_per_bar) || 4)) { delete S().beats_per_bar; delete S().strum; }
+    if (beats === (songHead().beats || Number(view.song.settings?.song?.beats_per_bar) || 4)) { delete S().beats_per_bar; delete S().strum; }   // 4.99.28: the song's own, from its {time}
     else S().strum = (U.strums.find((x) => x.beats === beats) || {}).id;
   }));
   $('strumSel').addEventListener('change', change(() => {

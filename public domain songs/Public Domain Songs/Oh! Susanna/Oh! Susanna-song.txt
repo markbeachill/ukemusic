@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 100}
+{time: 4/4}
 {DDDD}
 [[Verse 1]]
 I [Cx3]come from Alabama with my banjo on my [G7]knee;

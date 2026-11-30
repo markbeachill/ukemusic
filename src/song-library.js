@@ -25,7 +25,8 @@ const PLAN_FILE = 'practice-plan.txt'; // 4.99.19: in learn/: the song's own pra
 const MAX_TITLE_LENGTH = 100;
 
 // What song.ini holds:
-//   * song facts — always per song: its key shift, tempo, time signature, key, saved versions
+//   * song facts — always per song: its key shift, key, saved versions
+//     (4.99.28: not its tempo, time or strum: those are lines in the song's text, src/song-header.js)
 //   * overrides — a song's own value for a setting whose default lives in the global settings.
 //     Present = "custom for this song"; absent = "use the default". Defaults are never copied in.
 const SONG_FACT_PATHS = [
@@ -40,8 +41,6 @@ const SONG_FACT_PATHS = [
   'song.first_note',      // 4.44: the first note sung, in the written key: "E" (sounded in the count-in)
   'shapes.<instrument>',  // chord shapes chosen for this song: "Am 2000, F 2010" (src/shapes.js)
   'song.transpose',
-  'song.tempo',
-  'song.beats_per_bar',
   'song.key',
   'versions.list'
 ];
@@ -56,8 +55,6 @@ const SONG_OVERRIDE_PATHS = [
   'font.family',
   'font.size',
   'font.bold',
-  'playback.default_strum',
-  'playback.custom_strum',
   'playback.swing',        // 4.25: these two were lost when a song was saved
   'playback.pick',         // 4.44: picked instead of strummed (a src/picking.js pattern id)
   'playback.tune',         // 4.44: play the song's {melody} quietly over it
@@ -68,6 +65,9 @@ const SONG_OVERRIDE_PATHS = [
   'export.stage_diagrams'  // 4.32: Stage: chord diagrams as the song has them (song) or none
 ];
 const SONG_SETTING_PATHS = [...SONG_FACT_PATHS, ...SONG_OVERRIDE_PATHS];
+// 4.99.28: kept in song.ini before; now lines in the song's text ({tempo: 84}, {time: 3/4}, its
+// first strum pattern). readSong moves them into the text the first time a song is read.
+const MOVED_TO_TEXT_PATHS = ['song.tempo', 'song.beats_per_bar', 'playback.default_strum', 'playback.custom_strum'];
 const SETTINGS_FORMAT = 2; // 1 = old song.ini with a copy of every default
 
 const { INSTRUMENT_IDS: INSTRUMENTS } = require('./instruments');
@@ -134,10 +134,6 @@ function pickSongSettings(config) {
   const out = {};
   const transpose = Number(getPath(config, 'song.transpose')) || 0;
   setPath(out, 'song.transpose', Math.max(-11, Math.min(11, Math.trunc(transpose))));
-  const tempo = Number(getPath(config, 'song.tempo')) || 100;
-  setPath(out, 'song.tempo', Math.max(40, Math.min(240, Math.round(tempo))));
-  const beats = Number(getPath(config, 'song.beats_per_bar'));
-  setPath(out, 'song.beats_per_bar', [2, 3, 4, 6].includes(beats) ? beats : 4);
   const key = String(getPath(config, 'song.key') || 'auto');
   setPath(out, 'song.key', /^(auto|[A-G][#b]?m?)$/.test(key) ? key : 'auto');
   const list = getPath(config, 'versions.list');
@@ -173,7 +169,6 @@ function pickSongSettings(config) {
     if (value === undefined || value === null || value === '') continue;
     if (p === 'song.instrument' && !INSTRUMENTS.includes(value)) continue;
     if (p === 'rhythm.style' && !['comic', 'clean', 'compact', 'plain'].includes(value)) continue;
-    if (p === 'playback.default_strum' && !['simple', 'island', 'custom'].includes(value) && !require('./strums').strum(value)) continue;
     if (p === 'export.section_names' && !['show', 'small', 'hide'].includes(value)) continue;
     if (p === 'export.tune_notation' && !['strip', 'lines', 'off'].includes(value)) continue;
     if (p === 'export.stage_format' && !['clear', 'brackets', 'compact', 'heavy'].includes(value)) continue;
@@ -182,7 +177,6 @@ function pickSongSettings(config) {
     if (p === 'playback.pick' && !require('./picking').pattern(value)) continue;
     if (p === 'playback.tune') { if (value !== true && value !== 'true') continue; value = true; }
     if (p === 'playback.swing' && !['auto', 'straight', 'light', 'swing', 'shuffle'].includes(value)) continue;
-    if (p === 'playback.custom_strum') value = String(value).replace(/[^DUXMBbduxm>\- ↓↑✕⇣]/g, '').trim() || undefined;   // 4.99.4: and B b M
     if (p === 'font.size') value = Math.max(8, Math.min(40, Math.round(Number(value) || 0))) || undefined;
     if (p === 'font.bold') value = value === true || value === 'true';
     if (p === 'font.family') value = String(value).replace(/["<>;{}]/g, '').trim() || undefined;
@@ -404,8 +398,14 @@ function writeSongSettings(folder, settings) {
   }
   for (const p of ['song.capo', 'song.settings_format']) deletePath(kept, p);
   const out = mergeObjects(kept, picked);
+  // 4.99.28: a tempo, time or strum from an older copy of the song (the web player, a backup) is
+  // written as it came, and readSong moves it into the song's text
+  for (const p of MOVED_TO_TEXT_PATHS) {
+    const value = getPath(settings || {}, p);
+    if (value !== undefined && value !== null && value !== '') setPath(out, p, value);
+  }
   setPath(out, 'rhythm.strum_compact', true);   // 4.55: written after the one-line strum box became the default
-  const header = '; ukemusic song settings: this song\'s facts (key, tempo, versions…) plus any setting\n'
+  const header = '; ukemusic song settings: this song\'s facts (key, versions…) plus any setting\n'
     + '; you made custom for this song. Anything not listed here uses the global default.\n';
   writeFileSafe(file, header + ini.stringify(out, { whitespace: true }));
   return picked;
@@ -437,12 +437,38 @@ function createSong(songsFolder, rawTitle, content, settings) {
   return readSong(folder);
 }
 
+/**
+ * 4.99.28: an older song kept its tempo, time and strum in song.ini. Move them into the song's
+ * text ({tempo: 84}, {time: 3/4}, its first strum pattern) and out of song.ini, once. The text
+ * it replaces is kept in the song's history, like any save. -> the song's text
+ */
+function moveSettingsToText(folder, songFile, content) {
+  let raw;
+  try {
+    raw = normalizeValue(ini.parse(fs.readFileSync(path.join(folder, SONG_SETTINGS_FILE), 'utf8')));
+  } catch (_e) {
+    return content;
+  }
+  if (!MOVED_TO_TEXT_PATHS.some((p) => getPath(raw, p) !== undefined)) return content;
+  const { defaultPattern } = require('./playback-schedule');
+  const own = {};
+  for (const p of MOVED_TO_TEXT_PATHS) if (getPath(raw, p) !== undefined) setPath(own, p, getPath(raw, p));
+  const moved = require('./song-header').moveSettingsIntoText(content, own, { pattern: defaultPattern });
+  if (moved.text !== content) saveSong(songFile, moved.text, { allowEmpty: true });
+  for (const p of MOVED_TO_TEXT_PATHS) deletePath(raw, p);
+  const header = '; ukemusic song settings: this song\'s facts (key, versions…) plus any setting\n'
+    + '; you made custom for this song. Anything not listed here uses the global default.\n';
+  writeFileSafe(path.join(folder, SONG_SETTINGS_FILE), header + ini.stringify(raw, { whitespace: true }));
+  return moved.text;
+}
+
 function readSong(folder) {
   const info = songInfo(folder);
   if (!info.songFile) throw new Error(`No "*${SONG_SUFFIX}" file found in ${folder}`);
+  const content = moveSettingsToText(folder, info.songFile, fs.readFileSync(info.songFile, 'utf8'));
   return {
     ...info,
-    content: fs.readFileSync(info.songFile, 'utf8'),
+    content,
     settings: readSongSettings(folder),
     notes: readNotes(folder),
     practicePlan: readLearn(folder, PLAN_FILE),   // 4.99.19: its own practice plan ('' when it has none)
@@ -724,6 +750,7 @@ module.exports = {
   migrateExportFolders,
   SONG_FACT_PATHS,
   SONG_OVERRIDE_PATHS,
+  MOVED_TO_TEXT_PATHS,
   SETTINGS_FORMAT,
   getPath,
   setPath,

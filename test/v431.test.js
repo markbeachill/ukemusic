@@ -81,13 +81,13 @@ test('reserved names: "Archived songs" and ".history" can\'t be song titles', ()
   assert.strictEqual(songs.validateSongTitle('Archived', tmp).ok, true);
 });
 
-test('every per-song setting in the app is one song.ini keeps', () => {
+test('every per-song setting in the app is one song.ini keeps (or the song text, 4.99.28)', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const scoped = [...html.matchAll(/data-config-path="([^"]+)"[^>]*data-scope="song"/g)].map((m) => m[1]);
   const block = html.slice(html.indexOf('const SONG_OVERRIDES = ['), html.indexOf('];', html.indexOf('const SONG_OVERRIDES = [')));
   const overrides = [...block.matchAll(/path: '([^']+)'/g)].map((m) => m[1]);
   assert.ok(scoped.length > 5 && overrides.length > 5, `${scoped.length} / ${overrides.length}`);
-  const known = new Set(songs.SONG_SETTING_PATHS);
+  const known = new Set([...songs.SONG_SETTING_PATHS, ...songs.MOVED_TO_TEXT_PATHS]);   // 4.99.28: tempo, time, strum: in the song's text
   const missing = [...new Set([...scoped, ...overrides])].filter((p) => !known.has(p) && !p.startsWith('shapes.'));
   assert.deepStrictEqual(missing, [], `not kept in song.ini: ${missing.join(', ')}`);
 });
