@@ -82,7 +82,7 @@ test('both apps: the builder, My strums in the strum menus, Free Practice', () =
   assert.ok(DESKTOP.includes('<script src="src/my-strums.js"></script>\n    <script src="src/strum-builder.js"></script>'));
   assert.ok(DESKTOP.includes('<button id="strumBuildButton" class="rib-small" type="button" data-feature="strumBuilder"'));
   assert.ok(DESKTOP.includes("case 'strum-builder':"));
-  assert.ok(DESKTOP.includes("setAt(state.songSettings, 'playback.custom_strum', strum.pattern);"), 'a song keeps the pattern itself');
+  assert.ok(DESKTOP.includes("setSongText({ strum: strum.pattern });"), 'a song keeps the pattern itself (4.99.28: written in it)');
   assert.ok(DESKTOP.includes('group.label = \'My strums\';'));
   assert.ok(read('main.js').includes("label: 'Strum Builder…', click: () => sendMenuAction('strum-builder')"));
   assert.ok(read('main.js').includes("custom_strum: 'D>-DU-UDU', my_strums: '',"));

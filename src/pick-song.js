@@ -161,6 +161,7 @@ function writePickedSong(text, ir, schedule, { instrument = 'soprano', beats = 4
       return;
     }
     if (/^\s*\{\s*(?:melody|tune)\b[^}]*:/i.test(line)) return;
+    if (require('./song-header').isHeaderDirective(line)) { items.push({ raw: line }); return; }   // 4.99.28: {tempo}, {time}
     const brace = line.match(/^\s*\{([^}]*)\}\s*$/);
     if (brace && !/^\s*(harmony|lead)\s*$/i.test(brace[1])) {
       const time = brace[1].match(/\b(\d+\s*\/\s*\d+)\b/);

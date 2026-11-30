@@ -38,11 +38,11 @@ test('settings from before move to one line once', () => {
 
 test('a song\'s own strum style from before is let go; one chosen after is kept', () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'uke455-'));
-  fs.writeFileSync(path.join(d, 'song.ini'), '[song]\ntempo = 136\nsettings_format = 2\n[rhythm]\nstyle = comic\n');
+  fs.writeFileSync(path.join(d, 'song.ini'), '[song]\nkey = G\nsettings_format = 2\n[rhythm]\nstyle = comic\n');
   const old = lib.readSongSettings(d);
   assert.strictEqual(old.rhythm, undefined);
-  assert.strictEqual(old.song.tempo, 136);
-  lib.writeSongSettings(d, { song: { tempo: 136 }, rhythm: { style: 'clean' } });
+  assert.strictEqual(old.song.key, 'G');
+  lib.writeSongSettings(d, { song: { key: 'G' }, rhythm: { style: 'clean' } });
   assert.match(fs.readFileSync(path.join(d, 'song.ini'), 'utf8'), /strum_compact = true/);
   assert.strictEqual(lib.readSongSettings(d).rhythm.style, 'clean');
   fs.rmSync(d, { recursive: true, force: true });

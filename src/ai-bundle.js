@@ -1,5 +1,5 @@
 // 4.99.24: a song for an AI chat, in one go: the "ready to practise" prompt with the song and its
-// other files (song.ini, notes.txt, learn/practice-plan.txt), so the chat sees the song's tempo,
+// other files (song.ini, notes.txt, learn/practice-plan.txt), so the chat sees the song's tempo (4.99.28: in the sheet),
 // key, notes and plan as well as the sheet. Two forms:
 //   text(song)  one piece of text to paste into a chat: the prompt, the sheet, then each file
 //               under its own heading (=== song.ini ===)
@@ -33,8 +33,9 @@ function files(song = {}) {
 }
 
 const OTHER_FILES = `THE SONG'S OTHER FILES (from ukemusic)
-These come with the sheet. song.ini is the song's settings as ukemusic
-has them now (tempo, key, time, capo, strum, credits); notes.txt is my
+These come with the sheet. The song's tempo, time and strum are the
+{tempo}, {time} and first {pattern} lines at the top of the sheet;
+song.ini is its other settings (key, capo, credits); notes.txt is my
 notes; learn/practice-plan.txt is how I practise it. Use them for the
 song's details and the practice notes. Keep them as they are: if you
 would change something in them, say what and why, after the details.`;

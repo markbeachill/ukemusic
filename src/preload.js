@@ -187,6 +187,7 @@ contextBridge.exposeInMainWorld('ukemusic', {
   songHistory: (folder) => ipcRenderer.invoke('song:history', folder),
   readHistory: (payload) => ipcRenderer.invoke('song:readHistory', payload),
   writeChordPro: (payload) => ipcRenderer.invoke('song:writeChordPro', payload),
+  songHeader: (() => { const h = require('./song-header'); return { read: h.readSongHeader, set: h.setSongHeader, move: h.moveSettingsIntoText, timeLabel: h.timeLabel }; })(),   // 4.99.28
   chordProFields: (() => { const f = require('./chordpro-fields'); return { FIELDS: f.FIELDS, parse: f.parseFields, format: f.formatFields, beatsFromTime: f.beatsFromTime }; })(),
   trashSong: (payload) => ipcRenderer.invoke('song:trash', payload),
   archiveSong: (payload) => ipcRenderer.invoke('song:archive', payload),

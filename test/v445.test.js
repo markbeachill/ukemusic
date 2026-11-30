@@ -61,13 +61,13 @@ test('a backup file gives all its songs; the edited marks go there and back', as
 
 test('an import plan: new, changed (and what), the same, and songs not in the file', () => {
   const here = [
-    { id: 'a', title: 'A', text: SONG, settings: { song: { tempo: 90 } }, notes: '' },
+    { id: 'a', title: 'A', text: SONG, settings: { song: { capo: 2 } }, notes: '' },
     { id: 'b', title: 'B', text: SONG, settings: {}, notes: '', edited: true },
     { id: 'c', title: 'C', text: SONG, settings: {}, notes: '' }
   ];
   const plan = sf.planImport(here, [
-    { title: 'A', text: SONG, settings: { song: { tempo: '90' } }, notes: '' },   // same (90 = "90")
-    { title: 'B', text: SONG.replace('there', 'you'), settings: { song: { tempo: 100 } }, notes: 'x' },
+    { title: 'A', text: SONG, settings: { song: { capo: '2' } }, notes: '' },   // same (2 = "2")
+    { title: 'B', text: SONG.replace('there', 'you'), settings: { song: { capo: 3 } }, notes: 'x' },
     { title: 'D', text: SONG, settings: {}, notes: '' },
     { title: 'd', text: 'twice', settings: {}, notes: '' }
   ]);

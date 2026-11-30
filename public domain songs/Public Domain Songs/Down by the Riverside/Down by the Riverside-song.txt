@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 104}
+{time: 4/4}
 {DDDD}
 [[Verse 1]]
 Gonna [Cx4]lay down my sword and shield, down by the riverside,

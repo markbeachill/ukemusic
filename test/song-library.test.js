@@ -124,18 +124,21 @@ try {
     assert.throws(() => lib.writeExport(folder, 'x.txt', 'y', '..'), /Invalid/);
   });
 
-  test('tempo and versions survive song.ini', () => {
+  test('versions survive song.ini; a tempo from an older copy moves into the song text', () => {
     const folder = path.join(root, 'Somewhere Over the Rainbow');
     lib.writeSongSettings(folder, { song: { tempo: 96 }, versions: { list: '5:C:F,-2:G:F' } });
-    const settings = lib.readSongSettings(folder);
-    assert.strictEqual(settings.song.tempo, 96);
-    assert.strictEqual(settings.versions.list, '5:C:F,-2:G:F');
+    assert.match(fs.readFileSync(path.join(folder, 'song.ini'), 'utf8'), /tempo = 96/);
+    const song = lib.readSong(folder);
+    assert.match(song.content, /^\{tempo: 96\}$/m);
+    assert.doesNotMatch(fs.readFileSync(path.join(folder, 'song.ini'), 'utf8'), /tempo/);
+    assert.strictEqual(song.settings.song.tempo, undefined);
+    assert.strictEqual(song.settings.versions.list, '5:C:F,-2:G:F');
   });
 
   test('a new song stores only its facts — defaults are not copied in', () => {
     const song = lib.createSong(root, 'Plain Song', 'x', {});
     const ini = fs.readFileSync(path.join(song.folder, 'song.ini'), 'utf8');
-    assert.ok(/transpose = 0/.test(ini) && /tempo = 100/.test(ini) && /settings_format = 2/.test(ini), ini);
+    assert.ok(/transpose = 0/.test(ini) && !/tempo/.test(ini) && /settings_format = 2/.test(ini), ini);
     assert.ok(!/instrument|layout|notation|placement|font/.test(ini), ini);
   });
 

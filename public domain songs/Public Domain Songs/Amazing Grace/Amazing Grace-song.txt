@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 84}
+{time: 3/4}
 {D>DD}
 [[Verse 1]]
 {melody: G | C2 E/2 C/2 | E2 D | C2 A | G2 G | C2 E/2 C/2 | E2 D | G3 | G2}

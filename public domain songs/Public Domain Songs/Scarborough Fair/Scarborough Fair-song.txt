@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 100}
+{time: 3/4}
 {D>-DUDU}
 [[Verse 1]]
 {melody: A2 A | E' E E | B. C/2 B | A3}

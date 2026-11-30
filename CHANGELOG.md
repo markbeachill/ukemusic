@@ -1,5 +1,15 @@
 # Changelog
 
+## v4.99.28 · A song's tempo, time and strum are kept in the song itself
+
+- The song's **tempo**, **time** and **strum** are now lines at the top of the song, not hidden away in song.ini: `{tempo: 84}`, `{time: 3/4}` and its first strum pattern, like `{D-DU-UDU}`. What the sheet shows, what plays and what the buttons say can no longer disagree.
+- **Song → Tempo** and **Time**, **Info → Tempo** and **Time**, and **This song → Strum** change those lines for you. A line you type changes the buttons. Either way gives the same song.
+- Your songs move over by themselves the first time each one is opened: the tempo and time from song.ini become the lines at the top. Where the song's words already had a strum or a time, the song's own words win. The song as it was is kept in its earlier versions.
+- `{tempo}` and `{time}` are ChordPro's own, so another ChordPro app reads the song the same way.
+- New: put `{x_display: strum-plus}` at the top of a song to show its strum again under each section's heading, as a small reminder. It only shows where strum patterns are shown.
+- Web player: **Edit → Info → Tempo** and **Time** change the lines too. Its **−** and **+** tempo buttons still only change how fast it plays on that device.
+- How to write songs has a new section on these lines: **The song's tempo, time and strum**.
+
 ## v4.99.27 · Minor updates: clearer About credits
 
 - A shorter **About** box in both apps credits the FreePats nylon-string guitar recordings used for guitar and baritone ukulele, credits the music and Easy to read fonts, and links to the full licence details.

@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 72}
+{time: 4/4}
 {DDDD}
 [[Verse 1]]
 Should [C]auld acquaintance [G7]be forgot,

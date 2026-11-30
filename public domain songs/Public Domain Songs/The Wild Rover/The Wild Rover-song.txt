@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 120}
+{time: 3/4}
 {D>-DUDU}
 [[Verse 1]]
 I've [C]been a wild rover for [F]many's the [C]year,

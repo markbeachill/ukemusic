@@ -1,4 +1,6 @@
 --START MUSIC--
+{tempo: 66}
+{time: 4/4}
 {D-D-D-DU}
 [[Verse 1]]
 Oh [G7]Danny [C]boy, the pipes, the [C7]pipes are [F]calling
