@@ -75,6 +75,8 @@ button { cursor: pointer; }
 .my-instrument { display: inline-flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 14px; color: var(--muted, #555); }
 .my-instrument select { font: inherit; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); }
 .banner { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.45; }
+.first-hint { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.first-hint[hidden] { display: none; }
 
 /* ── Library ── */
 .library { max-width: 820px; margin: 0 auto; padding-block: 18px 40px; display: grid; gap: 16px; }
@@ -542,6 +544,8 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
       <div id="instrumentAsk" class="banner" hidden><strong>What do you play?</strong> Chord shapes, tab, playback and Free Practice are set for it. You can change it any time.
         <div id="instrumentAskButtons" class="add-row" style="margin-top:8px"></div><label class="check-row" style="margin-top:6px"><input id="askAllFeatures" type="checkbox"> Show all features: for running a club, Stage copies, the Session screen and more. You can change it any time in Settings.</label></div>
       <div id="storeBanner" class="banner" hidden></div>
+      <!-- 5.0 (UI review D5): what to do first, until a song has been played (as in the desktop app) -->
+      <div id="firstHint" class="banner first-hint" hidden><span>New here? Open <button id="firstHintSong" class="link-button" type="button">Amazing Grace</button> and press <strong>Play</strong>.</span><button id="firstHintClose" class="btn ghost icon" type="button" title="Don't show this again" aria-label="Don't show this again">✕</button></div>
       <div class="add-row lib-add">
         <button id="newSongBtn" class="btn primary" type="button" aria-haspopup="dialog" title="Add a song: paste one from a website, write your own, or add song files">+ New song</button>
         <details id="libMore" class="lib-more"><summary class="btn">More <span aria-hidden="true">▾</span></summary><div class="lib-more-items">
@@ -1180,8 +1184,24 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
           <span class="k">${k ? esc(U.keys.describe(k)) : ''}</span>
         </button>`;
   }
+  // 5.0 (UI review D5): "New here? Open Amazing Grace and press Play.", until a song has been played
+  // or the ✕ is tapped (on this device)
+  function firstHintSong() {
+    const { mine, built } = libraryList();
+    return built.find((x) => x.title === 'Amazing Grace') || mine[0] || built[0] || null;
+  }
+  function endFirstHint() { local.set('firstHintDone', true); $('firstHint').hidden = true; }
+  function showFirstHint() {
+    const song = firstHintSong();
+    // after the first-visit question (What do you play?), not as a third box beside it
+    $('firstHint').hidden = local.get('firstHintDone', false) || !song || !$('instrumentAsk').hidden;
+    if (song) $('firstHintSong').textContent = song.title;
+  }
+  $('firstHintSong').addEventListener('click', () => { const song = firstHintSong(); if (song) openSong(song.id); });
+  $('firstHintClose').addEventListener('click', endFirstHint);
   function renderLibrary() {
     const q = $('search').value.trim().toLowerCase();
+    try { showFirstHint(); } catch (_e) { /* not ready yet: shown when the library is next drawn */ }
     const byTitle = (a, b) => a.title.localeCompare(b.title);
     const { mine, built } = libraryList();
     const mineShown = mine.sort(byTitle).filter((s) => songMatches(s, q));
@@ -2987,6 +3007,7 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
     player.setSound(soundFor(prefs().instrument));
     $('playBtn').textContent = 'Pause';
     $('player').classList.add('active'); $('stopBtn').hidden = false;
+    if (!local.get('firstHintDone', false)) endFirstHint();   // 5.0: a song has been played
     showPlayerExtras(false);
     $('status').textContent = schedule.countInDuration ? 'Count-in…' : '';
     play.wake = null;

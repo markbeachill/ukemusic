@@ -389,6 +389,11 @@
       .phone-plan-list label { display: flex; gap: 8px; align-items: baseline; }
       .phone-plan-list .what { color: var(--muted-text, #666); }
       .library-heading { display: flex; align-items: center; gap: 18px; }
+      /* 5.0 (UI review D5): the first few visits, a line saying what to do first */
+      .lib-first-hint { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 8px 12px; border: 1px solid var(--accent-line); border-radius: 8px; background: var(--accent-soft); }
+      .lib-first-hint[hidden] { display: none; }
+      .lib-first-hint .lib-first-song { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--accent-dark); text-decoration: underline; cursor: pointer; }
+      .lib-first-hint .lib-first-close { margin-left: auto; border: 0; background: none; font: inherit; cursor: pointer; color: inherit; padding: 2px 6px; }
       /* 4.94: Songs | Free Practice, in the top bar */
       /* 4.94.1: real tabs: each a raised card on the bar's bottom edge; the one in use is joined to
          the page under it (its colour, no line between) with a coloured top edge */
@@ -3713,6 +3718,7 @@
           <!-- 4.94: one button; pasting from a website, writing your own and importing a file are its choices -->
           <button id="libNew" class="library-new" type="button" aria-haspopup="dialog" title="Add a song: paste one from a website, write your own, or import a file"><span data-icon="plus" aria-hidden="true"></span>New song</button>
         </div>
+        <p id="libFirstHint" class="lib-first-hint" hidden><span>New here? Open <button id="libFirstSong" class="lib-first-song" type="button">Amazing Grace</button> and press <b>Play</b>.</span><button id="libFirstClose" class="lib-first-close" type="button" title="Don't show this again" aria-label="Don't show this again">✕</button></p>
         <div class="library-tabs" role="tablist">
           <button id="libTabSongs" class="library-tab active" type="button" role="tab">Songs</button>
           <button id="libTabSetlists" data-feature="setlists" class="library-tab" type="button" role="tab">Setlists</button>
@@ -8499,6 +8505,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
 
         function setPlayingUi(playing) {
           playButton.disabled = false;
+          if (playing && typeof endFirstHint === 'function') endFirstHint();   // 5.0: a song has been played
           UkeSongUI.setControlLabel(playButton, playing ? 'Pause' : 'Play');
           stopButton.disabled = !playing;
           document.getElementById('pickStopButton').disabled = !playing;   // 4.44: and on the Pick tab
@@ -14585,7 +14592,28 @@ function showTab(tab) {
           (menu.querySelector('button:not(:disabled)') || input).focus();
         }
 
+        // 5.0 (UI review D5): "New here? Open Amazing Grace and press Play." above the songs, until
+        // a song has been played or the ✕ is clicked (kept in this computer's app settings)
+        const FIRST_HINT_KEY = 'ukemusic.firstHintDone';
+        function firstHintDone() { try { return localStorage.getItem(FIRST_HINT_KEY) === '1'; } catch (_e) { return false; } }
+        function endFirstHint() {
+          try { localStorage.setItem(FIRST_HINT_KEY, '1'); } catch (_e) { /* shown again next time: fine */ }
+          document.getElementById('libFirstHint').hidden = true;
+        }
+        function firstHintSong() {
+          return librarySongs.find((song) => song.title === 'Amazing Grace') || librarySongs[0] || null;
+        }
+        function showFirstHint() {
+          const song = firstHintSong();
+          const hint = document.getElementById('libFirstHint');
+          hint.hidden = firstHintDone() || !song;
+          if (song) document.getElementById('libFirstSong').textContent = song.title;
+        }
+        document.getElementById('libFirstSong').addEventListener('click', () => { const song = firstHintSong(); if (song) openFromLibrary(song.folder, 0); });
+        document.getElementById('libFirstClose').addEventListener('click', endFirstHint);
+
         function renderLibraryList() {
+          showFirstHint();
           const words = libSearch.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
           const haystack = (song) => [song.title, ...(song.versions || []).map((v) => v.key), song.artist, song.year, song.writer, song.album, song.source, song.difficulty, song.tags, keyText(song), song.key, instrumentText(song)].join(' ').toLowerCase();
           const matches = sortedSongs(librarySongs.filter((song) => words.every((w) => haystack(song).includes(w))));
