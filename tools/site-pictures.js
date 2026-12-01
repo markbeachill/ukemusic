@@ -106,6 +106,9 @@ async function desktop() {
   page.setDefaultTimeout(10000);
   await page.waitForTimeout(1500);
   await app.evaluate(({ BrowserWindow }, [w, h]) => { const win = BrowserWindow.getAllWindows()[0]; win.setFullScreen(false); win.unmaximize(); win.setContentSize(w, h); }, [W, H]);
+  // 5.0.0: the instrument and strum are kept in the song, so some pictures leave it unsaved.
+  // The app's "Unsaved changes" question would wait for a person: answer Discard instead.
+  await app.evaluate(({ ipcMain }) => { ipcMain.removeHandler('dialog:confirmUnsaved'); ipcMain.handle('dialog:confirmUnsaved', () => 'discard'); });
   await page.waitForTimeout(800);
 
   const tidy = (p) => p.evaluate(() => {
@@ -323,10 +326,12 @@ async function desktop() {
     await scene('songbook', async () => {
       await clubNight(); await page.click('#setlistPdf'); await page.waitForSelector('#songbookDialog[open]');
       await page.click('#songbookOk');
-      await page.waitForFunction(() => /Songbook|songbook/.test(document.getElementById('toastMessage')?.textContent || ''), null, { timeout: 180000 });
+      await page.waitForFunction(() => /Songbook ready|failed/i.test(document.getElementById('toastMessage')?.textContent || ''), null, { timeout: 180000 });
       log('songbook made');
     }, { always: true });
   }
+  // Closing with a song unsaved would ask first: nothing here needs keeping (a copy of the songs).
+  await app.evaluate(({ BrowserWindow }) => { for (const w of BrowserWindow.getAllWindows()) w.destroy(); }).catch(() => {});
   await app.close();
 }
 
