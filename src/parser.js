@@ -2,7 +2,7 @@ const { parseTab } = require('./tab');
 const { melodyLine } = require('./melody');
 const { scanMarkers } = require('./rich-text');
 const { parseChordToken, splitRepeat, parseGridLine, gridNodes, resolveStrums } = require('./song-syntax');
-const { isHeaderDirective, isCustomDirective, readSongHeader } = require('./song-header');
+const { isHeaderDirective, isCustomDirective, readSongHeader, timeChange, songHeadEnd } = require('./song-header');
 const INFORMAL_LABEL_RE = /^\s*((?:intro|verse|chorus|refrain|pre-?chorus|bridge|middle 8|solo|instrumental|interlude|break|riff|outro|ending|coda|tag)\b[^:[\]\n]{0,40}:)\s*(?=\[|\||$)/i;
 const STRUCTURE_RE = /^\s*\[\[(.*?)\]\]\s*$/; // 4.26: spaces around a heading line are ignored
 const RHYTHM_RE = /^\{([^}]*)\}$/;
@@ -338,9 +338,18 @@ function parse(input, options = {}) {
   normalizedOptions.harmony = false; // every song starts with the main line
   const lines = getMusicLines(text, normalizedOptions);
   const nodes = [];
+  const headEndsAt = songHeadEnd(text).head;   // 5.0: the index of the first line after the song's head
 
   for (let i = 0; i < lines.length; i += 1) {
     const { content, lineNumber } = lines[i];
+
+    // 5.0: a {time: 3/4} after the song's head is a time change there, the same as {3/4}
+    // (ChordPro writes a time change this way); the one in the head is the song's own time
+    const change = lineNumber - 1 >= headEndsAt ? timeChange(content) : null;
+    if (change && normalizedOptions.rhythmEnabled) {
+      parseLineContent(`{${change}}`, lineNumber, nodes, normalizedOptions);
+      continue;
+    }
 
     if (normalizedOptions.tablatureEnabled && TAB_START_RE.test(content)) {
       i = parseTabBlock(lines, i, nodes);
