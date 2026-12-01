@@ -69,6 +69,12 @@ const log = (...a) => console.log(which, ...a);
     }
   };
   const closeDialogs = () => p.evaluate(() => { for (const d of document.querySelectorAll('dialog[open]')) d.close(); });
+  // 5.0: on a phone, the player's other buttons (Strum or pick, Session screen, Music stand…) are
+  // behind ⋯ (#playerMore, 4.99.11): open it first when the button isn't showing
+  const extra = async (selector) => {
+    if (!(await p.isVisible(selector)) && await p.isVisible('#playerMore')) { await p.click('#playerMore'); await p.waitForTimeout(400); }
+    await p.click(selector);
+  };
   const home = async () => { await p.goto(URL); await p.waitForTimeout(1800); };
   const open = async (title) => {
     await home();
@@ -164,7 +170,7 @@ const log = (...a) => console.log(which, ...a);
   });
   await safe('P4', async () => {
     await open('The Wild Rover');
-    await p.click('#sessionBtn'); await p.waitForTimeout(900);
+    await extra('#sessionBtn'); await p.waitForTimeout(900);
     await shot('P6', 'Session screen: the queue of songs');
     await p.click('dialog[open] [data-open]'); await p.waitForTimeout(1500);
     await shot('P4', 'The Session screen: the whole song on one screen');
@@ -202,10 +208,10 @@ const log = (...a) => console.log(which, ...a);
   });
 
   // ── A: Accompaniment ──
-  await safe('A1', async () => { await open("Brahms' Lullaby"); await p.click('#accompanimentBtn'); await p.waitForTimeout(800); await shot('A1', 'Accompaniment: choose a picking pattern'); });
+  await safe('A1', async () => { await open("Brahms' Lullaby"); await extra('#accompanimentBtn'); await p.waitForTimeout(800); await shot('A1', 'Accompaniment: choose a picking pattern'); });
   await safe('A3', async () => { await p.click('#pickHelpBtn'); await p.waitForTimeout(800); await shot('A3', 'How picking works'); await p.click('#pickHelpClose').catch(() => closeDialogs()); await p.waitForTimeout(400); });
   await safe('A2', async () => {
-    if (!(await p.isVisible('#pickPlay'))) { await p.click('#accompanimentBtn'); await p.waitForTimeout(600); }
+    if (!(await p.isVisible('#pickPlay'))) { await extra('#accompanimentBtn'); await p.waitForTimeout(600); }
     await p.locator('dialog[open] button', { hasText: 'Up and back' }).first().click(); await p.waitForTimeout(600);
     await shot('A7', 'A pattern chosen (Up and back)');
     await p.click('#pickPlay'); await p.waitForTimeout(7000);
@@ -213,7 +219,7 @@ const log = (...a) => console.log(which, ...a);
     await stopAll();
   });
   await safe('A4', async () => {
-    await open("Brahms' Lullaby"); await p.click('#accompanimentBtn'); await p.waitForTimeout(600);
+    await open("Brahms' Lullaby"); await extra('#accompanimentBtn'); await p.waitForTimeout(600);
     await p.click('#pickSheetBtn'); await p.waitForTimeout(1500);
     await shot('A4', 'The pick sheet, shown in the app'); await closeDialogs();
   });
