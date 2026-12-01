@@ -52,7 +52,7 @@ test('4.68.1: the tests also run on Windows (\\r\\n line endings), on Node 24 ac
   assert.match(wf('test.yml'), /os: \[ubuntu-latest, windows-latest\]/);
   for (const f of ['test.yml', 'release.yml', 'web.yml']) assert.ok(!/actions\/(checkout|setup-node|upload-artifact)@v4\b/.test(wf(f)), f);
   const pkg = require('../package.json');
-  assert.strictEqual(pkg.devDependencies.electron, '^45.2.3');
+  assert.strictEqual(pkg.devDependencies.electron, '^45.5.0');   // 5.0: 45.5.0, its security fixes
   // npm audit: the build tool's minimatch (GHSA-g3hv-75wg-m249), fixed in 11.0.1, without going back to electron-builder 24
   assert.strictEqual(pkg.overrides['minimatch@>=7.0.0 <11.0.1'], '^11.0.5');
   assert.match(pkg.devDependencies['electron-builder'], /^\^26\./);

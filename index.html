@@ -2519,8 +2519,8 @@
                       <summary class="rib-small" title="Save the key you're looking at, remove a saved key, or make it the song's own key">Keys ▾</summary>
                       <div class="rib-menu-items">
                         <button id="saveVersionButton" type="button" title="Keep this song in another key as a version, alongside the original">Save this key as a version…</button>
-                        <button id="removeVersionButton" type="button" title="Remove this version (its exports are kept)">Remove this version</button>
-                        <button id="rekeyButton" type="button" title="Rewrite the song in the key you're looking at: the chords in the song itself change, and the old key is kept as a saved version">Make this the song's key…</button>
+                        <button id="removeVersionButton" data-why-disabled="Choose a saved key first" type="button" title="Remove this version (its exports are kept)">Remove this version</button>
+                        <button id="rekeyButton" data-why-disabled="Change the key to play in first" type="button" title="Rewrite the song in the key you're looking at: the chords in the song itself change, and the old key is kept as a saved version">Make this the song's key…</button>
                       </div>
                     </details>
                   </div>
@@ -2841,7 +2841,7 @@
             <div class="rib-group" data-feature="play">
               <div class="rib-items">
                 <button id="playButton" class="rib-button" type="button" data-icon="play" title="Play the song here: the sheet follows the words, with the chord, the strum and the next shapes above it (F5)">Play</button>
-                <button id="stopButton" class="rib-button" type="button" data-icon="stop" title="Stop playing (Shift+F5)" disabled>Stop</button>
+                <button id="stopButton" data-why-disabled="Nothing is playing" class="rib-button" type="button" data-icon="stop" title="Stop playing (Shift+F5)" disabled>Stop</button>
                 <button id="playFromStartButton" class="rib-button" type="button" data-icon="restart" title="Play from the top of the song (also while it's playing). Tip: while it plays, click a line in the preview to jump there">Restart</button>
               </div>
               <span class="rib-label">Play</span>
@@ -3027,7 +3027,7 @@
             <div class="rib-group">
               <div class="rib-items">
                 <button id="pickPlayButton" class="rib-button" type="button" data-icon="play" title="Play the song picked, here (the strip shows the strings to pick). Slower: Play → Practice speed">Play</button>
-                <button id="pickStopButton" class="rib-button" type="button" data-icon="stop" title="Stop playing (Shift+F5)" disabled>Stop</button>
+                <button id="pickStopButton" data-why-disabled="Nothing is playing" class="rib-button" type="button" data-icon="stop" title="Stop playing (Shift+F5)" disabled>Stop</button>
                 <button id="pickKaraokeButton" class="rib-button" type="button" data-icon="karaoke" title="Karaoke, picked: the strip at the top shows each string as it's picked">Karaoke</button>
               </div>
               <span class="rib-label">Play</span>
@@ -4133,7 +4133,7 @@
           <span></span>
           <div class="right">
             <button id="historyClose" type="button">Close</button>
-            <button id="historyRestore" type="button" class="primary" disabled>Put it back</button>
+            <button id="historyRestore" data-why-disabled="Choose an earlier version first" type="button" class="primary" disabled>Put it back</button>
           </div>
         </div>
       </form>
@@ -4308,7 +4308,7 @@
       </div>
       <div class="dialog-actions">
         <button id="learnQuizHear" type="button" title="Hear the chord now and the right answer">▶ Hear the change</button>
-        <div class="right"><button id="learnQuizClose" type="button">Stop</button><button id="learnQuizNext" class="primary" type="button" disabled>Next</button></div>
+        <div class="right"><button id="learnQuizClose" type="button">Stop</button><button id="learnQuizNext" data-why-disabled="Choose an answer first" class="primary" type="button" disabled>Next</button></div>
       </div>
     </dialog>
 
@@ -4334,7 +4334,7 @@
       <div id="aiReviewBody" class="ai-review" style="max-height:60vh;overflow:auto"></div>
       <div class="dialog-actions">
         <button id="aiReviewPick" type="button">Choose files</button>
-        <div class="right"><button id="aiReviewCancel" type="button">Cancel</button><button id="aiReviewUse" class="primary" type="button" disabled>Use the ticked files</button></div>
+        <div class="right"><button id="aiReviewCancel" type="button">Cancel</button><button id="aiReviewUse" data-why-disabled="Tick at least one file first" class="primary" type="button" disabled>Use the ticked files</button></div>
       </div>
     </dialog>
 
@@ -4398,7 +4398,7 @@
           <span><button id="titleReplace" type="button" hidden title="Put these words into the song that's already there. Its settings stay, and its old words are kept in its history.">Replace its words</button></span>
           <div class="right">
             <button id="titleCancel" type="button">Cancel</button>
-            <button id="titleOk" class="primary" type="submit" disabled>Create</button>
+            <button id="titleOk" data-why-disabled="Type a title first" class="primary" type="submit" disabled>Create</button>
           </div>
         </div>
       </form>
@@ -5150,6 +5150,21 @@
         }
         document.getElementById('shortcutsClose').addEventListener('click', () => document.getElementById('shortcutsDialog').close());
         document.getElementById('strumsButton2').addEventListener('click', () => openStrumLibrary());
+        // 5.0 (UI review A4): a greyed button says why in its tooltip. A button with
+        // data-why-disabled="Choose a saved key first" puts that in front of its tooltip while it's
+        // disabled, and takes it off again when it's enabled.
+        (() => {
+          const why = (b) => {
+            if (!b.dataset.whyDisabled) return;
+            if (b.dataset.titleEnabled === undefined) b.dataset.titleEnabled = b.getAttribute('title') || '';
+            const base = b.dataset.titleEnabled;
+            b.title = b.disabled ? `${b.dataset.whyDisabled}.${base ? ` (${base})` : ''}` : base;
+          };
+          for (const b of document.querySelectorAll('[data-why-disabled]')) why(b);
+          new MutationObserver((changes) => { for (const c of changes) why(c.target); })
+            .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['disabled'] });
+        })();
+
         function setStatusMessage(message) {
           warningLabel.textContent = message;
           warningLabel.title = message; // 4.86: a long one is cut with …: the whole of it on hover
@@ -12833,7 +12848,11 @@ function showTab(tab) {
           tuneBox.disabled = !state.song || !tuned;
           tuneBox.parentElement.title = tuned ? 'Play the song\'s tune quietly over the chords, to learn how it goes. Saved with the song' : 'This song has no tune yet: add {melody} lines (Picking → How it works)';
           document.getElementById('pickPatternText').textContent = text;
-          document.getElementById('learnPickButton').classList.toggle('dim', !/^\s*```\s*tab(?:\s+\d+\s*\/\s*\d+)?\s*$/im.test(getEditorValue()));
+          const noTab = !/^\s*```\s*tab(?:\s+\d+\s*\/\s*\d+)?\s*$/im.test(getEditorValue());
+          const pickStepsButton = document.getElementById('learnPickButton');
+          pickStepsButton.classList.toggle('dim', noTab);
+          // 5.0 (UI review A4): greyed, it says why
+          pickStepsButton.title = (noTab ? 'This song has no tab of its own. ' : '') + 'For a song with its own tab: learn the tab in steps (the chords under it, then the picking on open strings, then both)';
         }
         document.getElementById('ribbonTabPick').addEventListener('click', refreshPickTab);
         document.getElementById('pickTune').addEventListener('change', async (event) => {
@@ -13383,6 +13402,9 @@ function showTab(tab) {
             panel.inert = panel.hidden;
           }
           try { localStorage.setItem(RIBBON_KEY, name); } catch (_err) { /* not kept: fine */ }
+          // 5.0 (UI review E4): a hidden tab can't be measured, so fold its groups now it shows
+          // (the Picking tab at 1024 wide went off the side until the window was resized)
+          foldRibbon();
         }
         for (const tab of document.querySelectorAll('.ribbon-tab[data-ribbon]')) {
           tab.addEventListener('click', () => {
