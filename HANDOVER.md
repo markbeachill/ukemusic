@@ -1,12 +1,21 @@
 # ukemusic — AI Context Handover Document
 
-**Version:** 4.50.0 (older sections retain historical context; see the current release notes below)
-**Date:** 2026-10-30
+**Version:** 4.99.28 (preparing 5.0.0)
+**Date:** 2026-12-01
 **Purpose:** Complete project context for continuing development in a new AI session
+
+**Read these first:**
+
+- `AGENTS.md`: which file to change for which kind of change, and the rules (releases, tests, both apps). It is kept up to date; where it and this file disagree, it is right.
+- Section 15 (Version History) below: one row a version, up to the current one.
+- `CHANGELOG.md`: every version's changes, for people.
+- `docs/how-to/maintenance-tasks.md`: the commands (tests, builds, website pictures, UI review, releases).
+
+Sections 1 to 14 below were written at 2.x to 4.50 and are kept as history: some of what they say has changed since (for example, playback has long been built; there are far more than 40 tests; since 4.99.28 a song's tempo, time and strum are lines in the song's text, not in song.ini).
 
 ---
 
-## Current release: 4.50.0 — Free Practice
+## Free Practice (4.50.0)
 
 - Desktop `index.html` and web `pr_markup.html`, `pr_css.css`, `pr_js.js` share practice UI. `node tools/sync-practice.js` checks parity; `--from-web` imports edited fragments while preserving the desktop Learn helpers. Web builds and v450 tests check parity. Do not edit one copy and leave the other stale.
 - Optional help comes from `src/practice-help.js` through preload. No automatic help dialogs. Help resolves the exercise ID, with a sticky close control and focus restoration.
