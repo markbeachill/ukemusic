@@ -190,6 +190,7 @@ The guides and the changelog are pages of [the website](https://markbeachill.git
 - Shorthand: `[Em:2]` for a 2-beat chord, `[N.C.]` for a pause, `[C x3]` for three bars, `| C | F | % | G7 C |` for a line of bars, `(x2)` to repeat a line, `{A: D-DU-UDU}` … `{A}` for named strums, `{stop}`.
 - **View → Layout**: chords above the words, in columns, in the words, or chords only.
 - Strum patterns show on **one line** (time signature and tempo, arrows, letters, name), or as info boxes with the count, or plain; `{3/4 D-DUDU}` changes the time from there on.
+- A song's **tempo, time and strum** are kept in the song itself: `{tempo: 84}`, `{time: 3/4}` and its first strum line at the top. The Song tab's controls change those lines, and `{x_display: strum-plus}` shows the strum again under each section's heading (4.99.28).
 - While editing, the words are on the left and the sheet on the right, kept in step: scroll the words and the sheet follows; click a line of the sheet to jump to it in the words.
 
 ## The website and releases

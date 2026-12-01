@@ -9,6 +9,8 @@
 - New: put `{x_display: strum-plus}` at the top of a song to show its strum again under each section's heading, as a small reminder. It only shows where strum patterns are shown.
 - Web player: **Edit → Info → Tempo** and **Time** change the lines too. Its **−** and **+** tempo buttons still only change how fast it plays on that device.
 - How to write songs has a new section on these lines: **The song's tempo, time and strum**.
+- **Song → Strum where none is written** is now **Song → The song's strum**, since it writes the song's first strum line.
+- The user guide (and the guide for phones and tablets) say where the tempo, time and strum are kept, with `{x_display: strum-plus}`.
 
 ## v4.99.27 · Minor updates: clearer About credits
 

@@ -113,6 +113,7 @@ with my [G7]banjo on my [C]knee
 - `[C]word`: the chord changes on that word.
 - `[[Verse 1]]`, `[[Chorus]]` on a line of their own: a part of the song, by name.
 - `{D-DU-UDU}` on a line of its own: the strum, D for down and U for up, - for a gap. It holds until the next one.
+- `{tempo: 112}` and `{time: 4/4}` at the top: the song's own tempo and time, kept in the song (**Details** changes them there). `{x_display: strum-plus}` shows the strum again under each section's heading.
 - In **✎ Edit**, the buttons above the words put in a chord `[ ]`, a heading `[[ ]]` or a strum `{ }`; **?** opens How to write songs.
 
 Paste a chord sheet from a website and ukemusic writes most of this for you. Everything else you can type (bars, repeats, tab, the tune, picking patterns, key changes) is in [How to write songs](../WRITING.md), with examples; songs from other apps in ChordPro are covered in [ukemusic and ChordPro](../CHORDPRO.md).
@@ -124,7 +125,7 @@ Tap **✎ Edit**. Changes save on this device as you type: there's no Save butto
 ![Editing: the words and chords, with buttons for a chord, a heading and a strum](../site/img/guide/iphone-E1.jpg)
 
 - **Words & chords:** the song as text. The buttons above it put in a chord `[ ]`, a heading `[[ ]]` or a strum `{ }`.
-- **Details:** the capo, tempo, time and tags; **Make a copy**, or **Remove from this device**.
+- **Details:** the capo, tempo, time and tags; **Make a copy**, or **Remove from this device**. The tempo and time are the `{tempo}` and `{time}` lines at the top of the song's words: changing them here changes those lines.
 - **Notes:** your notes on the song.
 - **Done** goes back to the sheet.
 

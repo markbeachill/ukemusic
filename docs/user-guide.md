@@ -54,6 +54,8 @@ A new, pasted or imported song opens ready to edit. Press **Save** to keep it.
 A song is plain text: the words, with each chord in square brackets just before the word where it changes. A few more marks give the parts and the strum:
 
 ```
+{tempo: 112}
+{time: 4/4}
 {D-DU-UDU}
 [[Verse 1]]
 I [C]come from Alabama
@@ -63,6 +65,7 @@ with my [G7]banjo on my [C]knee
 - `[C]word`: the chord changes on that word.
 - `[[Verse 1]]`, `[[Chorus]]` on a line of their own: a part of the song, by name.
 - `{D-DU-UDU}` on a line of its own: the strum, D for down and U for up, - for a gap. It holds until the next one.
+- `{tempo: 112}` and `{time: 4/4}` at the top: the song's tempo and time. With the first strum, they're the song's own settings, kept in the song itself (see [Tempo, time and strum: in the song](#tempo-time-and-strum-in-the-song)).
 - On the desktop, the **Write** tab has buttons that put these in for you; **How to write** (F1) opens the full guide.
 
 Paste a chord sheet from a website and ukemusic writes most of this for you. Everything else you can type (bars, repeats, tab, the tune, picking patterns, key changes) is in [How to write songs](../WRITING.md), with examples; songs from other apps in ChordPro are covered in [ukemusic and ChordPro](../CHORDPRO.md).
@@ -120,7 +123,17 @@ The **Song** tab has the song's own settings:
 - **Key to play in:** **−** and **+** move the song a semitone at a time, to try it higher or lower. **Save this key as a version** keeps it as a second key ("Song (in F)" in your songs); **Make this the song's key** rewrites the song in it.
 - **Capo:** play with a capo; the sheet shows the shapes to finger. **Suggest** offers capo positions with easier shapes.
 - **Instrument:** this song for another instrument. **Default** means it follows yours.
-- **Tempo and time,** and **Strum where none is written**: the strum played where the song has none of its own.
+- **Tempo and time,** and **The song's strum**: they change the lines at the top of the song (see below).
+
+### Tempo, time and strum: in the song
+
+A song's tempo, time and strum are kept in the song itself, as the lines at its top: `{tempo: 84}`, `{time: 3/4}` and its first strum, like `{D>DD}`. So what the sheet shows, what plays and what the buttons say always agree, and the song takes them with it when you share it or open it in another ChordPro app.
+
+- **Tempo**, **Time** and **The song's strum** (Song tab), and the tempo and time on the **Details** tab, change those lines for you. Type a line yourself and the buttons follow it. Either way, it's the same song.
+- **The song's strum** writes or changes the song's first strum line; **None written** takes it out, and then the song plays the strum in **Settings → All songs** until it comes to one of its own.
+- A song from before 4.99.28 kept these in its settings file. The first time you open it, they move into the song's text. The song as it was is kept in **File → Earlier versions**.
+
+**The strum under every section.** Put `{x_display: strum-plus}` at the top of a song and each section shows the strum it's played with, as a small reminder under its heading. It shows only where strums are shown at all, and not where a section has a strum of its own. More in [How to write songs](../WRITING.md#the-songs-tempo-time-and-strum).
 
 ### Switching instruments
 
@@ -160,11 +173,11 @@ A shape can be a slightly different chord on the other instrument: the ukulele's
 
 ### Strums: the library and the builder
 
-A song's strum is written in it as a line like `{D-DU-UDU}` (see [Writing a song: the basics](#writing-a-song-the-basics)). Where a song has none, **Strum where none is written** (on the Song tab) chooses one.
+A song's strum is written in it as a line like `{D-DU-UDU}` (see [Writing a song: the basics](#writing-a-song-the-basics)). **The song's strum** (on the Song tab) writes or changes the first one, at the top of the song. Where a song has none, the strum in **Settings → All songs** plays.
 
 - **The strum library** (**Write → Strums**, or **Help → Strum Patterns**) has 27 strums by time and style, each with how to play it and what it suits: hear one, add it to the song, or make it the default. Some are for a guitar or baritone: they play the chord's bass note on its own (**B**, and **b** for the other bass note), as in **Alternating bass (boom-chick)**.
 - **The strum builder** (**Song → Build a strum**, **Help → Strum Builder**, or **Build your own…** in the library) builds your own. Choose the time (4/4, 3/4, 6/8 or 2/4) and how many slots a beat has (eighths for most strums), pick a stroke (down, up, chuck, muted, bass, other bass, rest, or an accent) and tap the slots to place it. The count (1 & 2 & …) is under the slots, and notes under the bar say how to play it: down on the numbers, up on the "&"s. **Hear it** plays a few bars on the song's instrument.
-- **My strums:** give it a name and **Save to My strums**. They're kept in your settings and show wherever you choose a strum: **Strum where none is written**, and Free Practice. **Use for this song** makes it the song's strum; **Add to the words** puts it in the song as a `{…}` line. A song that uses one keeps the pattern itself, so it plays the same on another computer.
+- **My strums:** give it a name and **Save to My strums**. They're kept in your settings and show wherever you choose a strum: **The song's strum**, and Free Practice. **Use for this song** makes it the song's strum, the `{…}` line at the top of the song; **Add to the words** puts it in the song as a `{…}` line above the cursor. Either way the song keeps the pattern itself, so it plays the same on another computer.
 
 ![The strum builder: Alternating bass (B-D-b-D-) built a slot at a time, with the count and how to play it](../site/img/strum-builder.webp)
 
@@ -184,7 +197,7 @@ Press **Play** (top right, or on the **Play** tab, or F5). ukemusic plays the so
 ![The Wild Rover playing: the line, the chord and the strum lit, the next shapes ready](../site/img/playing.webp)
 
 - **Play from section** starts at a verse or chorus. With **Start at the cursor** ticked (Play tab), it starts at the line you last clicked.
-- **Tempo:** **−** and **+**, or **Tap tempo**. This is the song's tempo, and is saved with it.
+- **Tempo:** **−** and **+**, or **Tap tempo**. This is the song's tempo: the `{tempo}` line at the top of the song, saved with it.
 - **Practice speed** (Play tab): play slower without changing the song's tempo. **Loop current section** repeats the part you're on, and **Speed up each loop** adds a little each time round. **Original key / full speed** puts it all back.
 - **Sound** and **Feel** (Play tab): the instrument's sound, and swing or shuffle.
 
