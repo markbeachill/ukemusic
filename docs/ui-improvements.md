@@ -27,11 +27,11 @@ The owner answered the paper's five questions: **Session screen** is the name; t
 | C1 | "Chord diagrams" was kept as the one name (the desktop, the guide and the website already used it); the paper had suggested "Chord shapes". "Shape" now means one fingering (Write → Chord shapes). |
 | C5 | Free Practice's "replace your progress with this backup?" still uses the browser's own box: it's shared code with its own sync check (rule 4). Dialog closers (Close, Cancel, Done) weren't audited one by one. |
 | C8 | The library's "Default (Uke)" stays: showing it in grey for a song that follows your instrument was a deliberate choice in 4.65. Tags on the web library, and one first-run sentence, not done. |
-| D1 | Tooltips are still long and still carry detail. The scope is now in the group names (L6), which was the worst of it. |
-| D5 | No "open a song and press Play" strip for a first visit. |
-| E4 | The desktop at 1024 wide (a sideways scrollbar, the song's first tab wrapping) wasn't looked at again. |
+| D1 | Done in 5.0: no ribbon tooltip is longer than 80 characters. |
+| D5 | Done in 5.0: "New here? Open Amazing Grace and press Play." in both apps. |
+| E4 | Done in 5.0: at 1024 wide every tab fits (the Picking tab didn't fold until the window was resized). |
 | E5 | The karaoke bar is as it was, apart from the names (Diagrams, Restart). |
-| A4 | Greyed buttons still don't say why. |
+| A4 | Done in 5.0: greyed buttons say why in their tooltips. |
 | L6 | With all features on at 1280 wide, Display now folds two groups (Strum patterns, Layout) where it folded one: the new "For every song" group takes the room. |
 | L7 | "Export now" keeps its name (the guide and the website use it), and the dialog has no line summing up the tab's choices. |
 | T2 | The phone-size check (44 px, 13 px) was done by hand for this work; it isn't part of `npm run ui-review` yet. |
@@ -334,7 +334,7 @@ A is recommended: fewer places to look, and it removes most of the S3 menu leak 
 
 **Where:** `web/app.html`: `#strumSel`, `#accompanimentBtn`, `#pickDialog`, `#pickStrumming`, `#learnPickBtn`.
 
-**Change:** One name, "Strum or pick". One list (the toolbar's), and one button that opens the dialog, titled the same. Take the second list out of the dialog or make it the same control. The desktop's Song tab group "Strum where none is written" is the same setting: use the same name there.
+**Change:** One name, "Strum or pick". One list (the toolbar's), and one button that opens the dialog, titled the same. Take the second list out of the dialog or make it the same control. The desktop's Song tab group "The song's strum" (called "Strum where none is written" until 4.99.28) is the same setting: use the same name there.
 
 **Done when:** The words "Accompaniment" and "Strumming" no longer label this choice; one name is used in both apps.
 
