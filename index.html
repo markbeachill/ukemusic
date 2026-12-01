@@ -2585,13 +2585,13 @@
             <div class="rib-group" data-feature="songStrum">
               <div class="rib-items">
                 <div class="rib-col rib-col-strum">
-                  <div class="rib-field" title="The strum played where the song has no {pattern} of its own, or a picking pattern instead (Pick: …). Saved with the song; Default follows Settings → All songs.">
-                    <select id="songStrumSelect" aria-label="Strum for unmarked passages" title="The strum played where the song has no {pattern} of its own, or a picking pattern instead (Pick: …). Saved with the song; Default follows Settings → All songs."></select>
+                  <div class="rib-field" title="The song's strum: its first {pattern} line, at the top of the song. Choosing one writes that line (None takes it out). Save keeps it.">
+                    <select id="songStrumSelect" aria-label="The song's strum" title="The song's strum: its first {pattern} line, at the top of the song. Choosing one writes that line (None takes it out). Save keeps it."></select>
                   </div>
                   <div class="rib-strum-row"><button id="strumBuildButton" class="rib-small" type="button" data-feature="strumBuilder" title="Build your own strum, a slot at a time, hear it and keep it in My strums">Build a strum</button></div>
                 </div>
               </div>
-              <span class="rib-label">Strum where none is written</span>
+              <span class="rib-label">The song's strum</span>
             </div>
           </div>
 
@@ -7990,7 +7990,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
               stop: () => { state.userStopped = true; if (player && player.playing) player.stop(); },
               renderBox: (pattern, beats) => window.ukemusic.renderStrum(pattern, { style: ['comic', 'clean', 'compact'].includes(effectiveConfig()?.rhythm?.style) ? effectiveConfig().rhythm.style : 'compact', beats, timeLabel: timeLabel(beats) }),
               uses: [
-                { label: 'Use for this song', title: "The song's strum where none is written (Song → Strum where none is written); Save keeps it", run: (strum) => useStrumForSong(strum) },
+                { label: 'Use for this song', title: "The song's strum: written at the top of the song (Song → The song's strum); Save keeps it", run: (strum) => useStrumForSong(strum) },
                 { label: 'Add to the words', title: 'Put it in the song as a {pattern} line, above the cursor', run: (strum) => { dialog.close(); insertStrum(strum); } }
               ]
             });
