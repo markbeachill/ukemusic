@@ -300,7 +300,7 @@ A song with tab? **Tab in steps** teaches it in four steps: the chords strummed,
 
 ![One-minute changes from C to F, with Count by listening on](../site/img/one-minute.webp)
 
-**One-minute changes:** how many clean changes between two chords in a minute? Three beeps to get ready, a beep at ten seconds to go, three to stop. Turn on **Count by listening** and the microphone counts your strums; or count in your head.
+**One-minute changes:** how many clean changes between two chords in a minute? Three beeps to get ready, a beep at ten seconds to go, three to stop. Turn on **Count by listening** and the microphone hears which of the two chords you strum and counts each change (strumming the same chord again doesn't count); or count in your head. The choice is kept. To see whether it hears your chords, use **Test the chord listener** at the foot of Free Practice: strum, and it lists the chord it heard for each strum.
 
 **Practise a song**, near the top, lists the songs you've practised with **Learn → Practise this song** (see [Learning a song by heart](#learning-a-song-by-heart)): press one to go through its plan again.
 

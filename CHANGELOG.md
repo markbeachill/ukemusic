@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.1.0 · One-minute changes hears which chord you play
+
+- **Count by listening** in One-minute changes now hears *which* chord each strum is, not just that you strummed. A change counts only when the chord heard is the other one of the pair, so strumming C, C, C counts nothing. At the end it shows what it heard, strum by strum (C 12 · F 11 · not sure 1), and the total to check before you save.
+- It works on any instrument: a C chord is the same notes on a ukulele, a baritone or a guitar. Playing your ukulele shapes on a baritone (the instrument **Baritone, ukulele shapes**), it listens for the chords as they sound there, a fourth lower.
+- **Count by listening stays on** once you turn it on, for every pair of chords, every instrument, and in Today's practice and a song's practice plan. It used to be kept only for the exercise you turned it on in, and not at all in a routine.
+- New, at the foot of Free Practice: **Test the chord listener**. Strum one chord at a time and it lists the chord it heard for each strum, how sure it was and the notes it heard, so you can see whether it hears your chords. Type chords (such as `C F`) to listen for only those. Nothing is recorded or kept.
+
 ## v5.0.0 · ukemusic 5: checked from end to end, and easier to start
 
 Version 5 follows a review of the code, both apps' screens and the website. The 4.99 versions added a lot (other instruments, a practice plan for each song, help from an AI chat, the strum builder, the song's tempo, time and strum kept in the song itself). This version tidies and checks all of it.

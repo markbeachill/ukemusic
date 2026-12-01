@@ -359,6 +359,17 @@
 .pr-foot-card > span:last-child { display: grid; gap: 2px; }
 .pr-foot-card .muted { font-size: 13px; }
 .pr-foot-pic { color: var(--accent); }
+/* 5.1: the chord listener test */
+.pr-ear-test { display: grid; gap: 10px; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel-bg); }
+.pr-ear-test h2 { margin: 0; }
+.pr-ear-test p { margin: 0; }
+.pr-ear-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr-ear-for input { width: min(100%, 420px); }
+.pr-ear-now { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.pr-ear-chord { font-size: 44px; font-weight: 800; color: var(--accent); min-width: 2.5ch; }
+.pr-ear-list { margin: 0; padding-left: 2.2em; max-height: 320px; overflow: auto; display: grid; gap: 2px; }
+.pr-ear-list li b { display: inline-block; min-width: 3.5ch; }
+.pr-ear-list li.unsure b { opacity: 0.55; }
 .pr-safe { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
 .pr-safe summary { font-weight: 700; cursor: pointer; }
 .pr-safe button, .pr-import { padding: 9px 14px; font: inherit; }

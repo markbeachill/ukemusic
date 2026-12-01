@@ -12,6 +12,7 @@
         const PL = window.ukemusic.practiceLib;
         const PP = window.ukemusic.practiceProgress;
         const PLN = window.ukemusic.practicePlan;      // 4.87: the path, today's session, your week
+        const CE = window.ukemusic.chordEar;           // 5.1: which chord the microphone hears
         const PIC = window.ukemusic.practicePictures;  // 4.87: the drawings on cards and slides
         const pr = { view: 'home', cat: 'warmup', mode: 'strum', exId: null, schedule: null, from: 0, raf: null, stopping: false, shown: {}, changesBase: 0, barBase: 0, tick: null, progress: null, session: null, routine: null };
         const $p = (id) => document.getElementById(id);
@@ -402,6 +403,7 @@
           if (!PL.EXERCISES.some((x) => x.id === exId)) return;
           pr.passage = null;   // 4.99.21: a song's passage is only for its plan step
           if (!reset) prSaveSettings();
+          prEarTestStop();
           prCancelAttempt();
           prSessionEnd();
           prSetup();
@@ -447,6 +449,9 @@
           pr.prefFamily = prFamily();
           const saved = pr.progress?.preferences?.[prPrefKey(e.id)];
           if (!reset) prApplySettings(settings || saved);
+          // 5.1: counting by listening is one choice for every exercise and instrument, kept when you change it
+          const listen = pr.progress?.preferences?.micListen;
+          if (typeof listen === 'boolean') $p('prListen').checked = listen;
           if (!reset && !saved && !settings) {
             const last = pr.progress?.exercises?.[e.id]?.last_tempo;
             if (last && e.mode !== 'oneminute') $p('prTempo').value = String(last);
@@ -864,6 +869,10 @@
             else if (event.key === 'ArrowLeft') { event.preventDefault(); prSlide(pr.slide - 1); }
           });
           $p('prTourButton').addEventListener('click', () => prHelp());
+          $p('prEarTestButton').addEventListener('click', () => prEarTestShow($p('prEarTest').hidden));
+          $p('prEarTestStart').addEventListener('click', () => prEarTestStart());
+          $p('prEarTestStop').addEventListener('click', () => prEarTestStop());
+          $p('prEarTestClear').addEventListener('click', () => { $p('prEarTestList').replaceChildren(); pr.earTestCount = 0; });
           $p('prGuidePrint').addEventListener('click', prPrintGuide);
           $p('prReset').addEventListener('click', () => { const id = pr.exId; delete pr.progress.preferences?.[id]; prOpen(id, { reset: true }); prSaveSettings(); });
           for (const [mobile, original] of [['prMobileStart','prStart'],['prMobileStop','prStop'],['prMobileSlower','prSlower'],['prMobileFaster','prFaster']]) $p(mobile).addEventListener('click', () => { $p(original).click(); prUpdateMobile(); });
@@ -911,8 +920,8 @@
           $p('prStart').addEventListener('click', () => (pr.mode === 'oneminute' ? prOneMinuteStart() : prStart()));
           $p('prStop').addEventListener('click', () => (pr.mode === 'oneminute' ? prOneMinuteStop(false) : prStop()));
           $p('prCount').addEventListener('click', () => prOneMinuteCount());
-          $p('prListenToggle').addEventListener('click', () => { if (pr.oneMinute?.running) return; $p('prListen').checked = !$p('prListen').checked; prListenShow(); prChanged(); });
-          $p('prListen').addEventListener('change', () => prListenShow());
+          $p('prListenToggle').addEventListener('click', () => { if (pr.oneMinute?.running) return; $p('prListen').checked = !$p('prListen').checked; prListenSave(); prListenShow(); prChanged(); });
+          $p('prListen').addEventListener('change', () => { prListenSave(); prListenShow(); });
           $p('prBack').addEventListener('click', () => { if (pr.routine) prRoutineEnd(); else prShowHome(); });
           $p('practiceClose').addEventListener('click', closePractice);
           $p('prHelpButton').addEventListener('click', () => prHelp());
@@ -1252,7 +1261,7 @@
             prShowChords(ex, ex.from, ex.to);
             $p('prBigMain').textContent = '1:00';
             $p('prBigSub').textContent = $p('prListen').checked
-              ? `${ex.from} → ${ex.to}: press Start, then strum once on each chord. The app listens and counts.`
+              ? `${ex.from} → ${ex.to}: press Start, then strum each chord. The app hears which chord it is and counts the changes.`
               : `${ex.from} → ${ex.to}: press Start, then strum once on each chord and count the changes in your head.`;
             $p('prCount').disabled = true;
             prListenShow();
@@ -1980,7 +1989,7 @@
         // ── One-minute changes ──
         // 4.88: your hands are on the instrument for the whole minute, so nothing needs pressing in it.
         // Three beeps to get the first chord ready, a higher one for go, one at ten seconds to go and
-        // three at the end; and, if you like, the microphone counts your strums (one strum a chord).
+        // three at the end; and, if you like, the microphone counts the changes (5.1: by the chord it hears).
         function prCue(beeps) {
           if (!player) return;
           const events = beeps.map(([time, accent, level = 1.6]) => ({ time, kind: 'click', accent, level }));
@@ -1988,8 +1997,11 @@
           const ear = pr.ear;
           if (ear) ear.quietUntil = performance.now() + Math.max(...beeps.map((b) => b[0])) * 1000 + 350; // not its own beeps
         }
-        // Count strums: a sudden rise in loudness, at most one every 0.28 s, well above the room's hum
-        async function prEarStart() {
+        // Count strums: a sudden rise in loudness, at most one every 0.28 s, well above the room's hum.
+        // 5.1: and hear which chord each one is: a moment after the strum, once the strings ring, the
+        // notes in the sound are matched with the chords in `listenFor` (src/chord-ear.js). onChord gets
+        // { name (null if not sure), guess, score, next, notes, at }.
+        async function prEarStart({ listenFor = null } = {}) {
           prEarStop();
           if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser can’t use the microphone.');
           const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
@@ -1997,9 +2009,21 @@
           const ctx = new Ctx();
           const analyser = ctx.createAnalyser();
           analyser.fftSize = 1024;
-          ctx.createMediaStreamSource(stream).connect(analyser);
+          const spectrum = ctx.createAnalyser(); // the notes: a long look (about 0.17 s), so close notes are told apart
+          spectrum.fftSize = ctx.sampleRate > 60000 ? 16384 : 8192;
+          spectrum.smoothingTimeConstant = 0;
+          const source = ctx.createMediaStreamSource(stream);
+          source.connect(analyser);
+          source.connect(spectrum);
           const data = new Float32Array(analyser.fftSize);
-          const ear = { stream, ctx, strums: 0, floor: 0.004, prev: 0, last: 0, quietUntil: 0, onStrum: null };
+          const db = new Float32Array(spectrum.frequencyBinCount);
+          const ear = { stream, ctx, strums: 0, floor: 0.004, prev: 0, last: 0, quietUntil: 0, onStrum: null, onChord: null, listenFor, heard: [], timers: new Set() };
+          ear.hear = (at) => {
+            spectrum.getFloatFrequencyData(db);
+            const chroma = CE.chromaOf(CE.fromDecibels(db), ctx.sampleRate);
+            const result = CE.identify(chroma, ear.listenFor || CE.TEST_CHORDS);
+            ear.onChord?.({ ...result, notes: CE.notesHeard(chroma), at });
+          };
           ear.timer = setInterval(() => {
             analyser.getFloatTimeDomainData(data);
             let sum = 0;
@@ -2010,6 +2034,8 @@
               ear.last = now;
               ear.strums += 1;
               ear.onStrum?.(ear.strums);
+              const t = setTimeout(() => { ear.timers.delete(t); if (pr.ear === ear) ear.hear(now); }, 200);
+              ear.timers.add(t);
             }
             if (level < ear.floor * 3) ear.floor = ear.floor * 0.97 + level * 0.03; // the room, between strums
             ear.prev = level;
@@ -2017,13 +2043,77 @@
           pr.ear = ear;
           return ear;
         }
+        // 5.1: your ukulele shapes on a baritone sound a fourth lower (Settings → instrument "Baritone,
+        // ukulele shapes"), so a C shape is heard as a G: listen for the chord as it sounds
+        function prSoundShift() {
+          const inst = songInstrument(effectiveConfig());
+          return inst.shapesFrom && inst.shapesFrom === prInstrument() ? (Number(inst.soundShift) || 0) : 0;
+        }
         function prEarStop() {
           const ear = pr.ear;
           if (!ear) return;
           pr.ear = null;
           clearInterval(ear.timer);
+          for (const t of ear.timers) clearTimeout(t);
           for (const track of ear.stream.getTracks()) track.stop();
           ear.ctx.close().catch(() => {});
+        }
+        // ── 5.1: Test the chord listener (the foot of the home screen) ──
+        // Each strum, listed with the chord heard: to see whether the microphone hears your chords
+        function prEarTestShow(open) {
+          $p('prEarTest').hidden = !open;
+          $p('prEarTestButton').setAttribute('aria-expanded', String(open));
+          if (open) { $p('prEarTest').scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); $p('prEarTestStart').focus(); } else prEarTestStop();
+        }
+        async function prEarTestStart() {
+          if (pr.oneMinute?.running) return;
+          const shift = prSoundShift();
+          const typed = $p('prEarTestChords').value.split(/[\s,]+/).filter((c) => CE.isKnownChord(c));
+          const listenFor = typed.length ? typed.map((c) => CE.shiftChord(c, shift)) : CE.TEST_CHORDS;
+          $p('prEarTestNote').textContent = 'Asking for the microphone…';
+          let ear;
+          try { ear = await prEarStart({ listenFor }); }
+          catch (error) {
+            $p('prEarTestNote').textContent = `The microphone isn’t available (${String(error.message || error.name || error).slice(0, 90)}).`;
+            return;
+          }
+          pr.earTest = ear;
+          pr.earTestCount = pr.earTestCount || 0;
+          $p('prEarTestStart').disabled = true;
+          $p('prEarTestStop').disabled = false;
+          $p('prEarTestChords').disabled = true;
+          $p('prEarTestNote').textContent = `Listening for ${typed.length ? typed.join(', ') : 'any major, minor or 7th chord'}${shift ? ' (your ukulele shapes, as they sound on a baritone)' : ''}. Strum.`;
+          ear.onChord = (heard) => {
+            if (pr.earTest !== ear) return;
+            const shown = (name) => (name ? CE.shiftChord(name, -shift) : null);
+            const name = shown(heard.name);
+            pr.earTestCount += 1;
+            const pct = `${Math.round(heard.score * 100)}%`;
+            practiceEl.querySelector('.pr-ear-chord').textContent = name || '?';
+            $p('prEarTestNote').textContent = name ? `match ${pct}` : `not sure: maybe ${shown(heard.guess) || '?'}`;
+            const li = document.createElement('li');
+            li.value = pr.earTestCount;
+            li.className = name ? 'sure' : 'unsure';
+            li.innerHTML = `<b>${escapeHtmlText(name || shown(heard.guess) || '?')}</b> ${name ? `match ${pct}` : `not sure (${pct})`}${heard.next ? ` · next best ${escapeHtmlText(shown(heard.next))}` : ''} · notes heard: ${escapeHtmlText(heard.notes.join(' ') || 'none')}`;
+            const list = $p('prEarTestList');
+            list.prepend(li);
+            while (list.children.length > 60) list.lastChild.remove();
+          };
+        }
+        function prEarTestStop() {
+          if (!pr.earTest) return;
+          if (pr.ear === pr.earTest) prEarStop();
+          pr.earTest = null;
+          $p('prEarTestStart').disabled = false;
+          $p('prEarTestStop').disabled = true;
+          $p('prEarTestChords').disabled = false;
+          $p('prEarTestNote').textContent = 'Stopped. Press Start listening to listen again.';
+        }
+        function prListenSave() {
+          if (!pr.progress) return;
+          pr.progress.preferences = pr.progress.preferences || {};
+          pr.progress.preferences.micListen = $p('prListen').checked;
+          prSaveProgress();
         }
         function prListenShow() {
           const on = $p('prListen').checked;
@@ -2032,9 +2122,15 @@
           $p('prListenText').textContent = `Count by listening: ${on ? 'on' : 'off'}`;
           $p('prCount').hidden = pr.mode !== 'oneminute' || on;
         }
-        const prOneMinuteText = (om) => (om.ear
-          ? `Heard ${om.ear.strums} strum${om.ear.strums === 1 ? '' : 's'}: ${Math.max(0, om.ear.strums - 1)} change${om.ear.strums === 2 ? '' : 's'}`
-          : `${om.count} change${om.count === 1 ? '' : 's'}${om.count ? '' : ' (count in your head)'}`);
+        // 5.1: a change is counted when the chord heard is the other one of the pair (strumming C, C, C counts none)
+        const prHeardChanges = (om) => CE.countChanges(om.heard, om.from, om.to);
+        const prOneMinuteText = (om) => {
+          if (!om.ear) return `${om.count} change${om.count === 1 ? '' : 's'}${om.count ? '' : ' (count in your head)'}`;
+          const n = om.heard.length;
+          const changes = prHeardChanges(om);
+          const last = n ? ` · heard ${om.heard[n - 1] ?? '?'}` : '';
+          return `${changes} change${changes === 1 ? '' : 's'} (${n} strum${n === 1 ? '' : 's'})${last}`;
+        };
         async function prOneMinuteStart() {
           const ex = prExercise();
           prCancelAttempt();
@@ -2049,21 +2145,31 @@
           let ear = null;
           if ($p('prListen').checked) {
             $p('prBigSub').textContent = 'Asking for the microphone…';
-            try { ear = await prEarStart(); }
+            const shift = prSoundShift();
+            try { ear = await prEarStart({ listenFor: [CE.shiftChord(ex.from, shift), CE.shiftChord(ex.to, shift)] }); }
             catch (error) {
               $p('prWhere').textContent = `The microphone isn’t available (${String(error.message || error.name || error).slice(0, 90)}): count in your head instead.`;
             }
             if (pr.oneMinuteToken !== token || pr.view !== 'player') { prEarStop(); return; }
           }
           const lead = pr.leadMs ?? 3000; // the beeps before go
-          pr.oneMinute = { exId: pr.exId, from: ex.from, to: ex.to, routine: pr.routine, step: pr.routine?.step, running: true, count: 0, ear, starts: performance.now() + lead, ends: performance.now() + lead + (pr.minuteMs || 60000), warned: false, label: `${ex.from}>${ex.to}${prFamily() === 'uke' ? '' : ` (${prFamily()})`}` };
+          pr.oneMinute = { exId: pr.exId, from: ex.from, to: ex.to, routine: pr.routine, step: pr.routine?.step, running: true, count: 0, ear, heard: [], starts: performance.now() + lead, ends: performance.now() + lead + (pr.minuteMs || 60000), warned: false, label: `${ex.from}>${ex.to}${prFamily() === 'uke' ? '' : ` (${prFamily()})`}` };
           prSessionStart();
           $p('prStart').disabled = true;
           $p('prStop').disabled = false;
           $p('prCount').disabled = false;
           $p('prListenToggle').disabled = true;
           $p('prStop').focus();
-          if (ear) ear.onStrum = () => { if (pr.oneMinute?.running && performance.now() >= pr.oneMinute.starts) $p('prBigSub').textContent = prOneMinuteText(pr.oneMinute); else if (ear.strums) ear.strums -= 1; };
+          if (ear) {
+            // the chord each strum sounds like, by the names on the screen (your shapes, not how they sound)
+            const names = { [ear.listenFor[0]]: ex.from, [ear.listenFor[1]]: ex.to };
+            ear.onChord = (heard) => {
+              const om = pr.oneMinute;
+              if (!om?.running || om.ear !== ear || heard.at < om.starts) return;
+              om.heard.push(heard.name ? names[heard.name] : null);
+              $p('prBigSub').textContent = prOneMinuteText(om);
+            };
+          }
           if (lead > 0) prCue([[0, false], [lead / 3000, false], [2 * lead / 3000, false], [lead / 1000, true, 2.4]]);
           const tick = () => {
             const om = pr.oneMinute;
@@ -2104,7 +2210,7 @@
           if (!om || !om.running) { prEarStop(); return; }
           om.running = false;
           cancelAnimationFrame(om.raf);
-          const heard = om.ear ? Math.max(0, om.ear.strums - 1) : null;
+          const heard = om.ear ? prHeardChanges(om) : null;
           prEarStop();
           $p('prListenToggle').disabled = false;
           if (!finished && player?.playing) player.stop(); // the beeps
@@ -2120,8 +2226,10 @@
             pr.pendingScore = { exId: om.exId, label: om.label, from: om.from, to: om.to, routine: om.routine, step: om.step };
             $p('prBigMain').textContent = 'Done';
             $p('prBigSub').textContent = heard !== null
-              ? `Heard ${heard + (om.ear?.strums ? 1 : 0)} strums: ${heard} changes. Take off any that weren’t clean, then save.`
+              ? `Heard ${heard} change${heard === 1 ? '' : 's'}. Take off any that weren’t clean, then save.`
               : 'How many clean changes? Enter them below and save.';
+            // 5.1: what it heard, strum by strum, so you can see if it's hearing your chords
+            if (om.ear) $p('prWhere').textContent = om.heard.length ? `Heard: ${CE.heardSummary(om.heard)}. In order: ${om.heard.map((h) => h ?? '?').join(' ').slice(0, 400)}` : 'It didn’t hear any strums: is the microphone near the instrument?';
             $p('prScoreTotal').value = String(heard !== null ? heard + om.count : om.count);
             $p('prScoreEntry').hidden = false;
             $p('prScoreTotal').focus();
@@ -2179,6 +2287,7 @@
         }
         function closePractice() {
           prKeepAwake(false);
+          prEarTestStop();
           prSaveSettings();
           pr.sessionInstrument = null; // next time: your instrument again
           prCancelAttempt();

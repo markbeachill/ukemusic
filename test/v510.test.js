@@ -1,0 +1,128 @@
+// 5.1.0: One-minute changes hears which chord you strum (not just that you strummed), the
+// "count by listening" choice is kept, and Free Practice has a chord listener test.
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
+function test(name, fn) {
+  try { fn(); console.log(`✓ ${name}`); } catch (error) { console.error(`✗ ${name}`); throw error; }
+}
+
+const E = require('../src/chord-ear');
+const { instrument } = require('../src/instruments');
+const LIBS = { soprano: require('../src/chords.json'), baritone: require('../src/chords-baritone.json'), guitar: require('../src/chords-guitar.json') };
+
+// A made-up strum: each string's note with its overtones, dying away, a little out of tune, with
+// hiss; the sound from 0.08 s after the strum, as the app looks at it (8192 samples at 48 kHz)
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+function strum(inst, chord, { rate = 48000, n = 8192, start = 0.08, noise = 0.05, detune = 0.15 } = {}) {
+  const ins = instrument(inst);
+  const shape = LIBS[ins.sameShapesAs || inst].chords[chord];
+  const notes = shape.frets.map((f, i) => (f < 0 ? null : ins.strings[i] + f + (ins.soundShift || 0))).filter((m) => m !== null);
+  const out = new Float32Array(n);
+  for (const m of notes) {
+    const f0 = 440 * 2 ** ((m - 69 + (rnd() - 0.5) * detune) / 12);
+    const amp = 0.5 + rnd() * 0.5;
+    for (let h = 1; h <= 8; h += 1) {
+      const a = amp * (h === 1 ? 1 : 0.7 / h);
+      const phase = rnd() * 6.28;
+      for (let i = 0; i < n; i += 1) { const t = start + i / rate; out[i] += a * Math.exp(-t * (1.5 + h)) * Math.sin(2 * Math.PI * f0 * h * t + phase); }
+    }
+  }
+  for (let i = 0; i < n; i += 1) out[i] += (rnd() - 0.5) * noise * 2;
+  return E.chromaOf(E.spectrumOf(out), rate);
+}
+
+test('a baritone\'s C and F are told apart, strum after strum (what Mark tried: strumming only C counted changes)', () => {
+  const heard = [];
+  for (let i = 0; i < 12; i += 1) heard.push(E.identify(strum('baritone', 'C'), ['C', 'F']).name);
+  assert.deepStrictEqual(heard, new Array(12).fill('C'));
+  assert.strictEqual(E.countChanges(heard, 'C', 'F'), 0, 'only Cs: no changes');
+  const both = [];
+  for (let i = 0; i < 12; i += 1) both.push(E.identify(strum('baritone', i % 2 ? 'F' : 'C'), ['C', 'F']).name);
+  assert.strictEqual(E.countChanges(both, 'C', 'F'), 11);
+});
+
+test('C and F on a ukulele and a guitar too', () => {
+  for (const inst of ['soprano', 'guitar']) {
+    for (const chord of ['C', 'F']) assert.strictEqual(E.identify(strum(inst, chord), ['C', 'F']).name, chord, `${inst} ${chord}`);
+  }
+});
+
+test('the chord listener test names nearly every major, minor and 7th chord on each instrument', () => {
+  for (const inst of ['soprano', 'baritone', 'guitar']) {
+    let right = 0; let wrong = 0; let total = 0;
+    for (const chord of E.TEST_CHORDS) {
+      if (!LIBS[inst].chords[chord]) continue;
+      total += 1;
+      const r = E.identify(strum(inst, chord), E.TEST_CHORDS);
+      if (r.name === chord) right += 1;
+      else if (r.name) wrong += 1; // a wrong chord, said to be sure
+    }
+    assert.ok(right >= total - 3, `${inst}: ${right} of ${total}`);
+    assert.ok(wrong <= 1, `${inst}: ${wrong} sure but wrong`);
+  }
+});
+
+test('silence and hiss aren\'t a chord', () => {
+  assert.strictEqual(E.identify(new Array(12).fill(0), ['C', 'F']).name, null);
+  const hiss = new Float32Array(8192).map(() => (rnd() - 0.5) * 0.1);
+  assert.strictEqual(E.identify(E.chromaOf(E.spectrumOf(hiss), 48000), E.TEST_CHORDS).sure, false);
+});
+
+test('ukulele shapes on a baritone sound a fourth lower: the names are shifted', () => {
+  assert.strictEqual(E.shiftChord('C', -5), 'G');
+  assert.strictEqual(E.shiftChord('F', -5), 'C');
+  assert.strictEqual(E.shiftChord('G7', -5), 'D7');
+  assert.strictEqual(E.shiftChord('F/A', -5), 'C/E');
+  assert.strictEqual(E.shiftChord('Am', 0), 'Am');
+  // the C shape on a baritone, with ukulele shapes, is heard as a G
+  const chroma = strum('ukeonbaritone', 'C');
+  assert.strictEqual(E.identify(chroma, [E.shiftChord('C', -5), E.shiftChord('F', -5)]).name, 'G');
+});
+
+test('changes are counted between the pair only, passing over strums it wasn\'t sure of', () => {
+  assert.strictEqual(E.countChanges(['C', 'C', 'C'], 'C', 'F'), 0);
+  assert.strictEqual(E.countChanges(['C', 'F', 'C', 'F'], 'C', 'F'), 3);
+  assert.strictEqual(E.countChanges(['C', null, 'F', null, 'F', 'C'], 'C', 'F'), 2);
+  assert.strictEqual(E.countChanges([null, 'F', 'C'], 'C', 'F'), 1);
+  assert.strictEqual(E.heardSummary(['C', 'F', null, 'C']), 'C 2 · F 1 · not sure 1');
+});
+
+const pr = read('web/pr_js.js');
+const markup = read('web/pr_markup.html');
+
+test('One-minute changes listens for the two chords and counts a change only when the chord changes', () => {
+  assert.ok(pr.includes('prEarStart({ listenFor: [CE.shiftChord(ex.from, shift), CE.shiftChord(ex.to, shift)] })'));
+  assert.ok(pr.includes('const prHeardChanges = (om) => CE.countChanges(om.heard, om.from, om.to);'));
+  assert.ok(!pr.includes('om.ear.strums - 1'), 'no longer one change per strum');
+});
+
+test('"Count by listening" is kept for every exercise, also in Today\'s practice and a song\'s plan', () => {
+  assert.ok(pr.includes('pr.progress.preferences.micListen = $p(\'prListen\').checked;'));
+  assert.ok(/const listen = pr\.progress\?\.preferences\?\.micListen;\n\s+if \(typeof listen === 'boolean'\) \$p\('prListen'\)\.checked = listen;/.test(pr));
+  // the saving doesn't go through prSaveSettings, which a routine skips
+  const save = pr.slice(pr.indexOf('function prListenSave()'), pr.indexOf('function prListenShow()'));
+  assert.ok(!save.includes('pr.routine'));
+});
+
+test('Free Practice has the chord listener test, in both apps', () => {
+  for (const id of ['prEarTestButton', 'prEarTest', 'prEarTestStart', 'prEarTestStop', 'prEarTestClear', 'prEarTestChords', 'prEarTestList']) {
+    assert.ok(markup.includes(`id="${id}"`), id);
+  }
+  const desktop = read('index.html');
+  assert.ok(desktop.includes('id="prEarTest"') && desktop.includes('function prEarTestStart()'), 'copied into the desktop app');
+  assert.ok(read('src/preload.js').includes('chordEar: {'));
+});
+
+test('5.1.0: version, release notes and handover', () => {
+  assert.strictEqual(require('../package.json').version, '5.1.0');
+  const lock = require('../package-lock.json');
+  assert.strictEqual(lock.version, '5.1.0');
+  assert.strictEqual(lock.packages[''].version, '5.1.0');
+  assert.match(read('CHANGELOG.md'), /^## v5\.1\.0 · /m);
+  assert.match(read('HANDOVER.md'), /^\| 5\.1\.0 \|/m);
+});

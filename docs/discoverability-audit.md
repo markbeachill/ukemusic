@@ -60,7 +60,7 @@ Each was checked in the source at `3fc47aa`. Only these go into the new copy.
 | **Six short tunes** for melody practice (Twinkle Twinkle, Ode to Joy, Frère Jacques, When the Saints, Mary Had a Little Lamb, Scarborough Fair opening) | Yes | `src/note-exercises.js` `MELODIES` |
 | **Metronome** with tap tempo; tempo set per exercise, slower/faster | Yes | `metronome` exercise, `tapTempo`; tempo controls |
 | **Progress:** time today, days in a row, last and best tempo per exercise, one-minute scores, clean rounds | Yes | `web/pr_js.js` (`prToday`, card meta, `PP.bestScore`, "✓ That was clean") |
-| **Feedback is self-assessed:** it doesn't listen to you play | Yes | No microphone or pitch detection anywhere (`getUserMedia` absent); you press "That was clean" and count one-minute changes yourself |
+| **Feedback is self-assessed:** it doesn't judge your playing | Yes | You press "That was clean" and check your one-minute score yourself. The microphone is used only by Count by listening (one-minute changes) and Test the chord listener (5.1: it hears which chord each strum is, `src/chord-ear.js`), and nothing is recorded |
 | **All of Free Practice is in the free web player** | Yes | One shared practice section: `tools/sync-practice.js` keeps `web/pr_*` identical to the desktop's, checked on every build |
 | Progress is kept **on the device** (browser storage on the web, `practice.json` in the songs folder on the desktop), with its own backup | Yes | `web/README.md`, `pr_js.js` |
 | **Works offline** once opened (installed on a Home Screen or in the browser) | Yes | `sw.js` service worker, `web/build.js` (4.45) |

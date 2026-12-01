@@ -33,7 +33,8 @@ test('one-minute changes: Count by listening counts strums (one a chord), never 
   assert.match(JS, /level > Math\.max\(0\.02, ear\.floor \* 5\) && level > ear\.prev \* 1\.8 && now - ear\.last > 280/);
   assert.match(JS, /if \(ear\) ear\.quietUntil = performance\.now\(\) \+ Math\.max\(\.\.\.beeps\.map\(\(b\) => b\[0\]\)\) \* 1000 \+ 350;/);
   assert.match(JS, /for \(const track of ear\.stream\.getTracks\(\)\) track\.stop\(\);/);
-  assert.match(JS, /const heard = om\.ear \? Math\.max\(0, om\.ear\.strums - 1\) : null;\n\s*prEarStop\(\);/, 'the first strum is the first chord, not a change');
+  // 5.1: a change is counted by the chord heard, not one a strum (test/v510.test.js)
+  assert.match(JS, /const heard = om\.ear \? prHeardChanges\(om\) : null;\n\s*prEarStop\(\);/, 'the changes heard, not the strums');
   assert.match(JS, /The microphone isn’t available \(/, 'without a microphone, count in your head');
   // the score is still yours to check
   assert.match(JS, /Take off any that weren’t clean, then save\./);
@@ -63,7 +64,7 @@ test('a routine finishes the round in play (up to half a minute), then gives thr
 
 test('the desktop copy of Free Practice matches the web one', () => {
   require('../tools/sync-practice').sync();
-  assert.ok(read('index.html').includes('function prEarStart()'));
+  assert.ok(read('index.html').includes('async function prEarStart('));
 });
 
 // 4.88.1

@@ -370,6 +370,18 @@ contextBridge.exposeInMainWorld('ukemusic', {
   practiceHelp: require('./practice-help'),
   // 4.87: the home screen's path, today's session and week; the drawings on cards and slides
   practicePlan: require('./practice-plan'),
+  // 5.1: which chord the microphone hears (One-minute changes, Test the chord listener)
+  chordEar: {
+    TEST_CHORDS: require('./chord-ear').TEST_CHORDS,
+    fromDecibels: (db) => require('./chord-ear').fromDecibels(db),
+    chromaOf: (mags, rate, o) => require('./chord-ear').chromaOf(mags, rate, o),
+    identify: (chroma, names, o) => require('./chord-ear').identify(chroma, names, o),
+    notesHeard: (chroma, n) => require('./chord-ear').notesHeard(chroma, n),
+    shiftChord: (name, n) => require('./chord-ear').shiftChord(name, n),
+    countChanges: (heard, from, to) => require('./chord-ear').countChanges(heard, from, to),
+    heardSummary: (heard) => require('./chord-ear').heardSummary(heard),
+    isKnownChord: (name) => require('./chord-ear').isKnownChord(name)
+  },
   practicePictures: { forExercise: (e, family) => require('./practice-pictures').forExercise(e, family), forCategory: (id) => require('./practice-pictures').forCategory(id), named: (name, ...args) => require('./practice-pictures').named(name, ...args) },
   fingers: {
     PATTERNS: fingerExercises.PATTERNS,
