@@ -106,13 +106,16 @@ async function desktop() {
   page.setDefaultTimeout(10000);
   await page.waitForTimeout(1500);
   await app.evaluate(({ BrowserWindow }, [w, h]) => { const win = BrowserWindow.getAllWindows()[0]; win.setFullScreen(false); win.unmaximize(); win.setContentSize(w, h); }, [W, H]);
+  // 5.0.0: the instrument and strum are kept in the song, so some pictures leave it unsaved.
+  // The app's "Unsaved changes" question would wait for a person: answer Discard instead.
+  await app.evaluate(({ ipcMain }) => { ipcMain.removeHandler('dialog:confirmUnsaved'); ipcMain.handle('dialog:confirmUnsaved', () => 'discard'); });
   await page.waitForTimeout(800);
 
   const tidy = (p) => p.evaluate(() => {
     const f = document.getElementById('libFolder'); if (f) f.style.visibility = 'hidden';
     const t = document.getElementById('toast'); if (t) t.classList.remove('visible');
   }).catch(() => {});
-  const shot = async (name, p = page) => { await tidy(p); await p.waitForTimeout(200); await p.screenshot({ path: path.join(RAW, `${name}.png`) }); log('took', name); };
+  const shot = async (name, p = page, clip) => { await tidy(p); await p.waitForTimeout(200); await p.screenshot({ path: path.join(RAW, `${name}.png`), ...(clip ? { clip } : {}) }); log('took', name); };
   const closeDialogs = () => page.evaluate(() => { for (const d of document.querySelectorAll('dialog[open]')) d.close(); });
   const reset = async () => {
     await page.keyboard.press('Escape').catch(() => {});
@@ -265,17 +268,29 @@ async function desktop() {
       // out of full screen first (that takes a moment), then the size of the picture
       await app.evaluate(({ BrowserWindow }) => { for (const x of BrowserWindow.getAllWindows().slice(1)) { x.setFullScreen(false); x.unmaximize(); } });
       await win.waitForTimeout(1500);
-      await app.evaluate(({ BrowserWindow }) => { for (const x of BrowserWindow.getAllWindows().slice(1)) x.setContentSize(1360, 765); });
-      await win.waitForTimeout(1500);
-      let got = await win.evaluate(() => [innerWidth, innerHeight]);
-      if (got[0] !== 1360 || got[1] !== 765) {
+      // 5.0: Windows with display scaling (125%, 150%) can make the window a pixel bigger or smaller
+      // than asked. Ask again by the difference (up to three times); a window still a pixel or two
+      // too big is pictured at exactly 1360×765 from its top left.
+      const want = [1360, 765];
+      const size = (w, h) => app.evaluate(({ BrowserWindow }, [w, h]) => { for (const x of BrowserWindow.getAllWindows().slice(1)) x.setContentSize(w, h); }, [w, h]);
+      let ask = want.slice();
+      let got = [0, 0];
+      for (let i = 0; i < 3; i++) {
+        await size(ask[0], ask[1]); await win.waitForTimeout(1500);
+        got = await win.evaluate(() => [innerWidth, innerHeight]);
+        if (got[0] === want[0] && got[1] === want[1]) break;
+        ask = [ask[0] + want[0] - got[0], ask[1] + want[1] - got[1]];
+      }
+      if (got[0] !== want[0] || got[1] !== want[1]) {
         // a window that won't leave full screen (no window manager): the page is given that size instead
-        await win.setViewportSize({ width: 1360, height: 765 }); await win.waitForTimeout(1500);
+        await win.setViewportSize({ width: want[0], height: want[1] }).catch(() => {}); await win.waitForTimeout(1500);
         got = await win.evaluate(() => [innerWidth, innerHeight]);
       }
-      if (got[0] !== 1360 || got[1] !== 765) throw new Error(`the Session window is ${got.join('×')}, not 1360×765`);
+      const near = got[0] >= want[0] && got[1] >= want[1] && got[0] - want[0] <= 2 && got[1] - want[1] <= 2;
+      if (!near) throw new Error(`the Session window is ${got.join('×')}, not ${want.join('×')}`);
+      if (got[0] !== want[0] || got[1] !== want[1]) log(`the Session window is ${got.join('×')}: pictured at ${want.join('×')}`);
       await win.keyboard.press('ArrowRight'); await win.waitForTimeout(1800);
-      await shot('session-setlist', win);
+      await shot('session-setlist', win, { x: 0, y: 0, width: want[0], height: want[1] });
       await win.close().catch(() => {}); await page.waitForTimeout(600);
     });
   }
@@ -311,10 +326,12 @@ async function desktop() {
     await scene('songbook', async () => {
       await clubNight(); await page.click('#setlistPdf'); await page.waitForSelector('#songbookDialog[open]');
       await page.click('#songbookOk');
-      await page.waitForFunction(() => /Songbook|songbook/.test(document.getElementById('toastMessage')?.textContent || ''), null, { timeout: 180000 });
+      await page.waitForFunction(() => /Songbook ready|failed/i.test(document.getElementById('toastMessage')?.textContent || ''), null, { timeout: 180000 });
       log('songbook made');
     }, { always: true });
   }
+  // Closing with a song unsaved would ask first: nothing here needs keeping (a copy of the songs).
+  await app.evaluate(({ BrowserWindow }) => { for (const w of BrowserWindow.getAllWindows()) w.destroy(); }).catch(() => {});
   await app.close();
 }
 

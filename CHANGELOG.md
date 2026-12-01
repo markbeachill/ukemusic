@@ -1,5 +1,18 @@
 # Changelog
 
+## v5.0.0 · ukemusic 5: checked from end to end, and easier to start
+
+Version 5 follows a review of the code, both apps' screens and the website. The 4.99 versions added a lot (other instruments, a practice plan for each song, help from an AI chat, the strum builder, the song's tempo, time and strum kept in the song itself). This version tidies and checks all of it.
+
+- **New here?** Above your songs, the first few times: **New here? Open Amazing Grace and press Play.** It goes once you've played a song, or with its **✕**. In both apps.
+- **A change of time written the ChordPro way**, `{time: 3/4}` further down the song, now changes the time from that point, like `{3/4}`. It used to be taken as the whole song's time. A `{time}` line at the top is still the song's own time, and **Song → Time** changes only that one.
+- **Greyed buttons say why** when you point at them: **Stop** (nothing is playing), **Remove this version** (choose a saved key first), **Make this the song's key** (change the key to play in first), **Tab in steps** (the song has no tab of its own), and the main button in some dialogs.
+- **Shorter tooltips** on the desktop's tabs: each says what the button does in a few words, with its shortcut and whether it's saved with the song.
+- **Desktop, in a narrow window:** the Picking tab (and any tab opened after the window was sized) folds its groups to fit, instead of running off the side.
+- **Website:** how to open the Mac app on macOS 15 and later (System Settings → Privacy & Security → **Open Anyway**), and what to do if the Mac says it's damaged.
+- **Up to date:** Electron 45.5.0, with its security fixes, and the tools that build the installers.
+- The guide's and the website's pictures are retaken, so they show the screens as they are now.
+
 ## v4.99.28 · A song's tempo, time and strum are kept in the song itself
 
 - The song's **tempo**, **time** and **strum** are now lines at the top of the song, not hidden away in song.ini: `{tempo: 84}`, `{time: 3/4}` and its first strum pattern, like `{D-DU-UDU}`. What the sheet shows, what plays and what the buttons say can no longer disagree.

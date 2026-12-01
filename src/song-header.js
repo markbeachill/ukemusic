@@ -30,6 +30,18 @@ function isHeaderDirective(line) {
   return TEMPO_RE.test(line) || TIME_RE.test(line) || DISPLAY_RE.test(line);
 }
 
+/** 5.0: {time: 3/4} as a time change ('3/4'), for a line after the song's head; else null */
+function timeChange(line) {
+  const m = String(line).match(TIME_RE);
+  return m ? `${Number(m[1])}/${Number(m[2])}` : null;
+}
+
+/** 5.0: the index of the first line after the song's head (see headEnd), for the parser */
+function songHeadEnd(text) {
+  const { lines, from, to } = musicLines(text);
+  return { lines, from, head: headEnd(lines, from, to) };
+}
+
 /** Any custom directive line, {x_…}: the sheet doesn't show it */
 function isCustomDirective(line) {
   return CUSTOM_RE.test(line);
@@ -78,16 +90,21 @@ function headEnd(lines, from, to) {
 /**
  * The song's settings from its text:
  *   { tempo: 84 | null, beats: 3 | null, time: '3/4' | null, strum: 'D-DU-UDU' | null, display: ['strum-plus'] }
- * tempo and time: the first {tempo} and {time} lines anywhere in the music. With no {time}, a
+ * tempo and time: the first {tempo} and {time} lines in the song's head (5.0: before the words
+ * start; a {time} further down is a time change from there). With no {time}, a
  * time in front of the song's first pattern ({3/4 D-DUDU}) is the song's time.
  * strum: the song's first pattern, if it comes before the words start.
  */
 function readSongHeader(text) {
   const { lines, from, to } = musicLines(text);
   const out = { tempo: null, beats: null, time: null, strum: null, display: [] };
+  const head = headEnd(lines, from, to);
   for (let i = from; i < to; i += 1) {
     const line = lines[i];
     let m;
+    // 5.0: the song's tempo and time are the ones in its head; a {time: 3/4} further down is a
+    // time change there (the parser makes it one, like {3/4}), not the whole song's time
+    if (i >= head && !DISPLAY_RE.test(line)) continue;
     if (out.tempo === null && (m = line.match(TEMPO_RE))) {
       const n = Math.round(Number(m[1]));
       if (n >= 40 && n <= 240) out.tempo = n;
@@ -98,7 +115,6 @@ function readSongHeader(text) {
       for (const word of m[1].toLowerCase().split(/[\s,]+/)) if (DISPLAYS.includes(word) && !out.display.includes(word)) out.display.push(word);
     }
   }
-  const head = headEnd(lines, from, to);
   for (let i = from; i < head; i += 1) {
     if (!isPatternLine(lines[i])) continue;
     const body = lines[i].match(PATTERN_RE)[1].trim();
@@ -135,8 +151,8 @@ function setSongHeader(text, changes = {}) {
     strum: (v) => `{${String(v).trim()}}`
   };
   const find = {
-    tempo: (i) => TEMPO_RE.test(lines[i]),
-    time: (i) => TIME_RE.test(lines[i]),
+    tempo: (i) => i < head && TEMPO_RE.test(lines[i]),   // 5.0: only in the song's head
+    time: (i) => i < head && TIME_RE.test(lines[i]),
     display: (i) => DISPLAY_RE.test(lines[i]),
     strum: (i) => i < head && isPatternLine(lines[i])
   };
@@ -219,6 +235,8 @@ module.exports = {
   moveSettingsIntoText,
   isHeaderDirective,
   isCustomDirective,
+  timeChange,
+  songHeadEnd,
   isPatternLine,
   beatsFromTime,
   timeLabel,

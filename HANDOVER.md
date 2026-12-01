@@ -1,12 +1,21 @@
 # ukemusic — AI Context Handover Document
 
-**Version:** 4.50.0 (older sections retain historical context; see the current release notes below)
-**Date:** 2026-10-30
+**Version:** 5.0.0
+**Date:** 2026-12-01
 **Purpose:** Complete project context for continuing development in a new AI session
+
+**Read these first:**
+
+- `AGENTS.md`: which file to change for which kind of change, and the rules (releases, tests, both apps). It is kept up to date; where it and this file disagree, it is right.
+- Section 15 (Version History) below: one row a version, up to the current one.
+- `CHANGELOG.md`: every version's changes, for people.
+- `docs/how-to/maintenance-tasks.md`: the commands (tests, builds, website pictures, UI review, releases).
+
+Sections 1 to 14 below were written at 2.x to 4.50 and are kept as history: some of what they say has changed since (for example, playback has long been built; there are far more than 40 tests; since 4.99.28 a song's tempo, time and strum are lines in the song's text, not in song.ini).
 
 ---
 
-## Current release: 4.50.0 — Free Practice
+## Free Practice (4.50.0)
 
 - Desktop `index.html` and web `pr_markup.html`, `pr_css.css`, `pr_js.js` share practice UI. `node tools/sync-practice.js` checks parity; `--from-web` imports edited fragments while preserving the desktop Learn helpers. Web builds and v450 tests check parity. Do not edit one copy and leave the other stale.
 - Optional help comes from `src/practice-help.js` through preload. No automatic help dialogs. Help resolves the exercise ID, with a sticky close control and focus restoration.
@@ -927,6 +936,7 @@ Full description: **INSTRUMENTS.md** (users and developers).
 | 4.99.26 | AI chat: no needless rewrites; paste the answer into Bring back |
 | 4.99.27 | Shorter About credits in both apps, with the FreePats guitar recordings, shared fonts and a link to the third-party notices |
 | 4.99.28 | The song's text is the one place for its tempo, time and strum: `{tempo: 84}`, `{time: 3/4}` and its first `{pattern}` (`src/song-header.js`); the controls rewrite those lines; `readSong` moves them out of an older song.ini once (`MOVED_TO_TEXT_PATHS`); `{x_display: strum-plus}` shows the strum under each heading (`strumReminders` in `src/parser.js`); web player: the same on Info, its + and − tempo stays this device's own |
+| 5.0.0 | After a code, UI and website review (findings and what was done: `docs/release-5.0-review.md`): a `{time}` after the song's head is a time change (`timeChange`, `songHeadEnd` in `src/song-header.js`; `parse` turns it into `{N/M}`), tempo and time are read and written only in the head; `data-why-disabled` tooltips (desktop, a MutationObserver); `showRibbon` folds the tab it shows; ribbon tooltips ≤ 80 characters; the first-visit hint (`libFirstHint` desktop, `firstHint` web); Mac instructions on the website; UI review's `extra()` for the phone's ⋯ row; site-pictures allows a window a pixel or two off size; Electron 45.5.0 |
 | 4.53.0 (ribbon layout) | index.html ribbon rebuilt to one standard (`/* ── 4.53: the ribbon's layout ── */` at the end of the main style block): `.rib-group` = `.rib-items` (height `--rib-h`, 62px) over `.rib-label`; large `.rib-button`s; `.rib-col` = up to two rows of `--rib-row` (28px) small controls (`.rib-field`, `.rib-row`, `.rib-check`, `.rib-small`, `.rib-note`); a column whose fields have labels becomes a two-column grid (labels right-aligned, controls lined up). One setting in a group: no label (aria-label instead), the group names it. `.ribbon-panel` doesn't wrap: `foldRibbon()` folds groups from the right into generated `.rib-fold` buttons (`.rib-group.folded`, `.open` shows the group as a popover); runs on resize; `revealElement` opens a folded group. Own-setting mark moved to the group caption (`:has(.rib-own)`). Tab renamed Picking. `#writtenAccompaniment` goes in the strum column's second row. Tests: test/ribbon-layout.test.js. |
 | 4.53.0 | Ribbon buttons: content-sized (56px minimum, 88px usual maximum, 104px for long labels), top-aligned controls and retained icons when Play/Pause changes. File/Write use the requested short labels; Archive removed from File, Strums moved to native Help; This song renamed Song with its panel unchanged. `src/song-ui.js` shares `setControlLabel` and `memoryPlayLabel` across desktop/web. Learn labels describe chord visibility; “Play in new key”, “Practise trouble spots”, “Circle of fifths”; Pick “Choose picking” retains current-line insertion. Ribbon panels share one CSS grid row for stable height; inactive panels are invisible and inert. Section captions replace repeated upper labels; compact loop wording and Auto feel/Even selections retain existing values. The screenshot review checks equal header heights at 1440 and 1120px. Playback behaviour is unchanged. `test/song-ui-labels.test.js` covers labels, retained icons and targeted review arguments. UI review preserves the first app argument and supports section filters for iPad/iPhone as well as desktop. |
 | 2.5.0 | Initial release. Parser, HTML/Markdown renderers, Electron UI, CodeMirror, live preview, diagrams, tablature, INI config, editable stylesheet. |

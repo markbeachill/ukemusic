@@ -66,7 +66,7 @@ The lines at the top of the song say how it goes. They're kept in the song itsel
 ```
 
 - `{tempo: 84}` is the tempo, from 40 to 240 beats a minute.
-- `{time: 3/4}` is the time: 2/4, 3/4, 4/4 or 6/8.
+- `{time: 3/4}` is the time: 2/4, 3/4, 4/4 or 6/8. Further down the song, after the words start, a `{time: 3/4}` line is a change of time from there on, like `{3/4}` (see Changing the time).
 - The first strum pattern before the words is the song's strum.
 
 The **Tempo** and **Time** boxes and **This song → Strum** change these lines for you, and a line you type changes the boxes, so it doesn't matter which you use. With no `{tempo}` line the song plays at 100; with no `{time}`, in the time of its first pattern (`{3/4 D-DUDU}`), or 4/4. `{tempo}` and `{time}` are ChordPro's own, so other ChordPro apps read them the same way.
@@ -230,6 +230,8 @@ Put the time signature in front of the pattern. The song is in that time from th
 ```
 {3/4 D-DUDU}
 ```
+
+`{3/4}` on its own, or ChordPro's `{time: 3/4}` once the words have started, changes the time and plays the usual strum for it.
 
 In 6/8 (and 9/8, 12/8) the tempo counts dotted quarters, two a bar in 6/8 ("**1** 2 3 **4** 5 6"), as tempo lists do: 6/8 at 60 is one "1… 4…" a second. The count-in clicks loud on 1 and 4, soft between.
 
