@@ -2,10 +2,12 @@
 
 ## v5.1.0 · One-minute changes hears which chord you play
 
-- **Count by listening** in One-minute changes now hears *which* chord each strum is, not just that you strummed. A change counts only when the chord heard is the other one of the pair, so strumming C, C, C counts nothing. At the end it shows what it heard, strum by strum (C 12 · F 11 · not sure 1), and the total to check before you save.
+- **Count by listening** in One-minute changes now hears *which* chord each strum is, not just that you strummed. A change counts only when the chord heard is the other one of the pair, so strumming C, C, C counts nothing. As you play, the chords it hears line up beside the count (C F C F ? …); at the end it shows them all (C 12 · F 11 · not sure 1) and the total to check before you save.
 - It works on any instrument: a C chord is the same notes on a ukulele, a baritone or a guitar. Playing your ukulele shapes on a baritone (the instrument **Baritone, ukulele shapes**), it listens for the chords as they sound there, a fourth lower.
+- **What went wrong:** after the minute, it says what it heard most often that wasn't quite right: a string that was often quiet ("F: the G string (fret 2, A) was quiet in 4 of 11 strums") or a note that isn't in the chord ("C: an extra B was heard… the B string may be sounding open"), and how many strums didn't sound clearly like either chord. It's a hint: a note two strings share can't be told apart.
+- **One-minute changes fits on a PC screen:** the chords and the count sit side by side, with the score to save beside the count, so nothing is below the bottom of the window.
 - **Count by listening stays on** once you turn it on, for every pair of chords, every instrument, and in Today's practice and a song's practice plan. It used to be kept only for the exercise you turned it on in, and not at all in a routine.
-- New, at the foot of Free Practice: **Test the chord listener**. Strum one chord at a time and it lists the chord it heard for each strum, how sure it was and the notes it heard, so you can see whether it hears your chords. Type chords (such as `C F`) to listen for only those. Nothing is recorded or kept.
+- New, at the foot of Free Practice: **Test the chord listener**. Strum one chord at a time and it lists the chord it heard for each strum, how sure it was, the notes it heard and any string that was quiet or note that was extra, so you can see whether it hears your chords. Type chords (such as `C F`) to listen for only those. Nothing is recorded or kept.
 
 ## v5.0.0 · ukemusic 5: checked from end to end, and easier to start
 

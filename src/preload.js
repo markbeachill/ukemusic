@@ -380,7 +380,11 @@ contextBridge.exposeInMainWorld('ukemusic', {
     shiftChord: (name, n) => require('./chord-ear').shiftChord(name, n),
     countChanges: (heard, from, to) => require('./chord-ear').countChanges(heard, from, to),
     heardSummary: (heard) => require('./chord-ear').heardSummary(heard),
-    isKnownChord: (name) => require('./chord-ear').isKnownChord(name)
+    isKnownChord: (name) => require('./chord-ear').isKnownChord(name),
+    shapeNotes: (frets, strings, shift) => require('./chord-ear').shapeNotes(frets, strings, shift),
+    stringNames: (strings, shift) => require('./chord-ear').stringNames(strings, shift),
+    checkStrum: (mags, rate, notes, chord, chroma) => require('./chord-ear').checkStrum(mags, rate, notes, chord, chroma),
+    advice: (checks, shapes, names) => require('./chord-ear').advice(checks, shapes, names)
   },
   practicePictures: { forExercise: (e, family) => require('./practice-pictures').forExercise(e, family), forCategory: (id) => require('./practice-pictures').forCategory(id), named: (name, ...args) => require('./practice-pictures').named(name, ...args) },
   fingers: {

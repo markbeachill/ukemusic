@@ -161,7 +161,98 @@ function heardSummary(heard) {
   return [...counts].sort((a, b) => (a[0] === null) - (b[0] === null) || b[1] - a[1]).map(([name, n]) => `${name ?? 'not sure'} ${n}`).join(' · ');
 }
 
+// ── 5.1: what went wrong in a strum ──
+// The chord shape says which note each string should play. A moment after the strum, each string's
+// note (or the octave above it, which a small microphone often hears better) should be in the sound;
+// one that's much quieter than the rest is probably muted or buzzing. A strong note that isn't in the
+// chord at all is something extra: a string sounding open that should be pressed, or a finger a fret
+// out. It's a hint, not a verdict: a note two strings share, or one hidden under another's overtones,
+// can't be told apart, so it says "may".
+
+const midiName = (midi) => NOTE_NAMES[((Math.round(midi) % 12) + 12) % 12];
+
+/** The note each string of a shape plays (MIDI; null = not played). `frets` as in the chord library. */
+function shapeNotes(frets, strings, shift = 0) {
+  return strings.map((open, i) => (frets[i] === undefined || frets[i] === null || frets[i] < 0 ? null : open + frets[i] + shift));
+}
+
+/** What players call each string: D G B E; where two share a name, low E and high E. */
+function stringNames(strings, shift = 0) {
+  const names = strings.map((m) => midiName(m + shift));
+  return names.map((n, i) => {
+    const same = names.map((x, j) => (x === n ? j : -1)).filter((j) => j >= 0);
+    if (same.length < 2) return n;
+    const low = same.reduce((a, j) => (strings[j] < strings[a] ? j : a), same[0]);
+    return `${i === low ? 'low' : 'high'} ${n}`;
+  });
+}
+
+/**
+ * One strum checked against the shape that was meant: { quiet: [string indexes], extra: [note names] }.
+ * `notes` from shapeNotes; `chroma` from chromaOf (the same sound).
+ */
+function checkStrum(mags, sampleRate, notes, chordName, chroma, { quietBelow = 0.08, extraAbove = 0.5 } = {}) {
+  const binHz = sampleRate / (2 * mags.length);
+  const peakNear = (hz) => {
+    const lo = Math.max(1, Math.floor((hz * 2 ** (-0.4 / 12)) / binHz));
+    const hi = Math.min(mags.length - 1, Math.ceil((hz * 2 ** (0.4 / 12)) / binHz));
+    let most = 0;
+    for (let k = lo; k <= hi; k += 1) most = Math.max(most, mags[k]);
+    return most;
+  };
+  let top = 0;
+  const from = Math.floor(70 / binHz); const to = Math.min(mags.length - 1, Math.ceil(1400 / binHz));
+  for (let k = from; k <= to; k += 1) top = Math.max(top, mags[k]);
+  const quiet = [];
+  if (top > 0) {
+    notes.forEach((m, i) => {
+      if (m === null) return;
+      const hz = 440 * 2 ** ((m - 69) / 12);
+      const level = Math.max(peakNear(hz), 0.8 * peakNear(2 * hz)) / top;
+      if (level < quietBelow) quiet.push(i);
+    });
+  }
+  const inChord = new Set(chordPitchClasses(chordName) || []);
+  const extra = (chroma || []).map((v, pc) => [v, pc]).filter(([v, pc]) => v >= extraAbove && !inChord.has(pc)).map(([, pc]) => NOTE_NAMES[pc]);
+  return { quiet, extra };
+}
+
+/**
+ * After a minute: what went wrong most often, in words. `checks` is one { chord, quiet, extra } a
+ * strum; `shapes` gives each chord's { frets, notes } (notes as they sound) and `names` the strings.
+ * Only what happened in at least `share` of a chord's strums (and twice or more) is said.
+ */
+function advice(checks, shapes, names, { share = 0.3 } = {}) {
+  const out = [];
+  for (const chord of Object.keys(shapes)) {
+    const mine = checks.filter((c) => c.chord === chord);
+    const n = mine.length;
+    if (!n) continue;
+    const often = (count) => count >= 2 && count / n >= share;
+    const { frets, notes } = shapes[chord];
+    notes.forEach((m, i) => {
+      if (m === null) return;
+      const count = mine.filter((c) => c.quiet.includes(i)).length;
+      if (!often(count)) return;
+      const where = frets[i] > 0 ? `fret ${frets[i]}, ${midiName(m)}` : `open, ${midiName(m)}`;
+      out.push(`${chord}: the ${names[i]} string (${where}) was quiet in ${count} of ${n} strums. ${frets[i] > 0 ? 'Press it firmly, just behind the fret, with the tip of your finger.' : 'Is a finger leaning on it? Arch your fingers.'}`);
+    });
+    const extras = new Map();
+    for (const c of mine) for (const note of c.extra) extras.set(note, (extras.get(note) || 0) + 1);
+    for (const [note, count] of extras) {
+      if (!often(count)) continue;
+      let why = 'something extra was ringing';
+      const open = notes.findIndex((m, i) => m !== null && frets[i] > 0 && midiName(m - frets[i]) === note);
+      const slip = notes.findIndex((m) => m !== null && (midiName(m + 1) === note || midiName(m - 1) === note));
+      if (open >= 0) why = `the ${names[open]} string may be sounding open: press it down fully`;
+      else if (slip >= 0) why = `the ${names[slip]} string may be a fret out`;
+      out.push(`${chord}: an extra ${note} was heard in ${count} of ${n} strums (${why}).`);
+    }
+  }
+  return out;
+}
+
 /** A chord the listener knows the notes of. */
 const isKnownChord = (name) => Boolean(chordPitchClasses(name));
 
-module.exports = { isKnownChord, NOTE_NAMES, TEST_CHORDS, fft, spectrumOf, fromDecibels, chromaOf, shiftChord, scoreChords, identify, notesHeard, countChanges, heardSummary };
+module.exports = { shapeNotes, stringNames, checkStrum, advice, isKnownChord, NOTE_NAMES, TEST_CHORDS, fft, spectrumOf, fromDecibels, chromaOf, shiftChord, scoreChords, identify, notesHeard, countChanges, heardSummary };

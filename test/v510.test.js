@@ -92,6 +92,47 @@ test('changes are counted between the pair only, passing over strums it wasn\'t 
   assert.strictEqual(E.heardSummary(['C', 'F', null, 'C']), 'C 2 · F 1 · not sure 1');
 });
 
+test('strings are named as players name them', () => {
+  assert.deepStrictEqual(E.stringNames(instrument('baritone').strings), ['D', 'G', 'B', 'E']);
+  assert.deepStrictEqual(E.stringNames(instrument('soprano').strings), ['G', 'C', 'E', 'A']);
+  assert.deepStrictEqual(E.stringNames(instrument('guitar').strings), ['low E', 'A', 'D', 'G', 'B', 'high E']);
+  assert.deepStrictEqual(E.stringNames(instrument('ukeonbaritone').strings, -5), ['D', 'G', 'B', 'E'], 'as they sound on the baritone');
+});
+
+// A strum of chosen notes (MIDI), as strum() makes them
+function notesStrum(notes) {
+  const rate = 48000; const n = 8192; const out = new Float32Array(n);
+  for (const m of notes) {
+    const f0 = 440 * 2 ** ((m - 69 + (rnd() - 0.5) * 0.15) / 12);
+    for (let h = 1; h <= 8; h += 1) {
+      const a = h === 1 ? 1 : 0.7 / h; const phase = rnd() * 6.28;
+      for (let i = 0; i < n; i += 1) { const t = 0.08 + i / rate; out[i] += a * Math.exp(-t * (1.5 + h)) * Math.sin(2 * Math.PI * f0 * h * t + phase); }
+    }
+  }
+  for (let i = 0; i < n; i += 1) out[i] += (rnd() - 0.5) * 0.1;
+  const mags = E.spectrumOf(out);
+  return { mags, chroma: E.chromaOf(mags, rate) };
+}
+
+test('after the minute: a quiet string, or an extra note, is named (baritone C and F)', () => {
+  const strings = instrument('baritone').strings;
+  const shapes = { C: { frets: [2, 0, 1, 0] }, F: { frets: [3, 2, 1, 1] } };
+  for (const s of Object.values(shapes)) s.notes = E.shapeNotes(s.frets, strings);
+  assert.deepStrictEqual(shapes.C.notes, [52, 55, 60, 64]); // E3 G3 C4 E4
+  const check = (chord, notes) => { const { mags, chroma } = notesStrum(notes); return { chord, ...E.checkStrum(mags, 48000, shapes[chord].notes, chord, chroma) }; };
+  const clean = check('C', shapes.C.notes);
+  assert.deepStrictEqual([clean.quiet, clean.extra], [[], []], 'a clean C');
+  const muted = check('F', [53, 60, 65]); // the G string (A) muted
+  assert.deepStrictEqual(muted.quiet, [1]);
+  const open = check('C', [52, 55, 59, 64]); // the B string not pressed: B, not C
+  assert.ok(open.extra.includes('B'), JSON.stringify(open));
+  const checks = [clean, clean, muted, muted, muted, open, open, open, check('F', shapes.F.notes)];
+  const words = E.advice(checks, shapes, E.stringNames(strings));
+  assert.ok(words.some((w) => w.startsWith('F: the G string (fret 2, A) was quiet in 3 of 4 strums.')), words.join('\n'));
+  assert.ok(words.some((w) => w.startsWith('C: an extra B was heard in 3 of 5 strums (the B string may be sounding open')), words.join('\n'));
+  assert.deepStrictEqual(E.advice([clean, clean, clean], shapes, E.stringNames(strings)), [], 'nothing to say when it was clean');
+});
+
 const pr = read('web/pr_js.js');
 const markup = read('web/pr_markup.html');
 
@@ -107,6 +148,15 @@ test('"Count by listening" is kept for every exercise, also in Today\'s practice
   // the saving doesn't go through prSaveSettings, which a routine skips
   const save = pr.slice(pr.indexOf('function prListenSave()'), pr.indexOf('function prListenShow()'));
   assert.ok(!save.includes('pr.routine'));
+});
+
+test('One-minute changes fits a PC window: the chords beside the count, what it heard and the advice beside them', () => {
+  const big = markup.slice(markup.indexOf('<div id="prBig"'), markup.indexOf('<div id="prFret"'));
+  for (const id of ['prBigMain', 'prScoreEntry', 'prHeard', 'prAdvice']) assert.ok(big.includes(`id="${id}"`), id);
+  assert.ok(markup.indexOf('<div class="pr-duo">') < markup.indexOf('<div class="pr-shapes">'));
+  assert.ok(pr.includes("practiceEl.dataset.mode = mode;"));
+  assert.match(read('web/pr_css.css'), /\.practice\[data-mode="oneminute"\] \.pr-duo \{ display: flex;/);
+  assert.ok(pr.includes('CE.advice(om.checks, shapes, CE.stringNames(prTuning(), prSoundShift()))'));
 });
 
 test('Free Practice has the chord listener test, in both apps', () => {

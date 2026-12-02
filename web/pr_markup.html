@@ -276,7 +276,7 @@
         <main class="practice-stage">
           <p id="prGoal" class="pr-goal"></p>
           <p id="prSaveStatus" class="pr-save-status" role="status"></p>
-          <div id="prScoreEntry" hidden><label>Your clean changes <input id="prScoreTotal" type="number" min="0" max="999" value="0"></label><button type="button" id="prScoreSave">Save score</button><p>Each change counts once: C to F is one, back to C is another.</p></div>
+          <div class="pr-duo"><!-- 5.1: One-minute changes puts the chords and the count side by side -->
           <div class="pr-shapes">
             <figure class="pr-now"><figcaption id="prNowCaption">Now</figcaption><div id="prNowName" class="pr-chord">–</div><div id="prNowDiagram" class="pr-diagram"></div><div id="prNowNote" class="pr-note"></div></figure>
             <figure class="pr-next"><figcaption id="prNextCaption">Next</figcaption><div id="prNextName" class="pr-chord small">–</div><div id="prNextDiagram" class="pr-diagram"></div></figure>
@@ -284,9 +284,14 @@
           <div id="prBig" class="pr-big" hidden>
             <div id="prBigMain" class="pr-big-main"></div>
             <div id="prBigSub" class="pr-big-sub"></div>
+            <!-- 5.1: the score to save, beside the count (it was above the chords, pushing the count off a PC screen) -->
+            <div id="prScoreEntry" hidden><label>Your clean changes <input id="prScoreTotal" type="number" min="0" max="999" value="0"></label> <button type="button" id="prScoreSave">Save score</button><p>Each change counts once: C to F is one, back to C is another.</p></div>
             <button id="prListenToggle" type="button" class="pr-listen" hidden aria-pressed="false" title="The microphone hears which chord you strum and counts each change">🎤 <span id="prListenText">Count by listening: off</span></button>
             <button id="prCount" type="button" class="pr-count-button" hidden title="For a friend counting for you, or Space, or a page-turner pedal">+1 change <small>(friend, Space or pedal)</small></button>
+            <div id="prHeard" class="pr-heard" hidden aria-live="polite"></div>
+            <ul id="prAdvice" class="pr-advice" hidden></ul>
             <div id="prScores" class="pr-scores"></div>
+          </div>
           </div>
           <div id="prFret" class="pr-fret" hidden></div>
           <div id="prLegend" class="pr-legend" hidden>

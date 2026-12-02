@@ -359,6 +359,25 @@
 .pr-foot-card > span:last-child { display: grid; gap: 2px; }
 .pr-foot-card .muted { font-size: 13px; }
 .pr-foot-pic { color: var(--accent); }
+/* 5.1: One-minute changes fits a PC window: the chords and the count side by side, the count at the top */
+.pr-duo { display: contents; }
+.practice[data-mode="oneminute"] .pr-duo { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-start; justify-content: center; width: 100%; }
+.practice[data-mode="oneminute"] .pr-shapes { gap: 28px; }
+.practice.practice[data-mode="oneminute"] .pr-shapes .pr-diagram .chord-diagram { --diagram-size: 110px; opacity: 1; }
+.practice[data-mode="oneminute"] .pr-chord, .practice[data-mode="oneminute"] .pr-chord.small { font-size: 48px; }
+.practice[data-mode="oneminute"] .pr-big { flex: 0 1 380px; justify-items: start; }
+.practice[data-mode="oneminute"] .pr-big-main { font-size: 72px; }
+.practice[data-mode="oneminute"] .pr-big-sub { text-align: left; }
+.pr-heard { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; max-width: 380px; }
+.pr-heard[hidden], .pr-advice[hidden] { display: none; }
+.pr-heard-title { width: 100%; font-size: 13px; color: var(--muted); }
+.pr-heard i { font-style: normal; font-weight: 800; font-size: 14px; min-width: 2.4ch; padding: 2px 6px; border-radius: 6px; text-align: center; border: 1px solid var(--border); }
+.pr-heard i.from { background: color-mix(in srgb, var(--pr-cat) 18%, transparent); }
+.pr-heard i.to { background: color-mix(in srgb, var(--pr-cat) 45%, transparent); }
+.pr-heard i.unsure { opacity: 0.55; border-style: dashed; }
+.pr-advice { margin: 0; padding-left: 1.2em; max-width: 380px; display: grid; gap: 4px; font-size: 14.5px; }
+#prScoreEntry p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.pr-advice li.good { list-style: none; margin-left: -1.2em; }
 /* 5.1: the chord listener test */
 .pr-ear-test { display: grid; gap: 10px; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel-bg); }
 .pr-ear-test h2 { margin: 0; }

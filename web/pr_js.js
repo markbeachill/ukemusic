@@ -1022,6 +1022,7 @@
         function prShowMode(mode, { quiet = false } = {}) {
           if (mode !== pr.mode && player && player.playing) prStop();
           pr.mode = mode;
+          practiceEl.dataset.mode = mode;   // 5.1: One-minute changes has its own layout
           for (const sec of practiceEl.querySelectorAll('.pr-section[data-for]')) sec.hidden = !sec.dataset.for.split(' ').includes(mode);
           for (const row of practiceEl.querySelectorAll('[data-not]')) row.hidden = row.dataset.not.split(' ').includes(mode);
           const rounds = ['blues', 'spider', 'notes'].includes(mode);
@@ -1259,6 +1260,7 @@
           }
           if (ex.kind === 'oneminute') {
             prShowChords(ex, ex.from, ex.to);
+            $p('prHeard').hidden = true; $p('prAdvice').hidden = true;
             $p('prBigMain').textContent = '1:00';
             $p('prBigSub').textContent = $p('prListen').checked
               ? `${ex.from} → ${ex.to}: press Start, then strum each chord. The app hears which chord it is and counts the changes.`
@@ -2020,9 +2022,10 @@
           const ear = { stream, ctx, strums: 0, floor: 0.004, prev: 0, last: 0, quietUntil: 0, onStrum: null, onChord: null, listenFor, heard: [], timers: new Set() };
           ear.hear = (at) => {
             spectrum.getFloatFrequencyData(db);
-            const chroma = CE.chromaOf(CE.fromDecibels(db), ctx.sampleRate);
+            const mags = CE.fromDecibels(db);
+            const chroma = CE.chromaOf(mags, ctx.sampleRate);
             const result = CE.identify(chroma, ear.listenFor || CE.TEST_CHORDS);
-            ear.onChord?.({ ...result, notes: CE.notesHeard(chroma), at });
+            ear.onChord?.({ ...result, notes: CE.notesHeard(chroma), at, mags, chroma, rate: ctx.sampleRate });
           };
           ear.timer = setInterval(() => {
             analyser.getFloatTimeDomainData(data);
@@ -2042,6 +2045,12 @@
           }, 20);
           pr.ear = ear;
           return ear;
+        }
+        // 5.1: a chord's shape on this instrument, and the note each string plays (as it sounds), to say
+        // which string went wrong; null when there's no shape
+        function prShapeNotes(name, shift = prSoundShift()) {
+          const def = window.ukemusic.chordDefinition(prLibrary(), name);
+          return def?.frets ? { frets: def.frets, notes: CE.shapeNotes(def.frets, prTuning(), shift) } : null;
         }
         // 5.1: your ukulele shapes on a baritone sound a fourth lower (Settings → instrument "Baritone,
         // ukulele shapes"), so a C shape is heard as a G: listen for the chord as it sounds
@@ -2094,7 +2103,13 @@
             const li = document.createElement('li');
             li.value = pr.earTestCount;
             li.className = name ? 'sure' : 'unsure';
-            li.innerHTML = `<b>${escapeHtmlText(name || shown(heard.guess) || '?')}</b> ${name ? `match ${pct}` : `not sure (${pct})`}${heard.next ? ` · next best ${escapeHtmlText(shown(heard.next))}` : ''} · notes heard: ${escapeHtmlText(heard.notes.join(' ') || 'none')}`;
+            // which strings rang, against the shape of the chord heard (or nearly heard) on your instrument
+            const meant = name || shown(heard.guess);
+            const shape = meant ? prShapeNotes(meant, shift) : null;
+            const check = shape ? CE.checkStrum(heard.mags, heard.rate, shape.notes, heard.name || heard.guess, heard.chroma) : null;
+            const strings = CE.stringNames(prTuning(), shift);
+            const problems = check ? [...check.quiet.map((i) => `${strings[i]} string quiet`), ...check.extra.map((n) => `extra ${n}`)] : [];
+            li.innerHTML = `<b>${escapeHtmlText(meant || '?')}</b> ${name ? `match ${pct}` : `not sure (${pct})`}${heard.next ? ` · next best ${escapeHtmlText(shown(heard.next))}` : ''} · notes heard: ${escapeHtmlText(heard.notes.join(' ') || 'none')}${check ? ` · ${problems.length ? escapeHtmlText(problems.join(', ')) : 'every string rang'}` : ''}`;
             const list = $p('prEarTestList');
             list.prepend(li);
             while (list.children.length > 60) list.lastChild.remove();
@@ -2134,6 +2149,7 @@
         async function prOneMinuteStart() {
           const ex = prExercise();
           prCancelAttempt();
+          $p('prHeard').hidden = true; $p('prAdvice').hidden = true;
           if (!window.ukemusic.chordDefinition(prLibrary(), ex.to)) {
             prTips(ex);
             return;
@@ -2153,7 +2169,7 @@
             if (pr.oneMinuteToken !== token || pr.view !== 'player') { prEarStop(); return; }
           }
           const lead = pr.leadMs ?? 3000; // the beeps before go
-          pr.oneMinute = { exId: pr.exId, from: ex.from, to: ex.to, routine: pr.routine, step: pr.routine?.step, running: true, count: 0, ear, heard: [], starts: performance.now() + lead, ends: performance.now() + lead + (pr.minuteMs || 60000), warned: false, label: `${ex.from}>${ex.to}${prFamily() === 'uke' ? '' : ` (${prFamily()})`}` };
+          pr.oneMinute = { exId: pr.exId, from: ex.from, to: ex.to, routine: pr.routine, step: pr.routine?.step, running: true, count: 0, ear, heard: [], checks: [], starts: performance.now() + lead, ends: performance.now() + lead + (pr.minuteMs || 60000), warned: false, label: `${ex.from}>${ex.to}${prFamily() === 'uke' ? '' : ` (${prFamily()})`}` };
           prSessionStart();
           $p('prStart').disabled = true;
           $p('prStop').disabled = false;
@@ -2163,12 +2179,19 @@
           if (ear) {
             // the chord each strum sounds like, by the names on the screen (your shapes, not how they sound)
             const names = { [ear.listenFor[0]]: ex.from, [ear.listenFor[1]]: ex.to };
+            const shapes = Object.fromEntries([ex.from, ex.to].map((c) => [c, prShapeNotes(c)]).filter(([, v]) => v));
+            pr.oneMinute.shapes = shapes;
             ear.onChord = (heard) => {
               const om = pr.oneMinute;
               if (!om?.running || om.ear !== ear || heard.at < om.starts) return;
               om.heard.push(heard.name ? names[heard.name] : null);
+              // which strings rang, against the chord it was (or nearly was): for the advice at the end
+              const meant = names[heard.name || heard.guess];
+              if (meant && shapes[meant]) om.checks.push({ chord: meant, ...CE.checkStrum(heard.mags, heard.rate, shapes[meant].notes, heard.name || heard.guess, heard.chroma) });
               $p('prBigSub').textContent = prOneMinuteText(om);
+              prDrawHeard(om);
             };
+            prDrawHeard(pr.oneMinute);
           }
           if (lead > 0) prCue([[0, false], [lead / 3000, false], [2 * lead / 3000, false], [lead / 1000, true, 2.4]]);
           const tick = () => {
@@ -2193,6 +2216,28 @@
             om.raf = requestAnimationFrame(tick);
           };
           tick();
+        }
+        // 5.1: the chords heard, as they come, beside the count (the last 24; all of them at the end)
+        function prDrawHeard(om, { done = false } = {}) {
+          const box = $p('prHeard');
+          box.hidden = !om?.ear;
+          if (box.hidden) return;
+          const list = done ? om.heard : om.heard.slice(-24);
+          const title = om.heard.length ? `Heard: ${CE.heardSummary(om.heard)}` : (done ? 'It didn’t hear any strums: is the microphone near the instrument?' : 'Chords heard come here as you strum');
+          box.innerHTML = `<span class="pr-heard-title">${escapeHtmlText(title)}</span>${list.map((h) => `<i class="${h === null ? 'unsure' : (h === om.from ? 'from' : 'to')}" title="${h === null ? 'Not sure which chord' : escapeHtmlText(h)}">${escapeHtmlText(h ?? '?')}</i>`).join('')}`;
+        }
+        // 5.1: after the minute: a string that was often quiet, or a note that shouldn't be there
+        function prDrawAdvice(om) {
+          const box = $p('prAdvice');
+          const shapes = om.shapes || {};
+          const tips = Object.keys(shapes).length ? CE.advice(om.checks, shapes, CE.stringNames(prTuning(), prSoundShift())) : [];
+          const unsure = om.heard.filter((h) => h === null).length;
+          const items = [];
+          if (unsure >= 2) items.push(`${unsure} strum${unsure === 1 ? '' : 's'} didn’t sound clearly like ${om.from} or ${om.to}: often a muted or buzzing string, or a strum before the fingers landed.`);
+          items.push(...tips);
+          if (!items.length && om.checks.length >= 6) items.push('Every string rang on both chords. Well done!');
+          box.hidden = !items.length;
+          box.innerHTML = items.map((t, i) => `<li${!tips.length && !unsure && i === 0 ? ' class="good"' : ''}>${escapeHtmlText(t)}</li>`).join('');
         }
         function prOneMinuteCount() {
           const om = pr.oneMinute;
@@ -2228,8 +2273,8 @@
             $p('prBigSub').textContent = heard !== null
               ? `Heard ${heard} change${heard === 1 ? '' : 's'}. Take off any that weren’t clean, then save.`
               : 'How many clean changes? Enter them below and save.';
-            // 5.1: what it heard, strum by strum, so you can see if it's hearing your chords
-            if (om.ear) $p('prWhere').textContent = om.heard.length ? `Heard: ${CE.heardSummary(om.heard)}. In order: ${om.heard.map((h) => h ?? '?').join(' ').slice(0, 400)}` : 'It didn’t hear any strums: is the microphone near the instrument?';
+            // 5.1: what it heard, strum by strum, and what went wrong most often
+            if (om.ear) { prDrawHeard(om, { done: true }); prDrawAdvice(om); }
             $p('prScoreTotal').value = String(heard !== null ? heard + om.count : om.count);
             $p('prScoreEntry').hidden = false;
             $p('prScoreTotal').focus();
