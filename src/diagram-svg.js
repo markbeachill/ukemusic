@@ -52,7 +52,9 @@ function renderDiagramSvg(chordDefinition, options = {}) {
   const nameY = bottomGridY + 32;
   // 4.99.3: a second line under the name: what the shape sounds as (the shapes you know on another instrument)
   const sounds = options && options.sounds ? String(options.sounds) : '';
-  const bottomY = sounds ? nameY + 17 : nameY;
+  // 5.1: hide_name: no name under the grid (Free Practice shows it big above the diagram)
+  const hideName = Boolean(options && options.hide_name) && !sounds;
+  const bottomY = sounds ? nameY + 17 : (hideName ? bottomGridY + 6 : nameY);
   const stringXs = definition.frets.map((_, index) => left + index * stringGap);
   const dotRadius = stringCount <= 4 ? 7 : 6;
   const parts = [];
@@ -103,7 +105,7 @@ function renderDiagramSvg(chordDefinition, options = {}) {
     parts.push(`<rect class="barre" x="${startX}" y="${y - 5}" width="${endX - startX}" height="10" rx="5" fill="var(--text-color)" data-barre="true" />`);
   }
 
-  parts.push(`<text class="name" x="${(stringXs[0] + stringXs[stringXs.length - 1]) / 2}" y="${nameY}" text-anchor="middle" font-size="18" font-weight="600" fill="var(--chord-color)">${escapeHtml(definition.name)}</text>`);
+  if (!hideName) parts.push(`<text class="name" x="${(stringXs[0] + stringXs[stringXs.length - 1]) / 2}" y="${nameY}" text-anchor="middle" font-size="18" font-weight="600" fill="var(--chord-color)">${escapeHtml(definition.name)}</text>`);
 
   if (sounds) parts.push(`<text class="sounds" x="${(stringXs[0] + stringXs[stringXs.length - 1]) / 2}" y="${bottomY}" text-anchor="middle" font-size="12" fill="var(--text-color)" opacity="0.75">sounds ${escapeHtml(sounds)}</text>`);
 

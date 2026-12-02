@@ -1,0 +1,132 @@
+{
+  "version": 2,
+  "exercises": {
+    "c-major": {
+      "seconds": 90,
+      "sessions": 1,
+      "last_tempo": 60,
+      "best_tempo": null,
+      "last_date": "2026-12-02",
+      "clean": 0,
+      "scores": []
+    }
+  },
+  "days": {
+    "2026-12-02": 90
+  },
+  "recent": [
+    "c-major"
+  ],
+  "preferences": {
+    "c-major@baritone": {
+      "prLeftHanded": false,
+      "prAutoFaster": false,
+      "prMemoryNew": true,
+      "prMemoryMinor": true,
+      "prMemoryReveal": "1",
+      "prStrum": "D-DU-UDU",
+      "prStrumOwn": "D-DU-UDU",
+      "prProgression": "",
+      "prProgKey": "C",
+      "prChords": "C Am F G",
+      "prDynamics": false,
+      "prStrumSteps": false,
+      "prStrumB": "",
+      "prBluesKey": "C",
+      "prSevenths": true,
+      "prQuick": false,
+      "prTurn": true,
+      "prShuffle": false,
+      "prBluesStrum": "D-UD-UD-UD-U",
+      "prToRoot": "F",
+      "prToType": "",
+      "prFromRoot": "C",
+      "prFromType": "",
+      "prListen": false,
+      "prEvery": "bar",
+      "prChangeStrum": "D>DDD",
+      "prDrillSet": "C Am F G",
+      "prDrillOrder": "order",
+      "prSpider": "1234",
+      "prUpBack": true,
+      "prStartFret": "1",
+      "prMoveUp": false,
+      "prStretch": false,
+      "prHop": false,
+      "prNotesKind": "scale",
+      "prScaleRoot": "C",
+      "prScale": "major",
+      "prScalePos": "0",
+      "prSeq": "3",
+      "prScaleBack": true,
+      "prPickPattern": "up",
+      "prPickChords": "C Am F G",
+      "prMelody": "twinkle",
+      "prPerBeat": "1",
+      "prSound": "demo",
+      "prEarLength": "3",
+      "prNoodleBacking": "pop",
+      "prNoodleKey": "C",
+      "prNoodleNotes": "major",
+      "prNoodleStrum": "D-DU-UDU",
+      "prNoodleQA": false,
+      "prNoodleRhythm": false,
+      "prMetroBeats": "4",
+      "prMetroSub": "1",
+      "prMetroAccent": true,
+      "prTempo": "60",
+      "prBars": "8",
+      "prClick": true,
+      "prCountIn": true
+    }
+  },
+  "routines": [
+    {
+      "name": "10-minute daily",
+      "steps": [
+        {
+          "id": "spider-1234",
+          "minutes": 2
+        },
+        {
+          "id": "chord-change",
+          "minutes": 2
+        },
+        {
+          "id": "metronome-strum",
+          "minutes": 2
+        },
+        {
+          "id": "four-string",
+          "minutes": 2
+        },
+        {
+          "id": "noodle-pent",
+          "minutes": 2
+        }
+      ]
+    },
+    {
+      "name": "5 minutes before playing",
+      "steps": [
+        {
+          "id": "spider-warmup",
+          "minutes": 2
+        },
+        {
+          "id": "progressions",
+          "minutes": 2
+        },
+        {
+          "id": "island",
+          "minutes": 1
+        }
+      ]
+    }
+  ],
+  "seen": {
+    "tour": true,
+    "notes": true
+  },
+  "songPlans": []
+}

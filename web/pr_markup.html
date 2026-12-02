@@ -49,7 +49,21 @@
           <section class="pr-foot">
             <button type="button" id="prTourButton" class="pr-foot-card"><span class="pr-foot-pic" data-pic="kinds"></span><span><strong>How Free Practice works</strong><span class="muted">Six pictures: where to start, what the buttons do.</span></span></button>
             <button type="button" id="prGuidePrint" class="pr-foot-card"><span class="pr-foot-pic" data-pic="write"></span><span><strong>Free Practice guide, to print</strong><span class="muted" id="prGuideNote">How each kind of exercise works, and all of them listed.</span></span></button>
+            <button type="button" id="prEarTestButton" class="pr-foot-card" aria-controls="prEarTest" aria-expanded="false"><span class="pr-foot-pic" data-pic="ear"></span><span><strong>Test the chord listener</strong><span class="muted">Strum, and see which chord the microphone hears.</span></span></button>
             <details class="pr-safe"><summary>Keep your practice safe</summary><p id="prStorageNote">Progress and routines are saved on this device. Export a practice backup before clearing app data or changing devices.</p><button type="button" id="prExport">Export practice backup</button> <label class="pr-import">Restore practice backup<input id="prImport" type="file" accept="application/json,.json"></label><p id="prStorageStatus" role="status"></p></details>
+          </section>
+          <!-- 5.1: the chord listener, to see whether the microphone hears your chords (One-minute changes counts with it) -->
+          <section id="prEarTest" class="pr-ear-test" hidden aria-labelledby="prEarTestTitle">
+            <h2 id="prEarTestTitle">Test the chord listener</h2>
+            <p class="muted">Strum one chord at a time, about a second apart, and let it ring. Each strum is listed with the chord the app hears, so you can see whether it hears your chords before you count changes by listening. Nothing is recorded or kept.</p>
+            <div class="pr-ear-row">
+              <button type="button" id="prEarTestStart" class="primary">🎤 Start listening</button>
+              <button type="button" id="prEarTestStop" disabled>Stop</button>
+              <button type="button" id="prEarTestClear">Clear the list</button>
+            </div>
+            <label class="pr-field pr-ear-for">Listen for these chords <input id="prEarTestChords" type="text" placeholder="such as C F (empty: any major, minor or 7th chord)" autocomplete="off" spellcheck="false"></label>
+            <div id="prEarTestNow" class="pr-ear-now" aria-live="polite"><span class="pr-ear-chord">–</span><span id="prEarTestNote" class="muted">Press Start listening, then strum.</span></div>
+            <ol id="prEarTestList" class="pr-ear-list"></ol>
           </section>
         </div>
       </div>
@@ -110,7 +124,7 @@
               <span class="pr-pair"><select id="prFromRoot"></select><select id="prFromType" aria-label="Coming from: type"></select></span>
             </div>
             <div class="pr-chips" id="prPartners"></div>
-            <label class="pr-check" data-not="change"><input id="prListen" type="checkbox"> Count my changes by listening (the microphone hears each strum)</label>
+            <label class="pr-check" data-not="change"><input id="prListen" type="checkbox"> Count my changes by listening (the microphone hears which chord you strum)</label>
             <label class="pr-field" data-not="oneminute">Change
               <select id="prEvery">
                 <option value="bar">every bar</option>
@@ -255,6 +269,8 @@
             <label class="pr-check" data-not="oneminute metronome"><input id="prCountIn" type="checkbox" checked /> Count in one bar</label>
           </section>
           <div class="pr-go">
+            <!-- 5.1: That was clean beside Start and Stop, so it's always on screen (it was at the foot of the stage) -->
+            <button id="prClean" type="button" class="pr-clean" title="Record a clean round at this speed. The app can’t hear you: you decide." hidden>✓ That was clean</button>
             <button id="prStart" type="button" class="primary">▶ Start</button>
             <button id="prStop" type="button" disabled>■ Stop</button>
           </div>
@@ -262,7 +278,7 @@
         <main class="practice-stage">
           <p id="prGoal" class="pr-goal"></p>
           <p id="prSaveStatus" class="pr-save-status" role="status"></p>
-          <div id="prScoreEntry" hidden><label>Your clean changes <input id="prScoreTotal" type="number" min="0" max="999" value="0"></label><button type="button" id="prScoreSave">Save score</button><p>Each change counts once: C to F is one, back to C is another.</p></div>
+          <div class="pr-duo"><!-- 5.1: One-minute changes puts the chords and the count side by side -->
           <div class="pr-shapes">
             <figure class="pr-now"><figcaption id="prNowCaption">Now</figcaption><div id="prNowName" class="pr-chord">–</div><div id="prNowDiagram" class="pr-diagram"></div><div id="prNowNote" class="pr-note"></div></figure>
             <figure class="pr-next"><figcaption id="prNextCaption">Next</figcaption><div id="prNextName" class="pr-chord small">–</div><div id="prNextDiagram" class="pr-diagram"></div></figure>
@@ -270,9 +286,14 @@
           <div id="prBig" class="pr-big" hidden>
             <div id="prBigMain" class="pr-big-main"></div>
             <div id="prBigSub" class="pr-big-sub"></div>
-            <button id="prListenToggle" type="button" class="pr-listen" hidden aria-pressed="false" title="The app counts your strums with the microphone: strum once on each chord">🎤 <span id="prListenText">Count by listening: off</span></button>
+            <!-- 5.1: the score to save, beside the count (it was above the chords, pushing the count off a PC screen) -->
+            <div id="prScoreEntry" hidden><label>Your clean changes <input id="prScoreTotal" type="number" min="0" max="999" value="0"></label> <button type="button" id="prScoreSave">Save score</button><p>Each change counts once: C to F is one, back to C is another.</p></div>
+            <button id="prListenToggle" type="button" class="pr-listen" hidden aria-pressed="false" title="The microphone hears which chord you strum and counts each change">🎤 <span id="prListenText">Count by listening: off</span></button>
             <button id="prCount" type="button" class="pr-count-button" hidden title="For a friend counting for you, or Space, or a page-turner pedal">+1 change <small>(friend, Space or pedal)</small></button>
+            <div id="prHeard" class="pr-heard" hidden aria-live="polite"></div>
+            <ul id="prAdvice" class="pr-advice" hidden></ul>
             <div id="prScores" class="pr-scores"></div>
+          </div>
           </div>
           <div id="prFret" class="pr-fret" hidden></div>
           <div id="prLegend" class="pr-legend" hidden>
@@ -286,17 +307,16 @@
             <button id="prHelpButton2" type="button" class="link-button">How it works</button>
           </div>
           <div id="prFingerNow" class="pr-finger-now" hidden></div>
-          <pre id="prTab" class="pr-tab" hidden></pre>
           <div id="prSteps" class="k-steps pr-steps" aria-hidden="true"></div>
           <div id="prBeats" class="pr-beats" aria-hidden="true"></div>
           <div id="prPlanNote" class="pr-plan-note" role="note" hidden></div>
           <div id="prWhere" class="pr-where">Press Start.</div>
-          <button id="prClean" type="button" class="pr-clean" title="Record a clean round at this speed. The app can’t hear you: you decide." hidden>✓ That was clean</button>
+          <pre id="prTab" class="pr-tab" hidden></pre><!-- 5.1: after the beat and where you are, which matter more while playing -->
           <div id="prGrid" class="pr-grid" hidden></div>
           <div id="prTips" class="pr-tips"></div>
         </main>
       </div>
-<div id="prMobileGo" class="pr-mobile-go" hidden><span class="pr-mobile-tempo"><button id="prMobileSlower" type="button" aria-label="5 bpm slower">−</button><span id="prMobileTempo"></span><button id="prMobileFaster" type="button" aria-label="5 bpm faster">+</button></span><button id="prMobileStart" type="button" class="primary">▶ Start</button><button id="prMobileStop" type="button">■ Stop</button></div>
+<div id="prMobileGo" class="pr-mobile-go" hidden><span class="pr-mobile-tempo"><button id="prMobileSlower" type="button" aria-label="5 bpm slower">−</button><span id="prMobileTempo"></span><button id="prMobileFaster" type="button" aria-label="5 bpm faster">+</button></span><button id="prMobileClean" type="button" class="pr-clean" hidden disabled title="Record a clean round at this speed">✓ That was clean</button><button id="prMobileStart" type="button" class="primary">▶ Start</button><button id="prMobileStop" type="button">■ Stop</button></div>
     </div>
     <!-- 4.99.20: a song's plan, before it starts: what it is, how long, and where to start -->
     <dialog id="prPlanPreview" class="pr-plan-preview" aria-labelledby="prPlanPreviewTitle">

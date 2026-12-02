@@ -90,10 +90,7 @@ test('the Session screen picture allows for Windows display scaling', () => {
 });
 
 test('5.0.0: version, release notes and handover', () => {
-  assert.strictEqual(require('../package.json').version, '5.0.0');
-  const lock = require('../package-lock.json');
-  assert.strictEqual(lock.version, '5.0.0');
-  assert.strictEqual(lock.packages[''].version, '5.0.0');
+  // the version itself is checked by the latest release's test (5.1.0: test/v510.test.js)
   assert.match(read('CHANGELOG.md'), /^## v5\.0\.0 · /m);
   assert.match(read('HANDOVER.md'), /^\| 5\.0\.0 \|/m);
 });
