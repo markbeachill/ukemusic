@@ -206,7 +206,7 @@ async function launch() {
     await page.waitForTimeout(700);
     await shot('L6', 'New song → Paste from a website'); await closeDialogs();
   });
-  await safe('L7', async () => { await library(); await page.click('#libSwitch'); await page.waitForTimeout(500); await shot('L7', 'Libraries: switch, start a new one, share as a pack'); await page.keyboard.press('Escape'); await page.mouse.click(5, 5); });
+  await safe('L7', async () => { await library(); await page.click('#libLibraryButton'); await page.waitForSelector('#libraryScreen[open]', { timeout: 5000 }); await page.waitForTimeout(500); await shot('L7', 'Library: its folder; switch, start a new one, share as a pack'); await page.keyboard.press('Escape'); });
   await safe('L8', async () => { await library(); await page.click('#libPhone'); await page.waitForSelector('#phoneDialog[open]'); await page.waitForTimeout(500); await shot('D2', 'Phone and tablet: songs to and from the web player'); await closeDialogs(); });
 
   // ── S: The song sheet ──
@@ -411,7 +411,7 @@ async function launch() {
     }
     await page.click('#closeSettingsButton').catch(() => {});
   });
-  await safe('L10', async () => { await page.click('#settingsToggleButton'); await page.waitForTimeout(600); await page.click('#aboutButton'); await page.waitForSelector('#aboutDialog[open]', { timeout: 5000 }); await page.waitForTimeout(500); await shot('L10', 'About ukemusic'); await closeDialogs(); await page.click('#closeSettingsButton').catch(() => {}); });
+  await safe('L10', async () => { await page.click('#settingsToggleButton'); await page.waitForTimeout(600); await page.click('#settingsAbout'); await page.waitForSelector('#aboutDialog[open]', { timeout: 5000 }); await page.waitForTimeout(500); await shot('L10', 'About ukemusic'); await closeDialogs(); await page.click('#closeSettingsButton').catch(() => {}); });
 
   // ── B: the simple view (what someone new sees) ──
   await safe('B', async () => {

@@ -54,22 +54,26 @@ if (fs.existsSync(root)) {
     return { title: s.title, content: r.content, settings: r.settings, notes: r.notes, practicePlan: r.practicePlan };   // 4.99.19: a starter song's own plan too
   });
   const version = require(path.join(APP, 'package.json')).version;
-  fs.writeFileSync(path.join(WEB, 'out', 'public-domain-songs.json'), JSON.stringify(web.buildWebSongs(songs, { appVersion: version })));
+  // 5.2: no build time in it, so the same songs make the same file (and phones don't fetch the offline copy again)
+  fs.writeFileSync(path.join(WEB, 'out', 'public-domain-songs.json'), JSON.stringify(web.buildWebSongs(songs, { appVersion: version, exported: '' })));
   console.log('starter songs:', songs.length);
 }
 
 // 5. The offline copy (4.45): sw.js, with every file the player needs and a version that changes
-// whenever any of them does (so a new website build replaces the old copy)
+// whenever any of them does (so a new website build replaces the old copy). 5.2: each file has its
+// own fingerprint too, so a phone fetches only the files that changed, not the sounds every time.
 {
   const crypto = require('crypto');
   const out = path.join(WEB, 'out');
   const files = ['./', 'index.html', 'manifest.webmanifest'];
   for (const dir of ['icons', 'sounds', 'sounds/guitar']) for (const f of fs.readdirSync(path.join(out, dir)).sort()) if (fs.statSync(path.join(out, dir, f)).isFile()) files.push(`${dir}/${f}`);
   if (fs.existsSync(path.join(out, 'public-domain-songs.json'))) files.push('public-domain-songs.json');
+  const fingerprint = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(out, f === './' ? 'index.html' : f))).digest('hex').slice(0, 12);
+  const hashes = Object.fromEntries(files.map((f) => [f, fingerprint(f)]));
   const hash = crypto.createHash('sha1');
   for (const f of files.slice(1)) hash.update(fs.readFileSync(path.join(out, f)));
   const version = `${require(path.join(APP, 'package.json')).version}-${hash.digest('hex').slice(0, 10)}`;
-  const sw = fs.readFileSync(path.join(WEB, 'sw-template.js'), 'utf8').replace('__VERSION__', version).replace('__FILES__', JSON.stringify(files));
+  const sw = fs.readFileSync(path.join(WEB, 'sw-template.js'), 'utf8').replace('__VERSION__', version).replace('__FILES__', JSON.stringify(hashes));
   fs.writeFileSync(path.join(out, 'sw.js'), sw);
   console.log('offline copy:', files.length, 'files,', version);
 }
