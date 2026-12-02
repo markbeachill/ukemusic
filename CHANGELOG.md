@@ -1,5 +1,14 @@
 # Changelog
 
+## v5.2.0 · A Library screen, zoom for the chord sheet, and Check for new versions
+
+- **Library**, beside **Settings** on the home screen, opens a screen of its own: this library's name, how many songs it has, its folder and **Open library folder**. With all features on, it also lists your other libraries to switch to, and has New library, Add a library folder, library packs, Import ChordPro files, Check songs fit one screen and **Export every song**. The folder's name and the library's ▾ menu are no longer at the top, and Open library folder and Export every song have moved here from above your songs. Library is there in the simple view too.
+- **Zoom the chord sheet** on screen, as in a word processor: **− 100% +** at the bottom right, or hold **Ctrl** and turn the mouse wheel over the sheet. It only changes how big the sheet looks on this computer: the song, its PDFs and exports keep their own size (**Display → Text** still changes that).
+- **The column beside the sheet** (Details, Links, Notes…) is hidden when you open a song, so the chord sheet has the width. Press **Show** (or any of its tabs) to see it; ukemusic remembers what you chose.
+- **Help → Check for New Versions**, and a **Check for new versions** button in the About box, ask whether a newer ukemusic is out, with a link to download it. It only asks when you press it.
+- **About ukemusic** is now at the foot of the list of sections in Settings, in place of the button beside Close.
+- **Web player:** the copy kept for using it offline no longer downloads everything again after each website update. Only the files that changed are fetched, so the sounds are downloaded once.
+
 ## v5.1.0 · One-minute changes hears which chord you play
 
 - **Count by listening** in One-minute changes now hears *which* chord each strum is, not just that you strummed. A change counts only when the chord heard is the other one of the pair, so strumming C, C, C counts nothing. As you play, the chords it hears line up beside the count (C F C F ? …); at the end it shows them all (C 12 · F 11 · not sure 1) and the total to check before you save.

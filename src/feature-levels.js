@@ -80,8 +80,9 @@
     { id: 'picking', app: 'desktop', where: 'Picking', name: 'Picking: the whole tab', level: 'all', uses: 'picking' },
     // ── Desktop: the library ──
     { id: 'phone', app: 'desktop', where: 'the library', name: 'Phone and tablet', level: 'simple' },
-    { id: 'libraries', app: 'desktop', where: 'the library', name: 'Other libraries and library packs', level: 'all' },
-    { id: 'libraryTools', app: 'desktop', where: 'the library', name: 'Open the library folder, export every song', level: 'all' },
+    { id: 'libraries', app: 'desktop', where: 'the library: Library', name: 'Other libraries and library packs', level: 'all' },
+    { id: 'libraryTools', app: 'desktop', where: 'the library: Library', name: 'Export every song', level: 'all' }, // 5.2: Open library folder is for everyone, on the Library screen
+    { id: 'sheetZoom', app: 'desktop', where: 'the song: status bar', name: 'Zoom the chord sheet on screen', level: 'simple' }, // 5.2
     // ── Desktop: song tabs ──
     { id: 'detailsMore', app: 'desktop', where: 'the song: Details tab', name: 'Album, source, difficulty, licence', level: 'simple' },
     { id: 'songLinks', app: 'desktop', where: 'the song: Links tab', name: 'Links', level: 'simple' },

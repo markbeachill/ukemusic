@@ -4,12 +4,40 @@
 // The page and the song list come from the network when it's there (so updates arrive), from
 // the copy when it isn't; the sounds and icons from the copy.
 const VERSION = '__VERSION__';
-const FILES = __FILES__;
+const HASHES = __FILES__;            // 5.2: each file and its fingerprint
+const FILES = Object.keys(HASHES);
 const CACHE = `ukemusic-${VERSION}`;
 const FONTS = 'ukemusic-fonts';
+const LIST = './offline-files.json'; // kept in each copy: the fingerprints it was made from
+
+// 5.2: a new copy takes the files that haven't changed from the copy before, and fetches only the
+// rest, so a website update doesn't download the sounds (and everything else) again
+async function fillCopy() {
+  const cache = await caches.open(CACHE);
+  const old = [];
+  for (const key of await caches.keys()) {
+    if (key === CACHE || key === FONTS || !key.startsWith('ukemusic-')) continue;
+    try {
+      const c = await caches.open(key);
+      const list = await c.match(LIST);
+      if (list) old.push({ cache: c, hashes: await list.json() });
+    } catch (_e) { /* an old copy that can't be read: fetch instead */ }
+  }
+  await Promise.all(FILES.map(async (file) => {
+    for (const o of old) {
+      if (o.hashes[file] !== HASHES[file]) continue;
+      const hit = await o.cache.match(file);
+      if (hit) { await cache.put(file, hit); return; }
+    }
+    const response = await fetch(new Request(file, { cache: 'no-cache' }));
+    if (!response.ok) throw new Error(`${file}: ${response.status}`);
+    await cache.put(file, response);
+  }));
+  await cache.put(LIST, new Response(JSON.stringify(HASHES), { headers: { 'Content-Type': 'application/json' } }));
+}
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(fillCopy().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {

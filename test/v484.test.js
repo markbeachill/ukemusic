@@ -25,7 +25,8 @@ test('L4: back to your songs is top left, with a word on it', () => {
 test('L3: Settings is a button at the end of the tab row, not a tab', () => {
   assert.ok(!DESKTOP.includes('id="ribbonTabSettings"') && !DESKTOP.includes('data-ribbon-panel="settings"'));
   assert.match(DESKTOP, /<span class="ribbon-end">\n\s*<button id="settingsToggleButton" class="ribbon-settings" type="button"/);
-  assert.match(DESKTOP, /<button id="aboutButton" type="button"[^>]*>About<\/button>\n\s*<button id="closeSettingsButton"/, 'About is in Settings');
+  // 5.2: About moved from the Settings header to the foot of its section list
+  assert.ok(DESKTOP.includes("about.id = 'settingsAbout'"), 'About is in Settings');
   assert.match(DESKTOP, /showSettingsTab\(!document\.documentElement\.hasAttribute\('data-simple'\) && libraryEl\.hidden && state\.song \? 'song' : 'all'\);/);
 });
 
