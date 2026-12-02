@@ -195,10 +195,7 @@ test('Free Practice has the chord listener test, in both apps', () => {
 });
 
 test('5.1.0: version, release notes and handover', () => {
-  assert.strictEqual(require('../package.json').version, '5.1.0');
-  const lock = require('../package-lock.json');
-  assert.strictEqual(lock.version, '5.1.0');
-  assert.strictEqual(lock.packages[''].version, '5.1.0');
+  // the version itself is checked by the latest release's test (5.2.0: test/v520.test.js)
   assert.match(read('CHANGELOG.md'), /^## v5\.1\.0 · /m);
   assert.match(read('HANDOVER.md'), /^\| 5\.1\.0 \|/m);
 });

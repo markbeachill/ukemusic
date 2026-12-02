@@ -302,6 +302,7 @@ contextBridge.exposeInMainWorld('ukemusic', {
   foldSections: (html, options) => guide.foldSections(html, options), // 4.69: long pages as an accordion
   appVersion: require('../package.json').version,
   aboutHtml: (options) => about.aboutHtml(options),
+  checkNewVersion: () => ipcRenderer.invoke('app:checkNewVersion'),   // 5.2: Help → Check for New Versions
   training: {
     EASY_CHORDS: training.EASY_CHORDS,
     BLUES_KEYS: training.BLUES_KEYS,

@@ -336,12 +336,6 @@
       }
       .library-brand { display: flex; align-items: center; gap: 9px; font-size: 20px; color: var(--text); }
       .library-brand svg { color: var(--accent); }
-      .library-folder { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
-      .lib-switch { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.12); color: inherit; cursor: pointer; }
-      .lib-switch:hover { background: rgba(255,255,255,0.22); }
-      .lib-switch .caret { font-size: 11px; opacity: .8; }
-      .library-about, #packOpenAbout { white-space: pre-line; max-width: 70ch; }
-      .library-about .lic { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); margin-left: 6px; }
       .setlist-menu.lib-menu { max-width: 380px; }
       .lib-menu .lm-lib { display: grid; grid-template-columns: 18px 1fr auto; gap: 2px 8px; align-items: center; }
       .lib-menu .lm-lib small { grid-column: 2 / 4; color: var(--muted); font-size: 11.5px; overflow-wrap: anywhere; }
@@ -351,6 +345,25 @@
       .lib-menu .lm-pair span { flex: 1; font-size: 14px; }
       .lib-menu .lm-pair button { padding: 4px 10px; border: 1px solid var(--border); font-size: 13px; }
       .lib-menu .lm-note { font-size: 12.5px; color: var(--muted); padding: 4px 8px; }
+      /* 5.2: the Library screen (Library, beside Settings) */
+      dialog.library-screen { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: var(--app-bg); }
+      .library-screen .ls-bar { position: sticky; top: 0; display: flex; align-items: center; gap: 16px; padding: 12px 28px; background: var(--panel-bg); border-bottom: 1px solid var(--border); }
+      .library-screen .ls-bar h2 { margin: 0; font-size: 20px; }
+      .library-screen .ls-body { max-width: 760px; margin: 0 auto; padding: 20px 28px 40px; display: grid; gap: 18px; }
+      .library-screen .ls-group { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+      .library-screen .ls-group h3 { margin: 0 0 10px; font-size: 16px; }
+      .library-screen .ls-group .help { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+      .library-screen .ls-name { margin: 0 0 6px; font-size: 18px; }
+      .library-screen .ls-label { margin: 12px 0 2px; font-size: 13px; color: var(--muted); }
+      .library-screen .ls-folder { margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; overflow-wrap: anywhere; }
+      .library-screen .ls-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .library-screen .ls-actions button { display: inline-flex; align-items: center; gap: 6px; }
+      .library-screen .ls-list { display: grid; gap: 6px; }
+      .library-screen .ls-lib { display: grid; grid-template-columns: 1fr auto auto; gap: 2px 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; }
+      .library-screen .ls-lib.current { border-color: var(--accent); background: var(--accent-soft); }
+      .library-screen .ls-lib small { grid-column: 1 / 4; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+      .library-about, #packOpenAbout { white-space: pre-line; max-width: 70ch; }
+      .library-about .lic { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); margin-left: 6px; }
       .history-wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px; min-height: 300px; }
       .history-list { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
       .history-list li button { width: 100%; text-align: left; border: 0; background: none; padding: 8px 10px; font: inherit; cursor: pointer; border-bottom: 1px solid var(--border); }
@@ -1197,6 +1210,7 @@
 
       .settings-nav button:hover { background: var(--toolbar-bg); }
       .settings-nav button.active { background: var(--toolbar-bg); color: var(--accent); font-weight: 600; }
+      .settings-nav .settings-nav-about { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); border-radius: 0; color: var(--muted, #64748b); }
 
       .settings-content {
         display: grid;
@@ -1379,6 +1393,10 @@
       .status-bar strong {
         color: var(--text);
       }
+      .sheet-zoom { display: inline-flex; align-items: center; gap: 2px; }
+      .sheet-zoom button { font: inherit; font-size: 12px; min-width: 26px; padding: 1px 6px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--text); cursor: pointer; }
+      .sheet-zoom button:hover { border-color: var(--border); background: var(--panel-bg); }
+      #sheetZoomReset { min-width: 46px; font-variant-numeric: tabular-nums; }
 
       .status-left, .status-right {
         display: flex;
@@ -1557,6 +1575,9 @@
       [data-ribbon-panel="view"] select { max-width: 150px; }
       .rib-fields .rib-button-inline { min-width: 60px; padding: 4px 6px; }
       .about-dialog { width: min(640px, 94vw); max-height: 86vh; }
+      .about-check-row { margin: 10px 0 4px; }
+      .about-version-check { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft, #e6f4f1); font-weight: 600; }
+      .about-version-check a { color: var(--accent-dark, #0f766e); margin-left: 6px; }
       /* 4.39: Learn */
       .learn-changes-dialog { width: min(760px, 94vw); max-height: 88vh; }
       .learn-changes { display: grid; gap: 10px; max-height: 62vh; overflow-y: auto; margin: 10px 0; }
@@ -3339,7 +3360,6 @@
               </div>
               <span class="settings-spacer"></span>
               <span id="settingsSavedNote" class="settings-saved">Kept when you save the song</span>
-              <button id="aboutButton" type="button" title="About ukemusic: the version, and thanks">About</button>
               <button id="closeSettingsButton" type="button">Close</button>
             </div>
             <div class="settings-body">
@@ -3759,6 +3779,12 @@
         <div class="status-right">
           <span id="configPathLabel" hidden>Config: ...</span>
           <span id="warningLabel" class="status-message"></span>
+          <!-- 5.2: zoom the chord sheet on screen (like a word processor's zoom); the song, its PDFs and exports keep their size -->
+          <span class="sheet-zoom" role="group" aria-label="Zoom the chord sheet" data-feature="sheetZoom">
+            <button id="sheetZoomOut" type="button" title="Zoom out (Ctrl + mouse wheel on the sheet)" aria-label="Zoom out">−</button>
+            <button id="sheetZoomReset" type="button" title="Zoom: click for 100%. Only how big the sheet is on this screen: the song, its PDFs and exports keep their size">100%</button>
+            <button id="sheetZoomIn" type="button" title="Zoom in (Ctrl + mouse wheel on the sheet)" aria-label="Zoom in">+</button>
+          </span>
         </div>
       </footer>
     </div>
@@ -3786,9 +3812,9 @@
           <button id="homeTabSongs" class="home-tab active" type="button" role="tab" aria-selected="true" title="Your songs and setlists">Songs</button>
           <button id="libPractice" class="home-tab practice-tab" type="button" role="tab" aria-selected="false" title="Warm-ups, chords, strumming, picking, scales and routines: no song needed"><span data-icon="metronome" aria-hidden="true"></span>Free Practice</button>
         </nav>
-        <button id="libSwitch" data-feature="libraries" class="lib-switch" type="button" title="Your libraries: switch to another, start a new one, share one as a library pack or open a pack"><span data-icon="folder" aria-hidden="true"></span><span id="libSwitchName">Songs</span><span class="caret" aria-hidden="true">▾</span></button>
-        <span class="library-folder" id="libFolder"></span>
         <span class="appbar-spacer"></span>
+        <!-- 5.2: the library's folder and choices on a screen of their own, not at the top -->
+        <button id="libLibraryButton" class="appbar-button" type="button" data-icon="folder" title="This library: its folder and songs; with all features, your other libraries, library packs and tools">Library</button>
         <button id="libSettingsButton" class="appbar-button" type="button" data-icon="gear" title="Defaults for all songs">Settings</button>
         <button id="libBackButton" class="appbar-button" type="button" data-icon="back" title="Go back to the song you were working on" hidden>Back to song</button>
       </header>
@@ -3806,8 +3832,6 @@
         <section id="libSongsView" class="library-songs">
           <div class="library-songs-head">
             <h2>All songs <span id="libCount" class="muted"></span></h2>
-            <button id="libOpenFolder" data-feature="libraryTools" class="lib-folder-button" type="button" title="See your song folders and exports in Explorer"><span data-icon="folder" aria-hidden="true"></span>Open library folder</button>
-            <button id="libExportAll" data-feature="libraryTools" class="lib-folder-button" type="button" title="Export every song again: PDFs, web pages, lyrics… (after you change a style, say)"><span data-icon="export" aria-hidden="true"></span>Export every song…</button>
             <button id="libPhone" data-feature="phone" class="lib-folder-button" type="button" title="Your songs on a phone or tablet (the web player): send them there in one file, and bring back the songs you write or change there"><span data-icon="screen" aria-hidden="true"></span>Phone and tablet…</button>
             <span class="appbar-spacer"></span>
             <span class="lib-head-right">
@@ -3906,8 +3930,54 @@
     <dialog id="aboutDialog" class="about-dialog">
       <form method="dialog">
         <div id="aboutBody" class="about-body"></div>
+        <!-- 5.2: Check for new versions (also Help → Check for New Versions…) -->
+        <div id="aboutCheckRow" class="about-check-row">
+          <button id="aboutCheckButton" type="button" title="Ask GitHub, where ukemusic is published, for the newest version">Check for new versions</button>
+          <p id="aboutVersionCheck" class="about-version-check" aria-live="polite" hidden><span id="aboutVersionText"></span> <a id="aboutVersionLink" href="https://markbeachill.github.io/ukemusic/#download" target="_blank" rel="noopener" hidden>Download it from the website</a></p>
+        </div>
         <div class="dialog-actions"><span></span><div class="right"><button type="submit" class="primary">Close</button></div></div>
       </form>
+    </dialog>
+
+    <!-- 5.2: Library (beside Settings on the home screen): this library, its folder, and with all
+         features your other libraries, library packs and the tools for every song -->
+    <dialog id="libraryScreen" class="library-screen" aria-labelledby="libScreenTitle">
+      <div class="ls-bar">
+        <button id="libScreenBack" class="appbar-button" type="button" data-icon="back" title="Back to your songs (Esc)">Back to your songs</button>
+        <h2 id="libScreenTitle">Library</h2>
+      </div>
+      <div class="ls-body">
+        <section class="ls-group">
+          <h3>This library</h3>
+          <p class="ls-name"><strong id="libScreenName"></strong> <span id="libScreenCount" class="muted"></span></p>
+          <p id="libScreenAbout" class="library-about" hidden></p>
+          <p class="ls-label">Its folder, where each song is kept with its exports</p>
+          <p id="libFolder" class="ls-folder"></p>
+          <div class="ls-actions">
+            <button id="libOpenFolder" type="button" data-icon="folder" title="See your song folders and exports in Explorer">Open library folder</button>
+            <button id="libScreenInfo" data-feature="libraries" type="button" title="Its name, what it is, who made it, its licence">About this library…</button>
+          </div>
+        </section>
+        <section class="ls-group" data-feature="libraries">
+          <h3>Your libraries</h3>
+          <p class="help">Each library is a folder of songs: your own, a club's, a library pack someone shared. Switch to another here.</p>
+          <div id="libScreenList" class="ls-list"></div>
+          <div class="ls-actions">
+            <button id="libScreenNew" type="button">New library…</button>
+            <button id="libScreenAdd" type="button" title="Use a folder of songs you already have (an old songs folder, a copy on a USB stick…)">Add a library folder…</button>
+            <button id="libScreenOpenPack" type="button" title="Open a .ukelib file: as a new library, or add its songs to this one">Open a library pack…</button>
+          </div>
+        </section>
+        <section class="ls-group" data-feature="libraries libraryTools">
+          <h3>Every song in this library</h3>
+          <div class="ls-actions">
+            <button id="libExportAll" data-feature="libraryTools" type="button" data-icon="export" title="Export every song again: PDFs, web pages, lyrics… (after you change a style, say)">Export every song…</button>
+            <button id="libScreenShare" data-feature="libraries" type="button">Share as a library pack…</button>
+            <button id="libScreenChordPro" data-feature="libraries" type="button" title="Bring a folder of ChordPro (.cho) files into this library, one song each; its subfolders become setlists">Import ChordPro files…</button>
+            <button id="libScreenFit" data-feature="libraries" type="button" title="Lay out every song as the Session screen would on a 1920×1080 TV, and list any that need a page turn or small text">Check songs fit one screen…</button>
+          </div>
+        </section>
+      </div>
     </dialog>
 
     <dialog id="cssDialog" class="css-dialog">
@@ -6942,6 +7012,13 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
             });
             settingsNav.appendChild(button);
           }
+          // 5.2: About (the version, Check for new versions, thanks) at the foot of the list, not in the header
+          const about = document.createElement('button');
+          about.type = 'button'; about.id = 'settingsAbout'; about.className = 'settings-nav-about';
+          about.textContent = 'About ukemusic';
+          about.title = 'The version, check for new versions, and thanks';
+          about.addEventListener('click', () => window.ukemusicAbout());
+          settingsNav.appendChild(about);
           updateSettingsScroll();
         }
         let settingsNavClicked = null;
@@ -6999,10 +7076,33 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         function openAbout() {
           document.getElementById('aboutBody').innerHTML = window.ukemusic.aboutHtml({ version: window.ukemusic.appVersion, edition: 'desktop' });
           const dialog = document.getElementById('aboutDialog');
+          document.getElementById('aboutVersionCheck').hidden = true;
+          // 5.2: Check for new versions just under the version, where it's seen without scrolling
+          document.querySelector('#aboutBody .about-head')?.after(document.getElementById('aboutCheckRow'));
           if (!dialog.open) dialog.showModal();
         }
-        document.getElementById('aboutButton').addEventListener('click', openAbout);
         window.ukemusicAbout = openAbout;
+        // 5.2: Check for new versions: asks GitHub for the latest release, only when you press it
+        async function checkNewVersion() {
+          const button = document.getElementById('aboutCheckButton');
+          const line = document.getElementById('aboutVersionCheck');
+          const text = document.getElementById('aboutVersionText');
+          const link = document.getElementById('aboutVersionLink');
+          button.disabled = true;
+          line.hidden = false; link.hidden = true;
+          text.textContent = 'Checking…';
+          try {
+            const result = await window.ukemusic.checkNewVersion();
+            text.textContent = result.message;
+            link.hidden = !(result.newer || !result.ok);
+            link.textContent = result.newer ? 'Download it from the website' : 'The website';
+          } catch (error) {
+            text.textContent = 'Couldn’t check just now. You can also look on the website.';
+            link.hidden = false; link.textContent = 'The website';
+            window.ukemusicLogError('Could not check for a new version', error);
+          } finally { button.disabled = false; }
+        }
+        document.getElementById('aboutCheckButton').addEventListener('click', checkNewVersion);
 
         // ── Style sets (Display → Style set) ──
         async function refreshStyleSets() {
@@ -7584,9 +7684,9 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
             ? 'Notes about this song: key, capo, where it came from, things to practise…'
             : 'Save the song to keep notes with it.';
           notesStatus.textContent = '';
-          // 4.98: a dot on Notes; and, until you've chosen, the column shows for a song with notes
+          // 4.98: a dot on Notes. 5.2: until you've chosen, the column is hidden, so the chord sheet has the width
           const hasNotes = markSongNotes();
-          if (songPanelChoice() === null) setSongPanelClosed(!hasNotes, { remember: false });
+          if (songPanelChoice() === null) setSongPanelClosed(true, { remember: false });   // 5.2: hidden until you press Show
         }
 
         async function flushNotes() {
@@ -8574,6 +8674,42 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           }
         }
 
+        // 5.2: zoom the chord sheet on screen only (Ctrl + mouse wheel, or − 100% + in the status bar).
+        // Kept on this computer; the song, its PDFs and exports keep their own size.
+        const SHEET_ZOOM_MIN = 50;
+        const SHEET_ZOOM_MAX = 250;
+        let sheetZoom = 100;
+        try { sheetZoom = Math.min(SHEET_ZOOM_MAX, Math.max(SHEET_ZOOM_MIN, Number(localStorage.getItem('ukemusic.sheetZoom')) || 100)); } catch (_err) { /* 100% */ }
+        function applySheetZoom() {
+          const body = preview.contentDocument?.body;
+          if (body) body.style.zoom = sheetZoom === 100 ? '' : String(sheetZoom / 100);
+          document.getElementById('sheetZoomReset').textContent = `${sheetZoom}%`;
+          document.getElementById('sheetZoomOut').disabled = sheetZoom <= SHEET_ZOOM_MIN;
+          document.getElementById('sheetZoomIn').disabled = sheetZoom >= SHEET_ZOOM_MAX;
+        }
+        function setSheetZoom(percent) {
+          const next = Math.min(SHEET_ZOOM_MAX, Math.max(SHEET_ZOOM_MIN, Math.round(percent / 10) * 10));
+          if (next === sheetZoom) return;
+          sheetZoom = next;
+          try { localStorage.setItem('ukemusic.sheetZoom', String(sheetZoom)); } catch (_err) { /* this time only */ }
+          applySheetZoom();
+          fitPreviewLines();   // long lines are split again to fit the zoomed width
+        }
+        document.getElementById('sheetZoomOut').addEventListener('click', () => setSheetZoom(sheetZoom - 10));
+        document.getElementById('sheetZoomIn').addEventListener('click', () => setSheetZoom(sheetZoom + 10));
+        document.getElementById('sheetZoomReset').addEventListener('click', () => setSheetZoom(100));
+        applySheetZoom();
+
+        // (before the sheet is measured, below)
+        preview.addEventListener('load', () => {
+          applySheetZoom();
+          preview.contentDocument?.addEventListener('wheel', (event) => {
+            if (!event.ctrlKey) return;
+            event.preventDefault();
+            setSheetZoom(sheetZoom + (event.deltaY < 0 ? 10 : -10));
+          }, { passive: false });
+        });
+
         // Re-apply the highlight if the preview is re-rendered while playing
         preview.addEventListener('load', () => {
           if (playingLine) highlightLine(playingLine, false);
@@ -8590,10 +8726,12 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           probe.style.cssText = `position:absolute;visibility:hidden;white-space:pre;font-family:${style.fontFamily};font-size:${style.fontSize};font-weight:${style.fontWeight};letter-spacing:${style.letterSpacing}`;
           probe.textContent = 'M'.repeat(40);
           doc.body.appendChild(probe);
-          const per = probe.getBoundingClientRect().width / 40;
+          // 5.2: measured in the sheet's own (unzoomed) sizes: a zoomed sheet has less room for letters
+          const zoom = sheetZoom / 100;
+          const per = probe.getBoundingClientRect().width / 40 / zoom;
           probe.remove();
           const bodyStyle = doc.defaultView.getComputedStyle(doc.body);
-          const room = doc.documentElement.clientWidth - parseFloat(bodyStyle.paddingLeft) - parseFloat(bodyStyle.paddingRight) - parseFloat(bodyStyle.marginLeft) - parseFloat(bodyStyle.marginRight) - 12;
+          const room = (doc.documentElement.clientWidth - 12) / zoom - parseFloat(bodyStyle.paddingLeft) - parseFloat(bodyStyle.paddingRight) - parseFloat(bodyStyle.marginLeft) - parseFloat(bodyStyle.marginRight);
           return per > 0 ? Math.max(20, Math.floor(room / per) - 1) : 0;
         }
         function fitPreviewLines() {
@@ -13497,7 +13635,7 @@ function showTab(tab) {
               break;
             case 'lib-switch':
               if (libraryEl.hidden) await showLibrary();
-              openLibraryMenu(document.getElementById('libSwitch'));
+              await openLibraryScreen();
               break;
             case 'lib-new':
               openLibraryDialog('new');
@@ -13537,6 +13675,10 @@ function showTab(tab) {
               break;
             case 'about':
               openAbout();
+              break;
+            case 'check-version':   // 5.2
+              openAbout();
+              checkNewVersion();
               break;
             case 'chord-patterns':
               openPatterns();
@@ -14124,7 +14266,6 @@ function showTab(tab) {
           const about = document.getElementById('libAbout');
           currentLibraryInfo = folder ? await window.ukemusic.libraries.readInfo(folder) : null;
           const several = libraryPaths().length > 1;
-          document.getElementById('libSwitchName').textContent = currentLibraryInfo ? currentLibraryInfo.name : 'Libraries';
           // One library and no details given: it's just "Your songs", as before
           const named = currentLibraryInfo && (several || currentLibraryInfo.description || currentLibraryInfo.author || currentLibraryInfo.licence);
           heading.textContent = named ? currentLibraryInfo.name : 'Your songs';
@@ -14179,63 +14320,62 @@ function showTab(tab) {
           setlistMenu = menu;
           (menu.querySelector('button:not(:disabled)') || menu).focus();
         }
-        async function openLibraryMenu(anchor) {
-          if (setlistMenu) { closeSetlistMenu(); return; }
+        // 5.2: the Library screen (Library, beside Settings), in place of the menu under the library's name
+        const libraryScreen = document.getElementById('libraryScreen');
+        async function openLibraryScreen() {
           const current = state.config?.library?.songs_folder || '';
+          await showLibraryInfo(current);
+          document.getElementById('libScreenName').textContent = currentLibraryInfo ? currentLibraryInfo.name : 'Your songs';
+          document.getElementById('libScreenCount').textContent = current ? `· ${librarySongs.length} song${librarySongs.length === 1 ? '' : 's'}` : '';
+          const about = document.getElementById('libScreenAbout');
+          about.replaceChildren(...[...document.getElementById('libAbout').childNodes].map((n) => n.cloneNode(true)));
+          about.hidden = document.getElementById('libAbout').hidden;
+          document.getElementById('libFolder').textContent = current || 'Not chosen yet: you\'ll be asked when you add or open a song.';
+          for (const id of ['libScreenInfo', 'libScreenChordPro']) document.getElementById(id).disabled = !current;
+          for (const id of ['libScreenShare', 'libScreenFit']) document.getElementById(id).disabled = !current || !librarySongs.length;
+          const list = document.getElementById('libScreenList');
+          list.replaceChildren();
           const libs = await window.ukemusic.libraries.list(libraryPaths());
-          const menu = document.createElement('div');
-          menu.className = 'setlist-menu lib-menu';
-          menu.addEventListener('click', (event) => event.stopPropagation());
-          const head = document.createElement('div');
-          head.className = 'sm-title';
-          head.textContent = 'Libraries';
-          menu.appendChild(head);
           for (const lib of libs) {
             const isCurrent = lib.path === current;
-            const b = menuButton(menu, '', () => switchLibrary(lib.path), {
-              disabled: isCurrent || !lib.exists,
-              title: lib.exists ? lib.path : `Folder missing: ${lib.path}`
-            });
-            b.className = `lm-lib${isCurrent ? ' current' : ''}`;
-            const tick = document.createElement('span');
-            tick.textContent = isCurrent ? '✓' : '';
-            const name = document.createElement('span');
-            name.textContent = lib.name;
+            const row = document.createElement('div');
+            row.className = `ls-lib${isCurrent ? ' current' : ''}`;
+            const name = document.createElement('strong');
+            name.textContent = `${isCurrent ? '✓ ' : ''}${lib.name}`;
             const count = document.createElement('span');
             count.className = 'muted';
-            count.textContent = lib.exists ? `${lib.count} song${lib.count === 1 ? '' : 's'}` : 'missing';
-            const where = document.createElement('small');
-            where.textContent = lib.path;
-            b.append(tick, name, count, where);
-            if (!isCurrent) {
-              const row = document.createElement('div');
-              row.className = 'lm-pair';
-              row.append(b);
+            count.textContent = lib.exists ? `${lib.count} song${lib.count === 1 ? '' : 's'}` : 'folder missing';
+            row.append(name, count);
+            if (isCurrent) row.append(Object.assign(document.createElement('span'), { className: 'muted', textContent: 'In use' }));
+            else {
+              const buttons = document.createElement('span');
+              const use = document.createElement('button');
+              use.type = 'button'; use.textContent = 'Switch to it'; use.disabled = !lib.exists;
+              use.addEventListener('click', async () => { libraryScreen.close(); await switchLibrary(lib.path); });
               const x = document.createElement('button');
-              x.type = 'button';
-              x.textContent = '×';
+              x.type = 'button'; x.textContent = '×';
               x.title = `Take "${lib.name}" off this list (the folder isn't touched)`;
               x.setAttribute('aria-label', x.title);
-              x.addEventListener('click', () => forgetLibrary(lib.path));
-              row.appendChild(x);
-              menu.appendChild(row);
+              x.addEventListener('click', async () => { await forgetLibrary(lib.path); openLibraryScreen(); });
+              buttons.append(use, ' ', x);
+              row.append(buttons);
             }
+            row.append(Object.assign(document.createElement('small'), { textContent: lib.path }));
+            list.appendChild(row);
           }
-          if (!libs.length) { const n = document.createElement('div'); n.className = 'lm-note'; n.textContent = 'No library yet: make one, or open a library pack.'; menu.appendChild(n); }
-          menu.appendChild(Object.assign(document.createElement('div'), { className: 'lm-sep' }));
-          menuButton(menu, 'New library…', () => { closeSetlistMenu(); openLibraryDialog('new'); });
-          menuButton(menu, 'Add a library folder…', () => { closeSetlistMenu(); addLibraryFolder(); }, { title: 'Use a folder of songs you already have (an old songs folder, a copy on a USB stick…)' });
-          menuButton(menu, 'Open a library pack…', () => { closeSetlistMenu(); openPack(); }, { title: 'Open a .ukelib file: as a new library, or add its songs to this one' });
-          menu.appendChild(Object.assign(document.createElement('div'), { className: 'lm-sep' }));
-          // Greyed out when they can't be used (no library, or nothing in it)
-          menuButton(menu, 'About this library…', () => { closeSetlistMenu(); openLibraryDialog('edit'); }, { disabled: !current, title: 'Its name, what it is, who made it, its licence' });
-          menuButton(menu, 'Share as a library pack…', () => { closeSetlistMenu(); openPackDialog(); }, { disabled: !current || !librarySongs.length, title: librarySongs.length ? 'Save the library as one .ukelib file to share' : 'No songs to share yet' });
-          menuButton(menu, 'Check songs fit one screen…', () => { closeSetlistMenu(); checkSessionFit(); }, { disabled: !current || !librarySongs.length, title: 'Lay out every song as the Session screen would on a 1920×1080 TV, and list any that need a page turn or small text' });
-          menuButton(menu, 'Import ChordPro files…', () => { closeSetlistMenu(); importChordProFolder(); }, { disabled: !current, title: 'Bring a folder of ChordPro (.cho) files into this library, one song each; its subfolders become setlists' });
-          menuButton(menu, 'Open the library folder', () => { closeSetlistMenu(); window.ukemusic.openFolder(current); }, { disabled: !current });
-          placeMenu(menu, anchor, { alignLeft: true });
+          if (!libs.length) list.append(Object.assign(document.createElement('p'), { className: 'help', textContent: 'No library yet: make one, or open a library pack.' }));
+          if (!libraryScreen.open) libraryScreen.showModal();
         }
-        document.getElementById('libSwitch').addEventListener('click', (event) => { event.stopPropagation(); openLibraryMenu(event.currentTarget); });
+        const fromLibraryScreen = (fn) => () => { libraryScreen.close(); fn(); };
+        document.getElementById('libLibraryButton').addEventListener('click', openLibraryScreen);
+        document.getElementById('libScreenBack').addEventListener('click', () => libraryScreen.close());
+        document.getElementById('libScreenInfo').addEventListener('click', fromLibraryScreen(() => openLibraryDialog('edit')));
+        document.getElementById('libScreenNew').addEventListener('click', fromLibraryScreen(() => openLibraryDialog('new')));
+        document.getElementById('libScreenAdd').addEventListener('click', fromLibraryScreen(() => addLibraryFolder()));
+        document.getElementById('libScreenOpenPack').addEventListener('click', fromLibraryScreen(() => openPack()));
+        document.getElementById('libScreenShare').addEventListener('click', fromLibraryScreen(() => openPackDialog()));
+        document.getElementById('libScreenChordPro').addEventListener('click', fromLibraryScreen(() => importChordProFolder()));
+        document.getElementById('libScreenFit').addEventListener('click', fromLibraryScreen(() => checkSessionFit()));
 
         // New library / About this library
         let libraryDialogMode = 'new';
@@ -15016,8 +15156,6 @@ function showTab(tab) {
 
         async function refreshLibrary() {
           const folder = state.config?.library?.songs_folder || '';
-          document.getElementById('libFolder').textContent = folder;
-          document.getElementById('libFolder').title = folder ? `This library's folder: ${folder}` : '';
           await showLibraryInfo(folder);
           librarySongs = [];
           if (folder && await window.ukemusic.songsFolderExists(folder)) {
@@ -15163,7 +15301,7 @@ function showTab(tab) {
           setHomeTab('songs');
         }).observe(practiceEl, { attributes: true, attributeFilter: ['hidden'] });
         document.getElementById('homeTabSongs').addEventListener('click', () => { if (!practiceEl.hidden) document.getElementById('practiceClose').click(); });
-        document.getElementById('libExportAll').addEventListener('click', () => openExportDialog({ everySong: true }));
+        document.getElementById('libExportAll').addEventListener('click', () => { libraryScreen.close(); openExportDialog({ everySong: true }); });
         document.getElementById('libPaste')?.addEventListener('click', () => { newSongDialog.close(); fromLibrary(pasteNewSong); });
         document.getElementById('libImport')?.addEventListener('click', () => { newSongDialog.close(); fromLibrary(() => importTextFile()); });
         // 4.45: Phone and tablet: songs to the web player in one file, and back from it

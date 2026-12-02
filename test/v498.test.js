@@ -22,7 +22,7 @@ test('reading, the column hides: the open tab or Hide; any tab shows it; kept be
   assert.ok(DESKTOP.includes('html[data-panel-closed]:not([data-editing]) #splitter { visibility: hidden; }'), 'the splitter keeps its grid place');
   assert.ok(DESKTOP.includes("else if (button.classList.contains('active')) { setSongPanelClosed(true); event.stopPropagation(); }"));
   assert.ok(DESKTOP.includes("localStorage.setItem('ukemusic.songPanelClosed', closed ? '1' : '0')"));
-  assert.ok(DESKTOP.includes('if (songPanelChoice() === null) setSongPanelClosed(!hasNotes, { remember: false });'));
+  assert.ok(DESKTOP.includes('if (songPanelChoice() === null) setSongPanelClosed(true, { remember: false });'), '5.2: hidden until you choose');
   assert.ok(DESKTOP.includes('html[data-editing] .editor-tabs [data-read-only] { display: none; }'), 'editing, the column is always there');
 });
 
