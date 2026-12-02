@@ -54,6 +54,8 @@ test('versions compare as numbers, and GitHub\'s answer becomes plain words', ()
   assert.strictEqual(same.message, 'You have the newest version (5.2.0).');
   assert.ok(updates.versionCheck('5.3.0', { tag_name: 'v5.2.0' }).newer === false, 'a build newer than the release is up to date');
   assert.strictEqual(updates.versionCheck('5.2.0', {}).ok, false);
+  assert.strictEqual(updates.tagFromUrl('https://github.com/markbeachill/ukemusic/releases/tag/v5.2.0'), 'v5.2.0');
+  assert.strictEqual(updates.tagFromUrl('https://github.com/markbeachill/ukemusic/releases'), '');
   assert.strictEqual(updates.RELEASES_API, 'https://api.github.com/repos/markbeachill/ukemusic/releases/latest');
 });
 

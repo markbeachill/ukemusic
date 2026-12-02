@@ -1341,8 +1341,13 @@ function registerIpc() {
     const current = app.getVersion();
     try {
       const response = await net.fetch(updates.RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } });
-      if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
-      return updates.versionCheck(current, await response.json());
+      if (response.ok) return updates.versionCheck(current, await response.json());
+      // GitHub limits how often its API is asked: the releases page says the same, by where it redirects
+      log.warn('updates', `GitHub's API answered ${response.status}: asking the releases page instead`);
+      const page = await net.fetch(updates.RELEASES_PAGE, { method: 'HEAD' });
+      const tag = updates.tagFromUrl(page.url);
+      if (!tag) throw new Error(`the releases page answered ${page.status}`);
+      return updates.versionCheck(current, { tag_name: tag });
     } catch (error) {
       log.warn('updates', `Couldn't check for a new version: ${error.message}`);
       return { ok: false, current, message: 'Couldn’t check just now: are you online? You can also look on the website.', url: updates.DOWNLOAD_PAGE };

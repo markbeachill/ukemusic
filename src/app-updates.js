@@ -3,6 +3,7 @@
 // always the website's newest. Unit tested (test/v520.test.js).
 
 const RELEASES_API = 'https://api.github.com/repos/markbeachill/ukemusic/releases/latest';
+const RELEASES_PAGE = 'https://github.com/markbeachill/ukemusic/releases/latest';   // redirects to …/tag/vX.Y.Z
 const DOWNLOAD_PAGE = 'https://markbeachill.github.io/ukemusic/#download';
 
 /** "v5.2.0" or "5.2.0" -> [5, 2, 0]; null when it isn't a version */
@@ -20,6 +21,12 @@ function compareVersions(a, b) {
   return 0;
 }
 
+/** The tag from where the releases page sent us: …/releases/tag/v5.2.0 -> 'v5.2.0' ('' if not there) */
+function tagFromUrl(url) {
+  const m = /\/releases\/tag\/([^/?#]+)/.exec(String(url || ''));
+  return m ? decodeURIComponent(m[1]) : '';
+}
+
 /** GitHub's latest release (its JSON) and the version running -> what to tell the player */
 function versionCheck(current, release) {
   const latest = parseVersion(release && release.tag_name) ? String(release.tag_name).trim().replace(/^v/, '') : '';
@@ -29,4 +36,4 @@ function versionCheck(current, release) {
   return { ok: true, newer: false, current, latest, message: `You have the newest version (${current}).` };
 }
 
-module.exports = { RELEASES_API, DOWNLOAD_PAGE, parseVersion, compareVersions, versionCheck };
+module.exports = { RELEASES_API, RELEASES_PAGE, DOWNLOAD_PAGE, tagFromUrl, parseVersion, compareVersions, versionCheck };
