@@ -378,6 +378,56 @@
 .pr-advice { margin: 0; padding-left: 1.2em; max-width: 380px; display: grid; gap: 4px; font-size: 14.5px; }
 #prScoreEntry p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .pr-advice li.good { list-style: none; margin-left: -1.2em; }
+/* 5.1: every exercise fits a PC window and a phone (measured at 1280×720, 1366×768 and an iPhone 13):
+   That was clean is beside Start and Stop, the aim is one small line while playing, the chord's name
+   shows once, less space between the parts, and smaller pictures on a short screen */
+.practice .practice-stage { gap: 10px; padding-top: 12px; }
+.practice.pr-running .pr-goal { font-size: 13px; font-weight: 500; padding: 0; border: 0; background: none; color: var(--muted); }
+.practice.pr-running .pr-legend { display: none; }
+.practice .practice-stage .pr-count-button:disabled { background: #15803d; color: #fff; border-color: #15803d; } /* it was white on white before Start */
+.practice .pr-go { flex-wrap: wrap; }
+.practice .pr-go .pr-clean { flex: 1 0 100%; font-size: 16px; padding: 10px; min-height: 44px; }
+.practice .pr-mobile-go { flex-wrap: wrap; }
+.practice .pr-mobile-go .pr-clean { order: -1; flex: 1 0 100%; min-height: 42px; padding: 6px 12px; font-size: 16px; }
+.practice .pr-mobile-go .pr-clean[hidden] { display: none; }
+@media (min-width: 761px) and (max-height: 820px) {
+  .practice.practice .pr-now .pr-diagram .chord-diagram { --diagram-size: 120px; }
+  .practice.practice .pr-next .pr-diagram .chord-diagram { --diagram-size: 80px; }
+  .practice .pr-chord { font-size: 48px; }
+  .practice .pr-chord.small { font-size: 30px; }
+  .practice .pr-fret { width: min(640px, 100%); }
+  .practice .pr-steps .k-step { width: 44px; height: 56px; }
+  .practice .pr-steps .k-step .sym { font-size: 24px; }
+  .practice .pr-beats span { width: 18px; height: 18px; }
+  .practice .pr-beats span.one { width: 22px; height: 22px; }
+  .practice .pr-grid span { padding: 6px 0; font-size: 17px; }
+  .practice .pr-tab { font-size: 14px; }
+}
+/* On a wide window: the chords on the left, the strum, the beat and where you are on the right; the
+   blues' 12 bars beside the chords, the strum under them */
+@media (min-width: 1000px) {
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"], [data-mode="blues"]) .practice-stage { display: grid; grid-template-columns: auto minmax(0, max-content); justify-content: center; align-content: start; column-gap: 40px; row-gap: 10px; }
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage { grid-template-areas: "goal goal" "status status" "shapes steps" "shapes beats" "shapes plan" "shapes where" "shapes tips"; grid-template-rows: auto auto auto auto auto auto 1fr; }
+  .practice[data-mode="blues"] .practice-stage { grid-template-areas: "goal goal" "status status" "shapes grid" "steps steps" "beats beats" "plan plan" "where where" "tips tips"; }
+  .practice[data-mode] .practice-stage > #prGoal { grid-area: goal; justify-self: center; }
+  .practice[data-mode] .practice-stage > #prSaveStatus { grid-area: status; justify-self: center; }
+  .practice[data-mode] .practice-stage .pr-shapes { grid-area: shapes; align-self: start; }
+  .practice[data-mode] .practice-stage > #prSteps { grid-area: steps; align-self: end; max-width: 100%; overflow-x: auto; }
+  .practice[data-mode] .practice-stage > #prBeats { grid-area: beats; }
+  .practice[data-mode] .practice-stage > #prPlanNote { grid-area: plan; }
+  .practice[data-mode] .practice-stage > #prWhere { grid-area: where; }
+  .practice[data-mode] .practice-stage > #prGrid { grid-area: grid; align-self: center; }
+  .practice[data-mode] .practice-stage > #prTips { grid-area: tips; justify-self: center; }
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage > #prTips { justify-self: start; align-self: start; text-align: left; max-width: 46ch; }
+  .practice[data-mode="blues"] .practice-stage > :is(#prSteps, #prBeats, #prPlanNote, #prWhere) { justify-self: center; }
+}
+/* A phone: in an exercise, the app's own header goes (its ← and ✕ are in the exercise's bar), and the
+   count is above the chords in One-minute changes, so it's seen without scrolling */
+@media (max-width: 760px) {
+  #practice.pr-under-home[data-view="player"] { top: 0; }
+  .practice[data-mode="oneminute"] .pr-big { order: -1; justify-items: center; flex-basis: 100%; }
+  .practice[data-mode="oneminute"] .pr-big-sub { text-align: center; }
+}
 /* 5.1: the chord listener test */
 .pr-ear-test { display: grid; gap: 10px; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel-bg); }
 .pr-ear-test h2 { margin: 0; }
@@ -410,8 +460,8 @@
 .pr-beats span.on, .pr-grid span.on { background: var(--pr-cat); border-color: var(--pr-cat); }
 .pr-big-main.one { color: var(--pr-cat); }
 .practice .k-step.on { background: var(--pr-cat); border-color: var(--pr-cat); }
-.practice .practice-stage .pr-clean { background: #15803d; color: #fff; border-color: #15803d; font: inherit; font-weight: 800; font-size: 17px; padding: 12px 26px; border-radius: 999px; min-height: 48px; }
-.practice .practice-stage .pr-clean:disabled { background: var(--panel-bg); color: var(--muted); border-color: var(--border); opacity: 1; }
+.practice .pr-clean { background: #15803d; color: #fff; border-color: #15803d; font: inherit; font-weight: 800; font-size: 17px; padding: 12px 26px; border-radius: 999px; min-height: 48px; }
+.practice .pr-clean:disabled { background: var(--panel-bg); color: var(--muted); border-color: var(--border); opacity: 1; }
 .pr-mobile-go { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--panel-bg); border-top: 1px solid var(--border); position: static; flex-wrap: nowrap; }
 .pr-mobile-go button { min-height: 48px; padding: 8px 16px; font: inherit; font-size: 16px; font-weight: 700; border-radius: 12px; }
 .practice .pr-mobile-go .primary { flex: 0 1 280px; background: var(--accent); color: #fff; border-color: var(--accent); font-size: 18px; }

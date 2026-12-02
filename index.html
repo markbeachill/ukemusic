@@ -2008,6 +2008,56 @@
 .pr-advice { margin: 0; padding-left: 1.2em; max-width: 380px; display: grid; gap: 4px; font-size: 14.5px; }
 #prScoreEntry p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .pr-advice li.good { list-style: none; margin-left: -1.2em; }
+/* 5.1: every exercise fits a PC window and a phone (measured at 1280×720, 1366×768 and an iPhone 13):
+   That was clean is beside Start and Stop, the aim is one small line while playing, the chord's name
+   shows once, less space between the parts, and smaller pictures on a short screen */
+.practice .practice-stage { gap: 10px; padding-top: 12px; }
+.practice.pr-running .pr-goal { font-size: 13px; font-weight: 500; padding: 0; border: 0; background: none; color: var(--muted); }
+.practice.pr-running .pr-legend { display: none; }
+.practice .practice-stage .pr-count-button:disabled { background: #15803d; color: #fff; border-color: #15803d; } /* it was white on white before Start */
+.practice .pr-go { flex-wrap: wrap; }
+.practice .pr-go .pr-clean { flex: 1 0 100%; font-size: 16px; padding: 10px; min-height: 44px; }
+.practice .pr-mobile-go { flex-wrap: wrap; }
+.practice .pr-mobile-go .pr-clean { order: -1; flex: 1 0 100%; min-height: 42px; padding: 6px 12px; font-size: 16px; }
+.practice .pr-mobile-go .pr-clean[hidden] { display: none; }
+@media (min-width: 761px) and (max-height: 820px) {
+  .practice.practice .pr-now .pr-diagram .chord-diagram { --diagram-size: 120px; }
+  .practice.practice .pr-next .pr-diagram .chord-diagram { --diagram-size: 80px; }
+  .practice .pr-chord { font-size: 48px; }
+  .practice .pr-chord.small { font-size: 30px; }
+  .practice .pr-fret { width: min(640px, 100%); }
+  .practice .pr-steps .k-step { width: 44px; height: 56px; }
+  .practice .pr-steps .k-step .sym { font-size: 24px; }
+  .practice .pr-beats span { width: 18px; height: 18px; }
+  .practice .pr-beats span.one { width: 22px; height: 22px; }
+  .practice .pr-grid span { padding: 6px 0; font-size: 17px; }
+  .practice .pr-tab { font-size: 14px; }
+}
+/* On a wide window: the chords on the left, the strum, the beat and where you are on the right; the
+   blues' 12 bars beside the chords, the strum under them */
+@media (min-width: 1000px) {
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"], [data-mode="blues"]) .practice-stage { display: grid; grid-template-columns: auto minmax(0, max-content); justify-content: center; align-content: start; column-gap: 40px; row-gap: 10px; }
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage { grid-template-areas: "goal goal" "status status" "shapes steps" "shapes beats" "shapes plan" "shapes where" "shapes tips"; grid-template-rows: auto auto auto auto auto auto 1fr; }
+  .practice[data-mode="blues"] .practice-stage { grid-template-areas: "goal goal" "status status" "shapes grid" "steps steps" "beats beats" "plan plan" "where where" "tips tips"; }
+  .practice[data-mode] .practice-stage > #prGoal { grid-area: goal; justify-self: center; }
+  .practice[data-mode] .practice-stage > #prSaveStatus { grid-area: status; justify-self: center; }
+  .practice[data-mode] .practice-stage .pr-shapes { grid-area: shapes; align-self: start; }
+  .practice[data-mode] .practice-stage > #prSteps { grid-area: steps; align-self: end; max-width: 100%; overflow-x: auto; }
+  .practice[data-mode] .practice-stage > #prBeats { grid-area: beats; }
+  .practice[data-mode] .practice-stage > #prPlanNote { grid-area: plan; }
+  .practice[data-mode] .practice-stage > #prWhere { grid-area: where; }
+  .practice[data-mode] .practice-stage > #prGrid { grid-area: grid; align-self: center; }
+  .practice[data-mode] .practice-stage > #prTips { grid-area: tips; justify-self: center; }
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage > #prTips { justify-self: start; align-self: start; text-align: left; max-width: 46ch; }
+  .practice[data-mode="blues"] .practice-stage > :is(#prSteps, #prBeats, #prPlanNote, #prWhere) { justify-self: center; }
+}
+/* A phone: in an exercise, the app's own header goes (its ← and ✕ are in the exercise's bar), and the
+   count is above the chords in One-minute changes, so it's seen without scrolling */
+@media (max-width: 760px) {
+  #practice.pr-under-home[data-view="player"] { top: 0; }
+  .practice[data-mode="oneminute"] .pr-big { order: -1; justify-items: center; flex-basis: 100%; }
+  .practice[data-mode="oneminute"] .pr-big-sub { text-align: center; }
+}
 /* 5.1: the chord listener test */
 .pr-ear-test { display: grid; gap: 10px; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel-bg); }
 .pr-ear-test h2 { margin: 0; }
@@ -2040,8 +2090,8 @@
 .pr-beats span.on, .pr-grid span.on { background: var(--pr-cat); border-color: var(--pr-cat); }
 .pr-big-main.one { color: var(--pr-cat); }
 .practice .k-step.on { background: var(--pr-cat); border-color: var(--pr-cat); }
-.practice .practice-stage .pr-clean { background: #15803d; color: #fff; border-color: #15803d; font: inherit; font-weight: 800; font-size: 17px; padding: 12px 26px; border-radius: 999px; min-height: 48px; }
-.practice .practice-stage .pr-clean:disabled { background: var(--panel-bg); color: var(--muted); border-color: var(--border); opacity: 1; }
+.practice .pr-clean { background: #15803d; color: #fff; border-color: #15803d; font: inherit; font-weight: 800; font-size: 17px; padding: 12px 26px; border-radius: 999px; min-height: 48px; }
+.practice .pr-clean:disabled { background: var(--panel-bg); color: var(--muted); border-color: var(--border); opacity: 1; }
 .pr-mobile-go { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--panel-bg); border-top: 1px solid var(--border); position: static; flex-wrap: nowrap; }
 .pr-mobile-go button { min-height: 48px; padding: 8px 16px; font: inherit; font-size: 16px; font-weight: 700; border-radius: 12px; }
 .practice .pr-mobile-go .primary { flex: 0 1 280px; background: var(--accent); color: #fff; border-color: var(--accent); font-size: 18px; }
@@ -4724,6 +4774,8 @@
             <label class="pr-check" data-not="oneminute metronome"><input id="prCountIn" type="checkbox" checked /> Count in one bar</label>
           </section>
           <div class="pr-go">
+            <!-- 5.1: That was clean beside Start and Stop, so it's always on screen (it was at the foot of the stage) -->
+            <button id="prClean" type="button" class="pr-clean" title="Record a clean round at this speed. The app can’t hear you: you decide." hidden>✓ That was clean</button>
             <button id="prStart" type="button" class="primary">▶ Start</button>
             <button id="prStop" type="button" disabled>■ Stop</button>
           </div>
@@ -4760,17 +4812,16 @@
             <button id="prHelpButton2" type="button" class="link-button">How it works</button>
           </div>
           <div id="prFingerNow" class="pr-finger-now" hidden></div>
-          <pre id="prTab" class="pr-tab" hidden></pre>
           <div id="prSteps" class="k-steps pr-steps" aria-hidden="true"></div>
           <div id="prBeats" class="pr-beats" aria-hidden="true"></div>
           <div id="prPlanNote" class="pr-plan-note" role="note" hidden></div>
           <div id="prWhere" class="pr-where">Press Start.</div>
-          <button id="prClean" type="button" class="pr-clean" title="Record a clean round at this speed. The app can’t hear you: you decide." hidden>✓ That was clean</button>
+          <pre id="prTab" class="pr-tab" hidden></pre><!-- 5.1: after the beat and where you are, which matter more while playing -->
           <div id="prGrid" class="pr-grid" hidden></div>
           <div id="prTips" class="pr-tips"></div>
         </main>
       </div>
-<div id="prMobileGo" class="pr-mobile-go" hidden><span class="pr-mobile-tempo"><button id="prMobileSlower" type="button" aria-label="5 bpm slower">−</button><span id="prMobileTempo"></span><button id="prMobileFaster" type="button" aria-label="5 bpm faster">+</button></span><button id="prMobileStart" type="button" class="primary">▶ Start</button><button id="prMobileStop" type="button">■ Stop</button></div>
+<div id="prMobileGo" class="pr-mobile-go" hidden><span class="pr-mobile-tempo"><button id="prMobileSlower" type="button" aria-label="5 bpm slower">−</button><span id="prMobileTempo"></span><button id="prMobileFaster" type="button" aria-label="5 bpm faster">+</button></span><button id="prMobileClean" type="button" class="pr-clean" hidden disabled title="Record a clean round at this speed">✓ That was clean</button><button id="prMobileStart" type="button" class="primary">▶ Start</button><button id="prMobileStop" type="button">■ Stop</button></div>
     </div>
     <!-- 4.99.20: a song's plan, before it starts: what it is, how long, and where to start -->
     <dialog id="prPlanPreview" class="pr-plan-preview" aria-labelledby="prPlanPreviewTitle">
@@ -4792,6 +4843,9 @@
         <div class="pr-slide-nav"><button type="button" id="prSlideBack">← Back</button><span id="prSlideDots" class="pr-slide-dots" aria-hidden="true"></span><button type="button" id="prSlideNext" class="primary" autofocus>Next →</button></div>
       </form>
     </dialog>
+
+
+
 
 
 
@@ -9532,11 +9586,11 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         const prExerciseFor = (e) => PL.exerciseFor(e, prInstrument());
         function prLibrary() { return chordLibraryFor(prInstrument()); }
         function prTuning() { return window.ukemusic.instrument(prInstrument()).strings; }
-        function prDiagram(name, frets = null, fingers = null) {
+        function prDiagram(name, frets = null, fingers = null, { named = false } = {}) {
           const library = prLibrary();
           const definition = frets ? T.definitionFromFrets(frets, name, fingers) : window.ukemusic.chordDefinition(library, name);
           if (!definition) return `<div class="pr-note">No diagram for ${escapeHtmlText(name)} on this instrument.</div>`;
-          return window.ukemusic.diagramSvg({ ...definition, name }, { left_handed: $p('prLeftHanded')?.checked, show_fingers: true });
+          return window.ukemusic.diagramSvg({ ...definition, name }, { left_handed: $p('prLeftHanded')?.checked, show_fingers: true, hide_name: !named }); // 5.1: on the stage the name is big above it
         }
         const chordList = (text) => String(text || '').split(/[\s,|]+/).filter((c) => c && window.ukemusic.parseSong(`[${c}]`, { useDelimiters: false }).some((n) => n.type === 'chord'));
         const strumBeats = (pattern) => (window.ukemusic.strums.find((s) => s.pattern === pattern)?.beats) || 4;
@@ -9791,7 +9845,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         }
         async function prPrintChart() {
           const inst = window.ukemusic.instrument(prInstrument());
-          const html = window.ukemusic.keyCharts.chartHtml({ instrumentId: inst.id, instrumentName: inst.name, diagram: (name) => prDiagram(name) });
+          const html = window.ukemusic.keyCharts.chartHtml({ instrumentId: inst.id, instrumentName: inst.name, diagram: (name) => prDiagram(name, null, null, { named: true }) });
           if (window.ukemusic.isWeb) {
             const frame = document.createElement('iframe');
             frame.title = 'Print chords by key';
@@ -10377,6 +10431,17 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           $p('prHelpButton').addEventListener('click', () => prHelp());
           $p('prHelpButton2').addEventListener('click', () => prHelp());
           $p('prClean').addEventListener('click', prMarkClean);
+          // 5.1: the phone's bar (and a PC's with the settings hidden) has its own That was clean, kept
+          // the same as the one under the settings; and the stage knows when an exercise is playing
+          $p('prMobileClean').addEventListener('click', prMarkClean);
+          const prMirror = () => {
+            $p('prMobileClean').hidden = $p('prClean').hidden;
+            $p('prMobileClean').disabled = $p('prClean').disabled;
+            practiceEl.classList.toggle('pr-running', $p('prStop').disabled === false);
+          };
+          new MutationObserver(prMirror).observe($p('prClean'), { attributes: true, attributeFilter: ['hidden', 'disabled'] });
+          new MutationObserver(prMirror).observe($p('prStop'), { attributes: true, attributeFilter: ['disabled'] });
+          prMirror();
           $p('prRoutineSkip').addEventListener('click', prRoutineNext);
           $p('prRoutineBack').addEventListener('click', prRoutineBack);   // 4.99.9
           $p('prRoutineEnd').addEventListener('click', () => prRoutineEnd());
@@ -10833,7 +10898,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
             $p('prNowName').textContent = now || '–';
             const shape = ex.shapes && ex.shapes[now];
             if (shape) {
-              $p('prNowDiagram').innerHTML = `<div>${prDiagram(now)}</div><div class="pr-shuffle">${prDiagram(`${now} +`, shape.frets, shape.fingers)}</div>`;
+              $p('prNowDiagram').innerHTML = `<div>${prDiagram(now)}</div><div class="pr-shuffle">${prDiagram(`${now} +`, shape.frets, shape.fingers, { named: true })}</div>`;
               const names = (window.ukemusic.instrument(prInstrument()).strings || []).map((m) => NOTE_NAMES[m % 12]);
               const fingerName = { 1: 'first', 2: 'second', 3: 'third', 4: 'little' }[shape.finger] || 'another';
               $p('prNowNote').textContent = `Beats 2 and 4: add your ${fingerName} finger on the ${names[shape.string] || ''} string, fret ${shape.to} (finger ${shape.finger} on the second diagram).`;
@@ -10968,7 +11033,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           }
           $p('prFret').replaceChildren(svg);
           pr.noodleKey = null;
-          pr.fret = { key, left, xOf, yOf, W, X0, Y0, hand, held, next, now, plucks, fingerEls, knuckleY, picker, pickText, safe };
+          pr.fret = { svg, width, height, key, left, xOf, yOf, W, X0, Y0, hand, held, next, now, plucks, fingerEls, knuckleY, picker, pickText, safe };
           return pr.fret;
         }
         function prPlace(dot, note, fb, label = null) {
@@ -10989,14 +11054,17 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           line.classList.add('on');
         }
         /** Show note i (and the next one); i = -1: before the start */
-        function prDrawSpider(ex, i, { sounding = false } = {}) {
+        function prDrawSpider(ex, i, { sounding = false, handAway = false } = {}) {
           const fb = prFretboard(ex);
           const note = ex.notes[Math.max(0, i)];
           const next = ex.notes[i + 1];
           if (!note) return;
           const withShape = Boolean(note.shape);
           const hidden = Boolean(note.hidden);
-          fb.hand.style.display = withShape || ex.noLeftHand ? 'none' : '';
+          fb.hand.style.display = withShape || ex.noLeftHand || handAway ? 'none' : '';
+          // 5.1: after the count-in the hand picture goes, and the space above the board with it
+          const top = handAway ? fb.Y0 - 34 : 0;
+          if (fb.top !== top) { fb.top = top; fb.svg.setAttribute('viewBox', `0 ${top} ${fb.width} ${fb.height - top}`); }
           fb.hand.style.transform = `translateX(${(Math.max(1, note.position) - 1) * fb.W}px)`;
           // what's held down: the chord shape (picking), or fingers still down on this string
           let held = [];
@@ -11102,6 +11170,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           const tuning = prTuning();
           const fb = prFretboard({ ...ex, tuning, names: F.stringNames(tuning), notes: [] });
           fb.hand.style.display = 'none';
+          if (fb.top !== fb.Y0 - 34) { fb.top = fb.Y0 - 34; fb.svg.setAttribute('viewBox', `0 ${fb.top} ${fb.width} ${fb.height - fb.top}`); } // 5.1: no hand here, so no room for one
           fb.picker.style.display = playing ? '' : 'none';
           const key = `${ex.key}|${ex.set}|${chord}`;
           if (pr.noodleKey !== key) {
@@ -11358,7 +11427,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
               const note = ex.notes[i];
               const sound = ex.demo ? 'notes' : $p('prSound').value;
               const audible = typeof note.audible === 'boolean' ? note.audible : (sound === 'notes' || (sound === 'demo' && note.round % 2 === 0));
-              prDrawSpider(ex, i, { sounding: audible });
+              prDrawSpider(ex, i, { sounding: audible, handAway: true });
               prDrawBeats(4, Math.floor(((t - schedule.countInDuration) % barLen) / beat));
               const rounds = ex.notes[ex.notes.length - 1].round + 1;
               let where;

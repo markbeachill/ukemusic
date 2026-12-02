@@ -296,7 +296,7 @@ A song with tab? **Tab in steps** teaches it in four steps: the chords strummed,
 - **Getting started** is a suggested order for a beginner, one new thing at a time. Nothing is locked.
 - Open any exercise, then **Start** and **Stop** (or Space). The notes or chords show on a fretboard in time with the metronome. The speed is at the bottom; the settings are behind the ⚙.
 - **How it works** shows, in pictures, what the exercise does and which finger is which.
-- **That was clean** records a clean round at that speed; ukemusic remembers your best.
+- **That was clean** (beside Start and Stop) records a clean round at that speed; ukemusic remembers your best.
 
 ![One-minute changes from C to F, with Count by listening on](../site/img/one-minute.webp)
 

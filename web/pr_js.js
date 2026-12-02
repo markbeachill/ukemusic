@@ -82,11 +82,11 @@
         const prExerciseFor = (e) => PL.exerciseFor(e, prInstrument());
         function prLibrary() { return chordLibraryFor(prInstrument()); }
         function prTuning() { return window.ukemusic.instrument(prInstrument()).strings; }
-        function prDiagram(name, frets = null, fingers = null) {
+        function prDiagram(name, frets = null, fingers = null, { named = false } = {}) {
           const library = prLibrary();
           const definition = frets ? T.definitionFromFrets(frets, name, fingers) : window.ukemusic.chordDefinition(library, name);
           if (!definition) return `<div class="pr-note">No diagram for ${escapeHtmlText(name)} on this instrument.</div>`;
-          return window.ukemusic.diagramSvg({ ...definition, name }, { left_handed: $p('prLeftHanded')?.checked, show_fingers: true });
+          return window.ukemusic.diagramSvg({ ...definition, name }, { left_handed: $p('prLeftHanded')?.checked, show_fingers: true, hide_name: !named }); // 5.1: on the stage the name is big above it
         }
         const chordList = (text) => String(text || '').split(/[\s,|]+/).filter((c) => c && window.ukemusic.parseSong(`[${c}]`, { useDelimiters: false }).some((n) => n.type === 'chord'));
         const strumBeats = (pattern) => (window.ukemusic.strums.find((s) => s.pattern === pattern)?.beats) || 4;
@@ -341,7 +341,7 @@
         }
         async function prPrintChart() {
           const inst = window.ukemusic.instrument(prInstrument());
-          const html = window.ukemusic.keyCharts.chartHtml({ instrumentId: inst.id, instrumentName: inst.name, diagram: (name) => prDiagram(name) });
+          const html = window.ukemusic.keyCharts.chartHtml({ instrumentId: inst.id, instrumentName: inst.name, diagram: (name) => prDiagram(name, null, null, { named: true }) });
           if (window.ukemusic.isWeb) {
             const frame = document.createElement('iframe');
             frame.title = 'Print chords by key';
@@ -927,6 +927,17 @@
           $p('prHelpButton').addEventListener('click', () => prHelp());
           $p('prHelpButton2').addEventListener('click', () => prHelp());
           $p('prClean').addEventListener('click', prMarkClean);
+          // 5.1: the phone's bar (and a PC's with the settings hidden) has its own That was clean, kept
+          // the same as the one under the settings; and the stage knows when an exercise is playing
+          $p('prMobileClean').addEventListener('click', prMarkClean);
+          const prMirror = () => {
+            $p('prMobileClean').hidden = $p('prClean').hidden;
+            $p('prMobileClean').disabled = $p('prClean').disabled;
+            practiceEl.classList.toggle('pr-running', $p('prStop').disabled === false);
+          };
+          new MutationObserver(prMirror).observe($p('prClean'), { attributes: true, attributeFilter: ['hidden', 'disabled'] });
+          new MutationObserver(prMirror).observe($p('prStop'), { attributes: true, attributeFilter: ['disabled'] });
+          prMirror();
           $p('prRoutineSkip').addEventListener('click', prRoutineNext);
           $p('prRoutineBack').addEventListener('click', prRoutineBack);   // 4.99.9
           $p('prRoutineEnd').addEventListener('click', () => prRoutineEnd());
@@ -1383,7 +1394,7 @@
             $p('prNowName').textContent = now || '–';
             const shape = ex.shapes && ex.shapes[now];
             if (shape) {
-              $p('prNowDiagram').innerHTML = `<div>${prDiagram(now)}</div><div class="pr-shuffle">${prDiagram(`${now} +`, shape.frets, shape.fingers)}</div>`;
+              $p('prNowDiagram').innerHTML = `<div>${prDiagram(now)}</div><div class="pr-shuffle">${prDiagram(`${now} +`, shape.frets, shape.fingers, { named: true })}</div>`;
               const names = (window.ukemusic.instrument(prInstrument()).strings || []).map((m) => NOTE_NAMES[m % 12]);
               const fingerName = { 1: 'first', 2: 'second', 3: 'third', 4: 'little' }[shape.finger] || 'another';
               $p('prNowNote').textContent = `Beats 2 and 4: add your ${fingerName} finger on the ${names[shape.string] || ''} string, fret ${shape.to} (finger ${shape.finger} on the second diagram).`;
@@ -1518,7 +1529,7 @@
           }
           $p('prFret').replaceChildren(svg);
           pr.noodleKey = null;
-          pr.fret = { key, left, xOf, yOf, W, X0, Y0, hand, held, next, now, plucks, fingerEls, knuckleY, picker, pickText, safe };
+          pr.fret = { svg, width, height, key, left, xOf, yOf, W, X0, Y0, hand, held, next, now, plucks, fingerEls, knuckleY, picker, pickText, safe };
           return pr.fret;
         }
         function prPlace(dot, note, fb, label = null) {
@@ -1539,14 +1550,17 @@
           line.classList.add('on');
         }
         /** Show note i (and the next one); i = -1: before the start */
-        function prDrawSpider(ex, i, { sounding = false } = {}) {
+        function prDrawSpider(ex, i, { sounding = false, handAway = false } = {}) {
           const fb = prFretboard(ex);
           const note = ex.notes[Math.max(0, i)];
           const next = ex.notes[i + 1];
           if (!note) return;
           const withShape = Boolean(note.shape);
           const hidden = Boolean(note.hidden);
-          fb.hand.style.display = withShape || ex.noLeftHand ? 'none' : '';
+          fb.hand.style.display = withShape || ex.noLeftHand || handAway ? 'none' : '';
+          // 5.1: after the count-in the hand picture goes, and the space above the board with it
+          const top = handAway ? fb.Y0 - 34 : 0;
+          if (fb.top !== top) { fb.top = top; fb.svg.setAttribute('viewBox', `0 ${top} ${fb.width} ${fb.height - top}`); }
           fb.hand.style.transform = `translateX(${(Math.max(1, note.position) - 1) * fb.W}px)`;
           // what's held down: the chord shape (picking), or fingers still down on this string
           let held = [];
@@ -1652,6 +1666,7 @@
           const tuning = prTuning();
           const fb = prFretboard({ ...ex, tuning, names: F.stringNames(tuning), notes: [] });
           fb.hand.style.display = 'none';
+          if (fb.top !== fb.Y0 - 34) { fb.top = fb.Y0 - 34; fb.svg.setAttribute('viewBox', `0 ${fb.top} ${fb.width} ${fb.height - fb.top}`); } // 5.1: no hand here, so no room for one
           fb.picker.style.display = playing ? '' : 'none';
           const key = `${ex.key}|${ex.set}|${chord}`;
           if (pr.noodleKey !== key) {
@@ -1908,7 +1923,7 @@
               const note = ex.notes[i];
               const sound = ex.demo ? 'notes' : $p('prSound').value;
               const audible = typeof note.audible === 'boolean' ? note.audible : (sound === 'notes' || (sound === 'demo' && note.round % 2 === 0));
-              prDrawSpider(ex, i, { sounding: audible });
+              prDrawSpider(ex, i, { sounding: audible, handAway: true });
               prDrawBeats(4, Math.floor(((t - schedule.countInDuration) % barLen) / beat));
               const rounds = ex.notes[ex.notes.length - 1].round + 1;
               let where;

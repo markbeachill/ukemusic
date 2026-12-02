@@ -269,6 +269,8 @@
             <label class="pr-check" data-not="oneminute metronome"><input id="prCountIn" type="checkbox" checked /> Count in one bar</label>
           </section>
           <div class="pr-go">
+            <!-- 5.1: That was clean beside Start and Stop, so it's always on screen (it was at the foot of the stage) -->
+            <button id="prClean" type="button" class="pr-clean" title="Record a clean round at this speed. The app can’t hear you: you decide." hidden>✓ That was clean</button>
             <button id="prStart" type="button" class="primary">▶ Start</button>
             <button id="prStop" type="button" disabled>■ Stop</button>
           </div>
@@ -305,17 +307,16 @@
             <button id="prHelpButton2" type="button" class="link-button">How it works</button>
           </div>
           <div id="prFingerNow" class="pr-finger-now" hidden></div>
-          <pre id="prTab" class="pr-tab" hidden></pre>
           <div id="prSteps" class="k-steps pr-steps" aria-hidden="true"></div>
           <div id="prBeats" class="pr-beats" aria-hidden="true"></div>
           <div id="prPlanNote" class="pr-plan-note" role="note" hidden></div>
           <div id="prWhere" class="pr-where">Press Start.</div>
-          <button id="prClean" type="button" class="pr-clean" title="Record a clean round at this speed. The app can’t hear you: you decide." hidden>✓ That was clean</button>
+          <pre id="prTab" class="pr-tab" hidden></pre><!-- 5.1: after the beat and where you are, which matter more while playing -->
           <div id="prGrid" class="pr-grid" hidden></div>
           <div id="prTips" class="pr-tips"></div>
         </main>
       </div>
-<div id="prMobileGo" class="pr-mobile-go" hidden><span class="pr-mobile-tempo"><button id="prMobileSlower" type="button" aria-label="5 bpm slower">−</button><span id="prMobileTempo"></span><button id="prMobileFaster" type="button" aria-label="5 bpm faster">+</button></span><button id="prMobileStart" type="button" class="primary">▶ Start</button><button id="prMobileStop" type="button">■ Stop</button></div>
+<div id="prMobileGo" class="pr-mobile-go" hidden><span class="pr-mobile-tempo"><button id="prMobileSlower" type="button" aria-label="5 bpm slower">−</button><span id="prMobileTempo"></span><button id="prMobileFaster" type="button" aria-label="5 bpm faster">+</button></span><button id="prMobileClean" type="button" class="pr-clean" hidden disabled title="Record a clean round at this speed">✓ That was clean</button><button id="prMobileStart" type="button" class="primary">▶ Start</button><button id="prMobileStop" type="button">■ Stop</button></div>
     </div>
     <!-- 4.99.20: a song's plan, before it starts: what it is, how long, and where to start -->
     <dialog id="prPlanPreview" class="pr-plan-preview" aria-labelledby="prPlanPreviewTitle">

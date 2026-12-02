@@ -11,6 +11,7 @@
     "build:chords": "node tools/build-chord-library.js",
     "build:web": "node web/make.js",
     "site-pictures": "node tools/site-pictures.js",
+    "practice-fit": "node tools/practice-fit.js",
     "site-check": "node web/make.js && node tools/site-check.js",
     "ui-review": "node tools/ui-review/run.js",
     "guide-pictures": "node tools/guide-pictures.js",

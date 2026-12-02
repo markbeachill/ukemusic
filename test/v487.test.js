@@ -156,10 +156,11 @@ test('the home screen: today, the week, getting started, then the catalogue; no 
 test('an exercise: one bar, the settings a panel that opens, Start at the bottom, its category\'s colour', () => {
   const bar = MARKUP.slice(MARKUP.indexOf('class="practice-bar"'), MARKUP.indexOf('id="prHome"'));
   for (const id of ['prBack', 'prTitle', 'prTimer', 'prHelpButton', 'prSettingsToggle', 'practiceClose']) assert.ok(bar.includes(`id="${id}"`), id);
-  assert.ok(!bar.includes('id="prClean"') && !bar.includes('id="prReset"'), 'That was clean is on the stage; Reset is in the settings');
+  assert.ok(!bar.includes('id="prClean"') && !bar.includes('id="prReset"'), 'That was clean is by Start (5.1); Reset is in the settings');
   assert.match(bar, /id="prSettingsToggle"[^>]*aria-expanded="false" aria-controls="prControls"/);
   for (const id of ['prBack', 'prHelpButton', 'prSettingsToggle', 'practiceClose']) assert.match(bar, new RegExp(`id="${id}"[^>]*(aria-label|title)="`), `${id} is named when it's only an icon`);
-  assert.ok(MARKUP.indexOf('id="prWhere"') < MARKUP.indexOf('id="prClean"') && MARKUP.indexOf('id="prClean"') < MARKUP.indexOf('id="prGrid"'));
+  // 5.1: That was clean is beside Start and Stop (test/v510.test.js), so it's never below the bottom
+  assert.ok(MARKUP.indexOf('id="prWhere"') < MARKUP.indexOf('id="prGrid"'));
   assert.match(MARKUP, /class="pr-controls-head"><strong>Settings for this exercise<\/strong><button id="prReset"/);
   assert.match(JS, /prSettingsOpen\(Boolean\(window\.matchMedia\?\.\('\(min-width: 1100px\)'\)\.matches\)\);/);
   assert.match(JS, /practiceEl\.style\.setProperty\('--pr-cat', prColour\(e\.cat\)\);/);
