@@ -288,6 +288,7 @@
             <label class="pr-check" data-not="oneminute metronome"><input id="prClick" type="checkbox" checked /> Metronome click</label>
             <label class="pr-check" data-not="oneminute metronome"><input id="prCountIn" type="checkbox" checked /> Count in one bar</label>
             <label class="pr-check pr-beat-extra" hidden><input id="prClickOne" type="checkbox" /> Click on beat 1 too (off: your strum is the only sound on 1)</label>
+            <label class="pr-check pr-rhythm-extra" hidden><input id="prStrumToo" type="checkbox" /> Play the strum too while it listens (use headphones, or the microphone hears the app)</label>
             <!-- 5.4: with the microphone, clean is heard: the chord due, in time, every string sounding -->
             <label class="pr-field pr-beat-extra" hidden>Clean in a row to move the tempo
               <select id="prInRow"><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option><option value="0">Don't move it</option></select>
@@ -308,7 +309,7 @@
           <p id="prGoal" class="pr-goal"></p>
           <p id="prSaveStatus" class="pr-save-status" role="status"></p>
           <!-- 5.4: one tick box for the microphone (it was a setting and an on/off button), on unless you untick it -->
-          <label class="pr-check pr-mic pr-listen-row" hidden title="The microphone hears which chord you strum: it counts your changes and says whether each strum was in time"><input id="prListen" type="checkbox" checked> 🎤 Use the microphone <span class="muted">(it hears which chord you strum)</span></label>
+          <label class="pr-check pr-mic pr-listen-row" hidden title="The microphone hears which chord you strum: it counts your changes and says whether each strum was in time"><input id="prListen" type="checkbox" checked> 🎤 Use the microphone <span class="muted">(it hears what you play)</span></label>
           <div class="pr-duo"><!-- 5.1: One-minute changes puts the chords and the count side by side -->
           <div class="pr-shapes">
             <figure class="pr-now"><figcaption id="prNowCaption">Now</figcaption><div id="prNowName" class="pr-chord">–</div><div id="prNowDiagram" class="pr-diagram"></div><div id="prNowNote" class="pr-note"></div></figure>
@@ -340,6 +341,7 @@
           <div id="prSteps" class="k-steps pr-steps" aria-hidden="true"></div>
           <div id="prBeats" class="pr-beats" aria-hidden="true"></div>
           <div id="prBeatHeard" class="pr-heard pr-beat-heard" hidden aria-live="polite"></div>
+          <div id="prRhythm" class="pr-heard pr-rhythm" hidden aria-live="polite"></div><!-- 5.5: your strum, heard: each stroke of the bar -->
           <!-- 5.4: the strum-along check, once a device: how late this device hears (speakers, Bluetooth, the microphone) -->
           <div id="prDelayCheck" class="pr-delay" hidden>
             <h3>First, a 20-second timing check</h3>

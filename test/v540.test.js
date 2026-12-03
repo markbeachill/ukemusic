@@ -79,7 +79,9 @@ test('the screens: one microphone tick box, the timing check, the lane; desktop 
   assert.doesNotMatch(markup + js, /prListenToggle|Count by listening: /);
   for (const id of ['prDelayCheck', 'prDelayStart', 'prDelaySkip', 'prDelayRedo', 'prInRow', 'prBand']) assert.match(markup, new RegExp(`id="${id}"`));
   assert.match(js, /const DELAY_KEY = 'ukemusic\.micDelay';/, 'the delay is kept on the device, not in practice.json');
-  assert.match(js, /pr\.exId === 'change-beat' && \$p\('prListen'\)\.checked && !prDelay\(\) && !pr\.delaySkipped\) \{ prDelayShow\(true\); return; \}/);
+  // (5.5: and the strumming exercises: prNeedsTiming)
+  assert.match(js, /prNeedsTiming\(\) && \$p\('prListen'\)\.checked && !prDelay\(\) && !pr\.delaySkipped\) \{ prDelayShow\(true\); return; \}/);
+  assert.match(js, /const prNeedsTiming = \(\) => pr\.exId === 'change-beat' \|\| pr\.mode === 'strum';/);
   assert.match(js, /T\.strumTiming\(/);
   assert.match(js, /T\.tempoStep\(tempo, state\.moves\)/);
   assert.match(js, /class="pr-lane"/);
@@ -146,7 +148,8 @@ test('the web player\'s Dropbox sync carries practice.json, merged both ways', (
 
 test('5.4.0: version, release notes and handover', () => {
   const version = require('../package.json').version;
-  assert.strictEqual(version, '5.4.0');
+  const [maj, min] = version.split('.').map(Number);
+  assert.ok(maj > 5 || (maj === 5 && min >= 4), version);   // 5.5.0 and later move on
   const lock = require('../package-lock.json');
   assert.strictEqual(lock.version, version);
   assert.strictEqual(lock.packages[''].version, version);
@@ -154,5 +157,5 @@ test('5.4.0: version, release notes and handover', () => {
   assert.match(log, /^## v5\.4\.0 · Changes on the beat hears whether you're in time/m);
   assert.ok(log.indexOf('## v5.4.0 ·') < log.indexOf('## v5.3.0 ·'));
   assert.match(read('HANDOVER.md'), /^\| 5\.4\.0 \|/m);
-  assert.match(read('HANDOVER.md'), /^\*\*Version:\*\* 5\.4\.0/m);
+  assert.match(read('HANDOVER.md'), new RegExp(`^\\*\\*Version:\\*\\* ${version.replace(/\./g, '\\.')}`, 'm'));
 });

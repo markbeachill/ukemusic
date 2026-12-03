@@ -1,5 +1,16 @@
 # Changelog
 
+## v5.5.0 · The strumming exercises hear your strum: every stroke, played, missed or added
+
+- **Every stroke heard.** In the Strumming & rhythm exercises, with **🎤 Use the microphone** ticked, a new listener hears each stroke as it happens, down to about 70 ms apart (eighths at any tempo you'd strum, sixteenths up to about 100 bpm). It runs on every block of sound in the background, so nothing is missed while the screen is busy.
+- **The bar, stroke by stroke.** Under the strum, the last two bars are drawn as eighths (or sixteenths): **green** played, **red dashed** missed, **orange** added, **grey dashed** couldn't hear (a light up-stroke on a quiet uke). Hover a stroke for how early or late it was. A line says how many of the bar's strokes you played and whether you're ahead or behind.
+- **Accents and chucks.** An accented stroke (`>`) should stand out from the others in its bar; a chuck (`X`) should die away at once. When they don't, the stroke turns amber and a tip says what to try.
+- **A tip when something keeps happening:** the same up-stroke missed, dragging or rushing, accents that don't stand out, chucks that still ring.
+- **The app plays the click, you play the strum.** While it listens, the app's own strum is quiet (Learn a strum's Listen bars still play), so the microphone hears only you. It hears the click in the count-in and leaves it out. With headphones, **Play the strum too while it listens** brings the app's strum back.
+- It can't tell a down-stroke from an up by ear yet (step 6 of the plan, and maybe never reliably): it hears which strokes you play, when, and how loud.
+- The 20-second timing check from 5.4 now comes before the strumming exercises too, the first time on a device.
+- The microphone tick box says "it hears what you play".
+
 ## v5.4.0 · Changes on the beat hears whether you're in time, and My Practice goes with Dropbox
 
 - **In time, heard.** In **Changes on the beat**, with the microphone on, each strum is a dot on a lane: early, on time or late, and by how many milliseconds. The app times the start of the strum to a millisecond or two, on the music's own clock.

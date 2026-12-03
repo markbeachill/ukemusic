@@ -384,6 +384,16 @@ contextBridge.exposeInMainWorld('ukemusic', {
   // 4.87: the home screen's path, today's session and week; the drawings on cards and slides
   practicePlan: require('./practice-plan'),
   // 5.1: which chord the microphone hears (One-minute changes, Test the chord listener)
+  // 5.5: every stroke of a strum pattern (src/strum-ear.js)
+  strumEar: {
+    WORKLET_SOURCE: require('./strum-ear').WORKLET_SOURCE,
+    onsetTracker: (o) => require('./strum-ear').onsetTracker(o),
+    expectedStrokes: (schedule) => require('./strum-ear').expectedStrokes(schedule),
+    gradeRhythm: (o) => require('./strum-ear').gradeRhythm(o),
+    rhythmAdvice: (strokes, o) => require('./strum-ear').rhythmAdvice(strokes, o),
+    slotName: (slot, slots, names) => require('./strum-ear').slotName(slot, slots, names),
+    isChuck: (stroke) => require('./strum-ear').isChuck(stroke)
+  },
   chordEar: {
     TEST_CHORDS: require('./chord-ear').TEST_CHORDS,
     onsetBack: (samples, rate, floor) => require('./chord-ear').onsetBack(samples, rate, floor),   // 5.4

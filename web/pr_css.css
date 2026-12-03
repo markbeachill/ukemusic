@@ -412,7 +412,7 @@
    blues' 12 bars beside the chords, the strum under them */
 @media (min-width: 1000px) {
   .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"], [data-mode="blues"]) .practice-stage { display: grid; grid-template-columns: auto minmax(0, max-content); justify-content: center; align-content: start; column-gap: 40px; row-gap: 10px; }
-  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage { grid-template-areas: "goal goal" "status status" "shapes steps" "shapes beats" "shapes heard" "shapes plan" "shapes where" "shapes tips"; grid-template-rows: auto auto auto auto auto auto auto 1fr; }
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage { grid-template-areas: "goal goal" "status status" "shapes steps" "shapes beats" "shapes heard" "shapes check" "shapes plan" "shapes where" "shapes tips"; grid-template-rows: auto auto auto auto auto auto auto auto 1fr; }
   .practice[data-mode="blues"] .practice-stage { grid-template-areas: "goal goal" "status status" "shapes grid" "steps steps" "beats beats" "plan plan" "where where" "tips tips"; }
   .practice[data-mode] .practice-stage > #prGoal { grid-area: goal; justify-self: center; }
   .practice[data-mode] .practice-stage > #prSaveStatus { grid-area: status; justify-self: center; }
@@ -421,6 +421,8 @@
   .practice[data-mode] .practice-stage > #prBeats { grid-area: beats; }
   .practice[data-mode] .practice-stage > #prPlanNote { grid-area: plan; }
   .practice[data-mode="change"] .practice-stage > #prBeatHeard { grid-area: heard; justify-content: flex-start; margin: 0; }
+  .practice[data-mode="strum"] .practice-stage > #prRhythm { grid-area: heard; margin: 0; }   /* 5.5 */
+  .practice:is([data-mode="change"], [data-mode="strum"]) .practice-stage > #prDelayCheck { grid-area: check; }   /* 5.4 */
   .practice[data-mode] .practice-stage > #prWhere { grid-area: where; }
   .practice[data-mode] .practice-stage > #prGrid { grid-area: grid; align-self: center; }
   .practice[data-mode] .practice-stage > #prTips { grid-area: tips; justify-self: center; }
@@ -709,3 +711,19 @@
 .practice .pr-delay-status { font-weight: 700; min-height: 1.4em; }
 .practice .pr-delay-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
 @media (max-width: 760px) { .practice .pr-mic .muted { display: none; } }
+/* 5.5: your strum, heard: a bar of eighths (↓ ↑ ✕ played, missed, added) */
+.practice .pr-rhythm { max-width: none; flex-direction: column; align-items: center; margin: 6px auto 0; }
+.practice .pr-rhythm[hidden] { display: none; }
+.practice .pr-rhythm-bar { display: flex; gap: 3px; margin-top: 4px; }
+.practice .pr-rhythm-bar i { font-style: normal; font-weight: 800; width: 34px; height: 34px; line-height: 30px; text-align: center; border-radius: 6px; border: 2px solid var(--border); font-size: 18px; position: relative; }
+.practice .pr-rhythm-bar i.rest { color: var(--muted, #94a3b8); border-color: transparent; }
+.practice .pr-rhythm-bar i.pending { opacity: .45; }
+.practice .pr-rhythm-bar i.hit { background: color-mix(in srgb, #15803d 20%, transparent); border-color: #15803d; color: #14532d; }
+.practice .pr-rhythm-bar i.missed { border-color: #b91c1c; border-style: dashed; color: #b91c1c; }
+.practice .pr-rhythm-bar i.unheard { border-color: #94a3b8; border-style: dashed; color: #64748b; }
+.practice .pr-rhythm-bar i.extra, .practice .pr-rhythm-bar i.plus { box-shadow: inset 0 0 0 2px #d97706; }
+.practice .pr-rhythm-bar i.extra { color: #b45309; }
+.practice .pr-rhythm-bar i.accent::after { content: '>'; position: absolute; top: -14px; left: 0; right: 0; font-size: 12px; color: var(--text); }
+.practice .pr-rhythm-bar i.weak { background: color-mix(in srgb, #d97706 22%, transparent); }
+@media (max-width: 420px) { .practice .pr-rhythm-bar i { width: 28px; height: 30px; line-height: 26px; font-size: 16px; } }
+@media (prefers-color-scheme: dark) { .practice .pr-rhythm-bar i.hit { color: #bbf7d0; } }
