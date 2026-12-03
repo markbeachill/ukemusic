@@ -183,6 +183,32 @@ Your songs, and any you've added or changed, are kept in the browser on this dev
 
 ![The end of your songs: backing up, and adding ukemusic to the Home Screen](../site/img/guide/iphone-L11.jpg)
 
+### What updates keep
+
+When ukemusic is updated, or the copy it keeps for using it offline is refreshed, only ukemusic itself changes: its screens, sounds and starter songs. **Everything of yours stays as it was**:
+
+- your songs, the ones you've added and the ones you've changed (a starter song you've changed is your own copy, and a new version of it from the website doesn't replace it);
+- your set lists;
+- your settings (your instrument, the look, the features shown, your tempo for each song);
+- your Free Practice history;
+- your Dropbox connection.
+
+### When you can lose them
+
+Everything of yours is kept in the browser, on this device only. It can be lost when:
+
+- **you clear the browser's website data** or history (for this website or for all of them), or delete ukemusic's Home Screen icon;
+- **you use a private window**: what you do there is forgotten when the window is closed;
+- **on an iPhone or iPad, in Safari, you don't open ukemusic for a few weeks**: Safari may delete what a website keeps when it isn't used. ukemusic asks the browser to keep it, and ukemusic on the Home Screen keeps it.
+
+Each browser and each device keeps its own copy: songs changed on your phone aren't on your tablet, or in another browser on the same phone, unless you use Dropbox.
+
+### Your safety net
+
+- **Dropbox** (**More → Dropbox…**) keeps your songs and set lists in Dropbox and the same on every device.
+- **More → Back up all songs** saves every song in one file. Do it now and then, and before you clear the browser's data.
+- Settings and Free Practice history are kept only on this device: Dropbox and the backup don't hold them.
+
 ### With the desktop app
 
 - **Songs from the desktop app:** on the computer, the library's **Phone and tablet…** saves your songs in one file. Open it here with **More → Add songs from files**.

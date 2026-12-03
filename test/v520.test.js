@@ -101,14 +101,10 @@ test('zoom the chord sheet on screen: − 100% + and Ctrl + mouse wheel; the son
   assert.strictEqual(F.FEATURES.find((f) => f.id === 'sheetZoom').level, 'simple');
 });
 
-test('5.2.0: version, release notes and handover (after 5.1.0)', () => {
-  assert.strictEqual(require('../package.json').version, '5.2.0');
-  const lock = require('../package-lock.json');
-  assert.strictEqual(lock.version, '5.2.0');
-  assert.strictEqual(lock.packages[''].version, '5.2.0');
+test('5.2.0: release notes and handover (after 5.1.0)', () => {
+  // the version itself is checked by the latest release's test (5.2.1: test/v521.test.js)
   const log = read('CHANGELOG.md');
   assert.match(log, /^## v5\.2\.0 · /m);
   assert.ok(log.indexOf('## v5.2.0 ·') < log.indexOf('## v5.1.0 ·'), 'newest first');
   assert.match(read('HANDOVER.md'), /^\| 5\.2\.0 \|/m);
-  assert.match(read('HANDOVER.md'), /^\*\*Version:\*\* 5\.2\.0/m);
 });

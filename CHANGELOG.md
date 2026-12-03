@@ -1,5 +1,10 @@
 # Changelog
 
+## v5.2.1 · Minor updates: what an update keeps, explained
+
+- **Web player:** under **More**, a line now says that updates never change your songs, settings or practice, that they're kept in this browser on this device only, and that clearing the browser's website data loses them, so back up or use Dropbox. **More** opens the guide.
+- **The phone and tablet guide** says in full what an update keeps, when your songs can be lost (clearing website data, a private window, Safari on an iPhone or iPad after a few weeks unused), that each device keeps its own copy, and what Dropbox and Back up all songs keep safe.
+
 ## v5.2.0 · A Library screen, zoom for the chord sheet, and Check for new versions
 
 - **Library**, beside **Settings** on the home screen, opens a screen of its own: this library's name, how many songs it has, its folder and **Open library folder**. With all features on, it also lists your other libraries to switch to, and has New library, Add a library folder, library packs, Import ChordPro files, Check songs fit one screen and **Export every song**. The folder's name and the library's ▾ menu are no longer at the top, and Open library folder and Export every song have moved here from above your songs. Library is there in the simple view too.
