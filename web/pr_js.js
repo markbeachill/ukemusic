@@ -632,6 +632,7 @@
           prSaveSettings();
           prCancelAttempt();
           prSessionEnd();
+          prDelayShow(false);   // 5.4
           pr.view = 'home';
           pr.exId = null;
           pr.editItem = null;
@@ -681,6 +682,7 @@
           $p('prTimer').textContent = '⏱ 0:00';
           pr.finishedSeconds = 0;
           $p('prClean').hidden = ['oneminute', 'metronome', 'noodle'].includes(e.mode);
+          pr.cleanHeard = e.id === 'change-beat';   // 5.4: heard there, when the microphone and the timing are on (prShowClean)
           prShowMode(e.mode, { quiet: true });
           for (const row of practiceEl.querySelectorAll('.pr-memory-row')) row.hidden = !e.memory; // 4.61
           for (const row of practiceEl.querySelectorAll('.pr-strum-extra')) row.hidden = !['learn-strum', 'strum-switch', 'metronome-strum'].includes(e.id); // 4.99.5
@@ -731,6 +733,7 @@
           prSettingsOpen(Boolean(window.matchMedia?.('(min-width: 1100px)').matches));
           prUpdateMobile();
           prShowMineNote();   // 5.3: Save to my routine, or + Add to my routine
+          prShowClean();   // 5.4
           $p('prHelpButton').focus();
           prIntro(e.mode);
         }
@@ -1162,8 +1165,12 @@
           $p('prStart').addEventListener('click', () => (pr.mode === 'oneminute' ? prOneMinuteStart() : prStart()));
           $p('prStop').addEventListener('click', () => (pr.mode === 'oneminute' ? prOneMinuteStop(false) : prStop()));
           $p('prCount').addEventListener('click', () => prOneMinuteCount());
-          $p('prListenToggle').addEventListener('click', () => { if (pr.oneMinute?.running) return; $p('prListen').checked = !$p('prListen').checked; prListenSave(); prListenShow(); prChanged(); });
-          $p('prListen').addEventListener('change', () => { prListenSave(); prListenShow(); });
+          $p('prListen').addEventListener('change', () => { prListenSave(); prListenShow(); prShowClean(); prChanged(); });
+          // 5.4: the timing check: offered at Start, and again from the settings or the listening box
+          $p('prDelayStart').addEventListener('click', () => prDelayStart());
+          $p('prDelaySkip').addEventListener('click', () => { pr.delaySkipped = true; prDelayShow(false); if (pr.view === 'player' && pr.exId === 'change-beat') prStart(); });
+          $p('prDelayRedo').addEventListener('click', () => { if (player?.playing) prStop(); prDelayShow(true); });
+          $p('prBeatHeard').addEventListener('click', (event) => { if (!event.target.closest?.('[data-delay-check]')) return; if (player?.playing) prStop(); prDelayShow(true); });
           $p('prBack').addEventListener('click', () => { if (pr.routine) prRoutineEnd(); else prShowHome(); });
           $p('practiceClose').addEventListener('click', closePractice);
           $p('prHelpButton').addEventListener('click', () => prHelp());
@@ -1966,6 +1973,8 @@
         async function prStart({ fromBar = 0, fromNote = 0, demo = false, countIn = $p('prCountIn').checked } = {}) {
           if (!player) return;
           if (pr.mode === 'oneminute') return;
+          // 5.4: Changes on the beat with the microphone: the timing check comes first, once a device
+          if (!demo && pr.exId === 'change-beat' && $p('prListen').checked && !prDelay() && !pr.delaySkipped) { prDelayShow(true); return; }
           if (pr.mode === 'notes' && $p('prNotesKind').value === 'ear' && !pr.earRepeat) pr.earCache = null;
           prSaveSettings();
           if (player.playing) {
@@ -2036,7 +2045,7 @@
             if (ex.passage) pr.cleanAfter = Math.max(0, schedule.duration - (60 / schedule.tempo) * (ex.beats || 4));   // the whole passage, once (into its last bar)
           }
           pr.demoPlaying = demo;
-          if (!demo && pr.exId === 'change-beat') prBeatListen(ex, fromBar);   // 5.3
+          if (!demo && pr.exId === 'change-beat') { prShowClean(); prBeatListen(ex, fromBar); }   // 5.3
           prUpdateMobile();
           cancelAnimationFrame(pr.raf);
           pr.raf = requestAnimationFrame(prTick);
@@ -2289,6 +2298,11 @@
           const source = ctx.createMediaStreamSource(stream);
           source.connect(analyser);
           source.connect(spectrum);
+          // 5.4: when the strum began, to a millisecond or two: the last 85 ms of sound, looked back through
+          const onset = ctx.createAnalyser();
+          onset.fftSize = 4096;
+          source.connect(onset);
+          const recent = new Float32Array(onset.fftSize);
           const data = new Float32Array(analyser.fftSize);
           const db = new Float32Array(spectrum.frequencyBinCount);
           const ear = { stream, ctx, strums: 0, floor: 0.004, prev: 0, last: 0, quietUntil: 0, onStrum: null, onChord: null, listenFor, heard: [], timers: new Set() };
@@ -2308,8 +2322,10 @@
             if (now >= ear.quietUntil && level > Math.max(0.02, ear.floor * 5) && level > ear.prev * 1.8 && now - ear.last > 280) {
               ear.last = now;
               ear.strums += 1;
-              ear.onStrum?.(ear.strums);
-              const t = setTimeout(() => { ear.timers.delete(t); if (pr.ear === ear) ear.hear(now); }, 200);
+              onset.getFloatTimeDomainData(recent);
+              const at = now - CE.onsetBack(recent, ctx.sampleRate, ear.floor) * 1000;   // 5.4: the strum's start
+              ear.onStrum?.(ear.strums, at);
+              const t = setTimeout(() => { ear.timers.delete(t); if (pr.ear === ear) ear.hear(at); }, 200);
               ear.timers.add(t);
             }
             if (level < ear.floor * 3) ear.floor = ear.floor * 0.97 + level * 0.03; // the room, between strums
@@ -2340,17 +2356,18 @@
           ear.ctx.close().catch(() => {});
         }
         // ── 5.3: Changes on the beat, listening: each strum's chord, and whether it's the chord due then ──
-        // (the timing itself, early or late, comes later: it needs this device's delay measured first)
+        // 5.4: and its timing (early, on time, late), clean heard rather than pressed, and clean in a row
+        // moving the tempo up and partly back. The timing needs this device's delay (prDelayCheck).
         async function prBeatListen(ex, fromBar) {
           if (!$p('prListen').checked) { $p('prBeatHeard').hidden = true; return; }
           const every = $p('prEvery').value;
           const beats = every === 'beat' ? 1 : every === 'half' ? 2 : (ex.beats || 4);
           const offset = every === 'bar' ? fromBar : 0;
           const b = pr.beatEar;
-          if (b && b.from === ex.from && b.to === ex.to) { b.beats = beats; b.offset = offset; return; }   // still listening (it goes round again)
+          if (b && b.from === ex.from && b.to === ex.to) { b.beats = beats; b.offset = offset; prDrawBeatHeard(b); return; }   // still listening (it goes round again)
           prBeatEarStop();
           const shift = prSoundShift();
-          const state = { from: ex.from, to: ex.to, beats, offset, list: [], ear: null };
+          const state = { from: ex.from, to: ex.to, beats, offset, list: [], errors: [], row: 0, moves: 0, note: '', ear: null };
           pr.beatEar = state;
           prDrawBeatHeard(state);
           let ear;
@@ -2364,15 +2381,53 @@
           if (pr.beatEar !== state || !player?.playing) { if (pr.ear === ear) prEarStop(); return; }
           state.ear = ear;
           const names = { [ear.listenFor[0]]: ex.from, [ear.listenFor[1]]: ex.to };
+          const shapes = { [ex.from]: prShapeNotes(ex.from, shift), [ex.to]: prShapeNotes(ex.to, shift) };
           ear.onChord = (heard) => {
             if (pr.beatEar !== state || !player?.playing || !pr.schedule) return;
-            const position = player.position() - (performance.now() - heard.at) / 1000;   // when the strum began
-            const due = T.expectedChange({ position, countIn: pr.schedule.countInDuration || 0, tempo: pr.schedule.tempo || prTempo(), beats: state.beats, from: state.from, to: state.to, offset: state.offset });
-            if (!due) return;   // the count-in
+            const position = prSongTimeAt(heard.at);   // when the strum began, on the music's clock
+            const countIn = pr.schedule.countInDuration || 0;
+            const tempo = pr.schedule.tempo || prTempo();
             const name = heard.name ? names[heard.name] : null;
-            state.list.push({ name, due: due.chord, right: name === due.chord });
+            const delay = prDelay();
+            if (!delay) {   // no timing yet: the chord only (5.3)
+              const due = T.expectedChange({ position, countIn, tempo, beats: state.beats, from: state.from, to: state.to, offset: state.offset });
+              if (!due) return;   // the count-in
+              state.list.push({ name, due: due.chord, right: name === due.chord });
+              prDrawBeatHeard(state);
+              return;
+            }
+            const timing = T.strumTiming({ position, countIn, tempo, beats: state.beats, offset: state.offset, delay: delay.ms / 1000, band: (Number($p('prBand').value) || 60) / 1000 });
+            if (!timing || timing.verdict === 'stray') return;   // the count-in, or not a strum on a change (the click, most often)
+            const due = timing.slot % 2 ? state.to : state.from;
+            let strings = [];
+            if (name === due && shapes[due]) {
+              const check = CE.checkStrum(heard.mags, heard.rate, shapes[due].notes, heard.name, heard.chroma);
+              strings = [...check.quiet.map((i) => `${CE.stringNames(prTuning(), shift)[i] || i + 1} string quiet`), ...check.extra.map((n) => `${n} extra`)];
+            }
+            const clean = T.cleanStrum({ chord: name, due, verdict: timing.verdict, strings });
+            state.errors.push(timing.error);
+            const need = Number($p('prInRow').value);
+            const row = T.inRow(state.row, clean, need || 5);
+            state.row = row.count;
+            state.list.push({ name, due, right: name === due, error: timing.error, verdict: timing.verdict, clean, strings });
+            if (row.done) prBeatInRow(state, need);
             prDrawBeatHeard(state);
           };
+        }
+        /** 5.4: clean in a row: recorded as a clean round, and the tempo up and partly back (60, 64, 62, 66…) */
+        function prBeatInRow(state, need) {
+          const tempo = prTempo();
+          if (pr.progress) {
+            const result = PP.logClean(pr.progress, pr.exId, { date: todayKey(), time: prNowTime(), tempo, context: prContext(), settings: prCaptureSettings() });
+            pr.progress = result.data;
+            prSaveProgress();
+          }
+          if (!need) { state.note = `${5} clean in a row at ${tempo} bpm: recorded.`; return; }
+          state.moves += 1;
+          const next = T.tempoStep(tempo, state.moves);
+          state.note = `${need} clean in a row at ${tempo} bpm. ${next > tempo ? 'Up' : 'Back a little'} to ${next}.`;
+          $p('prTempo').value = String(next);
+          setTimeout(() => { if (pr.beatEar === state) prChanged(); }, 0);
         }
         function prBeatEarStop() {
           const b = pr.beatEar;
@@ -2381,17 +2436,127 @@
           if (b.ear && pr.ear === b.ear) prEarStop();
           if (b.list.length) prDrawBeatHeard(b, { done: true });
         }
+        const prMs = (s) => `${Math.round(Math.abs(s) * 1000)} ms`;
         function prDrawBeatHeard(state, { done = false } = {}) {
           const box = $p('prBeatHeard');
           box.hidden = false;
           const n = state.list.length;
           const right = state.list.filter((x) => x.right).length;
           const unsure = state.list.filter((x) => x.name === null).length;
+          const timed = state.list.filter((x) => x.verdict);
+          const clean = timed.filter((x) => x.clean).length;
           const title = !n
-            ? 'Listening: strum once on each beat 1'
-            : `${done ? 'Heard' : 'Hearing'}: ${right} of ${n} strum${n === 1 ? '' : 's'} the chord due${unsure ? ` · not sure ${unsure}` : ''}`;
+            ? 'Listening: strum once on each change'
+            : timed.length
+              ? `${done ? 'Heard' : 'Hearing'}: ${clean} of ${timed.length} clean${unsure ? ` · not sure ${unsure}` : ''}`
+              : `${done ? 'Heard' : 'Hearing'}: ${right} of ${n} strum${n === 1 ? '' : 's'} the chord due${unsure ? ` · not sure ${unsure}` : ''}`;
           const list = done ? state.list.slice(-48) : state.list.slice(-16);
-          box.innerHTML = `<span class="pr-heard-title">${escapeHtmlText(title)}</span>${list.map((h) => `<i class="${h.name === null ? 'unsure' : (h.name === state.from ? 'from' : 'to')}${h.name !== null && !h.right ? ' wrong' : ''}" title="${h.name === null ? 'Not sure which chord' : h.right ? `${escapeHtmlText(h.name)}, as due` : `${escapeHtmlText(h.name)}: ${escapeHtmlText(h.due)} was due`}">${escapeHtmlText(h.name ?? '?')}</i>`).join('')}`;
+          let html = `<span class="pr-heard-title">${escapeHtmlText(title)}</span>${list.map((h) => `<i class="${h.name === null ? 'unsure' : (h.name === state.from ? 'from' : 'to')}${h.name !== null && !h.right ? ' wrong' : ''}" title="${h.name === null ? 'Not sure which chord' : h.right ? `${escapeHtmlText(h.name)}, as due` : `${escapeHtmlText(h.name)}: ${escapeHtmlText(h.due)} was due`}">${escapeHtmlText(h.name ?? '?')}</i>`).join('')}`;
+          if (prDelay()) {
+            const band = (Number($p('prBand').value) || 60) / 1000;
+            const place = (e) => 50 + Math.max(-1, Math.min(1, e / 0.25)) * 46;
+            const last = timed[timed.length - 1];
+            html += `<div class="pr-lane" role="img" aria-label="Your last strums: left of the middle is early, right is late"><span class="pr-lane-band" style="left:${place(-band)}%;right:${100 - place(band)}%"></span><span class="pr-lane-mid"></span>${timed.slice(-8).map((x, i, arr) => `<i class="${x.clean === true ? 'clean' : x.clean === null ? 'unsure' : 'miss'}${i === arr.length - 1 ? ' last' : ''}" style="left:${place(x.error)}%"></i>`).join('')}<b class="early">early</b><b class="late">late</b></div>`;
+            if (last) {
+              const when = last.verdict === 'on' ? `on time (${prMs(last.error)} ${last.error < 0 ? 'early' : 'late'})` : `${prMs(last.error)} ${last.verdict}`;
+              const what = last.name === null ? 'not sure which chord' : last.name !== last.due ? `${last.name}: ${last.due} was due` : last.strings.length ? last.strings.join(', ') : last.name;
+              html += `<p class="pr-lane-last">Last strum: ${escapeHtmlText(when)} · ${escapeHtmlText(what)}</p>`;
+            }
+            const need = Number($p('prInRow').value) || 5;
+            html += `<p class="pr-inrow" aria-label="${state.row} of ${need} clean in a row">Clean in a row: <span>${'●'.repeat(state.row)}${'○'.repeat(Math.max(0, need - state.row))}</span> at ${prTempo()} bpm</p>`;
+            const tip = state.note || T.timingAdvice(state.errors);
+            if (tip) html += `<p class="pr-lane-tip">${escapeHtmlText(tip)}</p>`;
+          } else {
+            html += `<p class="pr-lane-tip">To hear whether you're in time, the app needs this device's delay: <button type="button" class="link-button" data-delay-check>Check the timing (20 seconds)</button></p>`;
+          }
+          box.innerHTML = html;
+        }
+
+        // ── 5.4: the strum-along check: how late this device hears, kept on this device only ──
+        // (speakers or headphones, Bluetooth, the microphone: a PC tens of ms, Bluetooth 200 or more)
+        const DELAY_KEY = 'ukemusic.micDelay';
+        function prDelay() {
+          try { const d = JSON.parse(localStorage.getItem(DELAY_KEY) || 'null'); return d && Number.isFinite(d.ms) ? d : null; } catch (_e) { return null; }
+        }
+        function prDelaySave(d) { try { localStorage.setItem(DELAY_KEY, JSON.stringify(d)); } catch (_e) { /* asked again next time */ } }
+        /** A moment (performance.now) as a time in the music, as it was heard: the output's own clock where there is one */
+        function prSongTimeAt(perfMs) {
+          try {
+            const ts = player?.ctx?.getOutputTimestamp?.();
+            if (ts && ts.performanceTime > 0 && ts.contextTime > 0) return ts.contextTime + (perfMs - ts.performanceTime) / 1000 - player.startTime;
+          } catch (_e) { /* below */ }
+          return player.position() - (performance.now() - perfMs) / 1000;
+        }
+        function prDelayShow(open) {
+          if (!open) prDelayCancel();
+          $p('prDelayCheck').hidden = !open;
+          if (open) {
+            $p('prDelayStatus').textContent = prDelay() ? `Now: ${prDelay().ms} ms late, measured ${prDelay().date || 'before'}.` : '';
+            $p('prDelayStart').disabled = false;
+            $p('prDelayStart').textContent = '▶ Start the check';
+            $p('prDelayCheck').scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+          }
+        }
+        function prDelayCancel() {
+          const c = pr.delayCheck;
+          if (!c) return;
+          c.cancelled = true;
+          pr.delayCheck = null;
+          if (player?.playing) player.stop();
+          prEarStop();
+        }
+        async function prDelayStart() {
+          if (!player || pr.delayCheck) return;
+          if (player.playing) { pr.userStopped = true; player.stop(); }
+          prBeatEarStop();
+          const tempo = 96, beats = 4, bars = 8;   // two bars to get ready, then six chucks: 20 seconds
+          const barLen = beats * 60 / tempo;
+          const schedule = PL.metronomeSchedule({ tempo, beats, bars, accent: true });
+          schedule.events = schedule.events.filter((e) => !(e.accent && e.barIndex >= 2));   // beat 1 is yours after two bars
+          const check = { errors: [], bars: new Set(), cancelled: false };
+          pr.delayCheck = check;
+          $p('prDelayStart').disabled = true;
+          $p('prDelayStatus').textContent = 'Asking for the microphone…';
+          let ear;
+          try { ear = await prEarStart({ listenFor: CE.TEST_CHORDS }); }
+          catch (error) {
+            pr.delayCheck = null;
+            $p('prDelayStart').disabled = false;
+            $p('prDelayStatus').textContent = `The microphone isn’t available (${String(error.message || error.name || error).slice(0, 90)}).`;
+            return;
+          }
+          if (check.cancelled) { prEarStop(); return; }
+          $p('prDelayStatus').textContent = 'Get ready: two bars of clicks, then chuck on each silent beat 1.';
+          ear.onStrum = (_n, at) => {
+            if (pr.delayCheck !== check || !player?.playing) return;
+            const pos = prSongTimeAt(at);
+            const bar = Math.round(pos / barLen);
+            const error = pos - bar * barLen;
+            if (bar < 2 || bar >= bars || check.bars.has(bar) || error < -0.25 || error > 0.5) return;   // the clicks, or a second strum
+            check.bars.add(bar);
+            check.errors.push(error);
+            $p('prDelayStatus').textContent = `Heard ${check.errors.length} of 6.`;
+          };
+          prSound();
+          await player.play(schedule, { onEnd: () => prDelayDone(check) });
+        }
+        function prDelayDone(check) {
+          if (check.cancelled || pr.delayCheck !== check) return;
+          pr.delayCheck = null;
+          prEarStop();
+          const result = T.delayFromStrums(check.errors);
+          $p('prDelayStart').disabled = false;
+          if (!result) {
+            $p('prDelayStart').textContent = '▶ Try again';
+            $p('prDelayStatus').textContent = check.errors.length < 5
+              ? `Heard ${check.errors.length} of 6 chucks: not enough. Chuck a little louder, nearer the microphone, and try again.`
+              : 'The chucks were too far apart to agree. Try again, chucking with the beat you feel from the clicks.';
+            return;
+          }
+          const ms = Math.round(result.delay * 1000);
+          prDelaySave({ ms, spread: Math.round(result.spread * 1000), date: todayKey() });
+          $p('prDelayStatus').textContent = `This device hears ${ms} ms late. Saved on this device: starting the exercise.`;
+          setTimeout(() => { $p('prDelayCheck').hidden = true; if (pr.view === 'player' && pr.exId === 'change-beat') prStart(); }, 1500);
         }
         // ── 5.1: Test the chord listener (the foot of the home screen) ──
         // Each strum, listed with the chord heard: to see whether the microphone hears your chords
@@ -2450,6 +2615,12 @@
           $p('prEarTestChords').disabled = false;
           $p('prEarTestNote').textContent = 'Stopped. Press Start listening to listen again.';
         }
+        /** 5.4: Changes on the beat hears clean itself (the microphone on, this device's delay known): no button then */
+        function prShowClean() {
+          if (!pr.cleanHeard) return;
+          $p('prClean').hidden = $p('prListen').checked && Boolean(prDelay());
+          prUpdateMobile();
+        }
         function prListenSave() {
           if (!pr.progress) return;
           pr.progress.preferences = pr.progress.preferences || {};
@@ -2458,9 +2629,6 @@
         }
         function prListenShow() {
           const on = $p('prListen').checked;
-          $p('prListenToggle').hidden = pr.mode !== 'oneminute';
-          $p('prListenToggle').setAttribute('aria-pressed', String(on));
-          $p('prListenText').textContent = `Count by listening: ${on ? 'on' : 'off'}`;
           $p('prCount').hidden = pr.mode !== 'oneminute' || on;
         }
         // 5.1: a change is counted when the chord heard is the other one of the pair (strumming C, C, C counts none)
@@ -2500,7 +2668,7 @@
           $p('prStart').disabled = true;
           $p('prStop').disabled = false;
           $p('prCount').disabled = false;
-          $p('prListenToggle').disabled = true;
+          $p('prListen').disabled = true;
           $p('prStop').focus();
           if (ear) {
             // the chord each strum sounds like, by the names on the screen (your shapes, not how they sound)
@@ -2583,7 +2751,7 @@
           cancelAnimationFrame(om.raf);
           const heard = om.ear ? prHeardChanges(om) : null;
           prEarStop();
-          $p('prListenToggle').disabled = false;
+          $p('prListen').disabled = false;
           if (!finished && player?.playing) player.stop(); // the beeps
           prSessionPause();
           if (!pr.routine) {

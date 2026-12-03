@@ -1,5 +1,14 @@
 # Changelog
 
+## v5.4.0 · Changes on the beat hears whether you're in time, and My Practice goes with Dropbox
+
+- **In time, heard.** In **Changes on the beat**, with the microphone on, each strum is a dot on a lane: early, on time or late, and by how many milliseconds. The app times the start of the strum to a millisecond or two, on the music's own clock.
+- **A 20-second timing check, once a device.** Every device hears a little late (Bluetooth most of all), so the first time you press Start with the microphone on, the app asks you to chuck on six silent beats. It keeps the answer on that device; **Check the microphone's timing again** is in the exercise's settings. **Not now** keeps the 5.3 listening (the chord only).
+- **Clean is heard, not pressed.** A strum is clean when it's the chord due, in time (within 60 ms to start, 40 or 25 when you're ready) and no string is quiet or extra. A strum the app can't place is a grey ring: it neither counts nor breaks a run. With the microphone off, **✓ That was clean** is there as before.
+- **Clean in a row moves the tempo, up and partly back.** Five clean in a row (3, 5 or 8, or don't move it) is recorded as a clean round and the tempo goes up 4, then back 2 the next time: 60, 64, 62, 66, 64, 68. A line of advice says when you're mostly late, mostly early, or all over the place.
+- **🎤 Use the microphone** is one tick box above the chords in One-minute changes and Changes on the beat, ticked unless you untick it. It replaces the setting and the **Count by listening** button.
+- **My Practice goes with Dropbox.** Your routine, song plans and history are in `practice.json` in the songs folder. The web player's Dropbox sync now carries it both ways, and the desktop app no longer overwrites what another computer saved there: the two are merged, with every session from both and the routine as you last changed it. Dropbox's "conflicted copy" files are merged in too.
+
 ## v5.3.0 · My Practice: your own routine, the songs you're working on, your history
 
 - **Free Practice is now My Practice**, and its home screen is yours to shape. **Today's practice** (three exercises the app picked) is gone; in its place:

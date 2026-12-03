@@ -232,7 +232,7 @@ async function desktop() {
       await practiceHome();
       await page.evaluate(() => window.ukemusicPractice('one-minute')); await page.waitForTimeout(1200);
       await page.evaluate(() => { const d = document.getElementById('prHelpDialog'); if (d && d.open) d.close(); });
-      await page.evaluate(() => { if (!document.getElementById('prListen').checked) document.getElementById('prListenToggle').click(); }); await page.waitForTimeout(600);
+      await page.evaluate(() => { const box = document.getElementById('prListen'); if (!box.checked) box.click(); }); await page.waitForTimeout(600);
       await shot('one-minute'); await page.click('#practiceClose').catch(() => {}); await page.waitForTimeout(500);
     });
     // 4.99.8: the strum builder, with Alternating bass built (Song → Build a strum)

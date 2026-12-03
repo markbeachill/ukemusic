@@ -144,7 +144,6 @@
               <span class="pr-pair"><select id="prFromRoot"></select><select id="prFromType" aria-label="Coming from: type"></select></span>
             </div>
             <div class="pr-chips" id="prPartners"></div>
-            <label class="pr-check pr-listen-row" data-not="change"><input id="prListen" type="checkbox" checked> Count my changes by listening (the microphone hears which chord you strum)</label>
             <label class="pr-field" data-not="oneminute">Change
               <select id="prEvery">
                 <option value="bar">every bar</option>
@@ -289,6 +288,14 @@
             <label class="pr-check" data-not="oneminute metronome"><input id="prClick" type="checkbox" checked /> Metronome click</label>
             <label class="pr-check" data-not="oneminute metronome"><input id="prCountIn" type="checkbox" checked /> Count in one bar</label>
             <label class="pr-check pr-beat-extra" hidden><input id="prClickOne" type="checkbox" /> Click on beat 1 too (off: your strum is the only sound on 1)</label>
+            <!-- 5.4: with the microphone, clean is heard: the chord due, in time, every string sounding -->
+            <label class="pr-field pr-beat-extra" hidden>Clean in a row to move the tempo
+              <select id="prInRow"><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option><option value="0">Don't move it</option></select>
+            </label>
+            <label class="pr-field pr-beat-extra" hidden>On time is within
+              <select id="prBand"><option value="60" selected>60 ms (to start)</option><option value="40">40 ms</option><option value="25">25 ms</option></select>
+            </label>
+            <button type="button" id="prDelayRedo" class="link-button pr-beat-extra" hidden>Check the microphone’s timing again</button>
           </section>
           <div class="pr-go">
             <!-- 5.1: That was clean beside Start and Stop, so it's always on screen (it was at the foot of the stage) -->
@@ -300,6 +307,8 @@
         <main class="practice-stage">
           <p id="prGoal" class="pr-goal"></p>
           <p id="prSaveStatus" class="pr-save-status" role="status"></p>
+          <!-- 5.4: one tick box for the microphone (it was a setting and an on/off button), on unless you untick it -->
+          <label class="pr-check pr-mic pr-listen-row" hidden title="The microphone hears which chord you strum: it counts your changes and says whether each strum was in time"><input id="prListen" type="checkbox" checked> 🎤 Use the microphone <span class="muted">(it hears which chord you strum)</span></label>
           <div class="pr-duo"><!-- 5.1: One-minute changes puts the chords and the count side by side -->
           <div class="pr-shapes">
             <figure class="pr-now"><figcaption id="prNowCaption">Now</figcaption><div id="prNowName" class="pr-chord">–</div><div id="prNowDiagram" class="pr-diagram"></div><div id="prNowNote" class="pr-note"></div></figure>
@@ -310,7 +319,6 @@
             <div id="prBigSub" class="pr-big-sub"></div>
             <!-- 5.1: the score to save, beside the count (it was above the chords, pushing the count off a PC screen) -->
             <div id="prScoreEntry" hidden><label>Your clean changes <input id="prScoreTotal" type="number" min="0" max="999" value="0"></label> <button type="button" id="prScoreSave">Save score</button><p>Each change counts once: C to F is one, back to C is another.</p></div>
-            <button id="prListenToggle" type="button" class="pr-listen" hidden aria-pressed="false" title="The microphone hears which chord you strum and counts each change">🎤 <span id="prListenText">Count by listening: off</span></button>
             <button id="prCount" type="button" class="pr-count-button" hidden title="For a friend counting for you, or Space, or a page-turner pedal">+1 change <small>(friend, Space or pedal)</small></button>
             <div id="prHeard" class="pr-heard" hidden aria-live="polite"></div>
             <ul id="prAdvice" class="pr-advice" hidden></ul>
@@ -331,7 +339,15 @@
           <div id="prFingerNow" class="pr-finger-now" hidden></div>
           <div id="prSteps" class="k-steps pr-steps" aria-hidden="true"></div>
           <div id="prBeats" class="pr-beats" aria-hidden="true"></div>
-          <div id="prBeatHeard" class="pr-heard pr-beat-heard" hidden aria-live="polite"></div><!-- 5.3: Changes on the beat: the chord heard at each strum -->
+          <div id="prBeatHeard" class="pr-heard pr-beat-heard" hidden aria-live="polite"></div>
+          <!-- 5.4: the strum-along check, once a device: how late this device hears (speakers, Bluetooth, the microphone) -->
+          <div id="prDelayCheck" class="pr-delay" hidden>
+            <h3>First, a 20-second timing check</h3>
+            <p>Every device hears a little late (Bluetooth most of all), so the app needs to know by how much before it can say whether you're in time. You do this once on each device.</p>
+            <p><strong>Rest your hand on the strings so they don't ring, and chuck once on each silent beat 1.</strong> The clicks play on 2, 3 and 4: two bars to get ready, then six chucks.</p>
+            <p id="prDelayStatus" class="pr-delay-status" aria-live="polite"></p>
+            <div class="pr-delay-buttons"><button type="button" id="prDelayStart" class="primary">▶ Start the check</button> <button type="button" id="prDelaySkip">Not now</button></div>
+          </div><!-- 5.3: Changes on the beat: the chord heard at each strum -->
           <div id="prPlanNote" class="pr-plan-note" role="note" hidden></div>
           <div id="prWhere" class="pr-where">Press Start.</div>
           <pre id="prTab" class="pr-tab" hidden></pre><!-- 5.1: after the beat and where you are, which matter more while playing -->

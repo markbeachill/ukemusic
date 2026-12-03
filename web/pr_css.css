@@ -560,8 +560,11 @@
 
 
 /* 4.88: one-minute changes: count by listening */
-.practice .pr-listen { font: inherit; font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius: 999px; min-height: 44px; border: 1px solid var(--border); background: var(--panel-bg); color: var(--text); }
-.practice .pr-listen[aria-pressed="true"] { background: var(--pr-cat); border-color: var(--pr-cat); color: #fff; }
+/* 5.4: Use the microphone, one tick box at the top of the stage */
+.practice .pr-mic { align-self: flex-start; font-weight: 700; font-size: 15px; min-height: 36px; margin: 0 0 4px; }
+.practice .pr-mic[hidden] { display: none; }
+.practice .pr-mic input { width: 20px; height: 20px; accent-color: var(--pr-cat); }
+.practice .pr-mic .muted { font-weight: 400; font-size: 13px; }
 .pr-count-button small { display: block; font-size: 12px; font-weight: 600; opacity: 0.85; }
 /* 4.99.6: Practise a song */
 .pr-song-plans .pr-song-plan { display: flex; gap: 6px; align-items: stretch; min-width: 0; }
@@ -683,3 +686,26 @@
   .pr-item-what { white-space: normal; }
   .pr-item-right { flex-direction: column; align-items: flex-end; gap: 2px; }
 }
+
+/* 5.4: Changes on the beat, heard: the timing lane (early | on time | late), clean in a row */
+.practice .pr-lane { position: relative; flex: 1 0 100%; width: 100%; max-width: 420px; height: 34px; margin: 8px 0 2px; border-radius: 8px; background: var(--panel-bg); border: 1px solid var(--border); overflow: hidden; }
+.practice .pr-lane-band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, #15803d 18%, transparent); }
+.practice .pr-lane-mid { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #15803d; }
+.practice .pr-lane i { position: absolute; top: 50%; width: 12px; height: 12px; min-width: 0; padding: 0; border: 0; margin: -6px 0 0 -6px; border-radius: 50%; background: #b45309; opacity: .55; font-style: normal; }
+.practice .pr-lane i.clean { background: #15803d; }
+.practice .pr-lane i.unsure { background: transparent; border: 2px solid #94a3b8; }
+.practice .pr-lane i.last { width: 18px; height: 18px; margin: -9px 0 0 -9px; opacity: 1; box-shadow: 0 0 0 2px var(--panel-bg); }
+.practice .pr-lane b { position: absolute; bottom: 1px; font-size: 11px; font-weight: 600; color: var(--muted, #64748b); }
+.practice .pr-lane b.early { left: 6px; }
+.practice .pr-lane b.late { right: 6px; }
+.practice .pr-lane-last, .practice .pr-inrow, .practice .pr-lane-tip { flex: 1 0 100%; text-align: center; margin: 4px 0 0; font-size: 14px; }
+.practice .pr-inrow span { color: #15803d; letter-spacing: 2px; font-size: 16px; }
+.practice .pr-lane-tip { color: var(--muted, #64748b); }
+/* 5.4: the strum-along check */
+.practice .pr-delay { border: 2px solid var(--pr-cat, var(--accent)); border-radius: 12px; padding: 12px 16px; background: var(--panel-bg); margin: 8px 0; }
+.practice .pr-delay[hidden] { display: none; }
+.practice .pr-delay h3 { margin: 0 0 6px; font-size: 18px; }
+.practice .pr-delay p { margin: 0 0 8px; }
+.practice .pr-delay-status { font-weight: 700; min-height: 1.4em; }
+.practice .pr-delay-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 760px) { .practice .pr-mic .muted { display: none; } }

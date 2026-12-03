@@ -208,6 +208,71 @@ function expectedChange({ position, countIn = 0, tempo, beats = 4, from, to, off
   return { slot, chord: slot % 2 ? to : from };
 }
 
+// ── 5.4: feedback the app can hear (docs/explanation/my-practice-plan.md, part B, steps 1 to 3) ──
+
+/** How far a strum is from the change it's for (s, + late), this device's delay taken off.
+ * `position` is the strum's time in the schedule; a change comes every `beats` beats.
+ * -> { slot, error, verdict: 'early' | 'on' | 'late' | 'stray' } or null in the count-in.
+ * 'stray' is too far from any change to be one (most often the click, heard by the microphone). */
+function strumTiming({ position, countIn = 0, tempo, beats = 4, offset = 0, delay = 0, band = 0.06 }) {
+  const beat = 60 / tempo;
+  const unit = beat * beats;
+  const t = position - delay - countIn;
+  if (t < -Math.min(unit / 2, beat * 0.45)) return null;
+  const n = Math.max(0, Math.round(t / unit));
+  const error = t - n * unit;
+  const verdict = Math.abs(error) > Math.min(beat * 0.4, unit / 2) ? 'stray' : error < -band ? 'early' : error > band ? 'late' : 'on';
+  return { slot: n + offset, error, verdict };
+}
+
+/** The strum-along check: strums on each silent beat 1 against when it was due (s, raw).
+ * This device's delay is their middle value; null until there are enough that agree. */
+function delayFromStrums(errors, { min = 5 } = {}) {
+  const ok = errors.filter((e) => Number.isFinite(e) && e > -0.25 && e < 0.5).sort((a, b) => a - b);
+  if (ok.length < min) return null;
+  const mid = ok[Math.floor(ok.length / 2)];
+  const near = ok.filter((e) => Math.abs(e - mid) <= 0.06);
+  if (near.length < Math.ceil(ok.length * 0.6)) return null;   // all over the place: try again
+  const delay = near.reduce((a, b) => a + b, 0) / near.length;
+  const spread = Math.sqrt(near.reduce((a, e) => a + (e - delay) ** 2, 0) / near.length);
+  return { delay, spread };
+}
+
+/** Was a strum clean: the chord due, in time, no string muted or extra. null = couldn't tell
+ * (a strum the app couldn't place: it neither counts nor breaks a run) */
+function cleanStrum({ chord, due, verdict, strings = [] }) {
+  if (!verdict || verdict === 'stray') return null;
+  if (chord === null || chord === undefined) return null;
+  return chord === due && verdict === 'on' && !strings.length;
+}
+
+/** Clean in a row: a strum's result moves the count; `need` in a row is a step up */
+function inRow(count, clean, need = 5) {
+  if (clean === null) return { count, done: false };
+  if (!clean) return { count: 0, done: false };
+  const next = count + 1;
+  return next >= need ? { count: 0, done: true } : { count: next, done: false };
+}
+
+/** Up and partly back (Gebrian's interleaved clicking up): 60, 64, 62, 66, 64, 68…
+ * `move` is how many steps have been made (1: the first) */
+function tempoStep(tempo, move, { up = 4, back = 2, max = 220, min = 30 } = {}) {
+  const next = move % 2 ? tempo + up : tempo - back;
+  return Math.max(min, Math.min(max, next));
+}
+
+/** A word of advice from the last strums' timing (s, + late): null when nothing stands out */
+function timingAdvice(errors) {
+  const last = errors.slice(-8);
+  if (last.length < 4) return null;
+  const mean = last.reduce((a, b) => a + b, 0) / last.length;
+  if (mean > 0.04) return 'You’re mostly late: have the next shape ready before the beat, and move on the last beat of the bar.';
+  if (mean < -0.04) return 'You’re mostly early: wait for the beat. Count the bar out loud.';
+  const spread = Math.sqrt(last.reduce((a, e) => a + (e - mean) ** 2, 0) / last.length);
+  if (spread > 0.06) return 'Some early, some late: keep the strumming hand moving in time, even between strums.';
+  return null;
+}
+
 /**
  * Tips for changing between two shapes: fingers that can stay down, strings that stay open.
  * Returns plain sentences.
@@ -249,5 +314,5 @@ function partnersFor(target) {
 
 module.exports = {
   barLines, EASY_CHORDS, BLUES_KEYS, ROOTS, TYPES, strumExercise, bluesChart, bluesExercise, changeExercise,
-  shuffleShape, definitionFromFrets, applyShuffle, addClicks, dropDownbeatClicks, expectedChange, changeTips, partnersFor, absoluteFrets, notesOf
+  shuffleShape, definitionFromFrets, applyShuffle, addClicks, dropDownbeatClicks, expectedChange, strumTiming, delayFromStrums, cleanStrum, inRow, tempoStep, timingAdvice, changeTips, partnersFor, absoluteFrets, notesOf
 };

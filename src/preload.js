@@ -316,6 +316,12 @@ contextBridge.exposeInMainWorld('ukemusic', {
     addClicks: (schedule) => training.addClicks(schedule),
     dropDownbeatClicks: (schedule) => training.dropDownbeatClicks(schedule),   // 5.3
     expectedChange: (o) => training.expectedChange(o),
+    strumTiming: (o) => training.strumTiming(o),   // 5.4: feedback the app can hear
+    delayFromStrums: (e, o) => training.delayFromStrums(e, o),
+    cleanStrum: (o) => training.cleanStrum(o),
+    inRow: (c, clean, need) => training.inRow(c, clean, need),
+    tempoStep: (t, m, o) => training.tempoStep(t, m, o),
+    timingAdvice: (e) => training.timingAdvice(e),
     changeTips: (from, to, library, instrument) => training.changeTips(from, to, library, instrument),
     partnersFor: (target) => training.partnersFor(target)
   },
@@ -380,6 +386,7 @@ contextBridge.exposeInMainWorld('ukemusic', {
   // 5.1: which chord the microphone hears (One-minute changes, Test the chord listener)
   chordEar: {
     TEST_CHORDS: require('./chord-ear').TEST_CHORDS,
+    onsetBack: (samples, rate, floor) => require('./chord-ear').onsetBack(samples, rate, floor),   // 5.4
     fromDecibels: (db) => require('./chord-ear').fromDecibels(db),
     chromaOf: (mags, rate, o) => require('./chord-ear').chromaOf(mags, rate, o),
     identify: (chroma, names, o) => require('./chord-ear').identify(chroma, names, o),

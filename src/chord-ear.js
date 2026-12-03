@@ -138,6 +138,27 @@ function notesHeard(chroma, count = 5) {
   return chroma.map((v, i) => [v, i]).filter(([v]) => v >= 0.33).sort((a, b) => b[0] - a[0]).slice(0, count).map(([, i]) => NOTE_NAMES[i]);
 }
 
+/** 5.4: how long ago a strum began (s), from the last stretch of sound (`samples`, the newest last):
+ * from the loudest millisecond, back to where the sound rose out of the room (`floor`, its level) */
+function onsetBack(samples, sampleRate, floor = 0.004) {
+  const block = Math.max(1, Math.round(sampleRate / 1000));
+  const n = Math.floor(samples.length / block);
+  if (!n) return 0;
+  const start = samples.length - n * block;
+  const rms = new Float64Array(n);
+  let peak = 0, at = n - 1;
+  for (let b = 0; b < n; b += 1) {
+    let sum = 0;
+    for (let i = start + b * block, end = i + block; i < end; i += 1) sum += samples[i] * samples[i];
+    rms[b] = Math.sqrt(sum / block);
+    if (rms[b] > peak) { peak = rms[b]; at = b; }
+  }
+  const rise = Math.max(floor * 3, peak * 0.15);
+  let b = at;
+  while (b > 0 && rms[b - 1] > rise) b -= 1;
+  return ((n - b) * block) / sampleRate;
+}
+
 /**
  * The changes in what was heard: one each time the chord heard is the other one of the pair.
  * `heard` is the chord heard at each strum, null where it wasn't sure; those are passed over.
@@ -255,4 +276,4 @@ function advice(checks, shapes, names, { share = 0.3 } = {}) {
 /** A chord the listener knows the notes of. */
 const isKnownChord = (name) => Boolean(chordPitchClasses(name));
 
-module.exports = { shapeNotes, stringNames, checkStrum, advice, isKnownChord, NOTE_NAMES, TEST_CHORDS, fft, spectrumOf, fromDecibels, chromaOf, shiftChord, scoreChords, identify, notesHeard, countChanges, heardSummary };
+module.exports = { onsetBack, shapeNotes, stringNames, checkStrum, advice, isKnownChord, NOTE_NAMES, TEST_CHORDS, fft, spectrumOf, fromDecibels, chromaOf, shiftChord, scoreChords, identify, notesHeard, countChanges, heardSummary };
