@@ -4,6 +4,8 @@
 
 Mark Beachill · ukemusic 5.2.1 · 3 December 2026
 
+See also: [Fixing a chord sheet](fixing-a-chord-sheet.md) (the problems one by one, tested on real sheets, and the three AI prompts compared).
+
 ## Summary
 
 Most chord sheets say **which** chords to play and roughly **where** they change. They usually leave out **how**: the strum, the tempo, the time signature and, most of all, how many bars each chord lasts. They leave it out because they are written for people who already have the song in their ear. That works for playing a song you know. It doesn't work for learning one, because practice needs an exact target, and a sheet without bars or strum doesn't give one.
