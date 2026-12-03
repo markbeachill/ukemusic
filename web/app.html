@@ -181,6 +181,7 @@ button { cursor: pointer; }
 .lib-more-items { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; display: flex; flex-direction: column; gap: 6px; padding: 8px; min-width: 230px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
 .lib-more-items .btn { justify-content: flex-start; width: 100%; box-sizing: border-box; }
 .lib-more-note { margin: 2px 4px 0; font-size: 13px; color: var(--muted); max-width: 240px; }
+.lib-more-note a { color: var(--accent); }
 .library:has(#instrumentAsk:not([hidden])) .my-instrument { display: none; } /* asked once, not twice */
 .app-settings { max-width: 560px; }
 .app-settings #displaySettings { margin: 10px 0; }
@@ -553,6 +554,8 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
           <button id="cloudBtn" class="btn" type="button" hidden title="Keep your songs in Dropbox, in the desktop app's songs folder: changes here go there, and changes there come here">Dropbox…</button>
           <button id="backupBtn" class="btn" type="button" title="Every song in one file, to keep somewhere safe (iCloud Drive, Google Drive, your computer) and to bring changes back into the desktop app">Back up all songs</button>
           <p id="offlineNote" class="lib-more-note" hidden></p>
+          <!-- 5.2.1: what an update keeps, and what can lose your songs (Mark asked) -->
+          <p id="keptNote" class="lib-more-note">Updates never change your songs, settings or practice. They're kept in this browser, on this device only: clearing its website data loses them, so back up or use Dropbox. <a href="https://markbeachill.github.io/ukemusic/user-guide-phone.html#guide-what-updates-keep" target="_blank" rel="noopener">More</a></p>
         </div></details>
         <input id="updateInput" type="file" multiple hidden>
       </div>
