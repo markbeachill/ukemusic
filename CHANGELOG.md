@@ -4,6 +4,7 @@
 
 - **Web player:** under **More**, a line now says that updates never change your songs, settings or practice, that they're kept in this browser on this device only, and that clearing the browser's website data loses them, so back up or use Dropbox. **More** opens the guide.
 - **The phone and tablet guide** says in full what an update keeps, when your songs can be lost (clearing website data, a private window, Safari on an iPhone or iPad after a few weeks unused), that each device keeps its own copy, and what Dropbox and Back up all songs keep safe.
+- **What the AI chat is for:** the website's **Add songs from the web** page, the apps' AI help (desktop **File → Paste from a website**, web player **Edit → Help from an AI chat**), the README and the guides now say it plainly: sheets from the web very often leave out how long each chord lasts, the strum, the tempo and the time, so they need fixing before ukemusic can play along and make practice from them, and the **ready to practise** prompt fills that in. It comes first; **tidy a sheet** is for a sheet that won't paste cleanly.
 
 ## v5.2.0 · A Library screen, zoom for the chord sheet, and Check for new versions
 

@@ -46,7 +46,7 @@ Press **New song**. It asks how:
 
 ![Paste from a website: the sheet as copied on the left, as ukemusic will have it on the right](../site/img/guide/desktop-L6.jpg)
 
-After pasting, check the result: the chords should sit in the words, and the parts should have headings. Press **Play** and listen; if the timing is wrong, see [Adding songs](https://markbeachill.github.io/ukemusic/songs.html) for an AI prompt that fixes difficult sheets.
+After pasting, check the result: the chords should sit in the words, and the parts should have headings. Press **Play** and listen. Most sheets don't say how many bars each chord lasts, or the strum and tempo: [Adding songs](https://markbeachill.github.io/ukemusic/songs.html#ai) has an AI prompt that fills them in.
 
 A new, pasted or imported song opens ready to edit. Press **Save** to keep it.
 
@@ -418,6 +418,6 @@ On an iPad or iPhone, the Home Screen app keeps its own songs, separate from Saf
 
 - [How to write songs](../WRITING.md): everything you can type in a song.
 - [ukemusic and ChordPro](../CHORDPRO.md): what it reads from ChordPro files and writes back.
-- [Adding songs](https://markbeachill.github.io/ukemusic/songs.html), with AI prompts for difficult sheets.
+- [Adding songs](https://markbeachill.github.io/ukemusic/songs.html), with AI prompts that fill in the timing a sheet leaves out.
 - [What's new](../CHANGELOG.md) in each version.
 - Questions and ideas: [ukemusic on GitHub](https://github.com/markbeachill/ukemusic).

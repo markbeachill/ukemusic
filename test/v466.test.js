@@ -75,7 +75,7 @@ test('songs page: paste from a website first, then the other ways in', () => {
   const i = src.indexOf("title: 'Add songs from the web'");
   assert.ok(i > 0);
   const page = src.slice(i);
-  const order = ['Paste from a website', 'More ways in', 'Your club', 'Difficult sheets'].map((t) => page.indexOf(t));
+  const order = ['Paste from a website', 'More ways in', 'Your club', 'Sheets that leave out the timing'].map((t) => page.indexOf(t));
   assert.ok(order.every((n, k) => n > 0 && (k === 0 || n > order[k - 1])), order.join(','));
 });
 
