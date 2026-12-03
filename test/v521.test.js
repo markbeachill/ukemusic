@@ -26,7 +26,7 @@ test('the phone guide explains what is kept, what can lose it and the safety net
   for (const h of ['### What updates keep', '### When you can lose them', '### Your safety net']) assert.ok(GUIDE.includes(h), h);
   assert.match(GUIDE, /private window/);
   assert.match(GUIDE, /Each browser and each device keeps its own copy/);
-  assert.match(GUIDE, /Settings and My Practice history are kept only on this device/);
+  assert.match(GUIDE, /Settings are kept only on this device, and so is My Practice without Dropbox/);
 });
 
 test('an update only ever deletes the offline copy\'s own caches', () => {

@@ -206,9 +206,9 @@ Each browser and each device keeps its own copy: songs changed on your phone are
 
 ### Your safety net
 
-- **Dropbox** (**More → Dropbox…**) keeps your songs and set lists in Dropbox and the same on every device.
+- **Dropbox** (**More → Dropbox…**) keeps your songs, set lists and My Practice (your routine, song plans and history) in Dropbox and the same on every device.
 - **More → Back up all songs** saves every song in one file. Do it now and then, and before you clear the browser's data.
-- Settings and My Practice history are kept only on this device: Dropbox and the backup don't hold them.
+- Settings are kept only on this device, and so is My Practice without Dropbox: the backup holds songs only.
 
 ### With the desktop app
 

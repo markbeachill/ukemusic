@@ -181,7 +181,7 @@ test('progress file: practice.json in the songs folder, read back, bad file → 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'uke-practice-'));
   const d = p.emptyProgress();
   p.logSession(d, 'island', { date: '2026-10-16', seconds: 100, tempo: 80 });
-  assert.strictEqual(p.writeProgress(dir, d), true);
+  assert.ok(p.writeProgress(dir, d));   // 5.4: returns what it saved (merged with any other device's copy)
   assert.strictEqual(p.readProgress(dir).exercises.island.seconds, 100);
   fs.writeFileSync(path.join(dir, p.FILE), '{ not json');
   assert.deepStrictEqual(p.readProgress(dir).exercises, {});

@@ -102,7 +102,12 @@
         }
         function prSaveProgress() {
           try {
-            PP.write(songsFolder(), pr.progress);
+            const saved = PP.write(songsFolder(), pr.progress);
+            // 5.4: what another device saved meanwhile is merged in: keep the same object, with it
+            if (saved && typeof saved === 'object' && saved !== pr.progress) {
+              for (const k of Object.keys(pr.progress)) delete pr.progress[k];
+              Object.assign(pr.progress, saved);
+            }
             return true;
           } catch (error) {
             window.ukemusicLogError('Could not save practice progress', error);
@@ -2672,6 +2677,8 @@
         pr.save = () => prSaveProgress();    // for the tests and the UI review
         document.getElementById('practiceButton')?.addEventListener('click', () => openPractice()); // 4.19: Practice is on the songs screen
         document.getElementById('libPractice').addEventListener('click', () => openPractice());
+        // 5.4: practice from another device came in through Dropbox: show it, if the home is showing
+        window.addEventListener('ukemusic-practice-synced', () => { if (!practiceEl.hidden && pr.view === 'home') prRenderHome(); });
         // 4.88: a page-turner pedal (it sends one of these keys) works like Space: Start and Stop, or +1 change
         const PEDAL_KEYS = ['PageDown', 'PageUp', 'ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'];
         window.addEventListener('keydown', (event) => {

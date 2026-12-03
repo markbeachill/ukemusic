@@ -93,7 +93,7 @@ test('web player: setlists go with Dropbox (one listing for songs and setlists);
   assert.match(WEB, /const pathOf = \(name\) => CS\.joinPath\(root, ST\.SETLIST_DIR, `\$\{name\}\$\{ST\.EXTENSION\}`\);/);
   assert.match(WEB, /for \(const r of plan\.removeRemote\) \{ await dbxApi\('files\/delete_v2', \{ path: r\.path \}\)/);
   assert.match(WEB, /if \(view\.song && edit\.titleAtOpen && edit\.titleAtOpen !== view\.song\.title\) renameInSetlists\(edit\.titleAtOpen, view\.song\.title\);/);
-  assert.match(read('web/pages.js'), /Its Dropbox sync handles song text, song settings and notes, and the setlists;/);
+  assert.match(read('web/pages.js'), /Its Dropbox sync handles song text, song settings and notes, the setlists, and My Practice/);
 });
 
 // 4.90.1

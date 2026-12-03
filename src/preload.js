@@ -361,6 +361,7 @@ contextBridge.exposeInMainWorld('ukemusic', {
     markStarted: (data, id) => practiceProgress.markStarted(data, id),
     read: (folder) => practiceProgress.readProgress(folder),
     write: (folder, data) => practiceProgress.writeProgress(folder, data),
+    merge: (mine, theirs) => practiceProgress.mergeProgress(mine, theirs),   // 5.4: practice through Dropbox
     logSession: (data, id, o) => { practiceProgress.logSession(data, id, o); return data; },
     logClean: (data, id, o) => { const next = practiceProgress.logClean(data, id, o); return { data, next }; },
     logScore: (data, id, o) => { practiceProgress.logScore(data, id, o); return data; },

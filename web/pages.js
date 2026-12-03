@@ -492,7 +492,7 @@ const DROPBOX_PAGE = {
       <li><span>Press <strong>Sync now</strong> and check it finishes. If asked to upload songs already on your device, only agree if they belong in the group's collection.</span></li>
     </ol><p>This connection syncs both ways and needs edit access. For view-only use, download song files or a ZIP of the songs folder from Dropbox, then import them into the web player instead.</p></div>
   </div>
-  <p>The web player keeps songs on the device for offline use and syncs when it opens, shortly after a change, or with <strong>Sync now</strong>. Its Dropbox sync handles song text, song settings and notes, and the setlists; it leaves exports and history alone. Practice progress stays on each device.</p>
+  <p>The web player keeps songs on the device for offline use and syncs when it opens, shortly after a change, or with <strong>Sync now</strong>. Its Dropbox sync handles song text, song settings and notes, the setlists, and My Practice (<code>practice.json</code> beside the songs, as the desktop app keeps it); it leaves exports and history alone. Practice from two devices is merged: every session from both, and the routine as you last changed it.</p>
 </div></section>
 <section><div class="wrap">
   <h2>3. A routine for rehearsals and edits</h2>

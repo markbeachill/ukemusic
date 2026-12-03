@@ -157,22 +157,120 @@ function progressFile(songsFolder) {
   return path.join(songsFolder, FILE);
 }
 
-function readProgress(songsFolder) {
-  if (!songsFolder) return emptyProgress();
-  try {
-    const data = JSON.parse(fs.readFileSync(progressFile(songsFolder), 'utf8'));
-    const base = emptyProgress();
-    return normalise({ ...base, ...data, exercises: data.exercises || {}, days: data.days || {}, routines: Array.isArray(data.routines) ? data.routines : base.routines });
-  } catch (_err) {
-    return emptyProgress();
+// ── 5.4: one practice history on every device ──
+// practice.json sits in the songs folder. With the songs folder in Dropbox the desktop's copy
+// travels by itself, and the web player's Dropbox sync carries it too. Two devices can change it
+// between syncs, so a copy is never simply replaced: the two are merged. History (the log, time
+// per day, scores, best tempos) is the union of both; what you choose (the routine, song plans,
+// settings) comes from whichever side changed it last (`stamps`, set as it's saved).
+const CHOSEN = ['myRoutine', 'routines', 'songPlans', 'preferences', 'recent', 'dismissed'];
+const lineKey = (x) => JSON.stringify([x.date, x.time || '', x.id, x.seconds ?? null, x.tempo ?? null, x.score ?? null, x.label ?? null, x.clean ?? null, x.song ?? null, x.step ?? null]);
+
+/** Mark which of the chosen parts changed since `before` (the copy last read or saved) */
+function stampChanges(before, after, now = new Date().toISOString()) {
+  if (!after) return after;
+  after.stamps = isObject(after.stamps) ? { ...after.stamps } : {};
+  for (const k of CHOSEN) {
+    // made from nothing (the first routine on a new device) isn't a choice: it gives way to one
+    if (before && before[k] !== undefined && JSON.stringify(before[k]) !== JSON.stringify(after[k] ?? null)) after.stamps[k] = now;
   }
+  return after;
 }
 
+function mergeExercise(a, b) {
+  if (!a) return JSON.parse(JSON.stringify(b));
+  if (!b) return JSON.parse(JSON.stringify(a));
+  const newer = String(b.last_date || '') > String(a.last_date || '') ? b : a;
+  const max = (k) => { const v = Math.max(Number(a[k]) || 0, Number(b[k]) || 0); return v || (a[k] ?? b[k] ?? null); };
+  const out = { ...a, ...b, seconds: max('seconds'), sessions: max('sessions'), clean: max('clean'), best_tempo: max('best_tempo'),
+    last_date: newer.last_date ?? null, last_tempo: newer.last_tempo ?? null };
+  if (newer.last_context !== undefined) out.last_context = newer.last_context;
+  const scores = new Map();
+  for (const sc of [...(a.scores || []), ...(b.scores || [])]) scores.set(JSON.stringify([sc.date, sc.count, sc.label || '']), sc);
+  out.scores = [...scores.values()].sort((x, y) => String(x.date).localeCompare(String(y.date))).slice(-30);
+  if (a.contexts || b.contexts) {
+    out.contexts = {};
+    for (const k of new Set([...Object.keys(a.contexts || {}), ...Object.keys(b.contexts || {})])) {
+      const x = (a.contexts || {})[k], y = (b.contexts || {})[k];
+      if (!x || !y) { out.contexts[k] = x || y; continue; }
+      const later = String(y.date || '') > String(x.date || '') ? y : x;
+      out.contexts[k] = { ...later, clean: Math.max(x.clean || 0, y.clean || 0), best_tempo: Math.max(x.best_tempo || 0, y.best_tempo || 0) };
+    }
+  }
+  return out;
+}
+
+/** Two copies of practice.json made one; merging again changes nothing */
+function mergeProgress(mine, theirs) {
+  const a = normalise(mine), b = normalise(theirs);
+  const out = { ...b, ...a };
+  const logs = new Map();
+  for (const x of [...b.log, ...a.log]) logs.set(lineKey(x), x);
+  out.log = [...logs.values()].sort((x, y) => `${x.date} ${x.time || ''}`.localeCompare(`${y.date} ${y.time || ''}`)).slice(-LOG_MAX);
+  // time per day: the larger copy, or the sessions both logged, if more
+  const logged = {};
+  for (const x of out.log) if (x.seconds) logged[x.date] = (logged[x.date] || 0) + x.seconds;
+  out.days = {};
+  for (const d of new Set([...Object.keys(a.days), ...Object.keys(b.days)])) out.days[d] = Math.max(a.days[d] || 0, b.days[d] || 0, logged[d] || 0);
+  out.exercises = {};
+  for (const id of new Set([...Object.keys(a.exercises), ...Object.keys(b.exercises)])) out.exercises[id] = mergeExercise(a.exercises[id], b.exercises[id]);
+  const sa = isObject(a.stamps) ? a.stamps : {}, sb = isObject(b.stamps) ? b.stamps : {};
+  out.stamps = {};
+  for (const k of CHOSEN) {
+    const fromB = String(sb[k] || '') > String(sa[k] || '');
+    const pick = fromB ? b : a;
+    if (pick[k] !== undefined) out[k] = JSON.parse(JSON.stringify(pick[k])); else delete out[k];
+    const stamp = fromB ? sb[k] : sa[k];
+    if (stamp) out.stamps[k] = stamp;
+  }
+  // done today: the later day, or both lists on the same day
+  const da = a.doneToday || { date: '', items: {} }, dbt = b.doneToday || { date: '', items: {} };
+  out.doneToday = da.date === dbt.date ? { date: da.date, items: { ...dbt.items, ...da.items } } : JSON.parse(JSON.stringify(da.date > dbt.date ? da : dbt));
+  return out;
+}
+
+const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+const lastSeen = new Map();   // the copy last read or saved, by folder: to see what changed
+/** Dropbox's "practice (… conflicted copy …).json", left when two computers saved at once */
+function conflictedCopies(songsFolder) {
+  try {
+    return fs.readdirSync(songsFolder).filter((n) => /^practice \(.*conflicted copy.*\)\.json$/i.test(n));
+  } catch (_e) { return []; }
+}
+
+function readFileProgress(file) {
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const base = emptyProgress();
+  return normalise({ ...base, ...data, exercises: data.exercises || {}, days: data.days || {}, routines: Array.isArray(data.routines) ? data.routines : base.routines });
+}
+
+function readProgress(songsFolder) {
+  if (!songsFolder) return emptyProgress();
+  let data;
+  try {
+    data = readFileProgress(progressFile(songsFolder));
+  } catch (_err) {
+    data = emptyProgress();
+  }
+  for (const name of conflictedCopies(songsFolder)) {
+    try { data = mergeProgress(data, readFileProgress(path.join(songsFolder, name))); } catch (_e) { /* not a practice file */ }
+  }
+  lastSeen.set(songsFolder, JSON.parse(JSON.stringify(data)));
+  return data;
+}
+
+/** Saves, merged with whatever another device put there since it was read; returns what was saved */
 function writeProgress(songsFolder, data) {
   if (!songsFolder) return false;
   fs.mkdirSync(songsFolder, { recursive: true });
-  fs.writeFileSync(progressFile(songsFolder), `${JSON.stringify(data, null, 2)}\n`, 'utf8');
-  return true;
+  const before = lastSeen.get(songsFolder);
+  let out = stampChanges(before, JSON.parse(JSON.stringify(data)));
+  let onDisk = null;
+  try { onDisk = readFileProgress(progressFile(songsFolder)); } catch (_e) { /* none yet */ }
+  if (onDisk && before && !same(onDisk, before)) out = mergeProgress(out, onDisk);
+  fs.writeFileSync(progressFile(songsFolder), `${JSON.stringify(out, null, 2)}\n`, 'utf8');
+  lastSeen.set(songsFolder, JSON.parse(JSON.stringify(out)));
+  return out;
 }
 
-module.exports = { emptyProgress, normalise, cleanItem, logEntry, markDone, doneToday, LOG_MAX, SONG_PLANS, markStarted, logSession, logClean, logScore, bestScore, streak, todaySeconds, formatMinutes, readProgress, writeProgress, FILE };
+module.exports = { emptyProgress, normalise, cleanItem, logEntry, markDone, doneToday, LOG_MAX, SONG_PLANS, markStarted, logSession, logClean, logScore, bestScore, streak, todaySeconds, formatMinutes, readProgress, writeProgress, mergeProgress, stampChanges, FILE };

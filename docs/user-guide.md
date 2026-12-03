@@ -420,7 +420,7 @@ On an iPad or iPhone, the Home Screen app keeps its own songs, separate from Saf
 
 ![Phone and tablet: songs to the web player, and back from it](../site/img/guide/desktop-D2.jpg)
 
-- **One set of songs everywhere:** keep the desktop app's songs folder in Dropbox, and connect the web player to it with **More → Dropbox…**. See [Sharing songs through Dropbox](https://markbeachill.github.io/ukemusic/dropbox.html), which also covers sharing with a club or band.
+- **One set of songs everywhere:** keep the desktop app's songs folder in Dropbox, and connect the web player to it with **More → Dropbox…**. My Practice (`practice.json`, in the songs folder) comes along: practice from every device is merged, sessions from all of them and the routine as you last changed it. See [Sharing songs through Dropbox](https://markbeachill.github.io/ukemusic/dropbox.html), which also covers sharing with a club or band.
 
 ## Where next
 

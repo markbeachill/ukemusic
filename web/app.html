@@ -1652,6 +1652,8 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
       }
       // 4.90: and the setlists
       await attempt('Setlists', async () => { done.setlists = await syncSetlists(listing); });
+      // 5.4: and My Practice (practice.json, beside the songs, as the desktop keeps it)
+      await attempt('My Practice', async () => { await syncPractice(listing); });
       // deleted here: done with (archived, gone, or come back because changed there)
       cloudConf.deleted = [];
       cloudConf.lastSync = new Date().toISOString();
@@ -2953,6 +2955,33 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
     return moved;
   }
   renderSetlists();
+
+  // 5.4: My Practice through Dropbox: practice.json in the songs folder, merged both ways
+  // (history from both, the routine and plans from whichever changed last: src/practice-progress.js)
+  const canon = (x) => JSON.stringify(x, (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((key) => [key, v[key]])) : v));
+  async function syncPractice(listing) {
+    const PPX = U.practiceProgress;
+    const file = CS.joinPath(cloudConf.root, 'practice.json');
+    const there = listing.find((e) => e.tag === 'file' && e.path.toLowerCase() === file.toLowerCase());
+    let mine = null;
+    try { const text = UMW.vfs.__files.get('practice.json'); if (text) mine = PPX.normalise(JSON.parse(text)); } catch (_e) { mine = null; }
+    let theirs = null, rev = '';
+    if (there) {
+      const d = await dbxDownload(there.path);
+      rev = d.rev || there.rev;
+      try { theirs = PPX.normalise(JSON.parse(d.text)); } catch (_e) { theirs = null; }   // not ours: leave it
+      if (!theirs) return false;
+    }
+    if (!mine && !theirs) return false;
+    const merged = mine && theirs ? PPX.merge(mine, theirs) : (mine || theirs);
+    const text = `${JSON.stringify(merged, null, 2)}\n`;
+    if (!theirs || canon(merged) !== canon(theirs)) await dbxUpload(there ? there.path : file, text, { rev });
+    if (!mine || canon(merged) !== canon(mine)) {
+      UMW.vfs.writeFileSync('practice.json', text);
+      window.dispatchEvent(new Event('ukemusic-practice-synced'));
+    }
+    return true;
+  }
 
   // ── Play along ──
   const play = { schedule: null, raf: null, line: null, barKey: null, wake: null, userStopped: false };
