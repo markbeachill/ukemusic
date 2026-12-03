@@ -93,7 +93,7 @@ test('web player: setlists go with Dropbox (one listing for songs and setlists);
   assert.match(WEB, /const pathOf = \(name\) => CS\.joinPath\(root, ST\.SETLIST_DIR, `\$\{name\}\$\{ST\.EXTENSION\}`\);/);
   assert.match(WEB, /for \(const r of plan\.removeRemote\) \{ await dbxApi\('files\/delete_v2', \{ path: r\.path \}\)/);
   assert.match(WEB, /if \(view\.song && edit\.titleAtOpen && edit\.titleAtOpen !== view\.song\.title\) renameInSetlists\(edit\.titleAtOpen, view\.song\.title\);/);
-  assert.match(read('web/pages.js'), /Its Dropbox sync handles song text, song settings and notes, and the setlists;/);
+  assert.match(read('web/pages.js'), /Its Dropbox sync handles song text, song settings and notes, the setlists, and My Practice/);
 });
 
 // 4.90.1
@@ -107,7 +107,7 @@ test('4.90.1: the website\'s pictures: Free Practice without its first-visit sli
   assert.match(SP, /await scene\('one-minute', async \(\) => \{/);
   assert.match(SP, /if \(doImg && \(want\('music-stand'\) \|\| want\('music-stand-guide'\)\)\) await musicStand\(base\);/); // 4.91: and its guide
   const PAGES = read('web/pages.js');
-  assert.match(PAGES, /img: 'one-minute\.webp', alt: 'One-minute changes from C to F, with Count by listening on' \}/);
+  assert.match(PAGES, /img: 'one-minute\.webp', alt: 'One-minute changes from C to F, with Use the microphone ticked' \}/);
   assert.match(PAGES, /\{ id: 'music-stand', h3: 'Music stand: reading on your own, from a tablet', p: \[[^\]]*\], img: 'music-stand\.webp', h: 1020,/); // 4.92: its own heading
   for (const f of ['one-minute.webp', 'music-stand.webp']) assert.ok(fs.existsSync(path.join(ROOT, 'site', 'img', f)), f);
 });

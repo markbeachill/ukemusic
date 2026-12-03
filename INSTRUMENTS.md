@@ -41,7 +41,7 @@ The status line under the song says the key it sounds in (Key C · sounds in G).
 
 Things to know:
 
-- **Free Practice** drills the shapes, so from such a song it opens for the instrument they belong to (a ukulele for "Bari, uke shapes").
+- **My Practice** drills the shapes, so from such a song it opens for the instrument they belong to (a ukulele for "Bari, uke shapes").
 - **Picking patterns and tab** name the strings as on the instrument whose shapes they are (A E C G for "Bari, uke shapes"): the 1st string is the 1st string on both.
 - **Exports** share their name with that instrument's (`_uke` for "Bari, uke shapes"): the sheets are the same.
 - **Older versions** of ukemusic, and a web player that hasn't updated, don't know these two: a song set to one of them follows your instrument there instead.
@@ -52,7 +52,7 @@ Things to know:
 - **For new songs**: Settings → All songs → **Your instrument** (the first setting; ukemusic asks the first time it starts). A new song is made for it and keeps that instrument even if you change the default later. A song saved as a new song, or written out with a picking pattern, keeps the instrument of the song it came from.
 - A song can also follow the default: choose **Default (Guitar)** (it names your instrument) at the top of its **Instrument** menu, or Settings → This song → Instrument → *Use default*. The public-domain songs follow the default, so they're for whatever you play. In the library, a song that follows yours shows "Default (…)" in grey; one with its own instrument shows it.
 - **In the web player**: **Your instrument**, under Your songs (it asks on your first visit). Each song's own instrument is chosen with its Instrument menu.
-- **Free Practice** follows your instrument too: on baritone and guitar the exercises start with G, C, D and Em, and **Chords by key** prints a sheet for it.
+- **My Practice** follows your instrument too: on baritone and guitar the exercises start with G, C, D and Em, and **Chords by key** prints a sheet for it.
 
 Existing songs carry on as ukulele songs.
 

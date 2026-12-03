@@ -29,6 +29,8 @@ const EXERCISES = [
   // Chords
   { id: 'shape-drill', cat: 'chords', level: 'Beginner', title: 'Chord shapes drill', aim: 'A chord comes up: form it in one bar, strum it on the next.', mode: 'drill', set: { prDrillSet: 'C Am F G', prTempo: 70 } },
   { id: 'chord-change', cat: 'chords', level: 'Beginner', title: 'Chord switching', aim: 'Back and forth between two chords, in time.', mode: 'change', set: { prFromRoot: 'C', prFromType: '', prToRoot: 'F', prToType: '', prTempo: 70 } },
+  // 5.3: one strum on beat 1, change in the rest of the bar, strum the new chord on the next 1: the change in time, not just fast
+  { id: 'change-beat', cat: 'chords', level: 'Improver', title: 'Changes on the beat', aim: 'One strum on beat 1, change, strum the next chord on the next beat 1. Then every 2 beats, then every beat.', mode: 'change', set: { prFromRoot: 'C', prFromType: '', prToRoot: 'F', prToType: '', prChangeStrum: 'D', prEvery: 'bar', prClickOne: false, prTempo: 60 } },
   { id: 'one-minute', cat: 'chords', level: 'Improver', title: 'One-minute changes', aim: 'How many clean changes in 60 seconds? Your scores are kept.', mode: 'oneminute', set: { prFromRoot: 'C', prFromType: '', prToRoot: 'F', prToType: '' } },
   { id: 'progressions', cat: 'chords', level: 'Improver', title: 'Common progressions', aim: 'I–V–vi–IV, the 50s, ii–V–I and more, in any key.', mode: 'strum', set: { prProgression: 'pop', prProgKey: 'C', prTempo: 80 } },
   { id: 'progression-memory', cat: 'chords', level: 'Improver', title: 'Progressions from memory', aim: 'Just the key and the numbers (I–V–vi–IV in D) with a backing: find the chords yourself. They show on the next time round.', mode: 'strum', memory: true, set: { prProgression: 'pop', prProgKey: 'C', prStrum: 'D>DDD', prTempo: 70, prBars: '8', prMemoryNew: true, prMemoryMinor: true, prMemoryReveal: '1' } },
@@ -337,6 +339,7 @@ const G_FAMILY_SETS = { 'C Am F G': 'G Em C D', 'C G Am F': 'G D Em C', C: 'G' }
 const G_FAMILY = {
   'chord-change': { set: { prFromRoot: 'G', prToRoot: 'C' } },
   'one-minute': { set: { prFromRoot: 'G', prToRoot: 'C' } },
+  'change-beat': { set: { prFromRoot: 'G', prToRoot: 'C' } },
   progressions: { set: { prProgKey: 'G' } },
   blues: { set: { prBluesKey: 'E' } }
 };

@@ -1,4 +1,4 @@
-// 4.99.5: Learn a strum (in steps), and Strum switch, in Free Practice
+// 4.99.5: Learn a strum (in steps), and Strum switch, in My Practice
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -35,7 +35,7 @@ test('switch: two bars of each', () => {
   assert.deepStrictEqual(bars.map((b) => b.pattern), ['A1', 'A1', 'B2', 'B2', 'A1', 'A1', 'B2', 'B2']);
 });
 
-test('Free Practice: the controls, both apps', () => {
+test('My Practice: the controls, both apps', () => {
   const markup = read('web/pr_markup.html');
   assert.match(markup, /<input id="prStrumSteps" type="checkbox" \/> Learn it in steps/);
   assert.match(markup, /<select id="prStrumB"/);
@@ -44,5 +44,5 @@ test('Free Practice: the controls, both apps', () => {
   assert.ok(js.includes("barList.push(...PL.switchBars(pattern, patternB, chords, n));"));
   const desk = read('index.html');
   assert.ok(desk.includes('id="prStrumSteps"') && desk.includes("PL.strumStepBars(pattern, chords)"), 'synced to the desktop');
-  assert.strictEqual(PL.EXERCISES.length, 42);
+  assert.strictEqual(PL.EXERCISES.length, 43);
 });

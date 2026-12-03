@@ -1,4 +1,4 @@
-// 4.87: Free Practice redesigned: today's practice, a suggested order to get started, your week,
+// 4.87: My Practice redesigned: today's practice, a suggested order to get started, your week,
 // a colour and a picture for each kind of exercise, slides for the instructions, a guide to print
 // and a guide page on the website.
 const assert = require('assert');
@@ -120,7 +120,7 @@ test('slides: every exercise has its own, with a picture on each; the tour for t
 
 test('the guide to print, and the guide page on the website, are made from the same words', () => {
   const html = help.guideHtml({ made: 'ukemusic test' });
-  assert.match(html, /<title>Free Practice guide<\/title>/);
+  assert.match(html, /<title>My Practice guide<\/title>/);
   for (const e of catalog.EXERCISES) assert.ok(html.includes(e.title.replace(/&/g, '&amp;')), e.title);
   for (const k of Object.values(help.SLIDES)) assert.ok(html.includes(k.name), k.name);
   assert.match(html, /Getting started: a suggested order/);
@@ -136,16 +136,16 @@ test('the guide to print, and the guide page on the website, are made from the s
   assert.match(body, /The nine kinds of exercise/);
   assert.match(body, /href="app\/#practice"/);
   assert.ok(pages.sitemap().includes('practice-guide.html'));
-  assert.match(read('web/pages.js'), /<a href="practice-guide\.html">The Free Practice guide<\/a>/, 'the practice page links to it');
+  assert.match(read('web/pages.js'), /<a href="practice-guide\.html">The My Practice guide<\/a>/, 'the practice page links to it');
   assert.match(read('.gitignore'), /^site\/practice-guide\.html$/m, 'made by the build, like the other pages');
 });
 
-test('the home screen: today, the week, getting started, then the catalogue; no "Start here" left', () => {
-  const order = ['id="prTodayCard"', 'id="prWeek"', 'id="prRecent"', 'id="prPathSection"', 'id="prCats"', 'id="prCards"', 'id="prTourButton"', 'id="prGuidePrint"', 'id="prExport"'].map((x) => MARKUP.indexOf(x));
+test('the home screen: My Practice (5.3: it was today and the week), getting started, then the catalogue; no "Start here" left', () => {
+  const order = ['id="prRoutineList"', 'id="prSongPlanCards"', 'id="prWeek"', 'id="prPathSection"', 'id="prCats"', 'id="prCards"', 'id="prTourButton"', 'id="prGuidePrint"', 'id="prExport"'].map((x) => MARKUP.indexOf(x));
   assert.ok(order.every((n, i) => n > 0 && (i === 0 || n > order[i - 1])), order.join(','));
   assert.ok(!/Start here|prBeginnerCards/.test(MARKUP + JS));
   assert.match(MARKUP, /Nothing is locked: play any exercise you like\./);
-  assert.match(JS, /pr\.routine = \{ routine: \{ name: plan\.name, steps: plan\.steps\.map\(\(st\) => \(\{ id: st\.id, minutes: st\.minutes \}\)\) \}, step: 0 \};\n\s*prRoutineStep\(\);/, 'Start runs today\'s three like a routine');
+  assert.match(JS, /pr\.routine = \{ routine: \{ name: 'My routine', steps: run\.steps \}, step: 0, mine: true \};\n\s*prRoutineStep\(\);/, '5.3: Play my routine runs the ticked items like a routine');
   assert.match(JS, /card\.innerHTML = `<span class="pr-card-pic">\$\{PIC\.forExercise\(e, prFamily\(\)\)\}<span class="pr-state \$\{state\}">/);
   assert.match(JS, /b\.style\.setProperty\('--pr-cat', prColour\(c\.id\)\);/);
   assert.match(CSS, /\.practice \.pr-cat\.active \{ background: var\(--pr-cat\);/);
@@ -184,7 +184,7 @@ test('slides in the app: the first visit, the first time for each kind, and from
   assert.deepStrictEqual(progress.normalise(JSON.parse(JSON.stringify(data))).seen, { tour: true, strum: true });
   assert.match(JS, /await window\.ukemusicAskConfirm\(question, \{ ok: 'Replace', danger: true \}\)/, 'restoring a backup asks in the app\'s own dialog');
   for (const f of ['index.html', 'web/app.html']) assert.match(read(f), /window\.ukemusicAskConfirm = \(message, options\) => askConfirm\(message, options\);/, f);
-  assert.match(JS, /el\.id !== 'askDialog' && /, 'which must stay usable while Free Practice is open');
+  assert.match(JS, /el\.id !== 'askDialog' && /, 'which must stay usable while My Practice is open');
 });
 
 test('both apps have the new pieces, and the desktop copy matches the web one', () => {
@@ -192,7 +192,7 @@ test('both apps have the new pieces, and the desktop copy matches the web one', 
   assert.match(preload, /practicePlan: require\('\.\/practice-plan'\),/);
   assert.match(preload, /practicePictures: \{ forExercise:/);
   const desktop = read('index.html');
-  for (const bit of ['id="prTodayCard"', 'function prRenderPath()', '.pr-slide-nav', 'id="prGuidePrint"']) assert.ok(desktop.includes(bit), bit);
+  for (const bit of ['id="prRoutineList"', 'function prRenderPath()', '.pr-slide-nav', 'id="prGuidePrint"']) assert.ok(desktop.includes(bit), bit);
   require('../tools/sync-practice').sync(); // throws if they differ
   assert.match(read('AGENTS.md'), /src\/practice-plan\.js/);
   assert.match(read('AGENTS.md'), /src\/practice-pictures\.js/);

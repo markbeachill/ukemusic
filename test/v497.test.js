@@ -17,7 +17,7 @@ test('the phone guide: a page of the website, linked from the top of the main gu
   const main = read('docs/user-guide.md');
   assert.ok(main.split('\n').slice(0, 5).join('\n').includes('[the guide for phones and tablets](user-guide-phone.md)'), 'at the top');
   const phone = read('docs/user-guide-phone.md');
-  for (const h of ['## Putting it on your Home Screen', '## Your songs', '## Adding a song', '## A song', '## Playing along', '## Learning a song by heart', '## Changing a song', '## Free Practice', '## Setlists', '## The Music stand, on a tablet', '## Downloading and printing', '## Keeping your songs safe']) assert.ok(phone.includes(h), h);
+  for (const h of ['## Putting it on your Home Screen', '## Your songs', '## Adding a song', '## A song', '## Playing along', '## Learning a song by heart', '## Changing a song', '## My Practice', '## Setlists', '## The Music stand, on a tablet', '## Downloading and printing', '## Keeping your songs safe']) assert.ok(phone.includes(h), h);
   assert.ok(phone.includes('[main user guide](user-guide.md)'));
 });
 

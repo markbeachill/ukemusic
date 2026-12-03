@@ -1,4 +1,4 @@
-// The website for search engines and AI assistants: the Free Practice page (practice/) matches the
+// The website for search engines and AI assistants: the My Practice page (practice/) matches the
 // practice catalogue, every page has a canonical address, structured data parses, the sitemap lists
 // the pages, and the web player says what it is without JavaScript.
 const assert = require('assert');
@@ -50,7 +50,7 @@ test('structured data parses and agrees with the page', () => {
   assert.strictEqual(home.length, 1);
   const types = home[0]['@graph'].map((x) => x['@type']);
   for (const t of ['WebSite', 'SoftwareApplication', 'WebApplication', 'SoftwareSourceCode']) assert.ok(types.includes(t), t);
-  assert.match(read('site/index.html'), /Free Practice with 42 exercises/);
+  assert.match(read('site/index.html'), /My Practice with 43 exercises/);
   assert.match(read('LICENSE'), /^MIT License/);
 });
 
@@ -71,7 +71,7 @@ test('the web player has a title, description, canonical address and words witho
   assert.match(read('web/app.html'), /\^#practice\$\/i\.test\(h\)/);   // 4.99.10: in openFromLink()
 });
 
-test('the README and home page say what it is and link to Free Practice', () => {
+test('the README and home page say what it is and link to My Practice', () => {
   const readme = read('README.md');
   assert.match(readme, /## What is ukemusic\?/);
   assert.ok(readme.includes('https://markbeachill.github.io/ukemusic/practice/'));

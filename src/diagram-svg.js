@@ -52,7 +52,7 @@ function renderDiagramSvg(chordDefinition, options = {}) {
   const nameY = bottomGridY + 32;
   // 4.99.3: a second line under the name: what the shape sounds as (the shapes you know on another instrument)
   const sounds = options && options.sounds ? String(options.sounds) : '';
-  // 5.1: hide_name: no name under the grid (Free Practice shows it big above the diagram)
+  // 5.1: hide_name: no name under the grid (My Practice shows it big above the diagram)
   const hideName = Boolean(options && options.hide_name) && !sounds;
   const bottomY = sounds ? nameY + 17 : (hideName ? bottomGridY + 6 : nameY);
   const stringXs = definition.frets.map((_, index) => left + index * stringGap);

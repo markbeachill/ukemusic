@@ -80,10 +80,10 @@ button { cursor: pointer; }
 
 /* ── Library ── */
 .library { max-width: 820px; margin: 0 auto; padding-block: 18px 40px; display: grid; gap: 16px; }
-/* Free Practice: its own colour, first on the songs screen, so it isn't missed */
+/* My Practice: its own colour, first on the songs screen, so it isn't missed */
 .lib-head { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-start; }
 .lib-head > div { flex: 1 1 260px; min-width: 0; }
-/* 4.94: Songs | Free Practice in the top bar; New song's choices */
+/* 4.94: Songs | My Practice in the top bar; New song's choices */
 .home-tabs { display: flex; gap: 6px; align-self: flex-end; margin-bottom: -7px; position: relative; z-index: 1; }
 .home-tab { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 15px; font-weight: 700; color: var(--muted); padding: 8px 16px; cursor: pointer; min-height: 42px;
   background: color-mix(in srgb, var(--line) 55%, var(--surface)); border: 1px solid var(--line); border-radius: 11px 11px 0 0; box-shadow: inset 0 3px 0 transparent; }
@@ -525,8 +525,8 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
   <section id="libraryView">
     <header class="bar"><div class="bar-row gutter">
       <div class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="15.5" r="4.5"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><path d="M11.7 12.3 19 5"/><path d="m17.5 3.5 3 3"/></svg><span class="brand-name">ukemusic</span></div>
-      <!-- 4.94: the two places: your songs, and Free Practice (no song needed) -->
-      <nav class="home-tabs" role="tablist" aria-label="ukemusic"><button id="homeTabSongs" class="home-tab active" type="button" role="tab" aria-selected="true">Songs</button><button id="libPractice" class="home-tab practice-tab" type="button" role="tab" aria-selected="false" title="Warm-ups, chords, strumming, picking, scales and routines: no song needed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l4 18H5z"/><path d="m12 15 5-9"/><path d="M7.5 15h9"/></svg>Free Practice</button></nav>
+      <!-- 4.94: the two places: your songs, and My Practice (no song needed) -->
+      <nav class="home-tabs" role="tablist" aria-label="ukemusic"><button id="homeTabSongs" class="home-tab active" type="button" role="tab" aria-selected="true">Songs</button><button id="libPractice" class="home-tab practice-tab" type="button" role="tab" aria-selected="false" title="Warm-ups, chords, strumming, picking, scales and routines: no song needed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l4 18H5z"/><path d="m12 15 5-9"/><path d="M7.5 15h9"/></svg>My Practice</button></nav>
       <span class="spacer"></span>
       <span id="syncState" class="sync"></span>
       <span id="cloudState" class="sync" hidden></span>
@@ -539,10 +539,10 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
         <div>
         <h2 id="libTitle">Your songs</h2>
         <p id="libSub" class="sub">Play along, practise, and write your own. Your songs are kept on this device: add them from files, and back them up.</p>
-        <label class="my-instrument" title="Songs without an instrument of their own, new songs and Free Practice use it">Your instrument <select id="myInstrument"></select></label>
+        <label class="my-instrument" title="Songs without an instrument of their own, new songs and My Practice use it">Your instrument <select id="myInstrument"></select></label>
         </div>
       </div>
-      <div id="instrumentAsk" class="banner" hidden><strong>What do you play?</strong> Chord shapes, tab, playback and Free Practice are set for it. You can change it any time.
+      <div id="instrumentAsk" class="banner" hidden><strong>What do you play?</strong> Chord shapes, tab, playback and My Practice are set for it. You can change it any time.
         <div id="instrumentAskButtons" class="add-row" style="margin-top:8px"></div><label class="check-row" style="margin-top:6px"><input id="askAllFeatures" type="checkbox"> Show all features: for running a club, Stage copies, the Session screen and more. You can change it any time in Settings.</label></div>
       <div id="storeBanner" class="banner" hidden></div>
       <!-- 5.0 (UI review D5): what to do first, until a song has been played (as in the desktop app) -->
@@ -609,7 +609,7 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
         <div class="tool" data-feature="diagrams"><label for="diagrams">Chord diagrams</label><select id="diagrams">
           <option value="song_start">At the top</option><option value="first_use">Where used</option><option value="side">Right-hand side</option><option value="none">None</option></select></div>
         <label class="check-row look-check" data-feature="diagrams" title="No diagrams for the chords everyone knows: C, G, Am, F…"><input id="commonBtn" type="checkbox"> Hide common</label>
-        <label class="check-row look-check" data-feature="diagrams" title="Mirror every chord diagram for a left-handed instrument (Free Practice too)"><input id="leftBtn" type="checkbox"> Left-handed</label>
+        <label class="check-row look-check" data-feature="diagrams" title="Mirror every chord diagram for a left-handed instrument (My Practice too)"><input id="leftBtn" type="checkbox"> Left-handed</label>
         <label class="check-row look-check" title="Song sheets and Stage copies in Atkinson Hyperlegible, a typeface made for readers with low vision: I, l and 1, O and 0, b and d are easy to tell apart. On screen and in downloads"><input id="easyBtn" type="checkbox"> Easy to read</label>
         <div class="tool" data-feature="tune"><label for="tuneSel">Tune</label><select id="tuneSel" title="Songs with their tune written in: the tune as notes on a staff"><option value="strip">A strip at the top</option><option value="lines">Over every line</option><option value="off">Hidden</option></select></div>
         <div class="tool" data-feature="stage"><label for="lookSel">Look</label><select id="lookSel"><option value="standard">Song sheet</option><option value="stage">Stage copy</option></select></div>
@@ -841,7 +841,7 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
   </div>
   <p class="note">Karaoke with the chords fading: each part's chords the first time it comes and a <b>?</b> after that, then numbers only, then none. Tap a <b>?</b> to see the chord.</p>
   <div class="choice-list">
-    <button type="button" id="learnPracticeBtn" data-feature="songPractice"><strong>Practise this song</strong><span>A plan in Free Practice: its shapes, its two hardest changes, its strum in steps, then its chords in order, a few minutes each</span></button>
+    <button type="button" id="learnPracticeBtn" data-feature="songPractice"><strong>Practise this song</strong><span>A plan in My Practice: its shapes, its two hardest changes, its strum in steps, then its chords in order, a few minutes each</span></button>
     <button type="button" id="learnQuizBtn"><strong>Next chord?</strong><span>The song's changes one at a time: which chord comes next? Hear each answer</span></button>
     <button type="button" id="learnSheetBtn"><strong>Learn sheet</strong><span>One page: the chords and how they feel, the song's parts, the chord map, the changes to practise and the circle. Print it or save it</span></button>
     <button type="button" id="learnPatternsBtn"><strong>Chord patterns</strong><span>The chords as numbers, the parts and the familiar patterns in them</span></button>
@@ -873,7 +873,7 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
 <!-- 4.99.4: the strum builder (src/strum-builder.js) -->
 <dialog id="strumBuilderDialog" class="guide-dialog" aria-labelledby="strumBuilderTitle">
   <h2 id="strumBuilderTitle">Strum builder</h2>
-  <p class="note">Build a strum a slot at a time, hear it, and keep it in My strums on this device: they show in this song's Strum menu and in Free Practice.</p>
+  <p class="note">Build a strum a slot at a time, hear it, and keep it in My strums on this device: they show in this song's Strum menu and in My Practice.</p>
   <div id="strumBuilderBody"></div>
   <div class="dialog-actions"><button id="strumBuilderClose" class="btn primary" type="button">Close</button></div>
 </dialog>
@@ -945,7 +945,7 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
 /*SONG_UI_JS*/
 const state = { config: { playback: { sound: 'sampled' }, song: {}, library: { songs_folder: '/songs' } }, userStopped: false };
 // 4.72: real recordings for each instrument: the tenor ukulele; the nylon-string guitar for the
-// guitar and the baritone (nylon strings, tuned like a guitar's top four). Free Practice uses it too.
+// guitar and the baritone (nylon strings, tuned like a guitar's top four). My Practice uses it too.
 // 4.99: the shapes you know on another instrument (src/instruments.js) sound like that instrument
 const soundFor = (instrument) => { const like = (((typeof UMW !== 'undefined') && UMW.INSTRUMENTS.find((i) => i.id === instrument)) || {}).soundsLike || instrument; return like === 'guitar' || like === 'baritone' ? 'guitar' : 'sampled'; };
 const player = window.UkePlayer ? new window.UkePlayer() : null;
@@ -1010,7 +1010,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   // 4.86: a yes-or-no question in the app's own dialog, the button named for what it does
   // (not the browser's "OK / Cancel" box). Resolves true or false.
-  window.ukemusicAskConfirm = (message, options) => askConfirm(message, options); // for Free Practice, which is shared code (4.87)
+  window.ukemusicAskConfirm = (message, options) => askConfirm(message, options); // for My Practice, which is shared code (4.87)
   function askConfirm(message, { ok = 'OK', cancel = 'Cancel', danger = false } = {}) {
     return new Promise((resolve) => {
       const dialog = $('askDialog');
@@ -1652,6 +1652,8 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
       }
       // 4.90: and the setlists
       await attempt('Setlists', async () => { done.setlists = await syncSetlists(listing); });
+      // 5.4: and My Practice (practice.json, beside the songs, as the desktop keeps it)
+      await attempt('My Practice', async () => { await syncPractice(listing); });
       // deleted here: done with (archived, gone, or come back because changed there)
       cloudConf.deleted = [];
       cloudConf.lastSync = new Date().toISOString();
@@ -1776,7 +1778,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     out.size = Number.isFinite(size) ? Math.min(30, Math.max(11, Math.round(size))) : LOOK_DEFAULTS.size;
     return out;
   })();
-  state.config.diagrams = { ...(state.config.diagrams || {}), left_handed: look.leftHanded === true }; // 4.64: Free Practice's starting point
+  state.config.diagrams = { ...(state.config.diagrams || {}), left_handed: look.leftHanded === true }; // 4.64: My Practice's starting point
   // 4.65: first, "Default (Guitar)": the song follows your instrument; the others are the song's own on this device
   const INSTRUMENT_SHORT = { soprano: 'Uke', lowg: 'Low G', baritone: 'Baritone', guitar: 'Guitar', ukeonbaritone: 'Uke→Bar', baritoneonuke: 'Bar→Uke' };
   // 4.99: the shapes you know on another instrument are in all features (data-feature)
@@ -1785,7 +1787,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
   // Key, capo, instrument and tempo: the song's own settings (from the desktop), changed here per device
   const devicePrefs = local.get('prefs', {});
   // 4.62: your instrument (as the desktop's Settings → All songs → Your instrument): for songs without
-  // one of their own, new songs, and Free Practice from here. Asked on the first visit.
+  // one of their own, new songs, and My Practice from here. Asked on the first visit.
   const myInstrument = () => { const id = local.get('instrument', null); return UMW.INSTRUMENTS.some((i) => i.id === id) ? id : 'soprano'; };
   state.config.song.instrument = myInstrument();
   function setMyInstrument(id) {
@@ -1850,7 +1852,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     if (!sw) return;
     sw.getRegistration().then((reg) => {
       if (!reg) return;   // not where it's kept for offline (a preview, a file)
-      $('offlineNote').textContent = sw.controller ? '✓ Works offline on this device: your songs, playing and Free Practice.' : 'Open it once more while online, and it works offline here too.';
+      $('offlineNote').textContent = sw.controller ? '✓ Works offline on this device: your songs, playing and My Practice.' : 'Open it once more while online, and it works offline here too.';
       $('offlineNote').hidden = false;
     }, () => {});
   });
@@ -2305,7 +2307,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
   // Strum chosen here (the Strum menu): it takes the place of the song's own strum lines
   // 4.99.4: My strums (the strum builder), kept on this device: [{ name, beats, pattern }]
   function myStrums() { return UkeMyStrums.parseMyStrums(look.myStrums || ''); }
-  window.ukeMyStrums = myStrums;   // Free Practice lists them too
+  window.ukeMyStrums = myStrums;   // My Practice lists them too
   function strumById(id) {
     if (String(id).startsWith('mine:')) return myStrums().find((s) => `mine:${s.name}` === id) || null;
     return U.strums.find((x) => x.id === id) || null;
@@ -2492,7 +2494,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
   $('tuneSel').addEventListener('change', change(() => { look.tune = $('tuneSel').value; }, { song: false }));
   $('lookSel').addEventListener('change', change(() => { look.style = $('lookSel').value; }, { song: false }));
   $('commonBtn').addEventListener('click', change(() => { look.hideCommon = !look.hideCommon; }, { song: false }));
-  // 4.64: left-handed diagrams, on this device: the song sheets, prints and Free Practice
+  // 4.64: left-handed diagrams, on this device: the song sheets, prints and My Practice
   $('leftBtn').addEventListener('click', change(() => { look.leftHanded = !look.leftHanded; state.config.diagrams = { ...(state.config.diagrams || {}), left_handed: look.leftHanded }; }, { song: false }));
   $('easyBtn').addEventListener('click', change(() => { look.easyRead = !look.easyRead; }, { song: false }));
   $('stageFormat').addEventListener('change', change(() => { look.stageFormat = $('stageFormat').value; }, { song: false }));
@@ -2954,6 +2956,33 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
   }
   renderSetlists();
 
+  // 5.4: My Practice through Dropbox: practice.json in the songs folder, merged both ways
+  // (history from both, the routine and plans from whichever changed last: src/practice-progress.js)
+  const canon = (x) => JSON.stringify(x, (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((key) => [key, v[key]])) : v));
+  async function syncPractice(listing) {
+    const PPX = U.practiceProgress;
+    const file = CS.joinPath(cloudConf.root, 'practice.json');
+    const there = listing.find((e) => e.tag === 'file' && e.path.toLowerCase() === file.toLowerCase());
+    let mine = null;
+    try { const text = UMW.vfs.__files.get('practice.json'); if (text) mine = PPX.normalise(JSON.parse(text)); } catch (_e) { mine = null; }
+    let theirs = null, rev = '';
+    if (there) {
+      const d = await dbxDownload(there.path);
+      rev = d.rev || there.rev;
+      try { theirs = PPX.normalise(JSON.parse(d.text)); } catch (_e) { theirs = null; }   // not ours: leave it
+      if (!theirs) return false;
+    }
+    if (!mine && !theirs) return false;
+    const merged = mine && theirs ? PPX.merge(mine, theirs) : (mine || theirs);
+    const text = `${JSON.stringify(merged, null, 2)}\n`;
+    if (!theirs || canon(merged) !== canon(theirs)) await dbxUpload(there ? there.path : file, text, { rev });
+    if (!mine || canon(merged) !== canon(mine)) {
+      UMW.vfs.writeFileSync('practice.json', text);
+      window.dispatchEvent(new Event('ukemusic-practice-synced'));
+    }
+    return true;
+  }
+
   // ── Play along ──
   const play = { schedule: null, raf: null, line: null, barKey: null, wake: null, userStopped: false };
   const ARROWS = window.UkeStrumSymbols.SYMBOLS;   // 4.99.16: the one list (src/strum-symbols.js)
@@ -3232,7 +3261,7 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
 
   // Practice stops the song first
   $('libPractice').addEventListener('click', () => { stop(); state.config.song.instrument = myInstrument(); }, true);
-  // 4.94: Free Practice from the top bar's tab opens under the bar, so Songs takes you back
+  // 4.94: My Practice from the top bar's tab opens under the bar, so Songs takes you back
   {
     const practiceEl = document.getElementById('practice');
     const nav = document.querySelector('#libraryView .home-tabs');
@@ -3258,7 +3287,7 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
       setHomeTab('songs');
     }).observe(practiceEl, { attributes: true, attributeFilter: ['hidden'] });
     $('homeTabSongs').addEventListener('click', () => { if (practiceEl && !practiceEl.hidden) $('practiceClose').click(); });
-  } // 4.62: from here, Free Practice is for your instrument
+  } // 4.62: from here, My Practice is for your instrument
 
   // ── Learn (as the desktop app's Learn tab, src/learn.js) ──
   /** The song as it's played now (in the key shown, as shapes under a capo), its key and analysis */
@@ -3409,7 +3438,7 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
     $('quizDialog').showModal();
   }
   $('learnQuizBtn').addEventListener('click', openQuiz);
-  // 4.99.6: Practise a song: a plan of Free Practice exercises from this song (src/song-practice.js)
+  // 4.99.6: Practise a song: a plan of My Practice exercises from this song (src/song-practice.js)
   // 4.99.17: the song's own plan (Edit → Practice) if it has one
   function songPlanFor(planText) {
     const L = learnSong();
@@ -3497,9 +3526,9 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
       const ir = U.parseSong(view.song.text, parserOptions);
       choices = U.songPlanStepChoices({ ir, changes: U.learn.songChanges(ir, library(), { tuningName: U.instrument(prefs().instrument).tuningName }) });
     } catch (_e) { choices = U.songPlanStepChoices({}); }
-    // 4.99.20: the song's own steps first; Free Practice's exercises behind More exercises…
-    const exercises = choices.filter((c) => c.group.startsWith('Free Practice'));
-    const shown = all ? exercises : choices.filter((c) => !c.group.startsWith('Free Practice'));
+    // 4.99.20: the song's own steps first; My Practice's exercises behind More exercises…
+    const exercises = choices.filter((c) => c.group.startsWith('My Practice'));
+    const shown = all ? exercises : choices.filter((c) => !c.group.startsWith('My Practice'));
     add.replaceChildren(new Option('+ Add step', ''));
     if (all) add.appendChild(new Option('◀ The song\'s own steps', '__song'));
     const groups = new Map();
@@ -3576,7 +3605,7 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
       picking: U.learn.pickingSummary(L.ir, L.lib, { instrument: L.p.instrument }),
       plan: (() => { try { return songPlanFor(); } catch (_e) { return null; } })(),   // 4.99.18: the song's own practice plan, when it has one
       made: new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
-    }).replace(' (Learn → Changes)', ' (Free Practice → Chord switching)').replace('(Picking → Tab in steps)', '(Learn → Picking in steps)');   // the web player's names
+    }).replace(' (Learn → Changes)', ' (My Practice → Chord switching)').replace('(Picking → Tab in steps)', '(Learn → Picking in steps)');   // the web player's names
   }
   $('learnSheetBtn').addEventListener('click', () => {
     try { learnSheet = { html: learnSheetHtml(), name: `${view.song.title.replace(/[\\/:*?"<>|]+/g, '').trim() || 'song'} (learn${keyText().shift ? ` in ${keyText().name}` : ''}).html` }; }
@@ -3671,7 +3700,7 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
     }
   }
   showBuiltIn = local.get('showBuiltIn', true) !== false;
-  // The website's links straight in: app/#practice opens Free Practice; 4.99.10: app/#song=amazing-grace
+  // The website's links straight in: app/#practice opens My Practice; 4.99.10: app/#song=amazing-grace
   // opens a built-in song, ready to play (what you play is asked back in the library, after the song)
   let linkOpened = false;
   function openFromLink() {

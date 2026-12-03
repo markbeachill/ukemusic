@@ -258,7 +258,7 @@
   .pr-help-head h2 { font-size: 17px; }
 }
 
-/* ── 4.87: Free Practice redesigned ─────────────────────────────────────────────────────────
+/* ── 4.87: My Practice redesigned ─────────────────────────────────────────────────────────
    A colour for each kind of exercise (--pr-cat, set on the card, the step or the whole screen),
    pictures on the cards, today's practice and the first steps above the catalogue, slides for
    the instructions, and one layout rule for the exercise screen at every width: the settings
@@ -375,6 +375,11 @@
 .pr-heard i.from { background: color-mix(in srgb, var(--pr-cat) 18%, transparent); }
 .pr-heard i.to { background: color-mix(in srgb, var(--pr-cat) 45%, transparent); }
 .pr-heard i.unsure { opacity: 0.55; border-style: dashed; }
+/* 5.3: Changes on the beat: the chord heard at each strum; one that isn't the chord due is marked */
+.pr-beat-heard { max-width: none; justify-content: center; margin: 4px auto 0; }
+.pr-beat-heard[hidden] { display: none; }
+.pr-beat-heard .pr-heard-title { text-align: center; }
+.pr-heard i.wrong { border: 2px solid #b45309; text-decoration: line-through; }
 .pr-advice { margin: 0; padding-left: 1.2em; max-width: 380px; display: grid; gap: 4px; font-size: 14.5px; }
 #prScoreEntry p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .pr-advice li.good { list-style: none; margin-left: -1.2em; }
@@ -407,7 +412,7 @@
    blues' 12 bars beside the chords, the strum under them */
 @media (min-width: 1000px) {
   .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"], [data-mode="blues"]) .practice-stage { display: grid; grid-template-columns: auto minmax(0, max-content); justify-content: center; align-content: start; column-gap: 40px; row-gap: 10px; }
-  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage { grid-template-areas: "goal goal" "status status" "shapes steps" "shapes beats" "shapes plan" "shapes where" "shapes tips"; grid-template-rows: auto auto auto auto auto auto 1fr; }
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage { grid-template-areas: "goal goal" "status status" "shapes steps" "shapes beats" "shapes heard" "shapes check" "shapes plan" "shapes where" "shapes tips"; grid-template-rows: auto auto auto auto auto auto auto auto 1fr; }
   .practice[data-mode="blues"] .practice-stage { grid-template-areas: "goal goal" "status status" "shapes grid" "steps steps" "beats beats" "plan plan" "where where" "tips tips"; }
   .practice[data-mode] .practice-stage > #prGoal { grid-area: goal; justify-self: center; }
   .practice[data-mode] .practice-stage > #prSaveStatus { grid-area: status; justify-self: center; }
@@ -415,6 +420,9 @@
   .practice[data-mode] .practice-stage > #prSteps { grid-area: steps; align-self: end; max-width: 100%; overflow-x: auto; }
   .practice[data-mode] .practice-stage > #prBeats { grid-area: beats; }
   .practice[data-mode] .practice-stage > #prPlanNote { grid-area: plan; }
+  .practice[data-mode="change"] .practice-stage > #prBeatHeard { grid-area: heard; justify-content: flex-start; margin: 0; }
+  .practice[data-mode="strum"] .practice-stage > #prRhythm { grid-area: heard; margin: 0; }   /* 5.5 */
+  .practice:is([data-mode="change"], [data-mode="strum"]) .practice-stage > #prDelayCheck { grid-area: check; }   /* 5.4 */
   .practice[data-mode] .practice-stage > #prWhere { grid-area: where; }
   .practice[data-mode] .practice-stage > #prGrid { grid-area: grid; align-self: center; }
   .practice[data-mode] .practice-stage > #prTips { grid-area: tips; justify-self: center; }
@@ -554,8 +562,11 @@
 
 
 /* 4.88: one-minute changes: count by listening */
-.practice .pr-listen { font: inherit; font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius: 999px; min-height: 44px; border: 1px solid var(--border); background: var(--panel-bg); color: var(--text); }
-.practice .pr-listen[aria-pressed="true"] { background: var(--pr-cat); border-color: var(--pr-cat); color: #fff; }
+/* 5.4: Use the microphone, one tick box at the top of the stage */
+.practice .pr-mic { align-self: flex-start; font-weight: 700; font-size: 15px; min-height: 36px; margin: 0 0 4px; }
+.practice .pr-mic[hidden] { display: none; }
+.practice .pr-mic input { width: 20px; height: 20px; accent-color: var(--pr-cat); }
+.practice .pr-mic .muted { font-weight: 400; font-size: 13px; }
 .pr-count-button small { display: block; font-size: 12px; font-weight: 600; opacity: 0.85; }
 /* 4.99.6: Practise a song */
 .pr-song-plans .pr-song-plan { display: flex; gap: 6px; align-items: stretch; min-width: 0; }
@@ -600,3 +611,119 @@
 .pr-passage-say { align-self: center; font-size: 14px; font-weight: 600; }
 .pr-well-done-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-weight: 400; }
 .pr-well-done-actions button.primary { background: #15803d; border-color: #15803d; color: #fff; font-weight: 700; }
+/* ── 5.3: My Practice: your routine on the left; the songs you're working on and your history on the right. On a phone, tabs ── */
+.pr-mine { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: "routine songs" "routine history"; grid-template-rows: auto 1fr; gap: 16px; align-items: start; }
+.pr-mine-tabs { display: none; }
+.pr-mine-panel { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; min-width: 0; display: grid; gap: 8px; align-content: start; }
+.pr-routine-panel { grid-area: routine; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.pr-song-plans { grid-area: songs; }
+.pr-history { grid-area: history; }
+.pr-mine-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pr-home .pr-mine-head h2 { margin: 0; }
+.pr-mine-lead { margin: 0; font-size: 13.5px; }
+.practice .pr-play-routine { font-size: 17px; font-weight: 800; padding: 10px 20px; border-radius: 12px; background: var(--accent); color: #fff; border-color: var(--accent); min-height: 46px; }
+.practice .pr-play-routine:disabled { background: var(--panel-bg); color: var(--muted); border-color: var(--border); }
+.pr-routine-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pr-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 8px 6px 10px; border: 1px solid var(--border); border-left: 4px solid var(--pr-cat, var(--accent)); border-radius: 10px; background: var(--panel-bg); }
+.pr-item.off { background: var(--toolbar-bg); }
+.pr-item.off .pr-item-open strong { font-weight: 600; color: var(--muted); }
+.pr-item-tick { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.practice .pr-item-open { display: grid; gap: 1px; text-align: left; background: none; border: 0; padding: 4px 2px; min-width: 0; font: inherit; color: inherit; cursor: pointer; }
+.pr-item-open strong { font-size: 15px; line-height: 1.25; }
+.pr-item-open:hover strong { text-decoration: underline; }
+.pr-item-kind { color: var(--muted); font-weight: 600; }
+.pr-item-what { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-item-right { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.pr-item-done { color: #15803d; font-weight: 700; }
+[data-theme="dark"] .pr-item-done { color: #4ade80; }
+.practice select.pr-item-min { font-size: 13px; padding: 3px 4px; }
+.pr-item-tools { display: inline-flex; gap: 2px; }
+.practice .pr-item-tools button { min-width: 30px; min-height: 30px; padding: 2px 6px; font-size: 13px; }
+.pr-item-empty { padding: 10px; }
+.pr-mine-add { display: flex; gap: 8px; flex-wrap: wrap; }
+.pr-add-box:empty { display: none; }
+.pr-add-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 8px; border: 1px dashed var(--border); border-radius: 10px; }
+.pr-add-form p { margin: 0; flex: 1 1 100%; }
+.pr-add-form select { max-width: 100%; }
+.pr-suggestions { display: grid; gap: 6px; }
+.pr-suggestion { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 10px; border: 1px dashed color-mix(in srgb, var(--accent) 60%, var(--border)); background: color-mix(in srgb, var(--accent) 7%, var(--panel-bg)); border-radius: 10px; }
+.pr-suggestion p { margin: 0; font-size: 13.5px; flex: 1 1 240px; }
+.pr-suggestion-actions { display: flex; gap: 6px; }
+.pr-suggestion-actions .primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pr-run-done:empty { display: none; }
+.pr-song-cards { display: grid; gap: 8px; }
+.pr-song-card { border: 1px solid var(--border); border-left: 4px solid #be185d; border-radius: 10px; padding: 8px 10px; display: grid; gap: 6px; }
+.pr-song-card.open { border-color: color-mix(in srgb, #be185d 55%, var(--border)); box-shadow: 0 0 0 2px color-mix(in srgb, #be185d 25%, transparent); }
+.pr-song-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pr-song-top span { font-size: 12.5px; }
+.pr-song-steps summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+.pr-song-steps ol { margin: 4px 0 0; padding-left: 0; list-style: none; display: grid; gap: 2px; font-size: 13.5px; }
+.pr-song-steps label { display: flex; gap: 6px; align-items: baseline; }
+.pr-song-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-song-actions .primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+.pr-song-actions button { font-size: 13px; padding: 5px 10px; }
+.pr-history .pr-week-card { border: 0; padding: 0; background: none; }
+.pr-trend { display: grid; gap: 2px; }
+.pr-trend-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; }
+.pr-trend-line { width: 100%; height: 56px; }
+.pr-trend-line polyline { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.pr-trend-line circle { fill: var(--accent); }
+.pr-trend-note, .pr-trend-empty { font-size: 12.5px; margin: 0; }
+.pr-history-days { max-height: 420px; overflow-y: auto; display: grid; gap: 8px; }
+.pr-day-block h3 { margin: 4px 0; font-size: 14px; }
+.pr-day-block ul { list-style: none; margin: 0; padding: 0; }
+.pr-day-block li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.pr-mine-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; }
+@media (max-width: 760px) {
+  .pr-mine { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabs" "panel"; grid-template-rows: auto auto; gap: 8px; }
+  .pr-mine-tabs { grid-area: tabs; display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--panel-bg); }
+  .practice .pr-mine-tabs button { flex: 1; border: 0; border-radius: 0; padding: 9px 0; min-height: 42px; font-weight: 700; background: none; color: var(--muted); }
+  .practice .pr-mine-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+  .pr-mine-panel { grid-area: panel; padding: 12px; border-radius: 14px; }
+  .pr-mine[data-tab="routine"] .pr-mine-panel:not([data-panel="routine"]),
+  .pr-mine[data-tab="songs"] .pr-mine-panel:not([data-panel="songs"]),
+  .pr-mine[data-tab="history"] .pr-mine-panel:not([data-panel="history"]) { display: none; }
+  .practice .pr-play-routine { width: 100%; }
+  .pr-item { gap: 8px; padding: 6px; }
+  .pr-item-what { white-space: normal; }
+  .pr-item-right { flex-direction: column; align-items: flex-end; gap: 2px; }
+}
+
+/* 5.4: Changes on the beat, heard: the timing lane (early | on time | late), clean in a row */
+.practice .pr-lane { position: relative; flex: 0 0 100%; width: 100%; height: 34px; margin: 8px 0 2px; border-radius: 8px; background: var(--panel-bg); border: 1px solid var(--border); overflow: hidden; }
+.practice .pr-lane-band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, #15803d 18%, transparent); }
+.practice .pr-lane-mid { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #15803d; }
+.practice .pr-lane i { position: absolute; top: 50%; width: 12px; height: 12px; min-width: 0; padding: 0; border: 0; margin: -6px 0 0 -6px; border-radius: 50%; background: #b45309; opacity: .55; font-style: normal; }
+.practice .pr-lane i.clean { background: #15803d; }
+.practice .pr-lane i.unsure { background: transparent; border: 2px solid #94a3b8; }
+.practice .pr-lane i.last { width: 18px; height: 18px; margin: -9px 0 0 -9px; opacity: 1; box-shadow: 0 0 0 2px var(--panel-bg); }
+.practice .pr-lane b { position: absolute; bottom: 1px; font-size: 11px; font-weight: 600; color: var(--muted, #64748b); }
+.practice .pr-lane b.early { left: 6px; }
+.practice .pr-lane b.late { right: 6px; }
+.practice .pr-lane-last, .practice .pr-inrow, .practice .pr-lane-tip { flex: 1 0 100%; text-align: center; margin: 4px 0 0; font-size: 14px; }
+.practice .pr-inrow span { color: #15803d; letter-spacing: 2px; font-size: 16px; }
+.practice .pr-lane-tip { color: var(--muted, #64748b); }
+/* 5.4: the strum-along check */
+.practice .pr-delay { border: 2px solid var(--pr-cat, var(--accent)); border-radius: 12px; padding: 12px 16px; background: var(--panel-bg); margin: 8px 0; }
+.practice .pr-delay[hidden] { display: none; }
+.practice .pr-delay h3 { margin: 0 0 6px; font-size: 18px; }
+.practice .pr-delay p { margin: 0 0 8px; }
+.practice .pr-delay-status { font-weight: 700; min-height: 1.4em; }
+.practice .pr-delay-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 760px) { .practice .pr-mic .muted { display: none; } }
+/* 5.5: your strum, heard: a bar of eighths (↓ ↑ ✕ played, missed, added) */
+.practice .pr-rhythm { max-width: none; flex-direction: column; align-items: center; margin: 6px auto 0; }
+.practice .pr-rhythm[hidden] { display: none; }
+.practice .pr-rhythm-bar { display: flex; gap: 3px; margin-top: 4px; }
+.practice .pr-rhythm-bar i { font-style: normal; font-weight: 800; width: 34px; height: 34px; line-height: 30px; text-align: center; border-radius: 6px; border: 2px solid var(--border); font-size: 18px; position: relative; }
+.practice .pr-rhythm-bar i.rest { color: var(--muted, #94a3b8); border-color: transparent; }
+.practice .pr-rhythm-bar i.pending { opacity: .45; }
+.practice .pr-rhythm-bar i.hit { background: color-mix(in srgb, #15803d 20%, transparent); border-color: #15803d; color: #14532d; }
+.practice .pr-rhythm-bar i.missed { border-color: #b91c1c; border-style: dashed; color: #b91c1c; }
+.practice .pr-rhythm-bar i.unheard { border-color: #94a3b8; border-style: dashed; color: #64748b; }
+.practice .pr-rhythm-bar i.extra, .practice .pr-rhythm-bar i.plus { box-shadow: inset 0 0 0 2px #d97706; }
+.practice .pr-rhythm-bar i.extra { color: #b45309; }
+.practice .pr-rhythm-bar i.accent::after { content: '>'; position: absolute; top: -14px; left: 0; right: 0; font-size: 12px; color: var(--text); }
+.practice .pr-rhythm-bar i.weak { background: color-mix(in srgb, #d97706 22%, transparent); }
+@media (max-width: 420px) { .practice .pr-rhythm-bar i { width: 28px; height: 30px; line-height: 26px; font-size: 16px; } }
+@media (prefers-color-scheme: dark) { .practice .pr-rhythm-bar i.hit { color: #bbf7d0; } }

@@ -17,17 +17,17 @@ test('the home page and README say what it\'s for, and link to the instruments p
   assert.match(readme, /<b>For ukulele \(high or low G\), baritone ukulele and guitar, left- or right-handed<\/b>: <a href="https:\/\/markbeachill\.github\.io\/ukemusic\/instruments\.html">/);
 });
 
-test('the instruments page: the four instruments, your instrument, song sheets, Free Practice, left-handed', () => {
+test('the instruments page: the four instruments, your instrument, song sheets, My Practice, left-handed', () => {
   const p = pages.INSTRUMENTS_PAGE;
   assert.strictEqual(p.file, 'instruments.html');
   assert.ok(p.seoTitle.length <= 70 && p.blurb.length <= 160);
   const body = p.body();
-  for (const h of ['<h2>The instruments</h2>', '<h2>Your instrument: chosen once</h2>', '<h2>Song sheets, playback and exports</h2>', '<h2>Free Practice</h2>', '<h2>Left-handed</h2>']) assert.ok(body.includes(h), h);
+  for (const h of ['<h2>The instruments</h2>', '<h2>Your instrument: chosen once</h2>', '<h2>Song sheets, playback and exports</h2>', '<h2>My Practice</h2>', '<h2>Left-handed</h2>']) assert.ok(body.includes(h), h);
   assert.ok(pages.sitemap().includes('instruments.html'));
   assert.ok(pages.siteFooter().includes('<a href="instruments.html">'));
 });
 
-test('the web player: Left-handed in Display, for the sheets and Free Practice', () => {
+test('the web player: Left-handed in Display, for the sheets and My Practice', () => {
   const app = read('web/app.html');
   assert.match(app, /<input id="leftBtn" type="checkbox"> Left-handed<\/label>/); // 4.83: a tick box
   assert.strictEqual((app.match(/left_handed: look\.leftHanded === true/g) || []).length, 3);

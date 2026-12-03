@@ -46,7 +46,7 @@ test('the user guide: a page of the website, in the menu, its pictures there', (
   assert.ok(require('../web/pages').NAV.some((n) => n.href === 'user-guide.html'));
   assert.ok(read('.gitignore').includes('site/user-guide.html'));
   const guide = read('docs/user-guide.md');
-  for (const h of ['## Getting started', '## Adding a song', '## A song: reading and editing', '## Saving, and taking changes back', '## Playing along', '## Learning a song by heart', '## Free Practice', '## Setlists', '## Reading at a gig: Music stand and Session screen', '## Printing and exporting', '## Settings and the simple view', '## On a phone or tablet']) assert.ok(guide.includes(h), h);
+  for (const h of ['## Getting started', '## Adding a song', '## A song: reading and editing', '## Saving, and taking changes back', '## Playing along', '## Learning a song by heart', '## My Practice', '## Setlists', '## Reading at a gig: Music stand and Session screen', '## Printing and exporting', '## Settings and the simple view', '## On a phone or tablet']) assert.ok(guide.includes(h), h);
   const pics = [...guide.matchAll(/!\[[^\]]*\]\(\.\.\/(site\/img\/[^)]+)\)/g)].map((m) => m[1]);
   assert.ok(pics.length >= 25, `${pics.length} pictures`);
   for (const p of pics) assert.ok(fs.existsSync(path.join(ROOT, p)), p);

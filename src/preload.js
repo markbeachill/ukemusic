@@ -135,7 +135,7 @@ function ensureEditorManager() {
 contextBridge.exposeInMainWorld('ukemusic', {
   // 4.61: the web player (the same code, built for the browser) or the desktop app
   isWeb: typeof process !== 'undefined' && process.platform === 'web',
-  // 4.61: Chords by key (Free Practice): the page, and the desktop's PDF of it in "Practice sheets"
+  // 4.61: Chords by key (My Practice): the page, and the desktop's PDF of it in "Practice sheets"
   keyCharts: {
     chartHtml: (options) => require('./key-charts').chartHtml(options),
     chartKeys: (instrumentId) => require('./key-charts').chartKeys(instrumentId),
@@ -314,6 +314,14 @@ contextBridge.exposeInMainWorld('ukemusic', {
     definitionFromFrets: (frets, name, fingers) => training.definitionFromFrets(frets, name, fingers),
     applyShuffle: (schedule, shapes, instrument) => training.applyShuffle(schedule, shapes, instrument),
     addClicks: (schedule) => training.addClicks(schedule),
+    dropDownbeatClicks: (schedule) => training.dropDownbeatClicks(schedule),   // 5.3
+    expectedChange: (o) => training.expectedChange(o),
+    strumTiming: (o) => training.strumTiming(o),   // 5.4: feedback the app can hear
+    delayFromStrums: (e, o) => training.delayFromStrums(e, o),
+    cleanStrum: (o) => training.cleanStrum(o),
+    inRow: (c, clean, need) => training.inRow(c, clean, need),
+    tempoStep: (t, m, o) => training.tempoStep(t, m, o),
+    timingAdvice: (e) => training.timingAdvice(e),
     changeTips: (from, to, library, instrument) => training.changeTips(from, to, library, instrument),
     partnersFor: (target) => training.partnersFor(target)
   },
@@ -359,6 +367,7 @@ contextBridge.exposeInMainWorld('ukemusic', {
     markStarted: (data, id) => practiceProgress.markStarted(data, id),
     read: (folder) => practiceProgress.readProgress(folder),
     write: (folder, data) => practiceProgress.writeProgress(folder, data),
+    merge: (mine, theirs) => practiceProgress.mergeProgress(mine, theirs),   // 5.4: practice through Dropbox
     logSession: (data, id, o) => { practiceProgress.logSession(data, id, o); return data; },
     logClean: (data, id, o) => { const next = practiceProgress.logClean(data, id, o); return { data, next }; },
     logScore: (data, id, o) => { practiceProgress.logScore(data, id, o); return data; },
@@ -366,14 +375,28 @@ contextBridge.exposeInMainWorld('ukemusic', {
     streak: (data, today) => practiceProgress.streak(data, today),
     todaySeconds: (data, today) => practiceProgress.todaySeconds(data, today),
     formatMinutes: (s) => practiceProgress.formatMinutes(s),
-    defaults: () => practiceProgress.emptyProgress().routines
+    defaults: () => practiceProgress.emptyProgress().routines,
+    logEntry: (data, entry) => practiceProgress.logEntry(data, entry),   // 5.3: My Practice
+    markDone: (data, key, o) => practiceProgress.markDone(data, key, o),
+    doneToday: (data, date) => practiceProgress.doneToday(data, date)
   },
   practiceHelp: require('./practice-help'),
   // 4.87: the home screen's path, today's session and week; the drawings on cards and slides
   practicePlan: require('./practice-plan'),
   // 5.1: which chord the microphone hears (One-minute changes, Test the chord listener)
+  // 5.5: every stroke of a strum pattern (src/strum-ear.js)
+  strumEar: {
+    WORKLET_SOURCE: require('./strum-ear').WORKLET_SOURCE,
+    onsetTracker: (o) => require('./strum-ear').onsetTracker(o),
+    expectedStrokes: (schedule) => require('./strum-ear').expectedStrokes(schedule),
+    gradeRhythm: (o) => require('./strum-ear').gradeRhythm(o),
+    rhythmAdvice: (strokes, o) => require('./strum-ear').rhythmAdvice(strokes, o),
+    slotName: (slot, slots, names) => require('./strum-ear').slotName(slot, slots, names),
+    isChuck: (stroke) => require('./strum-ear').isChuck(stroke)
+  },
   chordEar: {
     TEST_CHORDS: require('./chord-ear').TEST_CHORDS,
+    onsetBack: (samples, rate, floor) => require('./chord-ear').onsetBack(samples, rate, floor),   // 5.4
     fromDecibels: (db) => require('./chord-ear').fromDecibels(db),
     chromaOf: (mags, rate, o) => require('./chord-ear').chromaOf(mags, rate, o),
     identify: (chroma, names, o) => require('./chord-ear').identify(chroma, names, o),

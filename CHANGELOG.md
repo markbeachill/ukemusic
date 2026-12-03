@@ -1,5 +1,42 @@
 # Changelog
 
+## v5.5.0 · The strumming exercises hear your strum: every stroke, played, missed or added
+
+- **Every stroke heard.** In the Strumming & rhythm exercises, with **🎤 Use the microphone** ticked, a new listener hears each stroke as it happens, down to about 70 ms apart (eighths at any tempo you'd strum, sixteenths up to about 100 bpm). It runs on every block of sound in the background, so nothing is missed while the screen is busy.
+- **The bar, stroke by stroke.** Under the strum, the last two bars are drawn as eighths (or sixteenths): **green** played, **red dashed** missed, **orange** added, **grey dashed** couldn't hear (a light up-stroke on a quiet uke). Hover a stroke for how early or late it was. A line says how many of the bar's strokes you played and whether you're ahead or behind.
+- **Accents and chucks.** An accented stroke (`>`) should stand out from the others in its bar; a chuck (`X`) should die away at once. When they don't, the stroke turns amber and a tip says what to try.
+- **A tip when something keeps happening:** the same up-stroke missed, dragging or rushing, accents that don't stand out, chucks that still ring.
+- **The app plays the click, you play the strum.** While it listens, the app's own strum is quiet (Learn a strum's Listen bars still play), so the microphone hears only you. It hears the click in the count-in and leaves it out. With headphones, **Play the strum too while it listens** brings the app's strum back.
+- It can't tell a down-stroke from an up by ear yet (step 6 of the plan, and maybe never reliably): it hears which strokes you play, when, and how loud.
+- The 20-second timing check from 5.4 now comes before the strumming exercises too, the first time on a device.
+- The microphone tick box says "it hears what you play".
+
+## v5.4.0 · Changes on the beat hears whether you're in time, and My Practice goes with Dropbox
+
+- **In time, heard.** In **Changes on the beat**, with the microphone on, each strum is a dot on a lane: early, on time or late, and by how many milliseconds. The app times the start of the strum to a millisecond or two, on the music's own clock.
+- **A 20-second timing check, once a device.** Every device hears a little late (Bluetooth most of all), so the first time you press Start with the microphone on, the app asks you to chuck on six silent beats. It keeps the answer on that device; **Check the microphone's timing again** is in the exercise's settings. **Not now** keeps the 5.3 listening (the chord only).
+- **Clean is heard, not pressed.** A strum is clean when it's the chord due, in time (within 60 ms to start, 40 or 25 when you're ready) and no string is quiet or extra. A strum the app can't place is a grey ring: it neither counts nor breaks a run. With the microphone off, **✓ That was clean** is there as before.
+- **Clean in a row moves the tempo, up and partly back.** Five clean in a row (3, 5 or 8, or don't move it) is recorded as a clean round and the tempo goes up 4, then back 2 the next time: 60, 64, 62, 66, 64, 68. A line of advice says when you're mostly late, mostly early, or all over the place.
+- **🎤 Use the microphone** is one tick box above the chords in One-minute changes and Changes on the beat, ticked unless you untick it. It replaces the setting and the **Count by listening** button.
+- **My Practice goes with Dropbox.** Your routine, song plans and history are in `practice.json` in the songs folder. The web player's Dropbox sync now carries it both ways, and the desktop app no longer overwrites what another computer saved there: the two are merged, with every session from both and the routine as you last changed it. Dropbox's "conflicted copy" files are merged in too.
+
+## v5.3.0 · My Practice: your own routine, the songs you're working on, your history
+
+- **Free Practice is now My Practice**, and its home screen is yours to shape. **Today's practice** (three exercises the app picked) is gone; in its place:
+  - **My routine**: one list of exercises and songs that you choose. Tick what to play today and press **Play my routine**: the ticked ones play one after another, top to bottom, with the same bar as before (Step back, Next step, End). An item you've played today shows **✓ done** with the time, and the button then says **Carry on**. Move items with ↑ ↓, take them out with ✕, change their minutes, and click one to open it with its settings: **Save these settings to my routine** keeps a change.
+  - The first time, the list starts with what Today's practice would have given you, ticked, and the steps of any routines you made yourself, unticked, so nothing is lost. The Routines category has gone from All exercises.
+  - **Suggestions** under the list, each with its reason: your slowest change ("Am → F is your slowest change (best 22 in a minute). Add Changes on the beat for it?"), the next Getting started step, a song you're working on that isn't in the routine, or an item you haven't played for a fortnight. **Add** it, or **Not now** hides it for a week. The app suggests; you choose.
+  - **Opening an exercise from All exercises is trying it out**: your routine isn't changed, and **+ Add to my routine** adds it with the settings it has then.
+  - **Songs I'm working on** (it was Practise a song): each song's plan, with a tick on each step so you can leave some out today, **▶ Practise**, **Edit plan**, and **+ Add to my routine**, which puts the whole plan in the routine as one item. Twelve songs are kept (it was six).
+  - **History**: your week, a line showing how your best result has gone day by day (a one-minute score, or the tempo you played cleanly), and **All history**: every day you practised, what you played, for how long, and your scores and clean rounds. From now on every exercise you play is kept for this (the last 3,000).
+  - On a phone the three parts are tabs: **Routine**, **Songs** and **History**.
+- **A song's Learn → Practise this song** opens My Practice on Songs, with that song's plan open, instead of a box over the song. Tick the steps you want and press **▶ Practise**; at the end, **Back to** the song closes My Practice and you're where you were.
+- **New exercise: Changes on the beat** (Chords). One strum on beat 1, change chord during the rest of the bar, one strum of the new chord on the next beat 1, at a tempo you set. It's the step after One-minute changes: the change has to land in time, not just fast. Then every 2 beats, then every beat (**Change**).
+  - The click is off on beat 1, so your strum is the only sound there: you hear yourself, and so does the microphone. **Click on beat 1 too** puts it back.
+  - With **Count my changes by listening** on, it shows the chord it heard at each strum, crossed out when it wasn't the chord due then. Timing (early or late) comes in a later version.
+  - **To a beat** in Learn → Changes, **Practise changing C to F to a beat** on the editor's right-click, and a song plan's **to a beat** steps now open Changes on the beat (they were Chord switching).
+- The plan for this, and for the feedback to come (timing against the click, "clean" measured instead of pressed, clean several times in a row, then rhythm), is in `docs/explanation/my-practice-plan.md`.
+
 ## v5.2.1 · Practising a change is One-minute changes, listening; what an update keeps, explained
 
 - **Practising a chord change now opens One-minute changes**, with **Count by listening** on: a minute of changes, counted by the microphone, with tips after the minute (a string that was often quiet, an extra note) and your score kept. It used to open Chord switching, back and forth to a beat. Where:

@@ -258,7 +258,7 @@ const log = (...a) => console.log(which, ...a);
     } finally { await simple(false); await home(); }
   });
 
-  // ── F: Free Practice ──
+  // ── F: My Practice ──
   await safe('F', async () => {
     await home(); await p.click('#libPractice'); await p.waitForSelector('#practice:not([hidden])', { timeout: 15000 }); await p.waitForTimeout(1500);
     await practiceShots(p, shot, log, { phone: which === 'iphone' });

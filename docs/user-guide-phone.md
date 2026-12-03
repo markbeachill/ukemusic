@@ -16,11 +16,11 @@ On an iPhone or iPad, the Home Screen app keeps its own songs, separate from Saf
 
 ## Your songs
 
-The first time, ukemusic asks what you play: ukulele (high or low G), baritone ukulele or guitar. Chord shapes, playback and Free Practice follow your answer; change it any time in **Settings**.
+The first time, ukemusic asks what you play: ukulele (high or low G), baritone ukulele or guitar. Chord shapes, playback and My Practice follow your answer; change it any time in **Settings**.
 
 ![Songs: what do you play?, New song, and the songs that come with ukemusic](../site/img/guide/iphone-L1.jpg)
 
-- **Songs** and **Free Practice** are the two tabs at the top.
+- **Songs** and **My Practice** are the two tabs at the top.
 - The songs that come with ukemusic are out of copyright, ready to play. Tap one to open it.
 - **Find** (at the top of the list) searches titles, artists, tags and keys.
 - **Setlists** (above the list) holds your setlists (see [Setlists](#setlists)).
@@ -93,7 +93,7 @@ Tap **Learn** in the player.
 
 - **Play with fewer chords:** karaoke with the chords fading. Each part shows its chords the first time it comes, then a **?** (tap it to see the chord). Choose **Chord numbers** or **No chords** when you're ready.
 - **Next chord?** A quiz on each change: you're playing C, what comes next? Hear each answer before you choose.
-- **Practise this song:** a plan in Free Practice from the song: its shapes, its two hardest changes, its strum in steps, then its chords in order. Free Practice keeps it under **Practise a song**. With all features, **✎ Edit → Practice** shows the plan and lets you change it: a row per step (its minutes, tempo and note; move it up or down, or remove it), **+ Add step**, and **Edit as text** for the whole plan: see [A song's own practice plan](user-guide.md#a-songs-own-practice-plan). The plan is kept with the song: in your backups, and through Dropbox with the desktop app.
+- **Practise this song:** a plan in My Practice from the song: its shapes, its two hardest changes, its strum in steps, then its chords in order. My Practice keeps it under **Practise a song**. With all features, **✎ Edit → Practice** shows the plan and lets you change it: a row per step (its minutes, tempo and note; move it up or down, or remove it), **+ Add step**, and **Edit as text** for the whole plan: see [A song's own practice plan](user-guide.md#a-songs-own-practice-plan). The plan is kept with the song: in your backups, and through Dropbox with the desktop app.
 - **Learn sheet:** one page with the chords and how each feels, the parts and the hardest changes. Print it or save it as a PDF.
 - **Chord patterns**, **Pick** (fingerpicking) and the **Circle of fifths**.
 
@@ -131,20 +131,21 @@ Tap **✎ Edit**. Changes save on this device as you type: there's no Save butto
 
 ![Details: the song's capo, tempo, time and tags](../site/img/guide/iphone-E2.jpg)
 
-## Free Practice
+## My Practice
 
-Tap **Free Practice** at the top. It has 42 exercises with no song needed: warm-ups, chord changes, strumming, fingerpicking, scales and making up tunes.
+Tap **My Practice** at the top. It has 43 exercises with no song needed: warm-ups, chord changes, strumming, fingerpicking, scales and making up tunes.
 
-![Free Practice: today's practice, your week and Getting started](../site/img/guide/iphone-F1.jpg)
+![My Practice on a phone: Routine, Songs and History](../site/img/guide/iphone-F1.jpg)
 
-- **Today's practice** picks three exercises for about eight minutes: tap **Start**.
+- Three tabs: **Routine** (your own list: tick what to play, then **Play my routine**), **Songs** (the songs you're working on, each with its plan) and **History** (your week, a trend and every day).
+- The app suggests things to add under your routine; tap **Add** or **Not now**.
 - **Getting started** suggests an order for a beginner, one new thing at a time.
 - **Learn a strum** takes any strum (the library's, or one of My strums) in steps: listen, copy it on muted strings, on one chord, then with the changes.
 - Each exercise has a moving fretboard and a metronome. **How it works** shows, in pictures, what it does and which finger is which.
 
 ![How it works: one finger for each fret](../site/img/guide/iphone-F14.jpg)
 
-More: the [Free Practice guide](https://markbeachill.github.io/ukemusic/practice-guide.html).
+More: the [My Practice guide](https://markbeachill.github.io/ukemusic/practice-guide.html).
 
 ## Setlists
 
@@ -190,7 +191,7 @@ When ukemusic is updated, or the copy it keeps for using it offline is refreshed
 - your songs, the ones you've added and the ones you've changed (a starter song you've changed is your own copy, and a new version of it from the website doesn't replace it);
 - your set lists;
 - your settings (your instrument, the look, the features shown, your tempo for each song);
-- your Free Practice history;
+- your My Practice history;
 - your Dropbox connection.
 
 ### When you can lose them
@@ -205,9 +206,9 @@ Each browser and each device keeps its own copy: songs changed on your phone are
 
 ### Your safety net
 
-- **Dropbox** (**More → Dropbox…**) keeps your songs and set lists in Dropbox and the same on every device.
+- **Dropbox** (**More → Dropbox…**) keeps your songs, set lists and My Practice (your routine, song plans and history) in Dropbox and the same on every device.
 - **More → Back up all songs** saves every song in one file. Do it now and then, and before you clear the browser's data.
-- Settings and Free Practice history are kept only on this device: Dropbox and the backup don't hold them.
+- Settings are kept only on this device, and so is My Practice without Dropbox: the backup holds songs only.
 
 ### With the desktop app
 

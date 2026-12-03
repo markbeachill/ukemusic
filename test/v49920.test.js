@@ -27,15 +27,16 @@ t('steps are named for what you do, the change in the heading', () => {
   assert.deepStrictEqual([plan.steps[1].heading, plan.steps[1].kind], ['G7 → C', 'Hard change']);
 });
 
-t('Free Practice: a preview first, the step as the heading, the plan on its own line', () => {
+t('My Practice: the plan first (5.3: in Songs I\'m working on, not a dialog), the step as the heading, the plan on its own line', () => {
   const markup = read('web/pr_markup.html');
   const js = read('web/pr_js.js');
-  assert.match(markup, /<dialog id="prPlanPreview" class="pr-plan-preview"/);
+  assert.ok(!/<dialog id="prPlanPreview"/.test(markup));
+  assert.match(markup, /id="prSongPlanCards"/);
   assert.match(markup, />◀ Step back<\/button>/);
   assert.match(markup, />Next step ▶<\/button>/);
   assert.match(markup, />End plan<\/button>/);
   assert.match(js, /function prSongPractice\(plan, \{ preview = true, step = 0 \} = \{\}\)/);
-  assert.match(js, /if \(preview\) \{ prPlanPreview\(plan\); return; \}/);
+  assert.match(js, /if \(preview\) \{\n\s*pr\.openSong = plan\.title;\n\s*prMineTab\('songs'\);/);
   assert.match(js, /if \(step\.label\) \$p\('prTitle'\)\.textContent = step\.heading \|\| step\.label;/);
   assert.match(js, /`Step \$\{r\.step \+ 1\} of \$\{r\.routine\.steps\.length\}\$\{step\.kind/);
   assert.match(read('web/pr_css.css'), /\.practice-bar \.pr-routine-bar \{ order: 10; flex: 1 0 100%;/);
@@ -62,7 +63,7 @@ t('both apps: Edit plan from the preview; no Keep this plan; + Add step: the son
   }
   const choices = SP.stepChoices({});
   assert.ok(!choices.some((c) => /noodl/i.test(c.label + c.group)));
-  assert.ok(choices.some((c) => c.group === 'Free Practice: Warm-ups & finger work'));
+  assert.ok(choices.some((c) => c.group === 'My Practice: Warm-ups & finger work'));
 });
 
 console.log(`v4.99.20: ${n} tests passed`);
