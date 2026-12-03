@@ -15,7 +15,7 @@ const SECTIONS = [
     rows: [
       { f: 'Paste a chord sheet from any website', web: true, desktop: true, home: true },
       { f: 'Import ChordPro files, or a whole songbook folder', web: 'Files, or a zipped folder', desktop: true, home: true },
-      { f: 'AI prompts for difficult sheets and PDFs', web: true, desktop: true },
+      { f: 'AI prompts to fill in the bars, strum and tempo a chord sheet leaves out, or tidy a PDF', web: true, desktop: true },
       { f: 'Public-domain songs to start with, ready to play', web: true, desktop: true },
       { f: 'A simple view to start with; all features when you want them', web: true, desktop: true }, // 4.78
       { f: 'A song opens as the sheet to play from; ✎ Edit words & chords to change it, or write your own', web: true, desktop: true }, // 4.93

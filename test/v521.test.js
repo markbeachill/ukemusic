@@ -46,3 +46,18 @@ test('5.2.1: version, release notes and handover (after 5.2.0)', () => {
   assert.match(read('HANDOVER.md'), /^\| 5\.2\.1 \|/m);
   assert.match(read('HANDOVER.md'), /^\*\*Version:\*\* 5\.2\.1/m);
 });
+
+test('5.2.1: the AI chat fills in the timing a web sheet leaves out (ready to practise first, tidy second)', () => {
+  const pages = read('web/pages.js');
+  const ai = pages.slice(pages.indexOf('<section id="ai">'));
+  assert.match(ai, /<h2>Fill in what the chord sheet leaves out, with an AI chat<\/h2>/);
+  assert.match(ai, /very often don't work in ukemusic as they are/);
+  assert.ok(ai.indexOf('id="aiPracticePrompt"') < ai.indexOf('id="aiPrompt"'), 'ready to practise before tidy');
+  assert.doesNotMatch(pages, /Tidy a chord sheet with an AI chat/);
+  const app = read('web/app.html');
+  assert.ok(app.indexOf('id="aiPracticeBtn"') < app.indexOf('id="aiPromptBtn"'));
+  const html = read('index.html');
+  assert.ok(html.indexOf('id="convertAiPractice"') < html.indexOf('id="convertAiPrompt"'));
+  assert.match(read('web/features.js'), /AI prompts to fill in the bars, strum and tempo a chord sheet leaves out/);
+  assert.ok(fs.existsSync(path.join(__dirname, '..', 'docs', 'explanation', 'the-chord-sheet-gap.md')));
+});
