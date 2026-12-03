@@ -147,10 +147,11 @@ SongFix2 is the owner's own review system, kept in a local `SongFix2` folder bes
 
 **Against the 15 problems (section 1)** it covers every row except the raw-sheet ones (14, alignment lost in copying, and 9 as pasted text), because it starts after Paste. It is the only one of the four that checks timing against evidence rather than the AI's memory of the song.
 
-**What its casebook shows about the gap.** In four of the six songs reviewed so far, a chart that already played turned out to play the wrong number of bars (Forget You and Amazing Grace kept theirs):
+**What its casebook shows about the gap.** In five of the seven songs reviewed so far (in SongFix and SongFix2), a chart that already played turned out to play the wrong number of bars (Forget You and Amazing Grace kept theirs):
 
 | Song (owner's chart) | Bars before → after | What was wrong |
 |---|---|---|
+| Mull of Kintyre (SongFix, v005) | each verse 9 → 16 | A 3/4 waltz written one chord a bar: every line two bars short, the same fault as The Wild Rover in section 2 |
 | Folsom Prison (in G) | 62 → 50 | A chord recap after the ending was being played |
 | Baby Love | 101 → 85 | Phrases a bar too long against the arrangement |
 | How Long | 97 → 89 | Two chords that share a bar, written as two bars, eight times |
@@ -161,7 +162,9 @@ That is the chord sheet gap measured: the errors are in bars, not chords, and th
 
 **It also found the ready-to-practise prompt's weak spots**, and several fixes went back into `ai-practice.txt` (keep notation that already works, take nothing out without saying so, the chart isn't evidence). From a chat answer for Amazing Grace (22 November 2026): the AI rewrote `[Cx3]` as `[C x3]` (churn), dropped comment lines without returning them, and called each plain chord "one complete bar", which is true only on the beat.
 
-**One thing in SONGFIX.md is out of date.** It says *"Ukemusic plays the tempo in song.ini"* and puts approved tempo and `beats_per_bar` in song.ini. Since 4.99.28 a song's tempo, time and strum are lines in the song's text (`{tempo: N}`, `{time: 3/4}`, its first strum), and the app moves them out of an older song.ini when it reads the song. Approved tempo and time should now go in the chart.
+**Brought up to date, 3 December 2026.** SONGFIX.md said *"Ukemusic plays the tempo in song.ini"* and put approved tempo and `beats_per_bar` there. Since 4.99.28 a song's tempo, time and strum are lines in the song's text (`{tempo: N}`, `{time: 3/4}`, its first strum), and the app moves them out of an older song.ini when it reads the song. SONGFIX.md and `songfix2.py` now read and write them in the chart (an older song.ini's values are read as the current ones, and `check` warns if a review puts them back in song.ini). The earlier versions are in SongFix2's `archive/` (`*-before-tempo-in-chart`).
+
+**Its first version, SongFix**, is still beside it (read only; `songfix2.py migrate` copies from it). It worked per song with an `AUDIT.md`, optional `suggestions.txt` ("do not silently apply") and a review JSON per version, and could call an AI API that returned proposals as JSON. Its lessons (section A of its LESSONS.md) became SongFix2's standing rules: count what the app plays, find the sung cue for each chord, keep the user's arrangement, match the claim to the evidence. Its Mull of Kintyre review is the clearest single case of the gap: a review that started from the chords (A/D key changes, seventh chords) found that the real fault was the bars.
 
 ## 5. A short checklist for a sheet from the web
 
