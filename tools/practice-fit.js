@@ -1,4 +1,4 @@
-// 5.1: does every Free Practice exercise fit the screen? Opens each exercise in the web player at a
+// 5.1: does every My Practice exercise fit the screen? Opens each exercise in the web player at a
 // PC window's size (1280×720 and 1366×768, settings shown) and an iPhone's, presses Start, and fails
 // if what you need while playing is below the bottom: That was clean, the beat, where you are, the
 // 12 bars of the blues, the count of One-minute changes.

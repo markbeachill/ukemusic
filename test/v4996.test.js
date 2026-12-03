@@ -1,4 +1,4 @@
-// 4.99.6: Practise a song: a plan of Free Practice exercises from the song itself
+// 4.99.6: Practise a song: a plan of My Practice exercises from the song itself
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -42,15 +42,15 @@ test('the plan: shapes, two hard changes, the strum in steps, the chords in orde
   assert.strictEqual(SP.songPlan({ title: 'x', ir: parse('[C]x'), strum: 'D>DDD' }).steps.find((s) => s.strum).strum, 'D>DDD', 'no strum in the song: the default');
 });
 
-test('the last six songs\' plans are kept with your practice', () => {
+test('the last songs\' plans are kept with your practice (six; 5.3: twelve, Songs I\'m working on)', () => {
   const base = PP.emptyProgress ? PP.emptyProgress() : { version: 2, exercises: {}, days: {}, routines: [] };
-  const plans = Array.from({ length: 8 }, (_, i) => ({ title: `S${i}`, routine: { name: 'n', steps: [] } }));
+  const plans = Array.from({ length: 14 }, (_, i) => ({ title: `S${i}`, routine: { name: 'n', steps: [] } }));
   const kept = PP.normalise ? PP.normalise({ ...base, songPlans: [...plans, { title: 5 }] }) : null;
-  if (kept) assert.strictEqual(kept.songPlans.length, 6);
+  if (kept) assert.strictEqual(kept.songPlans.length, 12);
   assert.ok(read('src/practice-progress.js').includes('songPlans: (Array.isArray(data.songPlans)'));
 });
 
-test('both apps: Learn → Practise this song; Free Practice runs it and lists it', () => {
+test('both apps: Learn → Practise this song; My Practice runs it and lists it', () => {
   const desk = read('index.html');
   assert.ok(desk.includes('<button id="songPracticeButton" class="rib-button rib-button-wide" type="button" data-icon="metronome"'));
   assert.ok(desk.includes('window.ukemusicPractiseSong(plan, { preview });'));

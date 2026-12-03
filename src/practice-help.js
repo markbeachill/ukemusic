@@ -3,7 +3,7 @@ const { exercise } = require('./practice-catalog');
 const MODES = {
   spider: { steps: ['Press Show me to watch one slow round, or Start to play along.', 'The red dot is the current note; blue is next. The number is your fretting finger. The arrow names the string to pluck.', 'Keep each note clear and your hand relaxed. Stop if anything hurts.'], goal: 'Play one relaxed round with every note clear and in time.' },
   change: { steps: ['Choose the chord you are coming from and the chord to learn.', 'Start slowly. Follow Now and Next, changing on the beat without stopping the strum.', 'Check that every string rings before increasing the tempo.'], goal: 'Make each change cleanly without a gap in the beat.' },
-  oneminute: { steps: ['Choose two chords and press Start. Three beeps give you time to put your hand on the first chord; the fourth, higher beep is go.', 'Change between them for one minute, strumming once on each chord. Each change counts once: C to F is one; back to C is another. A beep says ten seconds to go, and three beeps say stop.', 'Your hands are busy, so don’t press anything: Count by listening is on, so the app hears which chord you strum and counts each change (turn it off to count in your head). To check it hears your chords, use Test the chord listener at the foot of Free Practice. A friend can tap +1 for you. Check the total at the end.'], goal: 'Count only changes where every intended string rings clearly.' },
+  oneminute: { steps: ['Choose two chords and press Start. Three beeps give you time to put your hand on the first chord; the fourth, higher beep is go.', 'Change between them for one minute, strumming once on each chord. Each change counts once: C to F is one; back to C is another. A beep says ten seconds to go, and three beeps say stop.', 'Your hands are busy, so don’t press anything: Count by listening is on, so the app hears which chord you strum and counts each change (turn it off to count in your head). To check it hears your chords, use Test the chord listener at the foot of My Practice. A friend can tap +1 for you. Check the total at the end.'], goal: 'Count only changes where every intended string rings clearly.' },
   drill: { steps: ['Choose your chord sequence and In turn or Mixed up.', 'In the Form it now bar, put down the chord. In the next bar, strum once and check every string.', 'Lift off, then prepare the next shape. Slow down if a string buzzes.'], goal: 'Form every shape and strum it cleanly on the next bar.' },
   strum: { steps: ['Start with one chord if changing chords makes the rhythm difficult.', 'Follow the arrows: down, up, a dot for a miss, and X for a muted stroke. Keep the hand moving through misses.', 'Use the count-in and a slow tempo, then add the chord sequence.'], goal: 'Keep the pattern steady for four bars without losing the beat.' },
   blues: { steps: ['Choose the key and a comfortable tempo.', 'Follow the highlighted bar in the 12-bar chart.', 'Try the optional quick change, turnaround or shuffle after the basic changes feel steady.'], goal: 'Play one complete 12-bar round without stopping at a chord change.' },
@@ -31,7 +31,7 @@ const EXTRA = {
 };
 function forExercise(id) {
   const e = exercise(id);
-  if (!e) return { title: 'Free Practice', steps: ['Start with Today’s practice, or choose an exercise, or return to one of your last three.', 'Getting started suggests an order for a beginner. How it works is always optional.'], goal: 'Practise slowly enough to stay relaxed and in time.' };
+  if (!e) return { title: 'My Practice', steps: ['Tick what to play in My routine, then press Play my routine. Or try any exercise from All exercises.', 'Getting started suggests an order for a beginner. How it works is always optional.'], goal: 'Practise slowly enough to stay relaxed and in time.' };
   const base = MODES[e.mode];
   return { title: e.title, aim: e.aim, steps: [...base.steps, ...(EXTRA[id] ? [EXTRA[id]] : [])], goal: base.goal };
 }
@@ -52,12 +52,12 @@ const SLIDES = {
   metronome: { name: 'Metronome', steps: [['Set the speed', 'tempo'], ['Play with the click', 'metronome'], ['Tap to match a song', 'tap']], goal: 'weekpic' }
 };
 const TOUR = [
-  { title: 'Welcome to Free Practice', text: 'Forty-two short exercises for the things songs need: clean chords, steady strumming, picking, scales and making things up. A few minutes most days beats an hour on Sunday.', pic: 'kinds' },
-  { title: 'Start with Today’s practice', text: 'The card at the top picks three exercises for today, about eight minutes in all. Press Start and it takes you through them one after another.', pic: 'today' },
+  { title: 'Welcome to My Practice', text: 'Forty-three short exercises for the things songs need: clean chords, steady strumming, picking, scales and making things up. A few minutes most days beats an hour on Sunday.', pic: 'kinds' },
+  { title: 'Your routine', text: 'My routine is your own list. Tick what to play today, then Play my routine takes you through the ticked ones, one after another. The app suggests things to add; you choose.', pic: 'today' },
   { title: 'Getting started', text: 'New to the instrument? There’s a suggested order, one new thing at a time, from your first strum to your first tune. Nothing is locked: play whatever you like.', pic: 'path' },
   { title: 'In an exercise', text: 'Start counts you in, then you play along. Show me plays one slow round for you to watch. Slow is good: − and + set the speed.', pic: 'buttons' },
   { title: 'You’re the judge', text: 'The app can’t hear you. When a round was clean, press That was clean: it remembers your best speed, and ticks the step in Getting started.', pic: 'clean' },
-  { title: 'A little, most days', text: 'The home screen shows your week. Your progress is kept on this device; make a backup now and then under Keep your practice safe.', pic: 'weekpic' }
+  { title: 'A little, most days', text: 'History shows your week, how a score or tempo has gone, and every day you practised. Your progress is kept on this device; make a backup now and then under Keep your practice safe.', pic: 'weekpic' }
 ];
 // which finger is which, where the screen is about to use the numbers or the letters
 function handSlides(e) {
@@ -84,7 +84,7 @@ function slides(id, instrumentId = 'soprano') {
   ];
 }
 const escape = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-/** The Free Practice guide, to print: the tour, each kind of exercise, the first steps and the whole catalogue */
+/** The My Practice guide, to print: the tour, each kind of exercise, the first steps and the whole catalogue */
 function guideHtml({ made = '' } = {}) {
   const colour = plan.COLOURS;
   const panel = (s, tint) => `<div class="slide" style="color:${tint}"><div class="pic">${s.picture}</div><div class="words"><h3>${escape(s.title)}</h3><p>${escape(s.text)}</p></div></div>`;
@@ -97,7 +97,7 @@ function guideHtml({ made = '' } = {}) {
   }).join('');
   const path = plan.PATH.map((s, i) => `<li><strong>${i + 1}. ${escape(s.name)}</strong> <span>${escape(exercise(s.id).title)}: ${escape(s.why)}</span></li>`).join('');
   const cats = CATEGORIES.filter((c) => EXERCISES.some((e) => e.cat === c.id)).map((c) => `<section class="cat"><h3 style="color:${colour[c.id]}">${escape(c.name)}</h3><p class="aim">${escape(c.aim)}</p><table>${EXERCISES.filter((e) => e.cat === c.id).map((e) => `<tr><td class="thumb" style="color:${colour[c.id]}">${pictures.forExercise(e)}</td><td><strong>${escape(e.title)}</strong> <em>${escape(e.level)}</em><br>${escape(e.aim)}</td></tr>`).join('')}</table></section>`).join('');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Free Practice guide</title><style>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>My Practice guide</title><style>
 @page { size: A4; margin: 14mm; }
 * { box-sizing: border-box; }
 body { font: 11pt/1.45 system-ui, "Segoe UI", Arial, sans-serif; color: #1f2937; margin: 0; }
@@ -115,7 +115,7 @@ td.thumb { width: 24mm; } td.thumb svg { width: 22mm; height: auto; display: blo
 .aim { color: #4b5563; margin: 0 0 1mm; } .cats { columns: 2; column-gap: 8mm; } .foot { color: #6b7280; font-size: 9pt; margin-top: 6mm; }
 .newpage { break-before: page; }
 </style></head><body>
-<h1>Free Practice guide</h1>
+<h1>My Practice guide</h1>
 <p class="lead">How ukemusic’s practice exercises work, what each kind looks like, and all ${EXERCISES.length} of them.</p>
 <div class="row tour">${TOUR.map((t) => panel({ ...t, picture: pictures.named(t.pic) }, '#0f766e')).join('')}</div>
 <h2>Your hands</h2>
@@ -128,7 +128,7 @@ td.thumb { width: 24mm; } td.thumb svg { width: 22mm; height: auto; display: blo
 ${kinds}
 <h1 class="newpage">All ${EXERCISES.length} exercises</h1>
 <div class="cats">${cats}</div>
-<p class="foot">ukemusic Free Practice${made ? ' · ' + escape(made) : ''}</p>
+<p class="foot">ukemusic My Practice${made ? ' · ' + escape(made) : ''}</p>
 </body></html>`;
 }
 /** The pieces of the guide for the website's page (web/pages.js): the same words and pictures */

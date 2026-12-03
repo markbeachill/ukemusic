@@ -11,18 +11,18 @@ How to use ukemusic, step by step. It covers the desktop app (Windows, Mac and L
 - **In a browser:** open the [web player](https://markbeachill.github.io/ukemusic/app/). Nothing to install, no account. On a phone or tablet, add it to your Home Screen (see [On a phone or tablet](#on-a-phone-or-tablet)).
 - **On your computer:** download the desktop app from the [website](https://markbeachill.github.io/ukemusic/#get) and install it.
 
-The first time, ukemusic asks what you play: ukulele (high or low G), baritone ukulele or guitar. Chord shapes, tab, playback and Free Practice follow your answer. You can change it later in Settings.
+The first time, ukemusic asks what you play: ukulele (high or low G), baritone ukulele or guitar. Chord shapes, tab, playback and My Practice follow your answer. You can change it later in Settings.
 
 Playing a song on another instrument, or moving between a ukulele and a baritone? See [Switching instruments](#switching-instruments).
 
 ukemusic comes with songs that are out of copyright, ready to play. Open one and press **Play** to hear it.
 
-## The home screen: Songs and Free Practice
+## The home screen: Songs and My Practice
 
 The two tabs at the top are the two places in ukemusic:
 
 - **Songs:** your songs and setlists.
-- **Free Practice:** exercises with no song needed (see [Free Practice](#free-practice)). **Songs** takes you back.
+- **My Practice:** exercises with no song needed (see [My Practice](#free-practice)). **Songs** takes you back.
 
 ![The home screen: the Songs tab, with the songs as tiles and New song at the top](../site/img/library.webp)
 
@@ -178,7 +178,7 @@ A song's strum is written in it as a line like `{D-DU-UDU}` (see [Writing a song
 
 - **The strum library** (**Write → Strums**, or **Help → Strum Patterns**) has 27 strums by time and style, each with how to play it and what it suits: hear one, add it to the song, or make it the default. Some are for a guitar or baritone: they play the chord's bass note on its own (**B**, and **b** for the other bass note), as in **Alternating bass (boom-chick)**.
 - **The strum builder** (**Song → Build a strum**, **Help → Strum Builder**, or **Build your own…** in the library) builds your own. Choose the time (4/4, 3/4, 6/8 or 2/4) and how many slots a beat has (eighths for most strums), pick a stroke (down, up, chuck, muted, bass, other bass, rest, or an accent) and tap the slots to place it. The count (1 & 2 & …) is under the slots, and notes under the bar say how to play it: down on the numbers, up on the "&"s. **Hear it** plays a few bars on the song's instrument.
-- **My strums:** give it a name and **Save to My strums**. They're kept in your settings and show wherever you choose a strum: **The song's strum**, and Free Practice. **Use for this song** makes it the song's strum, the `{…}` line at the top of the song; **Add to the words** puts it in the song as a `{…}` line above the cursor. Either way the song keeps the pattern itself, so it plays the same on another computer.
+- **My strums:** give it a name and **Save to My strums**. They're kept in your settings and show wherever you choose a strum: **The song's strum**, and My Practice. **Use for this song** makes it the song's strum, the `{…}` line at the top of the song; **Add to the words** puts it in the song as a `{…}` line above the cursor. Either way the song keeps the pattern itself, so it plays the same on another computer.
 
 ![The strum builder: Alternating bass (B-D-b-D-) built a slot at a time, with the count and how to play it](../site/img/strum-builder.webp)
 
@@ -214,9 +214,9 @@ The **Learn** tab helps you play a song without the sheet. Its buttons, from lef
 
 - **Play with fewer chords** (From memory): karaoke with the chords fading. Each part shows its chords the first time it comes, then a **?**; next time try the numbers only, then nothing. The ones you peek at become your trouble spots.
 - **Next chord?** A quiz on each change: you're playing C, what comes next? Hear each answer before you choose.
-- **Practise this song:** a plan in Free Practice made from the song, a few minutes a step, one after another: its chord shapes, its two hardest changes, its strum in steps (at 70% of its tempo), then its chords in order with the strum (85%). If the song has trouble spots, their changes come first. **◀ Back** goes through a step again. At the end, **Play it from memory** takes you back to the song, in the key you practised it in. Free Practice keeps the plan: **Practise a song**, on its home screen, starts it again.
+- **Practise this song:** a plan in My Practice made from the song, a few minutes a step, one after another: its chord shapes, its two hardest changes, its strum in steps (at 70% of its tempo), then its chords in order with the strum (85%). If the song has trouble spots, their changes come first. **◀ Back** goes through a step again. At the end, **Play it from memory** takes you back to the song, in the key you practised it in. My Practice keeps the plan: **Practise a song**, on its home screen, starts it again.
 - **Practise trouble spots:** the places you peeked at or got wrong, looped slowly.
-- **Changes:** every chord change in the song, hardest first, with what each finger does, and **Practise** for each: One-minute changes, which listens and counts your clean changes. **To a beat** practises it in time with a click instead. **Shapes** drills the song's chord shapes in Free Practice.
+- **Changes:** every chord change in the song, hardest first, with what each finger does, and **Practise** for each: One-minute changes, which listens and counts your clean changes. **To a beat** practises it in time with a click instead. **Shapes** drills the song's chord shapes in My Practice.
 - **Numbers** on the sheet (I, IV, V…), and **Play in new key** from memory.
 - **Learn sheet:** one page to print, with the chords and how each feels, the parts, the patterns, the hardest changes and the circle of fifths.
 - **Circle of fifths** and **Patterns:** how the song is put together.
@@ -225,7 +225,7 @@ The **Learn** tab helps you play a song without the sheet. Its buttons, from lef
 
 ![Next chord?: four chords to choose from, each with a button to hear it](../site/img/learn-quiz.webp)
 
-![Practise this song: the plan running in Free Practice, on its first step, the song's chord shapes](../site/img/song-practice.webp)
+![Practise this song: the plan running in My Practice, on its first step, the song's chord shapes](../site/img/song-practice.webp)
 
 ![Changes: the hardest first, with the two shapes and finger tips for each](../site/img/changes.webp)
 
@@ -237,7 +237,7 @@ With all features, a song has a **Practice** tab (beside Notes). It shows the pl
 
 Each step is a row: change its minutes, its tempo (60, or 70% of the song's; empty for the usual) and its note, move it up or down, or remove it. **+ Add step** puts in another. **Edit as text** shows the whole plan as text, for writing or pasting one in: a club leader's way in.
 
-One line per step: the minutes, what to do, **at** a tempo (60, or 70% of the song's), and **;** a note shown in Free Practice while you do that step. Words before the first step show when the plan starts; **Then:** is what it says at the end. **#** starts a line ukemusic ignores.
+One line per step: the minutes, what to do, **at** a tempo (60, or 70% of the song's), and **;** a note shown in My Practice while you do that step. Words before the first step show when the plan starts; **Then:** is what it says at the end. **#** starts a line ukemusic ignores.
 
 ```
 Count three in every bar, and sing as you play.
@@ -261,11 +261,11 @@ Then: the song from memory
 | **Strum** | the song's strum, in steps; **Strum D-DU-UDU**: that one |
 | **Chords in order** | the song itself from its first chord (about 16 changes), as it plays: its bars, strum and timing |
 | **Section Chorus** | that section, as the song plays it, with its words |
-| **Exercise:** *name* | any Free Practice exercise, by its name (**+ Add step** lists them) |
+| **Exercise:** *name* | any My Practice exercise, by its name (**+ Add step** lists them) |
 
-**Trouble spots**, **Hard changes** and **Change** steps are **One-minute changes**: a minute of changes for each pair, counted by listening, with tips after the minute and your score kept. Add **to a beat**, or a tempo (**at 60**), and the step is Chord switching instead: back and forth in time with the click, for the minutes written.
+**Trouble spots**, **Hard changes** and **Change** steps are **One-minute changes**: a minute of changes for each pair, counted by listening, with tips after the minute and your score kept. Add **to a beat**, or a tempo (**at 60**), and the step is **Changes on the beat** instead: one strum on beat 1, change, one strum of the next chord on the next beat 1, in time with the click, for the minutes written.
 
-**Shapes**, **Hard changes**, **Strum** and **Chords in order** on their own follow the song: change its chords and they change too. Chords you write stay as written, in the song's own key; play the song in another key or with a capo and they move with it. A chord the song no longer has, or a line ukemusic can't read, is marked under the text. **+ Add step** puts in a ready-made line, filled from the song: its own chords, each of its hardest changes, its strum and its sections, as well as every Free Practice exercise.
+**Shapes**, **Hard changes**, **Strum** and **Chords in order** on their own follow the song: change its chords and they change too. Chords you write stay as written, in the song's own key; play the song in another key or with a capo and they move with it. A chord the song no longer has, or a line ukemusic can't read, is marked under the text. **+ Add step** puts in a ready-made line, filled from the song: its own chords, each of its hardest changes, its strum and its sections, as well as every My Practice exercise.
 
 The **learn sheet** prints your plan, with its notes and how long it takes, in place of the usual steps for learning a song: a handout for the group.
 
@@ -290,21 +290,26 @@ A song with tab? **Tab in steps** teaches it in four steps: the chords strummed,
 
 ![Tab in steps: four steps to play, and the tab read as chord shapes](../site/img/picking.webp)
 
-## Free Practice
+## My Practice
 
-**Free Practice** (the tab on the home screen, or in the web player) has 42 exercises, no song needed: warm-ups, chord changes, strumming, fingerpicking, scales and making up tunes.
+**My Practice** (the tab on the home screen, or in the web player) has 43 exercises, no song needed: warm-ups, chord changes, strumming, fingerpicking, scales and making up tunes.
 
-![Free Practice: today's practice, your week, Getting started, and the exercises](../site/img/practice.webp)
+![My Practice: your routine, the songs you're working on, your history, and the exercises](../site/img/practice.webp)
 
-- **Today's practice** picks three exercises for about eight minutes. Press **Start**.
+- **My routine** is your own list of exercises and songs. Tick what to play today and press **Play my routine**: the ticked ones play one after another, top to bottom. An item finished today shows **✓ done** with the time, and the button then says **Carry on**. Click an item to open it with its settings; **Save these settings to my routine** keeps a change. **+ Add an exercise** and **+ Add a song** add to the list, and ↑ ↓ ✕ move or remove an item.
+- **Suggestions** under the list (your slowest change, the next Getting started step, a song not in your routine): **Add** it, or **Not now** for a week. The app suggests; you choose.
+- **Songs I'm working on**: each song you've practised, with its plan. Tick the steps you want, then **▶ Practise**. A song's **Learn → Practise this song** opens it here, and **Back to** the song when you've finished.
+- **History**: your week, how a score or tempo has gone, and **All history**, day by day.
+- Opening an exercise from **All exercises** is trying it out: your routine isn't changed unless you press **+ Add to my routine**.
 - **Getting started** is a suggested order for a beginner, one new thing at a time. Nothing is locked.
 - Open any exercise, then **Start** and **Stop** (or Space). The notes or chords show on a fretboard in time with the metronome. The speed is at the bottom; the settings are behind the ⚙.
 - **How it works** shows, in pictures, what the exercise does and which finger is which.
 - **That was clean** (beside Start and Stop) records a clean round at that speed; ukemusic remembers your best.
+- **Changes on the beat** (Chords) is the step after One-minute changes: one strum on beat 1, change during the bar, one strum of the next chord on the next beat 1. Then every 2 beats, then every beat. The click is off on beat 1, so your strum is the only sound there (**Click on beat 1 too** puts it back). With **Count my changes by listening** on, it shows the chord heard at each strum, crossed out when it wasn't the chord due.
 
 ![One-minute changes from C to F, with Count by listening on](../site/img/one-minute.webp)
 
-**One-minute changes:** how many clean changes between two chords in a minute? Three beeps to get ready, a beep at ten seconds to go, three to stop. **Count by listening** is on unless you turn it off: the microphone hears which of the two chords you strum and counts each change (strumming the same chord again doesn't count); or count in your head. The chords it hears line up beside the count, and after the minute it says what most often wasn't quite right, such as a string that was often quiet or an extra note. The choice is kept. To see whether it hears your chords, use **Test the chord listener** at the foot of Free Practice: strum, and it lists the chord it heard for each strum.
+**One-minute changes:** how many clean changes between two chords in a minute? Three beeps to get ready, a beep at ten seconds to go, three to stop. **Count by listening** is on unless you turn it off: the microphone hears which of the two chords you strum and counts each change (strumming the same chord again doesn't count); or count in your head. The chords it hears line up beside the count, and after the minute it says what most often wasn't quite right, such as a string that was often quiet or an extra note. The choice is kept. To see whether it hears your chords, use **Test the chord listener** at the foot of My Practice: strum, and it lists the chord it heard for each strum.
 
 **Practise a song**, near the top, lists the songs you've practised with **Learn → Practise this song** (see [Learning a song by heart](#learning-a-song-by-heart)): press one to go through its plan again.
 
@@ -312,7 +317,7 @@ A song with tab? **Tab in steps** teaches it in four steps: the chords strummed,
 
 ![Learn a strum: the second step, the strum as chucks on muted strings](../site/img/learn-strum.webp)
 
-More: the [Free Practice guide](https://markbeachill.github.io/ukemusic/practice-guide.html), and the [list of exercises](https://markbeachill.github.io/ukemusic/practice/).
+More: the [My Practice guide](https://markbeachill.github.io/ukemusic/practice-guide.html), and the [list of exercises](https://markbeachill.github.io/ukemusic/practice/).
 
 ## Setlists
 
@@ -395,9 +400,9 @@ Then **Songs folder**, **Chord diagrams** (including **Left-handed**), **How the
 
 ## On a phone or tablet
 
-The [guide for phones and tablets](user-guide-phone.md) covers this step by step. In short: the web player is ukemusic in the browser. It has the songs, playing along, karaoke, Learn, Picking, the Music stand, the Session screen, setlists and Free Practice.
+The [guide for phones and tablets](user-guide-phone.md) covers this step by step. In short: the web player is ukemusic in the browser. It has the songs, playing along, karaoke, Learn, Picking, the Music stand, the Session screen, setlists and My Practice.
 
-![The web player on a phone: your songs, with Songs and Free Practice at the top](../site/img/phone-library.webp)
+![The web player on a phone: your songs, with Songs and My Practice at the top](../site/img/phone-library.webp)
 
 - **Put it on your Home Screen:** in Safari on an iPad or iPhone, **Share → Add to Home Screen**; in Chrome on Android, **⋮ → Install app**. Then open it from its icon: it works without a connection.
 - **A song:** **Key**, **Capo** and **Instrument** under the title; **Play**, **Karaoke**, **Music stand** and **Learn** in the player bar. These choices are kept on the device.

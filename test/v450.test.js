@@ -40,7 +40,7 @@ test('best clean tempos are separate for different exercise setups', () => {
 });
 
 test('every exercise has its own named help and a concrete practice goal', () => {
-  assert.strictEqual(catalog.EXERCISES.length, 42); // 4.99.5: Learn a strum, Strum switch
+  assert.strictEqual(catalog.EXERCISES.length, 43); // 4.99.5: Learn a strum, Strum switch
   for (const exercise of catalog.EXERCISES) {
     const instructions = help.forExercise(exercise.id);
     assert.strictEqual(instructions.title, exercise.title);
@@ -102,7 +102,7 @@ function practiceUI() {
     player:null, songsFolder:()=>'/songs', songInstrument:()=>({id:'soprano'}), effectiveConfig:()=>({}), setInterval(){}, setTimeout(){}, clearTimeout(){}, cancelAnimationFrame(){}, performance:{now:()=>1000} };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(root,'web/pr_js.js'),'utf8') + '\nthis.api={pr,prOpen,prShowHome,prMarkClean,prSaveEnteredScore};', context);
-  vm.runInContext("prSetup=()=>{}; prIntro=()=>{}; prSettingsOpen=()=>{}; prShowMode=(mode)=>{pr.mode=mode;}; prPreview=()=>{}; prKindRows=()=>{}; prRenderHome=()=>{}; prUpdateMobile=()=>{}; pr.progress=PP.read();",context);
+  vm.runInContext("prSetup=()=>{}; prIntro=()=>{}; prSettingsOpen=()=>{}; prShowMode=(mode)=>{pr.mode=mode;}; prPreview=()=>{}; prKindRows=()=>{}; prRenderHome=()=>{}; prShowMineNote=()=>{}; prUpdateMobile=()=>{}; pr.progress=PP.read();",context);
   element('prTempo').value='80';
   element('prDynamics').type='checkbox';
   context.api.pr.defaults = { prTempo:'80',prDynamics:false,prChords:'C Am F G',prStrum:'D-DU-UDU',prProgression:'',prProgKey:'C' };

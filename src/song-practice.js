@@ -1,12 +1,12 @@
 // 4.99.6: Practise a song. From a song's own chords, its hardest changes and its strum, a short
-// plan of Free Practice exercises run one after another (a routine): its shapes, its two
+// plan of My Practice exercises run one after another (a routine): its shapes, its two
 // hardest changes, its strum in steps, then its chords in order with the strum. The last step
 // is the song itself, back in the song (Learn → Play from memory). Pure; unit tested.
 //
 //   songPlan({ title, ir, changes, strum, tempo, trouble, song, planText, shift }) -> { name, title, intro, steps, after }
 //   (4.99.17: planText: the song's own plan, see below; none: the plan ukemusic makes)
 //   ir: the song as parsed (in the key it's played in); changes: learn.songChanges(), hardest first
-//   steps: [{ id, minutes, label, settings, from?, to?, strum? }] for Free Practice's routines
+//   steps: [{ id, minutes, label, settings, from?, to?, strum? }] for My Practice's routines
 
 const MAX_SHAPES = 8;
 const MAX_BARS = 16;
@@ -73,7 +73,7 @@ const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 //   3 min  Strum at 70%                 ; the song's strum (or: Strum D-DU-UDU)
 //   3 min  Chords in order at 85%
 //   3 min  Section Chorus               ; that section's chords in order
-//   3 min  Exercise: Spider walk at 80  ; any Free Practice exercise
+//   3 min  Exercise: Spider walk at 80  ; any My Practice exercise
 //   Then: the song from memory         <- shown at the end
 //
 // Words with no chords (Shapes, Hard changes, Strum, Chords in order) follow the song as it is:
@@ -98,7 +98,7 @@ const DEFAULT_MINUTES = { shapes: 2, trouble: 2, hard: 2, change: 2, strum: 3, o
 const DEFAULT_TEMPO = { shapes: { abs: 60 }, trouble: { abs: 60 }, hard: { abs: 60 }, change: { abs: 60 }, strum: { pct: 70 }, order: { pct: 85 }, section: { pct: 85 } };
 const CHORD_TOKEN = /^[A-G][#b]?[A-Za-z0-9#+°ø()/-]*$/;
 
-/** Free Practice exercise by its id or its title (without the bit in brackets), any case */
+/** My Practice exercise by its id or its title (without the bit in brackets), any case */
 function findExercise(name) {
   const catalog = require('./practice-catalog');
   const want = String(name || '').trim().toLowerCase();
@@ -129,7 +129,7 @@ function readStep(body) {
   if ((m = body.match(/^section\b:?\s*(.+)$/i))) return { kind: 'section', name: m[1].trim() };
   if ((m = body.match(/^exercise\b:?\s*(.+)$/i))) {
     const ex = findExercise(m[1]);
-    return ex ? { kind: 'exercise', id: ex.id, title: ex.title } : { problem: `No Free Practice exercise called "${m[1].trim()}"` };
+    return ex ? { kind: 'exercise', id: ex.id, title: ex.title } : { problem: `No My Practice exercise called "${m[1].trim()}"` };
   }
   return null;
 }
@@ -227,7 +227,7 @@ function passageLines(ir, name = null) {
   return { from: heads[i].line, to: next ? next.line - 1 : lastLine };
 }
 
-/** The plan, ready for Free Practice: { name, title, intro, steps, after, song, problems, warnings } */
+/** The plan, ready for My Practice: { name, title, intro, steps, after, song, problems, warnings } */
 function resolvePlan(parsed, { title = 'this song', ir = [], changes = [], strum = '', tempo = 90, trouble = [], song = null, shift = 0, text = '', parse = null } = {}) {
   const { transposeChord } = require('./transpose');
   const move = (c) => (shift ? transposeChord(c, shift) : c);
@@ -253,7 +253,8 @@ function resolvePlan(parsed, { title = 'this song', ir = [], changes = [], strum
   // 5.2.1: One-minute changes (a minute, counted by listening), unless the plan says "to a beat"
   const change = (st, from, to, label, kind) => {
     used.push(`${from}>${to}`);
-    if (st.beat) steps.push({ line: st.line, id: 'chord-change', minutes: st.minutes, label, heading: `${from} → ${to}`, kind, from, to, note: st.note, settings: { prEvery: 'bar', prTempo: at(st) } });
+    // 5.3: to a beat is Changes on the beat: one strum on each beat 1, the change in between
+    if (st.beat) steps.push({ line: st.line, id: 'change-beat', minutes: st.minutes, label, heading: `${from} → ${to}`, kind, from, to, note: st.note, settings: { prEvery: 'bar', prTempo: at(st) } });
     else steps.push({ line: st.line, id: 'one-minute', minutes: 1, label, heading: `${from} → ${to}`, kind, from, to, note: st.note, settings: {} });
   };
   for (const st of parsed.steps) {
@@ -314,7 +315,7 @@ function checkPlan(text, context) {
 
 /**
  * 4.99.18: the lines + Add step offers, filled from the song (in its own key): its chords, its
- * hardest changes one by one, its strum, its sections; then every Free Practice exercise.
+ * hardest changes one by one, its strum, its sections; then every My Practice exercise.
  *   -> [{ group, label, line }]
  */
 function stepChoices({ ir = [], changes = [], strum = '' } = {}) {
@@ -346,7 +347,7 @@ function stepChoices({ ir = [], changes = [], strum = '' } = {}) {
   add('Words', 'The ending (Then:)', 'Then: the song from memory');
   const catalog = require('./practice-catalog');
   for (const c of catalog.CATEGORIES.filter((x) => x.id !== 'routine' && x.id !== 'noodle')) {   // 4.99.20: noodling isn't about one song
-    for (const e of catalog.EXERCISES.filter((x) => x.cat === c.id)) add(`Free Practice: ${c.name}`, e.title, `3 min  Exercise: ${e.title.replace(/\s*\(.*?\)\s*/g, ' ').trim()}`);
+    for (const e of catalog.EXERCISES.filter((x) => x.cat === c.id)) add(`My Practice: ${c.name}`, e.title, `3 min  Exercise: ${e.title.replace(/\s*\(.*?\)\s*/g, ' ').trim()}`);
   }
   return out;
 }

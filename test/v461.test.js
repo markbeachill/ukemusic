@@ -52,7 +52,7 @@ test('the sheet: two pages, with the diagrams the app draws and the instrument n
   assert.match(page, /--rhythm-color/, 'the diagrams\' colours are set');
 });
 
-test('Free Practice: the sheet card in Chords & changes; the desktop saves a PDF in Practice sheets', () => {
+test('My Practice: the sheet card in Chords & changes; the desktop saves a PDF in Practice sheets', () => {
   assert.match(html, /if \(cat\.id === 'chords'\) \$p\('prCards'\)\.appendChild\(prChartCard\(\)\);/);
   assert.match(fs.readFileSync(path.join(ROOT, 'main.js'), 'utf8'), /handle\('practice:chartPdf'[\s\S]{0,400}path\.join\(songsFolder, 'Practice sheets'\)/);
   assert.match(fs.readFileSync(path.join(ROOT, 'src/song-library.js'), 'utf8'), /'practice sheets'/, 'no song can take that folder\'s name');
@@ -61,7 +61,7 @@ test('Free Practice: the sheet card in Chords & changes; the desktop saves a PDF
 test('Progressions from memory: the numbers first, the chords later', () => {
   const e = PL.EXERCISES.find((x) => x.id === 'progression-memory');
   assert.ok(e && e.memory && e.mode === 'strum' && e.cat === 'chords');
-  assert.strictEqual(PL.EXERCISES.length, 42);
+  assert.strictEqual(PL.EXERCISES.length, 43);
   assert.match(html, /if \(pr\.memo\) pr\.memoryHide = pr\.from \+ barNo < pr\.memo\.hideBars;/);
   assert.match(html, /const keys = window\.ukemusic\.keyCharts\.chartKeys\(prInstrument\(\)\);/);
 });

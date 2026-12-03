@@ -1,5 +1,5 @@
 // Chords by key (4.61): the chords that go together in a key, for each instrument, and the
-// common progressions written out in every key, major and minor. Free Practice prints it as a
+// common progressions written out in every key, major and minor. My Practice prints it as a
 // two-page sheet (src/key-charts.js builds the page; the app draws the chord diagrams), and the
 // "Progressions from memory" exercise asks for them.
 // Pure: unit tested.
@@ -156,7 +156,7 @@ ${keyRows}
       <li>Pick one key. Play each progression round four times, one strum a bar, then with your usual strum.</li>
       <li>Say the chords out loud before you play them: "I, V, vi, IV… G, D, Em, C".</li>
       <li>Cover this page and play a progression from its numbers alone, in a key you know, then in a new one.</li>
-      <li>In Free Practice, <b>Progressions from memory</b> gives you the numbers and a backing, and shows the chords after.</li>
+      <li>In My Practice, <b>Progressions from memory</b> gives you the numbers and a backing, and shows the chords after.</li>
     </ol>
   </div>
   <p class="foot">Made by ukemusic for ${esc(instrumentName)}.</p>

@@ -186,6 +186,29 @@ function addClicks(schedule) {
 }
 
 /**
+ * 5.3: Changes on the beat: no click on beat 1 once the count-in is over, so your strum is the
+ * only sound there (you hear yourself, and so does the microphone). The other beats keep theirs.
+ */
+function dropDownbeatClicks(schedule) {
+  const after = (schedule.countInDuration || 0) - 1e-6;
+  return schedule.events.filter((e) => !(e.kind === 'click' && e.accent && e.barIndex === -2 && e.time >= after));
+}
+
+/**
+ * Which chord the change is on at a moment of the exercise: Changes on the beat alternates from
+ * and to every `beats` beats (4: every bar, 2, 1), starting with from. `position` is the time in
+ * the schedule (s); a strum near the start of a change counts for it. -> { chord, slot } or null
+ * in the count-in.
+ */
+function expectedChange({ position, countIn = 0, tempo, beats = 4, from, to, offset = 0 }) {
+  const unit = (60 / tempo) * beats;
+  const t = position - countIn;
+  if (t < -unit / 2) return null;
+  const slot = Math.max(0, Math.round(t / unit)) + offset;
+  return { slot, chord: slot % 2 ? to : from };
+}
+
+/**
  * Tips for changing between two shapes: fingers that can stay down, strings that stay open.
  * Returns plain sentences.
  */
@@ -226,5 +249,5 @@ function partnersFor(target) {
 
 module.exports = {
   barLines, EASY_CHORDS, BLUES_KEYS, ROOTS, TYPES, strumExercise, bluesChart, bluesExercise, changeExercise,
-  shuffleShape, definitionFromFrets, applyShuffle, addClicks, changeTips, partnersFor, absoluteFrets, notesOf
+  shuffleShape, definitionFromFrets, applyShuffle, addClicks, dropDownbeatClicks, expectedChange, changeTips, partnersFor, absoluteFrets, notesOf
 };

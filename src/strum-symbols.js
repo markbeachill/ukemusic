@@ -1,5 +1,5 @@
 // 4.99.16: one set of strum symbols for every place a strum is drawn: the sheet's strum box, the
-// player's strip (desktop and web), karaoke, the Music stand and Free Practice. Each used to keep
+// player's strip (desktop and web), karaoke, the Music stand and My Practice. Each used to keep
 // its own list, so a palm-muted stroke (M) showed as the letter M and the strips lost accents.
 //
 //   SYMBOLS: D ↓  U ↑  X ✕ (chuck)  M ⇣ (palm-muted)  B b (bass notes, as written)  - · (rest)

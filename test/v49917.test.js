@@ -1,5 +1,5 @@
 // 4.99.17: a song's own practice plan (learn/practice-plan.txt): the text, read and checked, and
-// made into Free Practice steps that follow the song where the plan says so
+// made into My Practice steps that follow the song where the plan says so
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -45,7 +45,7 @@ t('lines it can\'t read are named, with their line', () => {
   assert.deepStrictEqual(p.problems.map((x) => x.line), [2, 3, 4, 5]);
   assert.match(p.problems[0].message, /Not a step ukemusic knows: "Juggle"/);
   assert.match(p.problems[1].message, /"X" isn't a chord/);
-  assert.match(p.problems[2].message, /No Free Practice exercise called "Kazoo"/);
+  assert.match(p.problems[2].message, /No My Practice exercise called "Kazoo"/);
   assert.strictEqual(p.steps.length, 1);
 });
 
@@ -86,7 +86,7 @@ t('every exercise can be named by its title', () => {
   for (const e of require('../src/practice-catalog').EXERCISES) assert.strictEqual(SP.findExercise(e.title).id, e.id, e.title);
 });
 
-t('both apps: a Practice tab (all features), Practise this song runs the song\'s plan, Free Practice shows its words', () => {
+t('both apps: a Practice tab (all features), Practise this song runs the song\'s plan, My Practice shows its words', () => {
   const desk = read('index.html');
   assert.match(desk, /<button id="tabPractice" data-feature="songPracticePlan"/);
   assert.match(desk, /const PLAN_FILE = 'practice-plan\.txt';/);

@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://markbeachill.github.io/ukemusic/"><b>Website</b></a> ·
   <a href="https://markbeachill.github.io/ukemusic/app/"><b>Try it in your browser</b></a> ·
-  <a href="https://markbeachill.github.io/ukemusic/practice/"><b>Free Practice</b></a> ·
+  <a href="https://markbeachill.github.io/ukemusic/practice/"><b>My Practice</b></a> ·
   <a href="https://github.com/markbeachill/ukemusic/releases/latest"><b>Download</b></a> ·
   <a href="https://markbeachill.github.io/ukemusic/gallery.html"><b>Gallery</b></a>
 </p>
@@ -35,7 +35,7 @@
 
 **Free, open-source software for learning and practising ukulele**, with baritone ukulele and guitar too, left- or right-handed ([how instruments work](https://markbeachill.github.io/ukemusic/instruments.html)). It's MIT-licensed, with no account, no adverts and no paid version.
 
-- **Practise:** [Free Practice](https://markbeachill.github.io/ukemusic/practice/) has 42 exercises in six categories (warm-ups and finger work, chords and changes, strumming and rhythm, fingerpicking, scales and melody, improvising), shown on a moving fretboard in time with a metronome, plus timed routines and your progress (time practised, days in a row, best tempo, one-minute change scores). It follows your instrument (ukulele, low G, baritone or guitar), and prints a two-page **Chords by key** sheet for it. It's all in the free web player.
+- **Practise:** [My Practice](https://markbeachill.github.io/ukemusic/practice/) has 43 exercises in six categories (warm-ups and finger work, chords and changes, strumming and rhythm, fingerpicking, scales and melody, improvising), shown on a moving fretboard in time with a metronome, plus timed routines and your progress (time practised, days in a row, best tempo, one-minute change scores). It follows your instrument (ukulele, low G, baritone or guitar), and prints a two-page **Chords by key** sheet for it. It's all in the free web player.
 - **Learn songs:** play along on real ukulele (or nylon guitar) sounds, karaoke, learn a song by heart with the chords fading out, and drills for its hardest chord changes.
 - **Add songs from the web:** paste a chord sheet from any website (or import your club's ChordPro songbook) and get the chord sheet, the shapes, the strum, Stage copies for gigs, and songbooks. Writing your own is just typing the words with the chords in square brackets.
 - **Free, offline, no account:** no adverts, nothing to pay, and your songs stay on your device.
@@ -72,8 +72,8 @@
 | A learn sheet to print | ✓ Print | ✓ PDF |
 | Practise this song: a plan from the song itself (its shapes, its hardest changes, its strum, its chords in order) | ✓ | ✓ |
 | A song's own practice plan: change the steps, add notes, keep it with the song | ✓ | ✓ |
-| **[Free Practice](https://markbeachill.github.io/ukemusic/practice/)** | | |
-| 42 exercises: warm-ups, chords, strumming, picking, scales, improvising | ✓ | ✓ |
+| **[My Practice](https://markbeachill.github.io/ukemusic/practice/)** | | |
+| 43 exercises: warm-ups, chords, strumming, picking, scales, improvising | ✓ | ✓ |
 | Routines, and your progress (days, best tempos, scores) | ✓ | ✓ |
 | Progressions from memory, major and minor | ✓ | ✓ |
 | Learn a strum in steps: hear it, copy it muted, on one chord, then with the changes | ✓ | ✓ |
@@ -142,7 +142,7 @@ The chords go in square brackets where they're played; `{D-DU-UDU}` is the strum
 <td><img src="site/img/tune.webp" alt="Brahms' Lullaby with its tune drawn as notes"><br><b>Fingerpick it, with the tune.</b> Picking patterns, tab, and the tune drawn as notes on a staff.</td>
 </tr>
 <tr>
-<td><img src="site/img/practice.webp" alt="Free Practice: exercises by category"><br><b>Free Practice.</b> 42 exercises: warm-ups, chord changes, strumming, picking, scales and noodling, with routines and your progress.</td>
+<td><img src="site/img/practice.webp" alt="My Practice: exercises by category"><br><b>My Practice.</b> 43 exercises: warm-ups, chord changes, strumming, picking, scales and noodling, with routines and your progress.</td>
 <td><img src="site/img/session-setlist.webp" alt="The Session screen: a song on one screen for a group"><br><b>Play together.</b> Setlists, songbook PDFs, and the Session screen: the whole song on the TV for a club night.</td>
 </tr>
 <tr>
@@ -172,7 +172,7 @@ The guides and the changelog are pages of [the website](https://markbeachill.git
 
 ## Getting around the desktop app
 
-- ukemusic opens on **Songs** (the library), with **Free Practice** the other tab at the top. Songs show as tiles, or as a list with every detail (the choice is kept). **New song** asks how: paste one from a website, write your own, or import a file. Three old, copyright-free starter songs show how songs are written.
+- ukemusic opens on **Songs** (the library), with **My Practice** the other tab at the top. Songs show as tiles, or as a list with every detail (the choice is kept). **New song** asks how: paste one from a website, write your own, or import a file. Three old, copyright-free starter songs show how songs are written.
 - A song opens as the **sheet to play from**, with a strip of tabs down the left for its Details, Links, Exports, Notes and ChordPro fields: one opens in a column beside the sheet, and clicking it again hides the column so the sheet has the width. **✎ Edit words & chords** (or F2) shows the words and chords beside it to change them, and **Done** goes back; **×** at the top right closes the song. A new or imported song opens ready to change (Settings → Opening a song can make every song open that way). Anything you change, editing or not (the words, or the tempo or picking pattern while playing), waits for **Save** or **Discard**, at the top beside the song's name.
 - In a song, the tabs hold everything (File → Close goes back to your songs). **View** has the look (diagrams, text size, strum style, layout) and **Export** makes PDFs and other files in one click:
   - **File**: close, save, save as new, rename, import, paste, add to setlist;
@@ -182,7 +182,7 @@ The guides and the changelog are pages of [the website](https://markbeachill.git
   - **Learn**: play from memory (the chords fading), a what-comes-next quiz, trouble spots to loop, the circle of fifths, the song's changes with what each finger does (and practice for each), numbers on the sheet, play it in another key, and a learn sheet (PDF and web page in the song's learn folder). How it works out a song, and how far to trust it: [How ukemusic helps you learn a song](docs/explanation/learning-a-song.md);
   - **Settings**: opens Settings.
 - The hint line under the tabs explains whatever the mouse is over.
-- **Free Practice**: 42 exercises for warm-ups, chords, rhythm, fingerpicking, scales and improvisation, plus timed routines. Exercises open directly with optional help just for that exercise. The last three started exercises, your settings, scores and routines are kept between visits. Phones have a compact playing view; one-minute changes lets you enter your count afterwards. Practice backups are separate from song backups.
+- **My Practice**: 43 exercises for warm-ups, chords, rhythm, fingerpicking, scales and improvisation, plus timed routines. Exercises open directly with optional help just for that exercise. The last three started exercises, your settings, scores and routines are kept between visits. Phones have a compact playing view; one-minute changes lets you enter your count afterwards. Practice backups are separate from song backups.
 - The library's **Setlists** tab puts songs in order for a gig or club night and makes a **songbook PDF**. Songs can have an artist and tags to search by.
 - A song can be kept in several keys; each shows in the library as "Song (in F)", and **Make this the song's key** rewrites the song itself in a new key.
 - Each song has an **Info** tab (artist, year, written by, album, source, tags, difficulty, original key, time, tempo) beside Song and Notes. A song always opens on the Song tab.
@@ -197,7 +197,7 @@ The guides and the changelog are pages of [the website](https://markbeachill.git
 
 - **User guide:** https://markbeachill.github.io/ukemusic/user-guide.html (from [docs/user-guide.md](docs/user-guide.md)), how to use ukemusic step by step, with pictures.
 - **Website:** https://markbeachill.github.io/ukemusic/ (what ukemusic does, with downloads). Its page is `site/index.html`; it finds the repository and the latest release by itself.
-- **Web player:** https://markbeachill.github.io/ukemusic/app/ (for phones, tablets and any browser: play, write and edit songs, and use Free Practice; see [web/README.md](web/README.md)). It opens with public-domain songs; add your own from files, a desktop export or a shared Dropbox songs folder. Practice history stays on each device and has its own backup.
+- **Web player:** https://markbeachill.github.io/ukemusic/app/ (for phones, tablets and any browser: play, write and edit songs, and use My Practice; see [web/README.md](web/README.md)). It opens with public-domain songs; add your own from files, a desktop export or a shared Dropbox songs folder. Practice history stays on each device and has its own backup.
 - **The website's pictures:** `npm run site-pictures` takes them all again from the app as it is (and the gallery's files), with the public-domain songs; `npm run site-pictures -- img editor` retakes just one. It needs, once: `npm install --no-save playwright pdfjs-dist@4.10.38` and `npx playwright install chromium`.
 - **The website's check:** `npm run site-check` (after `node web/make.js`) checks every page as search engines do: titles and descriptions the right length, canonical addresses, one main heading, alt text, links, the sitemap. GitHub runs it before publishing the site, and a problem stops the update.
 - **Installers:** made by GitHub Actions for each release (`.github/workflows/release.yml`): a Windows installer, Mac disk images (Apple silicon and Intel) and a Linux AppImage. They aren't code-signed, so Windows and macOS ask once before opening them; the website says how.

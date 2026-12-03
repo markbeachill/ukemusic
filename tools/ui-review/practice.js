@@ -1,4 +1,4 @@
-// Free Practice screens, the same markup in the desktop app and the web player.
+// My Practice screens, the same markup in the desktop app and the web player.
 // shot(id, caption) takes a picture; p is the page; log prints.
 module.exports = async function practiceShots(p, shot, log, { phone = false } = {}) {
   // a step: if it goes wrong, go back to the practice menu and try once more, then report it ("!!")
@@ -44,12 +44,12 @@ module.exports = async function practiceShots(p, shot, log, { phone = false } = 
       await p.waitForSelector('#prHelpDialog[open]', { timeout: 5000 });
       await p.waitForTimeout(500);
     }
-    await shot('F18', 'First visit: how Free Practice works, in six slides');
+    await shot('F18', 'First visit: how My Practice works, in six slides');
     await p.evaluate(() => document.getElementById('prHelpDialog').close());
     await p.evaluate(() => { const s = window.ukemusicPracticeState; s.progress.seen = Object.fromEntries(['tour', 'spider', 'change', 'oneminute', 'drill', 'strum', 'blues', 'notes', 'noodle', 'metronome'].map((k) => [k, true])); s.save(); });
     await p.waitForTimeout(300);
   });
-  await safe('home', async () => { await shot('F1', 'Free Practice: today’s practice, your week and the first steps'); });
+  await safe('home', async () => { await shot('F1', 'My Practice: today’s practice, your week and the first steps'); });
   await safe('start', async () => {
     await p.evaluate(() => document.querySelector('.pr-catalogue').scrollIntoView()); await p.waitForTimeout(400);
     await shot('F2', 'All exercises: a colour and a picture for each kind');

@@ -36,7 +36,7 @@ function siteFooter() {
   return `<footer>
   <div class="wrap">
     <span>ukemusic by Mark Beachill · MIT licence · <a class="repo-link" href="https://github.com/markbeachill/ukemusic">ukemusic on GitHub</a></span>
-    <span class="ref">Reference: <a href="user-guide.html">User guide</a> · <a href="features.html">Features</a> · <a href="gallery.html">Gallery</a> · <a href="dropbox.html">Shared Dropbox folder</a> · <a href="phone.html">Phone and tablet</a> · <a href="instruments.html">Ukulele, baritone or guitar</a> · <a href="guide.html">How to write songs</a> · <a href="chordpro.html">ChordPro</a> · <a href="how-learn-works.html">How Learn works</a> · <a href="changes.html">What's new</a> · <a href="practice/">Free Practice: all exercises</a></span>
+    <span class="ref">Reference: <a href="user-guide.html">User guide</a> · <a href="features.html">Features</a> · <a href="gallery.html">Gallery</a> · <a href="dropbox.html">Shared Dropbox folder</a> · <a href="phone.html">Phone and tablet</a> · <a href="instruments.html">Ukulele, baritone or guitar</a> · <a href="guide.html">How to write songs</a> · <a href="chordpro.html">ChordPro</a> · <a href="how-learn-works.html">How Learn works</a> · <a href="changes.html">What's new</a> · <a href="practice/">My Practice: all exercises</a></span>
     <button class="theme" id="theme" type="button">Light / dark</button>
   </div>
 </footer>`;
@@ -134,19 +134,19 @@ const PAGES = [
     more: '<p>How it works things out, and how far to trust it: <a href="how-learn-works.html">How Learn works</a>.</p>'
   },
   {
-    file: 'practise.html', seoTitle: 'Ukulele practice: exercises, metronome, slowed-down songs · ukemusic', title: 'Practise', blurb: 'Free Practice with a moving fretboard and a metronome, and your songs slowed down, looped and sped up.',
+    file: 'practise.html', seoTitle: 'Ukulele practice: exercises, metronome, slowed-down songs · ukemusic', title: 'Practise', blurb: 'My Practice with a moving fretboard and a metronome, and your songs slowed down, looped and sped up.',
     h1: 'Practising',
     lede: 'Warm-ups, chord changes, strumming, picking and scales, each with a moving fretboard and a metronome. And your own songs: slowed down, looped, and a little faster each time round.',
-    solo: ['Free Practice: no song needed', 'Routines for the days you have ten minutes', 'One-minute chord changes, with your scores kept', 'Your progress over the weeks'],
+    solo: ['My Practice: no song needed', 'Routines for the days you have ten minutes', 'One-minute chord changes, with your scores kept', 'Your progress over the weeks'],
     group: ['Warm up together with an exercise on the big screen', 'Everyone strums the same pattern with the metronome', 'Loop the tricky bit of the club\'s next song, slowly', 'Count in, and keep the room in time'],
     features: [
-      { h3: 'Free Practice', p: ['42 exercises, marked beginner, improver or intermediate: warm-ups, chord switching, strumming patterns, fingerpicking, scales and noodling. Today\'s practice picks three for about eight minutes, and Getting started suggests an order for a beginner.', 'Each kind of exercise has its own colour and picture, and its own slides (How it works) showing what the screen does and which finger is which. Start, Stop and the speed are always at the bottom; the settings are behind the cog, and each exercise remembers yours. <a href="practice-guide.html">The Free Practice guide</a>.', 'Progress, scores and personal routines stay on this device between visits. Keep your practice safe has a separate practice backup; Dropbox song sync and song backups do not include practice history.', '<a href="practice/">See all 42 exercises, by category</a>'], img: 'practice.webp', alt: 'Free Practice: today\'s practice, your week, Getting started, and the exercises as coloured cards with pictures' },
+      { h3: 'My Practice', p: ['43 exercises, marked beginner, improver or intermediate: warm-ups, chord switching, strumming patterns, fingerpicking, scales and noodling. My routine is your own list of exercises and songs, ticked to play one after another, with History beside it; Getting started suggests an order for a beginner.', 'Each kind of exercise has its own colour and picture, and its own slides (How it works) showing what the screen does and which finger is which. Start, Stop and the speed are always at the bottom; the settings are behind the cog, and each exercise remembers yours. <a href="practice-guide.html">The My Practice guide</a>.', 'Progress, scores and personal routines stay on this device between visits. Keep your practice safe has a separate practice backup; Dropbox song sync and song backups do not include practice history.', '<a href="practice/">See all 43 exercises, by category</a>'], img: 'practice.webp', alt: 'My Practice: your routine, the songs you are working on and your history, then the exercises as coloured cards with pictures' },
       { h3: 'One-minute changes, hands free', p: ['How many clean changes between two chords in a minute? Three beeps give you time to get your hand on the first chord, a beep says ten seconds to go, and three say stop. Nothing to press while you play: strum each chord and Count by listening hears which chord it is and counts the changes, or count in your head. Your scores are kept, pair by pair.'], img: 'one-minute.webp', alt: 'One-minute changes from C to F, with Count by listening on' },
       { h3: 'Practise your songs', p: ['Press Play and hear the song on a real ukulele, the way it\'s written. Slow it down, loop the part you\'re learning, or have it speed up a little each time round.'], list: ['Waltzes, swing and shuffle feel, picked out from the strum', 'Tap the tempo, or count yourself in', 'The strum lit up as it plays, with the next chord shapes'], img: 'playing.webp', alt: 'A song playing, the current line and its strum lit' },
       { h3: 'Practise the hard changes', p: ['Learn → Changes lists every change in the song, hardest first, with what each finger does. One click turns any of them into a one-minute challenge that listens, counts your clean changes and keeps your best score, or a drill to a beat.'], img: 'changes.webp', h: 860, alt: 'The changes in a song, hardest first, each with Practise and To a beat buttons' }
     ],
     best: 'web',
-    web: ['All of Free Practice, routines and progress', 'Play along with your songs: slower, looped, faster'],
+    web: ['All of My Practice, routines and progress', 'Play along with your songs: slower, looped, faster'],
     desk: ['Everything in the web player', 'Drills made from the changes in your own songs', 'Your practice kept on your computer'],
     more: ''
   },
@@ -243,7 +243,7 @@ function courseSection() {
   <h3>A lesson that works</h3>
   <ol class="steps">
     <li><span><b>Hear it and sing it first.</b> Sing a line while everyone taps the beat, so the tune, the pickup and the ending are in their heads before their fingers are busy.</span></li>
-    <li><span><b>Practise the one change that holds people up,</b> slowly, first without strumming, then with one strum per chord. Each song's <b>Learn</b> shows its hardest changes, and Free Practice has <b>Chord switching</b> for any pair.</span></li>
+    <li><span><b>Practise the one change that holds people up,</b> slowly, first without strumming, then with one strum per chord. Each song's <b>Learn</b> shows its hardest changes, and My Practice has <b>Chord switching</b> for any pair.</span></li>
     <li><span><b>Keep the strum simple.</b> One down-strum on each new chord, then four even down-strums a bar. Add an up-strum or a swing when the changes are comfortable; slow the tempo down as much as you need.</span></li>
     <li><span><b>Back to the song quickly.</b> Loop the tricky line a few times, then play the whole verse or chorus.</span></li>
     <li><span><b>Take a little help away.</b> Look away for a line, say the next chord before you play it, or use <b>Play from memory</b>, which shows fewer chords each time.</span></li>
@@ -578,11 +578,11 @@ const INSTRUMENTS_PAGE = {
   file: 'instruments.html', image: 'editor.webp',
   title: 'Ukulele, baritone or guitar',
   seoTitle: 'Ukulele, baritone or guitar, left- or right-handed · ukemusic',
-  blurb: 'ukemusic works for ukulele (high or low G), baritone ukulele and guitar, left- or right-handed: songs, chord sheets and Free Practice, all for what you play.',
+  blurb: 'ukemusic works for ukulele (high or low G), baritone ukulele and guitar, left- or right-handed: songs, chord sheets and My Practice, all for what you play.',
   body: () => `
 <div class="page-hero"><div class="wrap">
   <h1>Ukulele, baritone or guitar, left- or right-handed</h1>
-  <p class="lede">ukemusic is a ukulele app first, and works the same for a ukulele with a low G, a baritone ukulele and a guitar. Choose what you play once: your songs, chord sheets, playback and Free Practice all follow it, and left-handed players get every chord diagram mirrored.</p>
+  <p class="lede">ukemusic is a ukulele app first, and works the same for a ukulele with a low G, a baritone ukulele and a guitar. Choose what you play once: your songs, chord sheets, playback and My Practice all follow it, and left-handed players get every chord diagram mirrored.</p>
   <div class="cta"><a class="btn primary" href="app/">Try it in your browser</a><a class="btn" href="./#get">Download the desktop app</a></div>
 </div></div>
 <section><div class="wrap">
@@ -591,7 +591,7 @@ const INSTRUMENTS_PAGE = {
   <div class="grid two">
     <div class="card"><h3>Ukulele (G C E A)</h3><p>Soprano, concert and tenor, with the high G. Ukulele chord shapes, tab on four strings, and real ukulele sounds.</p></div>
     <div class="card"><h3>Ukulele with a low G</h3><p>The same shapes and tab as a high-G ukulele; playback sounds the G string an octave lower, as yours does.</p></div>
-    <div class="card"><h3>Baritone ukulele (D G B E)</h3><p>Baritone shapes (the top four strings of a guitar), tab for D G B E, and the baritone's own starting points in Free Practice.</p></div>
+    <div class="card"><h3>Baritone ukulele (D G B E)</h3><p>Baritone shapes (the top four strings of a guitar), tab for D G B E, and the baritone's own starting points in My Practice.</p></div>
     <div class="card"><h3>Guitar (E A D G B E)</h3><p>Guitar shapes with the muted strings marked, six-string tab, and a real nylon-string guitar to play along with (or made steel or nylon strings).</p></div>
   </div>
 </div></section>
@@ -616,7 +616,7 @@ const INSTRUMENTS_PAGE = {
   </ul>
 </div></section>
 <section><div class="wrap">
-  <h2>Free Practice</h2>
+  <h2>My Practice</h2>
   <ul class="facts">
     <li><strong>Follows your instrument</strong>(or the song's, when you come from a song): shapes, the fretboard, scales, tunes and the backing.</li>
     <li><strong>Starts where you start</strong>On baritone and guitar the beginner chords are G, C, D and Em, the first barre is F and the blues is in E.</li>
@@ -627,12 +627,12 @@ const INSTRUMENTS_PAGE = {
 </div></section>
 <section><div class="wrap">
   <h2>Left-handed</h2>
-  <p class="intro">Turn on left-handed and every chord diagram is mirrored, with the strings running the other way, as on a left-handed instrument: on screen, in every export and PDF, the Chords by key sheet and Free Practice. One setting covers every song and instrument.</p>
+  <p class="intro">Turn on left-handed and every chord diagram is mirrored, with the strings running the other way, as on a left-handed instrument: on screen, in every export and PDF, the Chords by key sheet and My Practice. One setting covers every song and instrument.</p>
   <ul class="facts">
     <li><strong>Desktop</strong>Settings → All songs → Chord diagrams → <b>Left-handed</b>.</li>
     <li><strong>Web player</strong>Display → <b>Left-handed</b>, on that device.</li>
   </ul>
-  <div class="next-pages" style="margin-top:20px"><a class="btn primary" href="app/">Try it in your browser</a><a class="btn" href="practice/">Free Practice</a><a class="btn" href="chord-sheets.html">Chord sheets</a><a class="btn" href="https://github.com/markbeachill/ukemusic/blob/main/INSTRUMENTS.md">The details, on GitHub</a></div>
+  <div class="next-pages" style="margin-top:20px"><a class="btn primary" href="app/">Try it in your browser</a><a class="btn" href="practice/">My Practice</a><a class="btn" href="chord-sheets.html">Chord sheets</a><a class="btn" href="https://github.com/markbeachill/ukemusic/blob/main/INSTRUMENTS.md">The details, on GitHub</a></div>
 </div></section>`
 };
 
@@ -643,7 +643,7 @@ const FEATURES_PAGE = {
   file: 'features.html', image: 'editor.webp',
   title: 'Features',
   seoTitle: 'Features: the web player and the desktop app compared · ukemusic',
-  blurb: 'Everything ukemusic does, and which app does it: getting songs in from the web, playing along, learning, Free Practice, printing, groups and instruments.',
+  blurb: 'Everything ukemusic does, and which app does it: getting songs in from the web, playing along, learning, My Practice, printing, groups and instruments.',
   body: () => `
 <div class="page-hero"><div class="wrap">
   <h1>Features: the web player and the desktop app</h1>
@@ -677,13 +677,13 @@ function writeIfChanged(file, text) {
   if (fs.readFileSync(file, 'utf8') !== text) fs.writeFileSync(file, text);
 }
 
-// ── Free Practice, as a page of its own (practice/): every exercise written out from the practice
+// ── My Practice, as a page of its own (practice/): every exercise written out from the practice
 // catalogue itself, so the page always matches the app; for people, search engines and AI assistants
 // who need to see what's there without running the app
 const PRACTICE_PAGE = {
   file: 'practice/index.html', dir: 'practice', path: 'practice/', image: 'practice.webp',
-  title: 'Free, open-source ukulele practice: 42 exercises in your browser',
-  seoTitle: 'Free ukulele practice: 42 exercises in your browser · ukemusic', // under 70 characters (Bing)
+  title: 'Free, open-source ukulele practice: 43 exercises in your browser',
+  seoTitle: 'Free ukulele practice: 43 exercises in your browser · ukemusic', // under 70 characters (Bing)
   blurb: '',
   body() {
     const catalog = require('../src/practice-catalog');
@@ -694,7 +694,7 @@ const PRACTICE_PAGE = {
     const n = exercises.length;
     const songs = starterSongs();
     // under 160 characters (Bing's Site Scan)
-    this.blurb = `Free Practice: ${n} ukulele exercises (warm-ups, chord changes, strumming, picking, scales, improvising) with a metronome and routines. Free, in your browser.`;
+    this.blurb = `My Practice: ${n} ukulele exercises (warm-ups, chord changes, strumming, picking, scales, improvising) with a metronome and routines. Free, in your browser.`;
     const catHtml = cats.map((c) => `<div class="ex-cat" id="${esc(c.id)}">
   <h3>${esc(c.name)} <small class="muted">(${exercises.filter((e) => e.cat === c.id).length})</small></h3>
   <p>${esc(c.aim)}.</p>
@@ -723,7 +723,7 @@ const PRACTICE_PAGE = {
             `${n} practice exercises in ${cats.length} categories: ${cats.map((c) => c.name).join(', ')}`,
             'Metronome with tap tempo; tempo set per exercise',
             'Ready-made and your own practice routines',
-            'Today’s practice: three exercises chosen for the day, and a suggested order for beginners',
+            'My routine: one list of exercises and songs you choose, ticked to play one after another; suggestions you accept or not; and a suggested order for beginners',
             'Picture slides that show how each kind of exercise works, and a guide to print',
             'For ukulele (high or low G), baritone ukulele and guitar',
             'Chords by key: a two-page sheet to print, for your instrument',
@@ -742,9 +742,9 @@ const PRACTICE_PAGE = {
     };
     return `
 <div class="page-hero"><div class="wrap">
-  <h1>Free Practice: ${n} ukulele exercises</h1>
+  <h1>My Practice: ${n} ukulele exercises</h1>
   <p class="lede">${n} short exercises for warm-ups, chord changes, strumming, fingerpicking, scales and tunes, and improvising, shown on a moving fretboard in time with a metronome. Part of ukemusic: free, open source, and in your browser, with nothing to install and no account.</p>
-  <div class="cta"><a class="btn primary" href="app/#practice">Start free practice</a><a class="btn" href="https://github.com/markbeachill/ukemusic">See the source on GitHub</a><span class="note">Free · MIT licence · phones, tablets and computers</span></div>
+  <div class="cta"><a class="btn primary" href="app/#practice">Start my practice</a><a class="btn" href="https://github.com/markbeachill/ukemusic">See the source on GitHub</a><span class="note">Free · MIT licence · phones, tablets and computers</span></div>
 </div></div>
 <section><div class="wrap">
   <h2>At a glance</h2>
@@ -761,13 +761,13 @@ const PRACTICE_PAGE = {
 </div></section>
 <section><div class="wrap">
   <div class="feature"><div class="text"><h2>Who it's for</h2>
-    <p>Beginners finding their way round the neck, self-taught players filling in gaps, and improvers who want a routine. Each exercise says what it's for and what to aim at, and <strong>Getting started</strong> suggests an order for a beginner, one new thing at a time: steady down-strums, the change from C to F, the up-strum, and on to a first scale and a first tune of your own. <strong>Today’s practice</strong> picks three exercises for about eight minutes. <a href="practice-guide.html">The Free Practice guide</a> shows how it all works, in pictures.</p>
+    <p>Beginners finding their way round the neck, self-taught players filling in gaps, and improvers who want a routine. Each exercise says what it's for and what to aim at, and <strong>Getting started</strong> suggests an order for a beginner, one new thing at a time: steady down-strums, the change from C to F, the up-strum, and on to a first scale and a first tune of your own. <strong>My routine</strong> is your own list: tick what to play today and it takes you through them, one after another. <a href="practice-guide.html">The My Practice guide</a> shows how it all works, in pictures.</p>
     <p>Open an exercise and press Start: the notes or chords show on a fretboard as they come, in time with the metronome. Make it slower or faster, change the chords, key or pattern, and the exercise remembers your settings.</p></div>
-    <figure><img class="shot" src="img/practice.webp" loading="lazy" width="1360" height="860" alt="ukemusic Free Practice: the exercises as cards, each marked beginner, improver or intermediate"></figure></div>
+    <figure><img class="shot" src="img/practice.webp" loading="lazy" width="1360" height="860" alt="ukemusic My Practice: the exercises as cards, each marked beginner, improver or intermediate"></figure></div>
 </div></section>
 <section><div class="wrap">
   <h2>All ${n} exercises</h2>
-  <p class="intro">Every exercise in Free Practice, by category, with its level and what it's for. All of them are in the free web player and in the desktop app.</p>
+  <p class="intro">Every exercise in My Practice, by category, with its level and what it's for. All of them are in the free web player and in the desktop app.</p>
 ${catHtml}
   <div class="ex-cat"><h3>My routine</h3><p>A few exercises back to back, timed, for the days you have ten minutes. Two are ready to use, and you can make your own:</p><ul>${routines}</ul></div>
   <p style="color:var(--muted)">Common progressions practises ${progressions}, in any key. Melody repetition has ${tunes}.</p>
@@ -792,15 +792,15 @@ ${catHtml}
 </div></section>
 <section><div class="wrap">
   <h2>In your browser, or on your computer</h2>
-  <p class="intro">Free Practice is the same in both. The web player needs nothing installed: open it, or add it to your Home Screen to use it like an app and offline. The desktop app (Windows, Mac, Linux) adds drills made from the chord changes in your own songs, and keeps your progress in your songs folder.</p>
-  <div class="next-pages"><a class="btn primary" href="app/#practice">Start free practice</a><a class="btn" href="./#get">Download the desktop app</a><a class="btn" href="practise.html">Practising your songs</a><a class="btn" href="phone.html">Phone and tablet</a></div>
+  <p class="intro">My Practice is the same in both. The web player needs nothing installed: open it, or add it to your Home Screen to use it like an app and offline. The desktop app (Windows, Mac, Linux) adds drills made from the chord changes in your own songs, and keeps your progress in your songs folder.</p>
+  <div class="next-pages"><a class="btn primary" href="app/#practice">Start my practice</a><a class="btn" href="./#get">Download the desktop app</a><a class="btn" href="practise.html">Practising your songs</a><a class="btn" href="phone.html">Phone and tablet</a></div>
 </div></section>
 <section class="faq"><div class="wrap">
   <h2>Questions</h2>
   <h3>Is it really free?</h3><p>Yes. ukemusic is free and open source under the MIT licence. There's no paid version, no account and no adverts.</p>
   <h3>Where's the source code?</h3><p>On GitHub: <a href="https://github.com/markbeachill/ukemusic">github.com/markbeachill/ukemusic</a>, with the <a href="https://github.com/markbeachill/ukemusic/blob/main/LICENSE">licence</a> and the <a href="https://github.com/markbeachill/ukemusic/blob/main/THIRD_PARTY_NOTICES.md">third-party notices</a> (the ukulele and guitar sounds are CC0 recordings from FreePats).</p>
   <h3>Does it work on an iPhone, iPad or Android phone?</h3><p>Yes: the web player runs in Safari, Chrome, Edge and Firefox. Add it to your Home Screen and it opens like an app, and works without a connection.</p>
-  <h3>Is it only for ukulele?</h3><p>It's for ukulele first, and works the same for ukulele with a low G, baritone ukulele and guitar: choose yours and the chord shapes, tab, playback and Free Practice follow it. On baritone and guitar the exercises start with G, C, D and Em, where those players start. Left-handed players can mirror every chord diagram. <a href="instruments.html">How instruments work</a>.</p>
+  <h3>Is it only for ukulele?</h3><p>It's for ukulele first, and works the same for ukulele with a low G, baritone ukulele and guitar: choose yours and the chord shapes, tab, playback and My Practice follow it. On baritone and guitar the exercises start with G, C, D and Em, where those players start. Left-handed players can mirror every chord diagram. <a href="instruments.html">How instruments work</a>.</p>
   <h3>Do I need to read music?</h3><p>No. Exercises show the notes and chords on a fretboard as they come, and songs are chord sheets with the strum written out.</p>
 </div></section>`;
   }
@@ -846,13 +846,13 @@ ${p.course ? courseSection() : ''}
 </div></section>`;
 }
 
-// ── The Free Practice guide (4.87): how the exercises work, in pictures. The same words and drawings
+// ── The My Practice guide (4.87): how the exercises work, in pictures. The same words and drawings
 // as the slides in the app (src/practice-help.js), so the page can't drift from it. ──
 const PRACTICE_GUIDE_PAGE = {
   file: 'practice-guide.html', image: 'practice.webp',
-  title: 'Free Practice guide',
-  seoTitle: 'Free Practice guide: how the ukulele exercises work · ukemusic',
-  blurb: 'How ukemusic’s Free Practice works, in pictures: where to start, which finger is which, what each kind of exercise shows, and a suggested order for beginners.',
+  title: 'My Practice guide',
+  seoTitle: 'My Practice guide: how the ukulele exercises work · ukemusic',
+  blurb: 'How ukemusic’s My Practice works, in pictures: where to start, which finger is which, what each kind of exercise shows, and a suggested order for beginners.',
   body() {
     const help = require('../src/practice-help');
     const g = help.guideParts();
@@ -876,9 +876,9 @@ const PRACTICE_GUIDE_PAGE = {
 .pg-path span.why { color: var(--muted); font-size: 14px; }
 </style>
 <div class="page-hero"><div class="wrap">
-  <h1>The Free Practice guide</h1>
+  <h1>The My Practice guide</h1>
   <p class="lede">How the ${n} practice exercises work, in pictures: where to start, which finger is which, and what each kind of exercise shows on the screen. The same slides are in the app: press “How it works” in any exercise.</p>
-  <div class="cta"><a class="btn primary" href="app/#practice">Start free practice</a><a class="btn" href="practice/">See all ${n} exercises</a></div>
+  <div class="cta"><a class="btn primary" href="app/#practice">Start my practice</a><a class="btn" href="practice/">See all ${n} exercises</a></div>
 </div></div>
 <section><div class="wrap">
   <h2>How it works</h2>
@@ -905,10 +905,10 @@ const PRACTICE_GUIDE_PAGE = {
     <li><strong>The app can’t hear you.</strong> You decide when a round was clean; “That was clean” records it with the speed, and the app remembers your best.</li>
     <li><strong>Slow is good.</strong> Start below the speed you can manage, and add 5 bpm when several rounds feel easy.</li>
     <li><strong>Settings are optional.</strong> Each exercise starts ready to play. The settings (chords, key, pattern, sound) are behind the cog, and it remembers your changes.</li>
-    <li><strong>A little, most days.</strong> Today’s practice picks three exercises for about eight minutes; the home screen shows your week.</li>
-    <li><strong>To print.</strong> In the app, “Free Practice guide, to print” makes this guide as pages, with every exercise listed.</li>
+    <li><strong>A little, most days.</strong> Keep My routine short, eight or ten minutes; History shows your week.</li>
+    <li><strong>To print.</strong> In the app, “My Practice guide, to print” makes this guide as pages, with every exercise listed.</li>
   </ul>
-  <div class="cta"><a class="btn primary" href="app/#practice">Start free practice</a><a class="btn" href="practise.html">More about practising with ukemusic</a></div>
+  <div class="cta"><a class="btn primary" href="app/#practice">Start my practice</a><a class="btn" href="practise.html">More about practising with ukemusic</a></div>
 </div></section>`;
   }
 };

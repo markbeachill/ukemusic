@@ -407,7 +407,7 @@
       .lib-first-hint[hidden] { display: none; }
       .lib-first-hint .lib-first-song { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--accent-dark); text-decoration: underline; cursor: pointer; }
       .lib-first-hint .lib-first-close { margin-left: auto; border: 0; background: none; font: inherit; cursor: pointer; color: inherit; padding: 2px 6px; }
-      /* 4.94: Songs | Free Practice, in the top bar */
+      /* 4.94: Songs | My Practice, in the top bar */
       /* 4.94.1: real tabs: each a raised card on the bar's bottom edge; the one in use is joined to
          the page under it (its colour, no line between) with a coloured top edge */
       .home-tabs { display: flex; gap: 6px; align-self: flex-end; margin-bottom: -13px; position: relative; z-index: 2; }
@@ -466,7 +466,7 @@
       .session-bar button[aria-pressed="true"] { background: #fff; color: #0e6b64; }
       .session-bar select { border: 0; border-radius: 9px; padding: 6px 8px; font: inherit; font-weight: 700; background: rgba(255,255,255,.16); color: #fff; max-width: 14em; }
       .session-bar select option { color: #111; }
-      /* Free Practice: its own colour, first thing on the songs screen, so it isn't missed (4.33.1) */
+      /* My Practice: its own colour, first thing on the songs screen, so it isn't missed (4.33.1) */
       .practice-cta { flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 0; border-radius: 12px; background: #c2410c; color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
       .practice-cta:hover { background: #9a3412; }
       /* 4.86: one focus ring for everything reached by Tab (white on the blue tab row) */
@@ -1909,7 +1909,7 @@
   .pr-help-head h2 { font-size: 17px; }
 }
 
-/* ── 4.87: Free Practice redesigned ─────────────────────────────────────────────────────────
+/* ── 4.87: My Practice redesigned ─────────────────────────────────────────────────────────
    A colour for each kind of exercise (--pr-cat, set on the card, the step or the whole screen),
    pictures on the cards, today's practice and the first steps above the catalogue, slides for
    the instructions, and one layout rule for the exercise screen at every width: the settings
@@ -2026,6 +2026,11 @@
 .pr-heard i.from { background: color-mix(in srgb, var(--pr-cat) 18%, transparent); }
 .pr-heard i.to { background: color-mix(in srgb, var(--pr-cat) 45%, transparent); }
 .pr-heard i.unsure { opacity: 0.55; border-style: dashed; }
+/* 5.3: Changes on the beat: the chord heard at each strum; one that isn't the chord due is marked */
+.pr-beat-heard { max-width: none; justify-content: center; margin: 4px auto 0; }
+.pr-beat-heard[hidden] { display: none; }
+.pr-beat-heard .pr-heard-title { text-align: center; }
+.pr-heard i.wrong { border: 2px solid #b45309; text-decoration: line-through; }
 .pr-advice { margin: 0; padding-left: 1.2em; max-width: 380px; display: grid; gap: 4px; font-size: 14.5px; }
 #prScoreEntry p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .pr-advice li.good { list-style: none; margin-left: -1.2em; }
@@ -2058,7 +2063,7 @@
    blues' 12 bars beside the chords, the strum under them */
 @media (min-width: 1000px) {
   .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"], [data-mode="blues"]) .practice-stage { display: grid; grid-template-columns: auto minmax(0, max-content); justify-content: center; align-content: start; column-gap: 40px; row-gap: 10px; }
-  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage { grid-template-areas: "goal goal" "status status" "shapes steps" "shapes beats" "shapes plan" "shapes where" "shapes tips"; grid-template-rows: auto auto auto auto auto auto 1fr; }
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage { grid-template-areas: "goal goal" "status status" "shapes steps" "shapes beats" "shapes heard" "shapes plan" "shapes where" "shapes tips"; grid-template-rows: auto auto auto auto auto auto auto 1fr; }
   .practice[data-mode="blues"] .practice-stage { grid-template-areas: "goal goal" "status status" "shapes grid" "steps steps" "beats beats" "plan plan" "where where" "tips tips"; }
   .practice[data-mode] .practice-stage > #prGoal { grid-area: goal; justify-self: center; }
   .practice[data-mode] .practice-stage > #prSaveStatus { grid-area: status; justify-self: center; }
@@ -2066,6 +2071,7 @@
   .practice[data-mode] .practice-stage > #prSteps { grid-area: steps; align-self: end; max-width: 100%; overflow-x: auto; }
   .practice[data-mode] .practice-stage > #prBeats { grid-area: beats; }
   .practice[data-mode] .practice-stage > #prPlanNote { grid-area: plan; }
+  .practice[data-mode="change"] .practice-stage > #prBeatHeard { grid-area: heard; justify-content: flex-start; margin: 0; }
   .practice[data-mode] .practice-stage > #prWhere { grid-area: where; }
   .practice[data-mode] .practice-stage > #prGrid { grid-area: grid; align-self: center; }
   .practice[data-mode] .practice-stage > #prTips { grid-area: tips; justify-self: center; }
@@ -2251,6 +2257,83 @@
 .pr-passage-say { align-self: center; font-size: 14px; font-weight: 600; }
 .pr-well-done-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-weight: 400; }
 .pr-well-done-actions button.primary { background: #15803d; border-color: #15803d; color: #fff; font-weight: 700; }
+/* ── 5.3: My Practice: your routine on the left; the songs you're working on and your history on the right. On a phone, tabs ── */
+.pr-mine { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: "routine songs" "routine history"; grid-template-rows: auto 1fr; gap: 16px; align-items: start; }
+.pr-mine-tabs { display: none; }
+.pr-mine-panel { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; min-width: 0; display: grid; gap: 8px; align-content: start; }
+.pr-routine-panel { grid-area: routine; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.pr-song-plans { grid-area: songs; }
+.pr-history { grid-area: history; }
+.pr-mine-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pr-home .pr-mine-head h2 { margin: 0; }
+.pr-mine-lead { margin: 0; font-size: 13.5px; }
+.practice .pr-play-routine { font-size: 17px; font-weight: 800; padding: 10px 20px; border-radius: 12px; background: var(--accent); color: #fff; border-color: var(--accent); min-height: 46px; }
+.practice .pr-play-routine:disabled { background: var(--panel-bg); color: var(--muted); border-color: var(--border); }
+.pr-routine-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pr-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 8px 6px 10px; border: 1px solid var(--border); border-left: 4px solid var(--pr-cat, var(--accent)); border-radius: 10px; background: var(--panel-bg); }
+.pr-item.off { background: var(--toolbar-bg); }
+.pr-item.off .pr-item-open strong { font-weight: 600; color: var(--muted); }
+.pr-item-tick { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.practice .pr-item-open { display: grid; gap: 1px; text-align: left; background: none; border: 0; padding: 4px 2px; min-width: 0; font: inherit; color: inherit; cursor: pointer; }
+.pr-item-open strong { font-size: 15px; line-height: 1.25; }
+.pr-item-open:hover strong { text-decoration: underline; }
+.pr-item-kind { color: var(--muted); font-weight: 600; }
+.pr-item-what { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-item-right { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.pr-item-done { color: #15803d; font-weight: 700; }
+[data-theme="dark"] .pr-item-done { color: #4ade80; }
+.practice select.pr-item-min { font-size: 13px; padding: 3px 4px; }
+.pr-item-tools { display: inline-flex; gap: 2px; }
+.practice .pr-item-tools button { min-width: 30px; min-height: 30px; padding: 2px 6px; font-size: 13px; }
+.pr-item-empty { padding: 10px; }
+.pr-mine-add { display: flex; gap: 8px; flex-wrap: wrap; }
+.pr-add-box:empty { display: none; }
+.pr-add-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 8px; border: 1px dashed var(--border); border-radius: 10px; }
+.pr-add-form p { margin: 0; flex: 1 1 100%; }
+.pr-add-form select { max-width: 100%; }
+.pr-suggestions { display: grid; gap: 6px; }
+.pr-suggestion { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 10px; border: 1px dashed color-mix(in srgb, var(--accent) 60%, var(--border)); background: color-mix(in srgb, var(--accent) 7%, var(--panel-bg)); border-radius: 10px; }
+.pr-suggestion p { margin: 0; font-size: 13.5px; flex: 1 1 240px; }
+.pr-suggestion-actions { display: flex; gap: 6px; }
+.pr-suggestion-actions .primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pr-run-done:empty { display: none; }
+.pr-song-cards { display: grid; gap: 8px; }
+.pr-song-card { border: 1px solid var(--border); border-left: 4px solid #be185d; border-radius: 10px; padding: 8px 10px; display: grid; gap: 6px; }
+.pr-song-card.open { border-color: color-mix(in srgb, #be185d 55%, var(--border)); box-shadow: 0 0 0 2px color-mix(in srgb, #be185d 25%, transparent); }
+.pr-song-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pr-song-top span { font-size: 12.5px; }
+.pr-song-steps summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+.pr-song-steps ol { margin: 4px 0 0; padding-left: 0; list-style: none; display: grid; gap: 2px; font-size: 13.5px; }
+.pr-song-steps label { display: flex; gap: 6px; align-items: baseline; }
+.pr-song-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-song-actions .primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+.pr-song-actions button { font-size: 13px; padding: 5px 10px; }
+.pr-history .pr-week-card { border: 0; padding: 0; background: none; }
+.pr-trend { display: grid; gap: 2px; }
+.pr-trend-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; }
+.pr-trend-line { width: 100%; height: 56px; }
+.pr-trend-line polyline { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.pr-trend-line circle { fill: var(--accent); }
+.pr-trend-note, .pr-trend-empty { font-size: 12.5px; margin: 0; }
+.pr-history-days { max-height: 420px; overflow-y: auto; display: grid; gap: 8px; }
+.pr-day-block h3 { margin: 4px 0; font-size: 14px; }
+.pr-day-block ul { list-style: none; margin: 0; padding: 0; }
+.pr-day-block li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.pr-mine-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; }
+@media (max-width: 760px) {
+  .pr-mine { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabs" "panel"; grid-template-rows: auto auto; gap: 8px; }
+  .pr-mine-tabs { grid-area: tabs; display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--panel-bg); }
+  .practice .pr-mine-tabs button { flex: 1; border: 0; border-radius: 0; padding: 9px 0; min-height: 42px; font-weight: 700; background: none; color: var(--muted); }
+  .practice .pr-mine-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+  .pr-mine-panel { grid-area: panel; padding: 12px; border-radius: 14px; }
+  .pr-mine[data-tab="routine"] .pr-mine-panel:not([data-panel="routine"]),
+  .pr-mine[data-tab="songs"] .pr-mine-panel:not([data-panel="songs"]),
+  .pr-mine[data-tab="history"] .pr-mine-panel:not([data-panel="history"]) { display: none; }
+  .practice .pr-play-routine { width: 100%; }
+  .pr-item { gap: 8px; padding: 6px; }
+  .pr-item-what { white-space: normal; }
+  .pr-item-right { flex-direction: column; align-items: flex-end; gap: 2px; }
+}
       /* ── Karaoke view ─────────────────────────────────── */
       .karaoke {
         position: fixed;
@@ -3073,7 +3156,7 @@
             <!-- 4.99.6: Practise a song (src/song-practice.js) -->
             <div class="rib-group" data-feature="songPractice">
               <div class="rib-items">
-                <button id="songPracticeButton" class="rib-button rib-button-wide" type="button" data-icon="metronome" title="A Free Practice plan from this song: shapes, hard changes, strum, then chords">Practise this song</button>
+                <button id="songPracticeButton" class="rib-button rib-button-wide" type="button" data-icon="metronome" title="A practice plan from this song: shapes, hard changes, strum, then chords">Practise this song</button>
               </div>
               <span class="rib-label">Practise</span>
             </div>
@@ -3087,7 +3170,7 @@
             <div class="rib-group" data-feature="learnFingers">
               <div class="rib-items">
                 <button id="learnChangesButton" class="rib-button" type="button" data-icon="convert" title="The song's changes, hardest first, with what each finger does, to practise">Changes</button>
-                <button id="learnDrillButton" class="rib-button" type="button" data-icon="sliders" title="Free Practice's shapes drill, with this song's chords">Shapes</button>
+                <button id="learnDrillButton" class="rib-button" type="button" data-icon="sliders" title="My Practice's shapes drill, with this song's chords">Shapes</button>
               </div>
               <span class="rib-label">Chord changes</span>
             </div>
@@ -3218,7 +3301,7 @@
                 <h3>Practice plan</h3>
                 <span id="planWhose" class="plan-whose"></span>
                 <span class="appbar-spacer"></span>
-                <button id="planPractise" type="button" class="primary" title="Run this plan in Free Practice, step by step">Practise this plan</button>
+                <button id="planPractise" type="button" class="primary" title="Run this plan in My Practice, step by step">Practise this plan</button>
               </div>
               <p id="planHint" class="details-hint"></p>
               <p id="planIntro" class="plan-intro" hidden></p>
@@ -3807,10 +3890,10 @@
     <section id="library" class="library" aria-label="Your songs">
       <header class="library-bar">
         <div class="library-brand"><span data-icon="uke" aria-hidden="true"></span><strong>ukemusic</strong></div>
-        <!-- 4.94: the two places: your songs, and Free Practice (no song needed) -->
+        <!-- 4.94: the two places: your songs, and My Practice (no song needed) -->
         <nav class="home-tabs" role="tablist" aria-label="ukemusic">
           <button id="homeTabSongs" class="home-tab active" type="button" role="tab" aria-selected="true" title="Your songs and setlists">Songs</button>
-          <button id="libPractice" class="home-tab practice-tab" type="button" role="tab" aria-selected="false" title="Warm-ups, chords, strumming, picking, scales and routines: no song needed"><span data-icon="metronome" aria-hidden="true"></span>Free Practice</button>
+          <button id="libPractice" class="home-tab practice-tab" type="button" role="tab" aria-selected="false" title="Warm-ups, chords, strumming, picking, scales and routines: no song needed"><span data-icon="metronome" aria-hidden="true"></span>My Practice</button>
         </nav>
         <span class="appbar-spacer"></span>
         <!-- 5.2: the library's folder and choices on a screen of their own, not at the top -->
@@ -4217,7 +4300,7 @@
     <!-- 4.99.4: the strum builder (src/strum-builder.js) -->
     <dialog id="strumBuilderDialog" class="strum-dialog" aria-labelledby="strumBuilderTitle">
       <div class="guide-head"><h2 id="strumBuilderTitle">Strum builder</h2><button id="strumBuilderClose" type="button">Close</button></div>
-      <p class="dialog-note">Build a strum a slot at a time, hear it on this song's instrument, and keep it in My strums: they show wherever you choose a strum (the song's strum, Free Practice), and a song that uses one keeps the pattern itself.</p>
+      <p class="dialog-note">Build a strum a slot at a time, hear it on this song's instrument, and keep it in My strums: they show wherever you choose a strum (the song's strum, My Practice), and a song that uses one keeps the pattern itself.</p>
       <div id="strumBuilderBody"></div>
     </dialog>
     <dialog id="strumDialog" class="strum-dialog">
@@ -4509,7 +4592,7 @@
       <p class="dialog-note" id="learnChangesNote">The hardest first. Practise a change on its own until it's smooth, then play the song.</p>
       <div id="learnChangesList" class="learn-changes"></div>
       <div class="dialog-actions">
-        <button id="learnChangesDrill" type="button" title="Free Practice's shapes drill, with this song's chords">Drill all the shapes</button>
+        <button id="learnChangesDrill" type="button" title="My Practice's shapes drill, with this song's chords">Drill all the shapes</button>
         <div class="right"><button id="learnChangesClose" class="primary" type="button">Close</button></div>
       </div>
     </dialog>
@@ -4573,11 +4656,11 @@
       </div>
     </dialog>
 
-        <div id="practice" class="practice" hidden role="dialog" aria-modal="true" tabindex="-1" aria-label="Free Practice">
+        <div id="practice" class="practice" hidden role="dialog" aria-modal="true" tabindex="-1" aria-label="My Practice">
       <div class="practice-bar">
         <button id="prBack" type="button" class="pr-icon-button" title="Back to all the exercises (Esc)" aria-label="Back to all the exercises" hidden><span aria-hidden="true">←</span><span class="pr-wide-label"> All exercises</span></button>
         <div class="pr-heading">
-          <strong id="prTitle" class="pr-title">Free Practice</strong>
+          <strong id="prTitle" class="pr-title">My Practice</strong>
           <span id="prLevel" class="pr-level" hidden></span>
         </div>
         <div id="prRoutineBar" class="pr-routine-bar" hidden>
@@ -4591,19 +4674,40 @@
         <span id="prTimer" class="pr-timer" title="Time on this exercise" hidden>⏱ 0:00</span>
         <button id="prHelpButton" type="button" class="pr-icon-button" title="How this works, in pictures" aria-label="How this works"><span aria-hidden="true">?</span><span class="pr-wide-label"> How it works</span></button>
         <button id="prSettingsToggle" type="button" class="pr-icon-button" title="Chords, speed, sound and the other settings for this exercise" hidden aria-expanded="false" aria-controls="prControls"><span aria-hidden="true">⚙</span><span class="pr-wide-label" id="prSettingsLabel"> Settings</span></button>
-        <button id="practiceClose" type="button" class="pr-icon-button" title="Close Free Practice" aria-label="Close Free Practice"><span aria-hidden="true">✕</span><span class="pr-wide-label"> Close</span></button>
+        <button id="practiceClose" type="button" class="pr-icon-button" title="Close My Practice" aria-label="Close My Practice"><span aria-hidden="true">✕</span><span class="pr-wide-label"> Close</span></button>
       </div>
 
-      <!-- The home screen (4.87): today's practice and your week, a suggested order to get started, then every exercise by category -->
+      <!-- The home screen: 5.3 My Practice (your routine, the songs you're working on, your history), then Getting started and every exercise -->
       <div id="prHome" class="pr-home">
         <div class="pr-home-inner">
-          <div class="pr-top">
-            <section id="prTodayCard" class="pr-today-card" aria-label="Today’s practice"></section>
-            <section id="prWeek" class="pr-week-card" aria-label="Your week"></section>
+          <div id="prRunDone" class="pr-run-done" hidden></div><!-- 5.3: the end of a run: well done, and what next -->
+          <div id="prMine" class="pr-mine" data-tab="routine">
+            <!-- on a phone the three parts are tabs -->
+            <div class="pr-mine-tabs" role="tablist" aria-label="My Practice">
+              <button type="button" role="tab" id="prTabRoutine" data-tab="routine" aria-selected="true">Routine</button>
+              <button type="button" role="tab" id="prTabSongs" data-tab="songs" aria-selected="false">Songs</button>
+              <button type="button" role="tab" id="prTabHistory" data-tab="history" aria-selected="false">History</button>
+            </div>
+            <section id="prRoutinePanel" class="pr-mine-panel pr-routine-panel" data-panel="routine" aria-labelledby="prRoutineHeading">
+              <div class="pr-mine-head"><h2 id="prRoutineHeading">My routine</h2><button type="button" id="prPlayRoutine" class="primary pr-play-routine">▶ Play my routine</button></div>
+              <p class="muted pr-mine-lead">Tick what to play today. The ticked ones play one after another, top to bottom.</p>
+              <ol id="prRoutineList" class="pr-routine-list"></ol>
+              <div id="prRoutineAdd" class="pr-mine-add"><button type="button" id="prAddExercise">+ Add an exercise</button><button type="button" id="prAddSong">+ Add a song</button></div>
+              <div id="prAddBox" class="pr-add-box"></div>
+              <div id="prSuggestions" class="pr-suggestions" aria-live="polite"></div>
+            </section>
+            <section id="prSongPlans" class="pr-mine-panel pr-song-plans" data-panel="songs" aria-labelledby="prSongsHeading">
+              <div class="pr-mine-head"><h2 id="prSongsHeading">Songs I'm working on</h2></div>
+              <p class="muted" id="prSongPlansNote">Open a song, then <b>Learn → Practise this song</b>: its shapes, its hardest changes, its strum in steps, then the song. Songs you practise come here.</p>
+              <div id="prSongPlanCards" class="pr-song-cards"></div>
+            </section>
+            <section id="prHistory" class="pr-mine-panel pr-history" data-panel="history" aria-labelledby="prHistoryHeading">
+              <div class="pr-mine-head"><h2 id="prHistoryHeading">History</h2><button type="button" id="prHistoryAll" aria-expanded="false" aria-controls="prHistoryDays">All history</button></div>
+              <div id="prWeek" class="pr-week-card" aria-label="Your week"></div>
+              <div id="prTrend" class="pr-trend"></div>
+              <div id="prHistoryDays" class="pr-history-days" hidden></div>
+            </section>
           </div>
-          <section id="prRecent" class="pr-recent" hidden><h2>Carry on with</h2><div id="prRecentCards" class="pr-shortcuts"></div></section>
-          <!-- 4.99.6: Practise a song -->
-          <section id="prSongPlans" class="pr-recent pr-song-plans"><h2>Practise a song</h2><p class="muted" id="prSongPlansNote">Open a song, then <b>Learn → Practise this song</b>: its shapes, its hardest changes, its strum in steps, then its chords in order, one after another. Songs you've practised come back here.</p><div id="prSongPlanCards" class="pr-shortcuts"></div></section>
           <details id="prPathSection" class="pr-path-section" open>
             <summary><span class="pr-path-title">Getting started</span> <span id="prPathNote" class="pr-path-note"></span></summary>
             <p class="muted pr-path-lead">New to the instrument? Here’s a suggested order, one new thing at a time. Nothing is locked: play any exercise you like. A step is ticked when you’ve played it cleanly.</p>
@@ -4618,12 +4722,11 @@
                 <p id="prCatAim" class="muted"></p>
               </div>
               <div id="prCards" class="pr-cards"></div>
-              <div id="prRoutines" class="pr-routines" hidden></div>
             </div>
           </section>
           <section class="pr-foot">
-            <button type="button" id="prTourButton" class="pr-foot-card"><span class="pr-foot-pic" data-pic="kinds"></span><span><strong>How Free Practice works</strong><span class="muted">Six pictures: where to start, what the buttons do.</span></span></button>
-            <button type="button" id="prGuidePrint" class="pr-foot-card"><span class="pr-foot-pic" data-pic="write"></span><span><strong>Free Practice guide, to print</strong><span class="muted" id="prGuideNote">How each kind of exercise works, and all of them listed.</span></span></button>
+            <button type="button" id="prTourButton" class="pr-foot-card"><span class="pr-foot-pic" data-pic="kinds"></span><span><strong>How My Practice works</strong><span class="muted">Six pictures: where to start, what the buttons do.</span></span></button>
+            <button type="button" id="prGuidePrint" class="pr-foot-card"><span class="pr-foot-pic" data-pic="write"></span><span><strong>My Practice guide, to print</strong><span class="muted" id="prGuideNote">How each kind of exercise works, and all of them listed.</span></span></button>
             <button type="button" id="prEarTestButton" class="pr-foot-card" aria-controls="prEarTest" aria-expanded="false"><span class="pr-foot-pic" data-pic="ear"></span><span><strong>Test the chord listener</strong><span class="muted">Strum, and see which chord the microphone hears.</span></span></button>
             <details class="pr-safe"><summary>Keep your practice safe</summary><p id="prStorageNote">Progress and routines are saved on this device. Export a practice backup before clearing app data or changing devices.</p><button type="button" id="prExport">Export practice backup</button> <label class="pr-import">Restore practice backup<input id="prImport" type="file" accept="application/json,.json"></label><p id="prStorageStatus" role="status"></p></details>
           </section>
@@ -4699,11 +4802,12 @@
               <span class="pr-pair"><select id="prFromRoot"></select><select id="prFromType" aria-label="Coming from: type"></select></span>
             </div>
             <div class="pr-chips" id="prPartners"></div>
-            <label class="pr-check" data-not="change"><input id="prListen" type="checkbox" checked> Count my changes by listening (the microphone hears which chord you strum)</label>
+            <label class="pr-check pr-listen-row" data-not="change"><input id="prListen" type="checkbox" checked> Count my changes by listening (the microphone hears which chord you strum)</label>
             <label class="pr-field" data-not="oneminute">Change
               <select id="prEvery">
                 <option value="bar">every bar</option>
                 <option value="half">every 2 beats</option>
+                <option value="beat">every beat</option>
               </select>
             </label>
             <label class="pr-field" data-not="oneminute">Strum
@@ -4842,6 +4946,7 @@
             </label>
             <label class="pr-check" data-not="oneminute metronome"><input id="prClick" type="checkbox" checked /> Metronome click</label>
             <label class="pr-check" data-not="oneminute metronome"><input id="prCountIn" type="checkbox" checked /> Count in one bar</label>
+            <label class="pr-check pr-beat-extra" hidden><input id="prClickOne" type="checkbox" /> Click on beat 1 too (off: your strum is the only sound on 1)</label>
           </section>
           <div class="pr-go">
             <!-- 5.1: That was clean beside Start and Stop, so it's always on screen (it was at the foot of the stage) -->
@@ -4884,6 +4989,7 @@
           <div id="prFingerNow" class="pr-finger-now" hidden></div>
           <div id="prSteps" class="k-steps pr-steps" aria-hidden="true"></div>
           <div id="prBeats" class="pr-beats" aria-hidden="true"></div>
+          <div id="prBeatHeard" class="pr-heard pr-beat-heard" hidden aria-live="polite"></div><!-- 5.3: Changes on the beat: the chord heard at each strum -->
           <div id="prPlanNote" class="pr-plan-note" role="note" hidden></div>
           <div id="prWhere" class="pr-where">Press Start.</div>
           <pre id="prTab" class="pr-tab" hidden></pre><!-- 5.1: after the beat and where you are, which matter more while playing -->
@@ -4893,26 +4999,19 @@
       </div>
 <div id="prMobileGo" class="pr-mobile-go" hidden><span class="pr-mobile-tempo"><button id="prMobileSlower" type="button" aria-label="5 bpm slower">−</button><span id="prMobileTempo"></span><button id="prMobileFaster" type="button" aria-label="5 bpm faster">+</button></span><button id="prMobileClean" type="button" class="pr-clean" hidden disabled title="Record a clean round at this speed">✓ That was clean</button><button id="prMobileStart" type="button" class="primary">▶ Start</button><button id="prMobileStop" type="button">■ Stop</button></div>
     </div>
-    <!-- 4.99.20: a song's plan, before it starts: what it is, how long, and where to start -->
-    <dialog id="prPlanPreview" class="pr-plan-preview" aria-labelledby="prPlanPreviewTitle">
-      <h2 id="prPlanPreviewTitle"></h2>
-      <p id="prPlanPreviewWhat" class="pr-plan-preview-what"></p>
-      <p id="prPlanPreviewIntro" class="pr-plan-preview-intro" hidden></p>
-      <ol id="prPlanPreviewSteps" class="pr-plan-preview-steps"></ol>
-      <p class="pr-plan-preview-hint">Start at any step by choosing it.</p>
-      <div class="pr-plan-preview-actions">
-        <button id="prPlanPreviewEdit" type="button" title="Change the plan: its steps, minutes, tempos and notes">Edit plan</button>
-        <span class="k-spacer"></span>
-        <button id="prPlanPreviewCancel" type="button">Cancel</button>
-        <button id="prPlanPreviewStart" type="button" class="primary">Start</button>
-      </div>
-    </dialog>
     <dialog id="prHelpDialog" class="pr-help" aria-labelledby="prHelpTitle">
       <form method="dialog"><div class="pr-help-head"><h2 id="prHelpTitle">How it works</h2><button type="submit" id="prHelpClose">Close</button></div>
         <div id="prHelpContent" class="pr-slide" aria-live="polite"></div>
         <div class="pr-slide-nav"><button type="button" id="prSlideBack">← Back</button><span id="prSlideDots" class="pr-slide-dots" aria-hidden="true"></span><button type="button" id="prSlideNext" class="primary" autofocus>Next →</button></div>
       </form>
     </dialog>
+
+
+
+
+
+
+
 
 
 
@@ -5317,7 +5416,7 @@
 
         // 4.86: a yes-or-no question, in the app's own dialog with the button named for what it does
         // (not the browser's "OK / Cancel" box). Resolves true or false.
-        window.ukemusicAskConfirm = (message, options) => askConfirm(message, options); // for Free Practice, which is shared code (4.87)
+        window.ukemusicAskConfirm = (message, options) => askConfirm(message, options); // for My Practice, which is shared code (4.87)
         function askConfirm(message, { ok = 'OK', danger = false } = {}) {
           return new Promise((resolve) => {
             const dialog = document.getElementById('askDialog');
@@ -8175,7 +8274,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         function myStrums() {
           return window.UkeMyStrums.parseMyStrums(state.config?.playback?.my_strums || '');
         }
-        window.ukeMyStrums = myStrums;   // Free Practice lists them too
+        window.ukeMyStrums = myStrums;   // My Practice lists them too
         // A few bars of a pattern on the song's instrument: resolves when it has played (or is stopped)
         function hearPattern(pattern, beats, tempo) {
           return new Promise((resolve, reject) => {
@@ -9701,12 +9800,12 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           sel.value = [...sel.options].some((o) => o.value === was) ? was : '';
         }
         // 4.99.2: the shapes you know on another instrument (Bari, uke shapes) practise as the instrument
-        // whose shapes they are: Free Practice drills shapes, so it's the ukulele's
+        // whose shapes they are: My Practice drills shapes, so it's the ukulele's
         const prShapesOf = (id) => window.ukemusic.instrument?.(id)?.shapesFrom || id;
         function prInstrument() { return $p('prInstrument')?.value || prShapesOf(songInstrument(effectiveConfig()).id); }
-        // 4.60: Free Practice is for your instrument: the open song's, else the default (Settings →
-        // All songs). The menu in an exercise changes it until you close Free Practice; it isn't
-        // kept with the exercise (it used to be, so Free Practice stayed on the first instrument).
+        // 4.60: My Practice is for your instrument: the open song's, else the default (Settings →
+        // All songs). The menu in an exercise changes it until you close My Practice; it isn't
+        // kept with the exercise (it used to be, so My Practice stayed on the first instrument).
         function prSyncInstrument() {
           const id = pr.sessionInstrument || prShapesOf(songInstrument(effectiveConfig()).id);
           if ($p('prInstrument') && $p('prInstrument').value !== id) $p('prInstrument').value = id;
@@ -9781,7 +9880,9 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         function prSessionEnd() {
           prSessionPause();
           if (pr.session && pr.session.seconds >= 5 && pr.progress) {
-            pr.progress = PP.logSession(pr.progress, pr.session.exId, { date: todayKey(), seconds: pr.session.seconds, tempo: pr.session.tempo ? prTempo() : null });
+            const step = pr.routine?.routine.steps[pr.routine.step];
+            const song = step?.songTitle || pr.routine?.songTitle || '';   // 5.3: the history says which song a step was for
+            pr.progress = PP.logSession(pr.progress, pr.session.exId, { date: todayKey(), time: prNowTime(), seconds: pr.session.seconds, tempo: pr.session.tempo ? prTempo() : null, song });
             prSaveProgress();
           }
           pr.session = null;
@@ -9811,7 +9912,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           }
         }
         function prSaveSettings() {
-          if (!pr.exId || !pr.progress || pr.restoring || pr.routine) return;
+          if (!pr.exId || !pr.progress || pr.restoring || pr.routine || pr.editItem) return;   // 5.3: an item's settings are its own (Save to my routine)
           pr.progress.preferences = pr.progress.preferences || {};
           pr.progress.preferences[prPrefKey(pr.exId)] = prCaptureSettings();
           prSaveProgress();
@@ -9828,6 +9929,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           return JSON.stringify(settings);
         }
         function prCancelAttempt() {
+          prBeatEarStop();
           clearTimeout(pr.tick);
           pr.tick = null;
           pr.pendingScore = null;
@@ -9848,25 +9950,276 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           b.addEventListener('click', () => prOpen(id));
           return b;
         }
-        function prQuickLinks() {
-          const buttons = (pr.progress.recent || []).map(prShortcut).filter(Boolean);
-          $p('prRecent').hidden = !buttons.length;
-          $p('prRecentCards').replaceChildren(...buttons);
+        // ── 5.3: My Practice: your routine (one list you tick), the songs you're working on, your history ──
+        const prNowTime = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+        const prDayLabel = (key) => { const d = new Date(`${key}T12:00:00`); return key === todayKey() ? 'Today' : d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }); };
+        const prExTitle = (id) => { const e = PL.EXERCISES.find((x) => x.id === id); return e ? prExerciseFor(e).title : id; };
+        function prMyItems() {
+          if (!Array.isArray(pr.progress.myRoutine)) {   // the first time: from what Today's practice would have been, and your old routines (unticked)
+            pr.progress.myRoutine = PLN.startingRoutine(pr.progress, todayKey());
+            prSaveProgress();
+          }
+          return pr.progress.myRoutine;
         }
-        // ── 4.87: the top of the home screen ──
-        // Today's practice: three exercises chosen for today (src/practice-plan.js), run like a routine
-        function prRenderToday() {
+        const prSongEntry = (title) => (pr.progress.songPlans || []).find((p) => p.title === title) || null;
+        function prItemTitle(item) { return item.song ? item.song : prExTitle(item.id); }
+        function prItemWhat(item) {
+          if (item.song) {
+            const plan = PLN.songPlanOf(pr.progress, item.song);
+            return plan ? `A song: its plan, ${plan.steps.length} steps` : 'A song: practise it from the song first (Learn → Practise this song)';
+          }
+          return prSettingsDescription(item.id, item.settings);
+        }
+        function prItemColour(item) {
+          if (item.song) return PLN.COLOURS.melody;
+          return prColour(PL.EXERCISES.find((x) => x.id === item.id)?.cat);
+        }
+        function prRenderMine() {
+          prMyItems();
+          prRenderRoutine();
+          prRenderSuggestions();
+          prRenderSongPlans();
+          prRenderHistory();
+          prMineTab(pr.mineTab || 'routine');
+        }
+        // on a phone, one part at a time
+        function prMineTab(tab) {
+          pr.mineTab = tab;
+          $p('prMine').dataset.tab = tab;
+          for (const b of $p('prMine').querySelectorAll('[role="tab"]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+        }
+        function prRenderRoutine() {
+          const items = prMyItems();
           const today = todayKey();
-          const plan = PLN.suggest(pr.progress, today);
-          const card = $p('prTodayCard');
-          card.innerHTML = `<div class="pr-today-words"><span class="pr-kicker">Today’s practice · about ${plan.minutes} minutes</span>
-              <ol class="pr-today-steps">${plan.steps.map((st) => `<li style="--pr-cat:${prColour(st.cat)}"><span class="pr-today-pic">${PIC.forExercise(prExerciseFor(PL.EXERCISES.find((x) => x.id === st.id)), prFamily())}</span><span class="pr-today-name">${escapeHtmlText(prExerciseFor(PL.EXERCISES.find((x) => x.id === st.id)).title)}</span><span class="pr-today-min">${st.today ? '✓ done today' : st.minutes + ' min'}</span></li>`).join('')}</ol>
-              <p class="pr-today-why">${escapeHtmlText(plan.reason)}</p></div>
-            <button type="button" id="prTodayStart" class="primary pr-today-start">▶ Start</button>`;
-          card.querySelector('#prTodayStart').addEventListener('click', () => {
-            pr.routine = { routine: { name: plan.name, steps: plan.steps.map((st) => ({ id: st.id, minutes: st.minutes })) }, step: 0 };
-            prRoutineStep();
-          });
+          const done = PP.doneToday(pr.progress, today);
+          const list = $p('prRoutineList');
+          $p('prAddBox').replaceChildren();
+          list.replaceChildren(...items.map((item, k) => {
+            const li = document.createElement('li');
+            li.className = `pr-item${item.on ? '' : ' off'}${done[item.key] ? ' done' : ''}`;
+            li.dataset.key = item.key;
+            li.style.setProperty('--pr-cat', prItemColour(item));
+            const title = prItemTitle(item);
+            const tick = Object.assign(document.createElement('input'), { type: 'checkbox', checked: item.on, className: 'pr-item-tick' });
+            tick.setAttribute('aria-label', `Play ${title} in my routine`);
+            tick.addEventListener('change', () => { item.on = tick.checked; prSaveProgress(); prRenderRoutine(); prRenderSuggestions(); });
+            const open = document.createElement('button');
+            open.type = 'button';
+            open.className = 'pr-item-open';
+            open.title = item.song ? `${title}: its plan, in Songs` : `Open ${title} with these settings (to play it, or change them)`;
+            open.innerHTML = `<strong>${item.song ? '<span class="pr-item-kind">Song:</span> ' : ''}${escapeHtmlText(title)}</strong><span class="pr-item-what">${escapeHtmlText(prItemWhat(item))}</span>`;
+            open.addEventListener('click', () => prOpenItem(item));
+            const right = document.createElement('span');
+            right.className = 'pr-item-right';
+            if (done[item.key]) right.appendChild(Object.assign(document.createElement('span'), { className: 'pr-item-done', textContent: `✓ done ${done[item.key] === '✓' ? 'today' : done[item.key]}` }));
+            if (item.song || item.id === 'one-minute') {
+              right.appendChild(Object.assign(document.createElement('span'), { className: 'pr-item-min', textContent: `${PLN.itemMinutes(pr.progress, item)} min` }));
+            } else {
+              const mins = document.createElement('select');
+              mins.className = 'pr-item-min';
+              mins.setAttribute('aria-label', `Minutes for ${title}`);
+              mins.append(...[1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30].map((m) => new Option(`${m} min`, String(m))));
+              if (![...mins.options].some((o) => o.value === String(item.minutes))) mins.appendChild(new Option(`${item.minutes} min`, String(item.minutes)));
+              mins.value = String(item.minutes);
+              mins.addEventListener('change', () => { item.minutes = Number(mins.value); prSaveProgress(); prRenderRoutine(); });
+              right.appendChild(mins);
+            }
+            const move = (to) => { const [x] = items.splice(k, 1); items.splice(to, 0, x); prSaveProgress(); prRenderRoutine(); list.querySelector(`[data-key="${CSS.escape(item.key)}"] .pr-item-${to < k ? 'up' : 'down'}`)?.focus(); };
+            const up = Object.assign(document.createElement('button'), { type: 'button', className: 'pr-item-up', textContent: '↑', disabled: k === 0, title: 'Move up' });
+            up.setAttribute('aria-label', `Move ${title} up`);
+            up.addEventListener('click', () => move(k - 1));
+            const down = Object.assign(document.createElement('button'), { type: 'button', className: 'pr-item-down', textContent: '↓', disabled: k === items.length - 1, title: 'Move down' });
+            down.setAttribute('aria-label', `Move ${title} down`);
+            down.addEventListener('click', () => move(k + 1));
+            const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'pr-item-remove', textContent: '✕', title: 'Take it out of my routine' });
+            remove.setAttribute('aria-label', `Take ${title} out of my routine`);
+            remove.addEventListener('click', () => { items.splice(k, 1); prSaveProgress(); prRenderRoutine(); prRenderSuggestions(); prRenderSongPlans(); });
+            const tools = document.createElement('span');
+            tools.className = 'pr-item-tools';
+            tools.append(up, down, remove);
+            right.appendChild(tools);
+            li.append(tick, open, right);
+            return li;
+          }));
+          if (!items.length) list.appendChild(Object.assign(document.createElement('li'), { className: 'pr-item-empty muted', textContent: 'Nothing here yet. Add an exercise or a song, or take a suggestion below.' }));
+          // the button: what's left today, or all of it again
+          const left = PLN.runSteps(pr.progress, items, { today, skipDone: true });
+          const all = PLN.runSteps(pr.progress, items, { today });
+          const play = $p('prPlayRoutine');
+          play.disabled = !all.steps.length;
+          const someDone = items.some((it) => it.on && done[it.key]);
+          play.textContent = !all.steps.length ? 'Tick something to play'
+            : !left.steps.length ? `▶ Play it again · ${all.minutes} min`
+              : someDone ? `▶ Carry on · ${left.minutes} min` : `▶ Play my routine · ${left.minutes} min`;
+        }
+        function prPlayMine() {
+          const items = prMyItems();
+          const today = todayKey();
+          let run = PLN.runSteps(pr.progress, items, { today, skipDone: true });
+          if (!run.steps.length) run = PLN.runSteps(pr.progress, items, { today });
+          if (!run.steps.length) return;
+          $p('prRunDone').hidden = true;
+          pr.routine = { routine: { name: 'My routine', steps: run.steps }, step: 0, mine: true };
+          prRoutineStep();
+        }
+        // an item: open it with its settings (Save to my routine keeps a change); a song: its plan
+        function prOpenItem(item) {
+          if (item.song) { pr.openSong = item.song; prMineTab('songs'); prRenderSongPlans(); prFocusSong(item.song); return; }
+          prOpen(item.id, { settings: item.settings || {}, item: item.key });
+        }
+        // in an exercise, outside a run: save its settings to the routine item, or add it (trying it out)
+        function prShowMineNote() {
+          const box = $p('prPlanNote');
+          if (pr.view !== 'player' || pr.routine || !pr.progress) return;
+          const items = prMyItems();
+          const item = pr.editItem ? items.find((it) => it.key === pr.editItem) : null;
+          const row = document.createElement('div');
+          row.className = 'pr-mine-note';
+          const say = Object.assign(document.createElement('span'), { className: 'pr-mine-say', role: 'status' });
+          const b = Object.assign(document.createElement('button'), { type: 'button' });
+          if (item) {
+            say.textContent = 'In your routine.';
+            b.textContent = 'Save these settings to my routine';
+            b.addEventListener('click', () => {
+              item.settings = prCaptureSettings();
+              prSaveProgress();
+              say.textContent = 'Saved: your routine plays it like this.';
+            });
+          } else {
+            say.textContent = 'Trying it out: your routine isn’t changed.';
+            b.textContent = '+ Add to my routine';
+            b.title = 'Add this exercise to My routine, with the settings it has now (ticked)';
+            b.addEventListener('click', () => {
+              const id = pr.exId;
+              const key = PLN.newKey(id);
+              items.push({ key, id, minutes: id === 'one-minute' ? 1 : 3, settings: prCaptureSettings(), on: true });
+              prSaveProgress();
+              pr.editItem = key;
+              b.remove();
+              say.textContent = 'Added to your routine, ticked. Changes you make now: Save to my routine.';
+              prShowMineNote();
+            });
+          }
+          row.append(say, b);
+          box.replaceChildren(row);
+          box.hidden = false;
+        }
+        // + Add an exercise / + Add a song: a line under the list
+        function prAddForm(kind) {
+          const holder = $p('prAddBox');
+          const form = document.createElement('div');
+          form.className = 'pr-add-form';
+          const items = prMyItems();
+          const cancel = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Cancel' });
+          cancel.addEventListener('click', () => prRenderHome());
+          if (kind === 'song') {
+            const plans = (pr.progress.songPlans || []).filter((p) => !items.some((it) => it.song === p.title));
+            if (!plans.length) {
+              form.append(Object.assign(document.createElement('p'), { className: 'muted', textContent: (pr.progress.songPlans || []).length ? 'Every song you’re working on is in your routine already.' : 'No songs yet: open a song, then Learn → Practise this song. It comes here, and you can add it then.' }), cancel);
+            } else {
+              const sel = document.createElement('select');
+              sel.setAttribute('aria-label', 'Song to add');
+              sel.append(...plans.map((p) => new Option(p.title, p.title)));
+              const add = Object.assign(document.createElement('button'), { type: 'button', className: 'primary', textContent: 'Add' });
+              add.addEventListener('click', () => { items.push({ key: `song:${sel.value}`, song: sel.value, on: true }); prSaveProgress(); prRenderHome(); });
+              form.append(sel, add, cancel);
+            }
+          } else {
+            const sel = document.createElement('select');
+            sel.setAttribute('aria-label', 'Exercise to add');
+            for (const c of PL.CATEGORIES.filter((x) => x.id !== 'routine')) {
+              const group = document.createElement('optgroup');
+              group.label = c.name;
+              for (const e of PL.EXERCISES.filter((x) => x.cat === c.id)) group.appendChild(new Option(prExerciseFor(e).title, e.id));
+              sel.appendChild(group);
+            }
+            const add = Object.assign(document.createElement('button'), { type: 'button', className: 'primary', textContent: 'Add' });
+            add.title = 'Added with your own settings for it, if you’ve changed any; open it from the list to change them';
+            add.addEventListener('click', () => {
+              const id = sel.value;
+              const saved = pr.progress.preferences?.[prPrefKey(id, prFamily())];
+              items.push({ key: PLN.newKey(id), id, minutes: id === 'one-minute' ? 1 : 3, on: true, ...(saved ? { settings: JSON.parse(JSON.stringify(saved)) } : {}) });
+              prSaveProgress();
+              prRenderHome();
+            });
+            form.append(sel, add, cancel);
+          }
+          holder.replaceChildren(form);
+          form.querySelector('select, button')?.focus();
+        }
+        // the app suggests; you choose (Not now: not for a week)
+        function prRenderSuggestions() {
+          const box = $p('prSuggestions');
+          const list = PLN.suggestions(pr.progress, todayKey());
+          box.replaceChildren(...list.map((sg) => {
+            const card = document.createElement('div');
+            card.className = 'pr-suggestion';
+            const text = Object.assign(document.createElement('p'), { textContent: sg.text });
+            text.prepend(Object.assign(document.createElement('b'), { textContent: 'Suggestion: ' }));
+            const yes = Object.assign(document.createElement('button'), { type: 'button', className: 'primary', textContent: sg.add ? 'Add' : 'Tick it' });
+            yes.addEventListener('click', () => {
+              const items = prMyItems();
+              if (sg.add) items.push({ key: sg.add.song ? `song:${sg.add.song}` : PLN.newKey(sg.add.id), ...sg.add });
+              else { const it = items.find((x) => x.key === sg.tick); if (it) it.on = true; }
+              prSaveProgress();
+              prRenderHome();
+            });
+            const no = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Not now' });
+            no.title = 'Hide this suggestion for a week';
+            no.addEventListener('click', () => { pr.progress.dismissed = { ...(pr.progress.dismissed || {}), [sg.key]: todayKey() }; prSaveProgress(); prRenderSuggestions(); });
+            const row = document.createElement('span');
+            row.className = 'pr-suggestion-actions';
+            row.append(yes, no);
+            card.append(text, row);
+            return card;
+          }));
+        }
+        // ── History: your week, a trend, and every day (from the log of sessions, 5.3) ──
+        function prRenderHistory() {
+          prRenderWeek();
+          prRenderTrend();
+          if (!$p('prHistoryDays').hidden) prRenderHistoryDays();
+        }
+        function prTrendPick() {
+          // the one-minute pair you played last, else the exercise you've played most with a tempo
+          const log = pr.progress.log || [];
+          const lastScore = [...log].reverse().find((e) => e.id === 'one-minute' && typeof e.score === 'number');
+          if (lastScore) return { id: 'one-minute', label: lastScore.label || '', name: `One-minute changes ${String(lastScore.label || '').replace('>', ' → ')}`, unit: 'changes in a minute' };
+          const counts = new Map();
+          for (const e of log) if (e.tempo || e.clean) counts.set(e.id, (counts.get(e.id) || 0) + 1);
+          const top = [...counts].sort((a, b) => b[1] - a[1])[0];
+          return top ? { id: top[0], label: null, name: prExTitle(top[0]), unit: 'bpm' } : null;
+        }
+        function prRenderTrend() {
+          const box = $p('prTrend');
+          const pick = prTrendPick();
+          const points = pick ? PLN.trend(pr.progress, pick.id, { label: pick.label }) : [];
+          if (!pick || points.length < 2) {
+            box.innerHTML = `<p class="muted pr-trend-empty">${pick ? `${escapeHtmlText(pick.name)}: play it on another day to see a trend.` : 'Your results show here as a line once you’ve played on a few days: one-minute scores, or the tempo you played cleanly.'}</p>`;
+            return;
+          }
+          const values = points.map((x) => x.value);
+          const lo = Math.min(...values); const hi = Math.max(...values);
+          const span = hi - lo || 1;
+          const w = 300; const h = 56;
+          const xy = points.map((pt, i) => [Math.round((i / (points.length - 1)) * (w - 8)) + 4, Math.round(h - 6 - ((pt.value - lo) / span) * (h - 14))]);
+          box.innerHTML = `<div class="pr-trend-head"><span>${escapeHtmlText(pick.name)}</span><b>${values[0]} → ${values[values.length - 1]}</b></div>
+            <svg class="pr-trend-line" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${escapeHtmlText(`${pick.name}: ${values.join(', ')} ${pick.unit}`)}"><polyline points="${xy.map((p) => p.join(',')).join(' ')}" /><circle cx="${xy[xy.length - 1][0]}" cy="${xy[xy.length - 1][1]}" r="3.5" /></svg>
+            <span class="muted pr-trend-note">Best each day, ${points.length} days · ${escapeHtmlText(pick.unit)}</span>`;
+        }
+        function prRenderHistoryDays() {
+          const box = $p('prHistoryDays');
+          const days = PLN.historyDays(pr.progress, { days: 60 });
+          if (!days.length) { box.innerHTML = '<p class="muted">Nothing yet. Each exercise you play is kept here, day by day.</p>'; return; }
+          box.innerHTML = days.map((d) => `<div class="pr-day-block"><h3>${escapeHtmlText(prDayLabel(d.date))}<span class="muted"> · ${PP.formatMinutes(d.seconds)}</span></h3><ul>${d.lines.map((l) => {
+            const bits = [];
+            if (typeof l.score === 'number' && l.score !== null) bits.push(`${l.score} changes`);
+            if (l.clean) bits.push(`✓ clean ${l.clean > 1 ? `${l.clean} times ` : ''}at ${l.tempo}`);
+            else if (l.tempo) bits.push(`${l.tempo} bpm`);
+            if (l.seconds) bits.push(PP.formatMinutes(l.seconds));
+            const name = `${prExTitle(l.id)}${l.label ? ` ${l.label.replace('>', ' → ')}` : ''}`;
+            return `<li><span>${l.song ? `<span class="muted">${escapeHtmlText(l.song)}:</span> ` : ''}${escapeHtmlText(name)}</span><span class="muted">${escapeHtmlText(bits.join(' · '))}</span></li>`;
+          }).join('')}</ul></div>`).join('');
         }
         function prRenderWeek() {
           const today = todayKey();
@@ -9910,21 +10263,19 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         function prRenderHome() {
           prLoadProgress();
           prRefreshToday();
-          prQuickLinks();
-          prRenderToday();
-          prRenderWeek();
+          prRenderMine();   // 5.3: My Practice (it was Today's practice, Carry on with and Practise a song)
           prRenderPath();
-          prRenderSongPlans();
           for (const holder of practiceEl.querySelectorAll('.pr-foot-pic[data-pic]')) if (!holder.firstChild) holder.innerHTML = PIC.named(holder.dataset.pic);
           prUpdateMobile();
-          $p('prCats').replaceChildren(...PL.CATEGORIES.map((c) => {
+          if (pr.cat === 'routine') pr.cat = 'warmup';   // 5.3: routines are My routine now
+          $p('prCats').replaceChildren(...PL.CATEGORIES.filter((c) => c.id !== 'routine').map((c) => {
             const b = document.createElement('button');
             b.type = 'button';
             b.className = `pr-cat${c.id === pr.cat ? ' active' : ''}`;
             b.dataset.cat = c.id;
             b.style.setProperty('--pr-cat', prColour(c.id));
             b.setAttribute('aria-pressed', String(c.id === pr.cat));
-            const count = c.id === 'routine' ? (pr.progress.routines || []).length : PL.EXERCISES.filter((e) => e.cat === c.id).length;
+            const count = PL.EXERCISES.filter((e) => e.cat === c.id).length;
             b.innerHTML = `<span class="pr-cat-dot" aria-hidden="true"></span><span>${escapeHtmlText(c.name)}</span><span class="pr-cat-count">${count}</span>`;
             b.addEventListener('click', () => { pr.cat = c.id; prRenderHome(); });
             return b;
@@ -9933,13 +10284,6 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           $p('prCatTitle').textContent = cat.name;
           $p('prCatAim').textContent = cat.aim;
           practiceEl.querySelector('.pr-home-main').style.setProperty('--pr-cat', prColour(cat.id));
-          const routines = cat.id === 'routine';
-          $p('prCards').hidden = routines;
-          $p('prRoutines').hidden = !routines;
-          if (routines) {
-            prRenderRoutines();
-            return;
-          }
           $p('prCards').replaceChildren(...PL.EXERCISES.filter((x) => x.cat === cat.id).map((x) => prExerciseFor(x)).map((e) => {
             const card = document.createElement('button');
             card.type = 'button';
@@ -10027,13 +10371,15 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           prSessionEnd();
           pr.view = 'home';
           pr.exId = null;
+          pr.editItem = null;
+          if (!pr.routine) $p('prPlanNote').hidden = true;   // 5.3: My Practice's note goes with the exercise
           $p('prHome').hidden = false;
           practiceEl.querySelector('.practice-body').hidden = true;
           $p('prBack').hidden = true;
           $p('prLevel').hidden = true;
           $p('prTimer').hidden = true;
           $p('prClean').hidden = true;
-          $p('prTitle').textContent = 'Free Practice';
+          $p('prTitle').textContent = 'My Practice';
           practiceEl.dataset.view = 'home';
           practiceEl.style.removeProperty('--pr-cat');
           prRenderHome();
@@ -10042,13 +10388,14 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         }
 
         // Open an exercise: its trainer, with its preset (and your last tempo)
-        function prOpen(exId, { keepGoing = false, settings = null, reset = false } = {}) {
+        function prOpen(exId, { keepGoing = false, settings = null, reset = false, item = null } = {}) {
           if (!PL.EXERCISES.some((x) => x.id === exId)) return;
           pr.passage = null;   // 4.99.21: a song's passage is only for its plan step
           if (!reset) prSaveSettings();
           prEarTestStop();
           prCancelAttempt();
           prSessionEnd();
+          pr.editItem = pr.routine ? null : item;   // 5.3: opened from My routine (its settings), or trying it out
           prSetup();
           prSyncInstrument();
           const e = prExerciseFor(PL.EXERCISES.find((x) => x.id === exId)); // its chords and keys for your instrument (4.60)
@@ -10074,6 +10421,11 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           prShowMode(e.mode, { quiet: true });
           for (const row of practiceEl.querySelectorAll('.pr-memory-row')) row.hidden = !e.memory; // 4.61
           for (const row of practiceEl.querySelectorAll('.pr-strum-extra')) row.hidden = !['learn-strum', 'strum-switch', 'metronome-strum'].includes(e.id); // 4.99.5
+          // 5.3: Changes on the beat: the click on 1 (off by default), and listening, as in One-minute changes
+          for (const row of practiceEl.querySelectorAll('.pr-beat-extra')) row.hidden = e.id !== 'change-beat';
+          const listenRow = practiceEl.querySelector('.pr-listen-row');
+          if (listenRow) listenRow.hidden = !(e.mode === 'oneminute' || e.id === 'change-beat');
+          if ($p('prBeatHeard')) $p('prBeatHeard').hidden = true;
           for (const [id, value] of Object.entries(e.set || {})) {
             const el = $p(id);
             if (!el) continue;
@@ -10115,6 +10467,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           // 4.87: the settings stay open beside the exercise where there's room, and out of the way where there isn't
           prSettingsOpen(Boolean(window.matchMedia?.('(min-width: 1100px)').matches));
           prUpdateMobile();
+          prShowMineNote();   // 5.3: Save to my routine, or + Add to my routine
           $p('prHelpButton').focus();
           prIntro(e.mode);
         }
@@ -10123,7 +10476,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           $p('prSettingsLabel').textContent = open ? ' Hide settings' : ' Settings';
           $p('prSettingsToggle').setAttribute('aria-expanded', String(open));
         }
-        // The first time Free Practice opens, and the first time each kind of exercise does: its slides
+        // The first time My Practice opens, and the first time each kind of exercise does: its slides
         function prIntro(key) {
           if (!pr.progress || pr.restoring) return;
           if (pr.routine || pr.songPlanOpening) return;   // 4.99.20: not in the middle of a plan (a line above the exercise says ? explains it)
@@ -10134,186 +10487,156 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           prHelp();
         }
 
-        // ── Routines ──
+        // ── Routines: what an item's settings are, in a few words ──
         function prSettingsDescription(id, settings) {
           const e = PL.EXERCISES.find((item) => item.id === id);
-          if (!e || !settings || !Object.keys(settings).length) return 'Exercise defaults';
-          const values = { ...e.set, ...settings };
+          if (!e) return '';
+          const values = { ...prExerciseFor(e).set, ...(settings || {}) };   // 5.3: an item without settings of its own: the exercise's
           const parts = []; // (the instrument is yours, not the routine's: 4.60)
           if (['change','oneminute'].includes(e.mode)) parts.push((values.prFromRoot || 'C') + (values.prFromType || '') + ' → ' + (values.prToRoot || 'F') + (values.prToType || ''));
           if (e.mode === 'strum') parts.push(values.prChords || 'C', values.prStrum === 'own' ? values.prStrumOwn : values.prStrum);
           if (e.mode === 'spider') parts.push('start at fret ' + (values.prStartFret || 1));
           if (e.mode === 'drill') parts.push(values.prDrillSet);
-          if (e.mode === 'blues') parts.push('key ' + values.prBluesKey);
-          if (e.mode === 'noodle') parts.push('key ' + values.prNoodleKey, PL.NOODLE_SETS[values.prNoodleNotes]?.name);
-          if (e.mode === 'notes') parts.push(values.prNotesKind === 'picking' ? values.prPickChords : 'key ' + values.prScaleRoot);
-          if (e.mode !== 'oneminute') parts.push((values.prTempo || 80) + ' bpm');
-          return parts.filter(Boolean).join(' · ');
-        }
-        function prRenderRoutines() {
-          const holder = $p('prRoutines');
-          holder.replaceChildren();
-          const routines = pr.progress.routines || [];
-          routines.forEach((r, index) => {
-            const minutes = r.steps.reduce((a, s) => a + Number(s.minutes || 0), 0);
-            const card = document.createElement('div');
-            card.className = 'pr-routine';
-            card.innerHTML = `<div class="pr-routine-head"><strong>${escapeHtmlText(r.name)}</strong><span class="muted">${minutes} min</span></div>
-              <ol>${r.steps.map((s) => `<li>${escapeHtmlText(PL.EXERCISES.find((e) => e.id === s.id)?.title || s.id)} <span class="muted">· ${s.minutes} min</span></li>`).join('')}</ol>`;
-            const row = document.createElement('div');
-            row.className = 'pr-routine-actions';
-            const start = Object.assign(document.createElement('button'), { type: 'button', className: 'primary', textContent: '▶ Start' });
-            start.dataset.routine = String(index);
-            start.addEventListener('click', () => prRoutineStart(index));
-            const edit = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Edit' });
-            edit.addEventListener('click', () => prRoutineEdit(index));
-            const del = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Delete' });
-            del.addEventListener('click', () => {
-              pr.progress.routines.splice(index, 1);
-              prSaveProgress();
-              prRenderHome();
-            });
-            row.append(start, edit, del);
-            card.appendChild(row);
-            holder.appendChild(card);
-          });
-          const add = Object.assign(document.createElement('button'), { type: 'button', className: 'pr-routine-add', textContent: '+ New routine' });
-          add.addEventListener('click', () => prRoutineEdit(-1));
-          holder.appendChild(add);
-        }
-        function prRoutineEdit(index) {
-          const holder = $p('prRoutines');
-          const routine = index >= 0 ? JSON.parse(JSON.stringify(pr.progress.routines[index])) : { name: 'My routine', steps: [{ id: 'spider-1234', minutes: 2 }] };
-          const form = document.createElement('div');
-          form.className = 'pr-routine pr-routine-edit';
-          const draw = () => {
-            form.innerHTML = '';
-            const name = Object.assign(document.createElement('input'), { type: 'text', value: routine.name, className: 'pr-routine-name' });
-            name.addEventListener('input', () => { routine.name = name.value; });
-            name.setAttribute('aria-label', 'Routine name');
-            form.appendChild(name);
-            routine.steps.forEach((step, k) => {
-              const line = document.createElement('div');
-              line.className = 'pr-step';
-              const sel = document.createElement('select');
-              for (const c of PL.CATEGORIES.filter((x) => x.id !== 'routine')) {
-                const group = document.createElement('optgroup');
-                group.label = c.name;
-                for (const e of PL.EXERCISES.filter((x) => x.cat === c.id)) group.appendChild(new Option(e.title, e.id));
-                sel.appendChild(group);
-              }
-              sel.setAttribute('aria-label', 'Exercise for step ' + (k + 1));
-              sel.value = step.id;
-              sel.addEventListener('change', () => { step.id = sel.value; delete step.settings; if (step.id === 'one-minute') step.minutes = 1; draw(); });
-              const mins = Object.assign(document.createElement('input'), { type: 'number', min: 1, max: 30, value: step.minutes, className: 'pr-step-min' });
-              mins.setAttribute('aria-label', 'Minutes for step ' + (k + 1));
-              mins.disabled = step.id === 'one-minute';
-              if (mins.disabled) mins.value = step.minutes = 1;
-              mins.addEventListener('change', () => { step.minutes = Math.max(1, Math.min(30, Number(mins.value) || 1)); });
-              const rm = Object.assign(document.createElement('button'), { type: 'button', textContent: '✕', title: 'Remove this step' });
-              rm.addEventListener('click', () => { routine.steps.splice(k, 1); draw(); });
-              const personalise = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Use my saved settings' });
-              personalise.addEventListener('click', () => { step.settings = JSON.parse(JSON.stringify(pr.progress.preferences?.[step.id] || {})); draw(); });
-              const up = Object.assign(document.createElement('button'), { type: 'button', textContent: '↑', disabled: k === 0, title: 'Move step up' });
-              const down = Object.assign(document.createElement('button'), { type: 'button', textContent: '↓', disabled: k === routine.steps.length - 1, title: 'Move step down' });
-              up.addEventListener('click', () => { [routine.steps[k - 1], routine.steps[k]] = [routine.steps[k], routine.steps[k - 1]]; draw(); });
-              down.addEventListener('click', () => { [routine.steps[k + 1], routine.steps[k]] = [routine.steps[k], routine.steps[k + 1]]; draw(); });
-              const summary = document.createElement('span'); summary.className = 'pr-settings-summary';
-              summary.textContent = step.settings ? prSettingsDescription(step.id, step.settings) : 'Exercise defaults (configure the exercise first, then use its saved settings).';
-              line.append(sel, mins, Object.assign(document.createElement('span'), { textContent: 'min' }), up, down, rm, personalise, summary);
-              form.appendChild(line);
-            });
-            const actions = document.createElement('div');
-            actions.className = 'pr-routine-actions';
-            const addStep = Object.assign(document.createElement('button'), { type: 'button', textContent: '+ Add an exercise' });
-            addStep.addEventListener('click', () => { routine.steps.push({ id: 'chord-change', minutes: 2, settings: JSON.parse(JSON.stringify(pr.progress.preferences?.['chord-change'] || {})) }); draw(); });
-            const save = Object.assign(document.createElement('button'), { type: 'button', className: 'primary', textContent: 'Save routine' });
-            save.addEventListener('click', () => {
-              if (!routine.steps.length) return;
-              routine.name = routine.name.trim() || 'My routine';
-              if (index >= 0) pr.progress.routines[index] = routine;
-              else pr.progress.routines.push(routine);
-              prSaveProgress();
-              prRenderHome();
-            });
-            const cancel = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Cancel' });
-            cancel.addEventListener('click', () => prRenderHome());
-            actions.append(addStep, save, cancel);
-            form.appendChild(actions);
-          };
-          draw();
-          holder.replaceChildren(form);
+          if (e.mode === 'blues') parts.push(values.prBluesKey && 'key ' + values.prBluesKey);
+          if (e.mode === 'noodle') parts.push(values.prNoodleKey && 'key ' + values.prNoodleKey, PL.NOODLE_SETS[values.prNoodleNotes]?.name);
+          if (e.mode === 'notes') parts.push(values.prNotesKind === 'picking' ? values.prPickChords : values.prScaleRoot && 'key ' + values.prScaleRoot);
+          if (e.id === 'change-beat') parts.push({ bar: 'every bar', half: 'every 2 beats', beat: 'every beat' }[values.prEvery] || 'every bar');
+          if (e.mode !== 'oneminute' && values.prTempo) parts.push(values.prTempo + ' bpm');
+          return parts.filter(Boolean).join(' · ') || e.aim;
         }
         // ── 4.99.6: Practise a song (src/song-practice.js): a song's plan runs as a routine, and is kept ──
-        // 4.99.20: first a preview (what it is, how long, start at any step, Edit plan), unless
-        // { preview: false } (the Practice tab's own Practise this plan)
+        // 5.3: a song's Practise opens My Practice on Songs, with this song's plan open: tick the steps
+        // for today, Edit plan, ▶ Practise; at the end, Back to the song. { preview: false } (the
+        // Practice tab's own Practise this plan) starts it at once.
         function prSongPractice(plan, { preview = true, step = 0 } = {}) {
           if (!plan || !plan.steps || !plan.steps.length) return;
-          pr.songPlanOpening = true;   // Free Practice's own first-time tour waits for another time
+          pr.songPlanOpening = true;   // the first-time tour waits for another time
           try { openPractice(); } finally { pr.songPlanOpening = false; }
           if (!pr.progress) prLoadProgress();
-          if (preview) { prPlanPreview(plan); return; }
+          prKeepSongPlan(plan);
+          pr.fromSong = plan.title;   // Back to the song, at the end
+          if (preview) {
+            pr.openSong = plan.title;
+            prMineTab('songs');
+            prRenderSongPlans();
+            prFocusSong(plan.title);
+            return;
+          }
+          prRunSongPlan(plan.title, step);
+        }
+        // into Songs I'm working on (the newest first), keeping the steps you've unticked
+        function prKeepSongPlan(plan) {
+          const was = prSongEntry(plan.title);
           const others = (pr.progress.songPlans || []).filter((p) => p.title !== plan.title);
-          pr.progress.songPlans = [{ title: plan.title, date: todayKey(), routine: plan }, ...others].slice(0, 6);
+          pr.progress.songPlans = [{ title: plan.title, date: todayKey(), routine: plan, ...(was?.off?.length ? { off: was.off } : {}) }, ...others].slice(0, PP.SONG_PLANS || 12);
           prSaveProgress();
-          pr.routine = { routine: plan, step: Math.max(0, Math.min(plan.steps.length - 1, step)) };
+        }
+        function prRunSongPlan(title, step = 0) {
+          const plan = PLN.songPlanOf(pr.progress, title);
+          if (!plan || !plan.steps.length) return;
+          const entry = prSongEntry(title);
+          if (entry) { entry.date = todayKey(); prSaveProgress(); }
+          $p('prRunDone').hidden = true;
+          pr.routine = { routine: plan, step: Math.max(0, Math.min(plan.steps.length - 1, step)), songTitle: title };
           prRoutineStep();
         }
-        const prPlanMinutes = (plan) => plan.steps.reduce((n, st) => n + (Number(st.minutes) || 2), 0);
-        function prPlanPreview(plan) {
-          const d = $p('prPlanPreview');
-          $p('prPlanPreviewTitle').textContent = plan.name || 'Practice plan';
-          $p('prPlanPreviewWhat').textContent = `${plan.steps.length} step${plan.steps.length === 1 ? '' : 's'} · about ${prPlanMinutes(plan)} minutes${plan.own ? ' · this song\'s own plan' : ' · made from the song'}`;
-          $p('prPlanPreviewIntro').hidden = !plan.intro;
-          $p('prPlanPreviewIntro').textContent = plan.intro || '';
-          const start = (i) => { d.close(); prSongPractice(plan, { preview: false, step: i }); };
-          $p('prPlanPreviewSteps').replaceChildren(...plan.steps.map((st, i) => {
-            const li = document.createElement('li');
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.title = `Begin at step ${i + 1}`;
-            b.append(st.label || prExerciseFor(PL.EXERCISES.find((x) => x.id === st.id) || { title: st.id }).title, Object.assign(document.createElement('span'), { className: 'min', textContent: ` · ${st.minutes} min${st.settings?.prTempo ? ` at ${st.settings.prTempo}` : ''}` }));
-            if (st.note) b.appendChild(Object.assign(document.createElement('span'), { className: 'note', textContent: st.note }));
-            b.addEventListener('click', () => start(i));
-            li.appendChild(b);
-            return li;
-          }));
-          const canEdit = Boolean(plan.song && window.ukemusicEditSongPlan && (!window.ukemusicCanEditSongPlan || window.ukemusicCanEditSongPlan()));
-          $p('prPlanPreviewEdit').hidden = !canEdit;
-          $p('prPlanPreviewEdit').onclick = () => { d.close(); window.ukemusicEditSongPlan(plan.song); };
-          $p('prPlanPreviewStart').onclick = () => start(0);
-          $p('prPlanPreviewCancel').onclick = () => d.close();
-          if (!d.open) d.showModal();
-          $p('prPlanPreviewStart').focus();
+        function prFocusSong(title) {
+          const card = [...$p('prSongPlanCards').querySelectorAll('.pr-song-card')].find((c) => c.dataset.title === title);
+          if (!card) return;
+          card.scrollIntoView?.({ block: 'nearest' });
+          card.querySelector('.pr-song-go')?.focus();
         }
+        const prShortDate = (key) => key.slice(5).split('-').reverse().join('/');
         function prRenderSongPlans() {
           const plans = (pr.progress && pr.progress.songPlans) || [];
+          const items = prMyItems();
+          $p('prSongPlansNote').hidden = plans.length > 0;
           $p('prSongPlanCards').replaceChildren(...plans.map((p) => {
-            const row = document.createElement('div');
-            row.className = 'pr-song-plan';
-            const go = document.createElement('button');
-            go.type = 'button';
-            go.className = 'pr-shortcut';
-            go.title = (p.routine.steps || []).map((st, i) => `${i + 1}. ${st.label || st.id}`).join('\n');
-            go.innerHTML = `<strong>${escapeHtmlText(p.title)}</strong><span>${p.routine.steps.length} steps · about ${p.routine.steps.reduce((n, st) => n + (st.minutes || 2), 0)} min${p.date ? ` · last ${p.date.slice(5).split('-').reverse().join('/')}` : ''}</span>`;
-            go.addEventListener('click', () => prSongPractice({ ...p.routine }));   // its preview first (4.99.20)
-            const remove = document.createElement('button');
-            remove.type = 'button';
-            remove.className = 'pr-song-plan-remove';
-            remove.textContent = 'Remove';
-            remove.title = `Take ${p.title} off this list`;
-            remove.addEventListener('click', () => { pr.progress.songPlans = plans.filter((x) => x !== p); prSaveProgress(); prRenderSongPlans(); });
-            row.append(go, remove);
-            return row;
+            const card = document.createElement('article');
+            card.className = `pr-song-card${pr.openSong === p.title ? ' open' : ''}`;
+            card.dataset.title = p.title;
+            const off = p.off || [];
+            const ticked = PLN.songPlanOf(pr.progress, p.title);
+            const inRoutine = items.find((it) => it.song === p.title);
+            const top = document.createElement('div');
+            top.className = 'pr-song-top';
+            top.innerHTML = `<strong>${escapeHtmlText(p.title)}</strong><span class="muted">${ticked.steps.length === p.routine.steps.length ? `${p.routine.steps.length} steps` : `${ticked.steps.length} of ${p.routine.steps.length} steps`} · about ${PLN.planMinutes(ticked)} min${p.date ? ` · last ${prShortDate(p.date)}` : ''}${inRoutine?.on ? ' · in my routine' : ''}</span>`;
+            // its steps, each with a tick: the ticked ones play
+            const steps = document.createElement('details');
+            steps.className = 'pr-song-steps';
+            steps.open = pr.openSong === p.title;
+            steps.append(Object.assign(document.createElement('summary'), { textContent: 'Its steps' }));
+            const ol = document.createElement('ol');
+            p.routine.steps.forEach((st, i) => {
+              const key = PLN.stepKey(st, i);
+              const li = document.createElement('li');
+              const label = document.createElement('label');
+              const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: !off.includes(key) });
+              box.addEventListener('change', () => {
+                const now = new Set(p.off || []);
+                if (box.checked) now.delete(key); else now.add(key);
+                p.off = [...now];
+                if (!p.off.length) delete p.off;
+                prSaveProgress();
+                pr.openSong = p.title;
+                prRenderSongPlans();
+                prRenderRoutine();
+                prFocusSong(p.title);
+              });
+              label.append(box, ` ${st.label || prExTitle(st.id)}`, Object.assign(document.createElement('span'), { className: 'muted', textContent: ` · ${st.minutes || 2} min` }));
+              li.appendChild(label);
+              ol.appendChild(li);
+            });
+            steps.appendChild(ol);
+            const actions = document.createElement('div');
+            actions.className = 'pr-song-actions';
+            const go = Object.assign(document.createElement('button'), { type: 'button', className: 'primary pr-song-go', textContent: `▶ Practise · ${PLN.planMinutes(ticked)} min`, disabled: !ticked.steps.length });
+            go.title = `Play ${p.title}'s ticked steps, one after another`;
+            go.addEventListener('click', () => prRunSongPlan(p.title));
+            actions.appendChild(go);
+            if (p.routine.song && window.ukemusicEditSongPlan && (!window.ukemusicCanEditSongPlan || window.ukemusicCanEditSongPlan())) {
+              const edit = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Edit plan' });
+              edit.title = 'Change the plan itself: its steps, their minutes and tempos (kept with the song)';
+              edit.addEventListener('click', () => window.ukemusicEditSongPlan(p.routine.song));
+              actions.appendChild(edit);
+            }
+            const add = Object.assign(document.createElement('button'), { type: 'button', textContent: inRoutine ? (inRoutine.on ? '✓ In my routine' : 'Tick it in my routine') : '+ Add to my routine' });
+            add.disabled = Boolean(inRoutine?.on);
+            add.addEventListener('click', () => {
+              if (inRoutine) inRoutine.on = true;
+              else items.push({ key: `song:${p.title}`, song: p.title, on: true });
+              prSaveProgress();
+              prRenderRoutine();
+              prRenderSongPlans();
+            });
+            actions.appendChild(add);
+            if (pr.fromSong === p.title) {
+              const back = Object.assign(document.createElement('button'), { type: 'button', textContent: `Back to ${p.title}` });
+              back.addEventListener('click', closePractice);
+              actions.appendChild(back);
+            }
+            const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'pr-song-plan-remove', textContent: 'Remove', title: `Take ${p.title} off this list (and out of your routine)` });
+            remove.addEventListener('click', () => {
+              pr.progress.songPlans = plans.filter((x) => x !== p);
+              pr.progress.myRoutine = items.filter((it) => it.song !== p.title);
+              prSaveProgress();
+              prRenderHome();
+            });
+            actions.appendChild(remove);
+            card.append(top, steps, actions);
+            return card;
           }));
         }
         window.ukemusicPractiseSong = prSongPractice;
-        // A routine runs its exercises one after another, each for its minutes (counted while playing)
-        function prRoutineStart(index) {
-          const routine = (pr.progress.routines || [])[index];
-          if (!routine || !routine.steps.length) return;
-          pr.routine = { routine, step: 0 };
-          prRoutineStep();
+        // A run: the steps one after another, each for its minutes (counted while playing). 5.3: an
+        // item of My routine is done today when its last step has been played for a while.
+        function prStepDone(r, step) {
+          if (!r || !step) return;
+          const date = todayKey();
+          let key = null;
+          if (r.mine && step.item && step.last) key = step.item;
+          else if (r.songTitle && r.step === r.routine.steps.length - 1) key = prMyItems().find((it) => it.song === r.songTitle)?.key;
+          if (key) { PP.markDone(pr.progress, key, { date, time: prNowTime() }); prSaveProgress(); }
         }
         function prRoutineStep() {
           const r = pr.routine;
@@ -10371,6 +10694,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           // 4.99.20: help isn't opened in the middle of a plan: a line says where it is instead
           if (r && step && !step.passage && pr.mode && pr.progress && !(pr.progress.seen || {})[pr.mode]) lines.push(['New to this exercise? The ? button explains it.', 'pr-plan-hint']);
           box.replaceChildren(...lines.map(([text, cls]) => Object.assign(document.createElement('p'), { textContent: text, className: cls })));
+          box.hidden = true;   // 5.3: as before 5.3 (only a passage shows it); My Practice's note shows it outside a run
           // 4.99.21: a passage goes round until it's clean: Again, Slower, That was clean
           if (step && step.passage) {
             const row = document.createElement('div'); row.className = 'pr-passage-actions';
@@ -10404,6 +10728,8 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           const when = r.finishRound ? 'last round' : `${fmtClock(left)} left`;
           $p('prRoutineText').textContent = r.only
             ? `Step ${r.step + 1} again${step.kind ? ` · ${step.kind}` : ''} · ${when}`
+            : r.mine   // 5.3: My routine: where you are in it, and the song a step belongs to
+              ? `My routine · ${r.step + 1} of ${r.routine.steps.length}: ${step.songTitle ? `${step.songTitle}, ${step.heading || step.label || prExTitle(step.id)}` : prExTitle(step.id)} · ${when}`
             : step.label
               ? `Step ${r.step + 1} of ${r.routine.steps.length}${step.kind ? ` · ${step.kind}` : ''} · ${when}`
               : `${r.routine.name} · ${r.step + 1} of ${r.routine.steps.length}: ${prExerciseFor(PL.EXERCISES.find((x) => x.id === step.id)).title} · ${when}`;
@@ -10420,6 +10746,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         function prRoutineNext() {
           const r = pr.routine;
           if (!r) return;
+          if (prSessionSeconds() >= 20) prStepDone(r, r.routine.steps[r.step]);   // 5.3: played, not just passed by
           prCancelAttempt();
           prSessionEnd();
           if (r.only) { prRoutineEnd(true); return; }   // 4.99.20: one step again, then back to the end
@@ -10441,7 +10768,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           prShowPlanNote(null, null);
           $p('prRoutineBar').hidden = true;
           if (player && player.playing) prStop();
-          pr.songPlanOpening = Boolean(r);   // 4.99.20: the end of a plan isn't the moment for Free Practice's tour
+          pr.songPlanOpening = Boolean(r);   // 4.99.20: the end of a plan isn't the moment for My Practice's tour
           try { prShowHome(); } finally { pr.songPlanOpening = false; }
           if (finished && r) {
             const done = document.createElement('div'); done.className = 'pr-well-done'; done.setAttribute('role', 'status');
@@ -10460,11 +10787,20 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
               chords.addEventListener('click', () => window.ukemusicPlayFromMemory(r.routine.song, { chords: true }));
               const again = document.createElement('select'); again.setAttribute('aria-label', 'Do one step again');
               again.append(new Option('Do one step again…', ''), ...r.routine.steps.map((st, i) => new Option(`${i + 1}. ${st.label || st.id}`, String(i))));
-              again.addEventListener('change', () => { if (again.value === '') return; done.remove(); pr.routine = { routine: r.routine, step: Number(again.value), only: true }; prRoutineStep(); });
+              again.addEventListener('change', () => { if (again.value === '') return; done.remove(); pr.routine = { routine: r.routine, step: Number(again.value), only: true, songTitle: r.songTitle }; prRoutineStep(); });
               row.append(play, chords, again);
               done.append(row);
             }
-            $p('prTodayCard').prepend(done); $p('prHome').scrollTop = 0;
+            // 5.3: back to the song it came from (My Practice closes; the song is where you left it)
+            if (pr.fromSong && r.songTitle === pr.fromSong) {
+              const back = Object.assign(document.createElement('button'), { type: 'button', className: 'primary', textContent: `Back to ${pr.fromSong}` });
+              back.addEventListener('click', closePractice);
+              const row = done.querySelector('.pr-well-done-actions') || Object.assign(document.createElement('div'), { className: 'pr-well-done-actions' });
+              row.prepend(back);
+              done.append(row);
+            }
+            $p('prRunDone').replaceChildren(done); $p('prRunDone').hidden = false; $p('prHome').scrollTop = 0;
+            done.querySelector('button')?.focus();
           }
         }
 
@@ -10582,6 +10918,18 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           new MutationObserver(prMirror).observe($p('prStop'), { attributes: true, attributeFilter: ['disabled'] });
           prMirror();
           $p('prRoutineSkip').addEventListener('click', prRoutineNext);
+          // 5.3: My Practice
+          $p('prPlayRoutine').addEventListener('click', prPlayMine);
+          $p('prAddExercise').addEventListener('click', () => prAddForm('exercise'));
+          $p('prAddSong').addEventListener('click', () => prAddForm('song'));
+          for (const b of $p('prMine').querySelectorAll('[role="tab"]')) b.addEventListener('click', () => prMineTab(b.dataset.tab));
+          $p('prHistoryAll').addEventListener('click', () => {
+            const box = $p('prHistoryDays');
+            box.hidden = !box.hidden;
+            $p('prHistoryAll').setAttribute('aria-expanded', String(!box.hidden));
+            $p('prHistoryAll').textContent = box.hidden ? 'All history' : 'Hide history';
+            if (!box.hidden) prRenderHistoryDays();
+          });
           $p('prRoutineBack').addEventListener('click', prRoutineBack);   // 4.99.9
           $p('prRoutineEnd').addEventListener('click', () => prRoutineEnd());
           $p('prNoodleSave').addEventListener('click', prNoodleSave);
@@ -10616,7 +10964,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           if (!pr.exId || !pr.progress || !pr.cleanReady) return;
           const tempo = pr.playedTempo || prTempo();
           const context = pr.playedContext || prContext();
-          const result = PP.logClean(pr.progress, pr.exId, { date: todayKey(), tempo, context, settings: prCaptureSettings() });
+          const result = PP.logClean(pr.progress, pr.exId, { date: todayKey(), time: prNowTime(), tempo, context, settings: prCaptureSettings() });
           pr.progress = result.data;
           if ($p('prAutoFaster').checked) $p('prTempo').value = String(result.next);
           pr.cleanReady = false; $p('prClean').disabled = true;
@@ -10629,7 +10977,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         function prHelp() {
           const id = pr.view === 'player' ? pr.exId : null;
           pr.slides = window.ukemusic.practiceHelp.slides(id, prInstrument());
-          $p('prHelpTitle').textContent = id ? 'How it works' : 'How Free Practice works';
+          $p('prHelpTitle').textContent = id ? 'How it works' : 'How My Practice works';
           $p('prHelpDialog').style.setProperty('--pr-cat', id ? prColour(pr.exDef.cat) : 'var(--accent)');
           const dialog = $p('prHelpDialog');
           if (!dialog.open) dialog.showModal();
@@ -10652,7 +11000,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           const note = $p('prGuideNote');
           if (window.ukemusic.isWeb) {
             const frame = document.createElement('iframe');
-            frame.title = 'Print the Free Practice guide';
+            frame.title = 'Print the My Practice guide';
             frame.style.cssText = 'position:fixed;width:1px;height:1px;left:-10000px';
             frame.onload = () => { frame.contentWindow.addEventListener('afterprint', () => frame.remove(), { once: true }); frame.contentWindow.focus(); frame.contentWindow.print(); };
             frame.srcdoc = html;
@@ -10661,7 +11009,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           }
           note.textContent = 'Making the PDF…';
           try {
-            const file = await window.ukemusic.practiceChartPdf({ songsFolder: songsFolder(), fileName: 'Free Practice guide.pdf', html });
+            const file = await window.ukemusic.practiceChartPdf({ songsFolder: songsFolder(), fileName: 'My Practice guide.pdf', html });
             note.textContent = file ? `Saved: ${file}` : 'Not saved';
           } catch (error) {
             note.textContent = `Couldn't make the PDF: ${String(error.message || error).replace(/^Error invoking remote method '[^']+': (Error: )?/, '')}`;
@@ -10763,9 +11111,9 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
             const to = prChordOf($p('prToRoot'), $p('prToType'));
             const from = prChordOf($p('prFromRoot'), $p('prFromType'));
             const n = endless ? 32 : Math.max(2, count);
-            const half = $p('prEvery').value === 'half';
+            const every = $p('prEvery').value;   // 5.3: every bar, every 2 beats or every beat
             const pattern = $p('prChangeStrum').value;
-            const barList = Array.from({ length: n }, (_, i) => ({ chords: half ? [from, to] : [i % 2 ? to : from], pattern }));
+            const barList = Array.from({ length: n }, (_, i) => ({ chords: every === 'beat' ? [from, to, from, to] : every === 'half' ? [from, to] : [i % 2 ? to : from], pattern }));
             return { kind: 'chords', pattern, beats: strumBeats(pattern), barList, from, to, endless };
           }
           if (mode === 'drill') {
@@ -11407,6 +11755,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
             if (levels.some(Boolean)) schedule = { ...schedule, events: PL.applyDynamics(schedule, levels) };
             if (ex.noodle && ex.qa) schedule = prAddQuestions(schedule, ex, fromBar);
             if ($p('prClick').checked) schedule = { ...schedule, events: T.addClicks(schedule) };
+            if (pr.exId === 'change-beat' && $p('prClick').checked && !$p('prClickOne').checked) schedule = { ...schedule, events: T.dropDownbeatClicks(schedule) };   // 5.3
           }
           pr.schedule = schedule;
           pr.stopping = false;
@@ -11424,6 +11773,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
             if (ex.passage) pr.cleanAfter = Math.max(0, schedule.duration - (60 / schedule.tempo) * (ex.beats || 4));   // the whole passage, once (into its last bar)
           }
           pr.demoPlaying = demo;
+          if (!demo && pr.exId === 'change-beat') prBeatListen(ex, fromBar);   // 5.3
           prUpdateMobile();
           cancelAnimationFrame(pr.raf);
           pr.raf = requestAnimationFrame(prTick);
@@ -11468,6 +11818,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           return { ...schedule, events };
         }
         function prEnded() {
+          prBeatEarStop();
           if (!pr.userStopped && !pr.ex?.demo && pr.schedule && pr.schedule.duration >= pr.cleanAfter) {
             pr.cleanReady = true;
             $p('prClean').disabled = false;
@@ -11725,6 +12076,60 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           for (const track of ear.stream.getTracks()) track.stop();
           ear.ctx.close().catch(() => {});
         }
+        // ── 5.3: Changes on the beat, listening: each strum's chord, and whether it's the chord due then ──
+        // (the timing itself, early or late, comes later: it needs this device's delay measured first)
+        async function prBeatListen(ex, fromBar) {
+          if (!$p('prListen').checked) { $p('prBeatHeard').hidden = true; return; }
+          const every = $p('prEvery').value;
+          const beats = every === 'beat' ? 1 : every === 'half' ? 2 : (ex.beats || 4);
+          const offset = every === 'bar' ? fromBar : 0;
+          const b = pr.beatEar;
+          if (b && b.from === ex.from && b.to === ex.to) { b.beats = beats; b.offset = offset; return; }   // still listening (it goes round again)
+          prBeatEarStop();
+          const shift = prSoundShift();
+          const state = { from: ex.from, to: ex.to, beats, offset, list: [], ear: null };
+          pr.beatEar = state;
+          prDrawBeatHeard(state);
+          let ear;
+          try { ear = await prEarStart({ listenFor: [CE.shiftChord(ex.from, shift), CE.shiftChord(ex.to, shift)] }); }
+          catch (error) {
+            if (pr.beatEar === state) pr.beatEar = null;
+            $p('prBeatHeard').hidden = false;
+            $p('prBeatHeard').textContent = `The microphone isn’t available (${String(error.message || error.name || error).slice(0, 90)}). Mark a clean round yourself.`;
+            return;
+          }
+          if (pr.beatEar !== state || !player?.playing) { if (pr.ear === ear) prEarStop(); return; }
+          state.ear = ear;
+          const names = { [ear.listenFor[0]]: ex.from, [ear.listenFor[1]]: ex.to };
+          ear.onChord = (heard) => {
+            if (pr.beatEar !== state || !player?.playing || !pr.schedule) return;
+            const position = player.position() - (performance.now() - heard.at) / 1000;   // when the strum began
+            const due = T.expectedChange({ position, countIn: pr.schedule.countInDuration || 0, tempo: pr.schedule.tempo || prTempo(), beats: state.beats, from: state.from, to: state.to, offset: state.offset });
+            if (!due) return;   // the count-in
+            const name = heard.name ? names[heard.name] : null;
+            state.list.push({ name, due: due.chord, right: name === due.chord });
+            prDrawBeatHeard(state);
+          };
+        }
+        function prBeatEarStop() {
+          const b = pr.beatEar;
+          if (!b) return;
+          pr.beatEar = null;
+          if (b.ear && pr.ear === b.ear) prEarStop();
+          if (b.list.length) prDrawBeatHeard(b, { done: true });
+        }
+        function prDrawBeatHeard(state, { done = false } = {}) {
+          const box = $p('prBeatHeard');
+          box.hidden = false;
+          const n = state.list.length;
+          const right = state.list.filter((x) => x.right).length;
+          const unsure = state.list.filter((x) => x.name === null).length;
+          const title = !n
+            ? 'Listening: strum once on each beat 1'
+            : `${done ? 'Heard' : 'Hearing'}: ${right} of ${n} strum${n === 1 ? '' : 's'} the chord due${unsure ? ` · not sure ${unsure}` : ''}`;
+          const list = done ? state.list.slice(-48) : state.list.slice(-16);
+          box.innerHTML = `<span class="pr-heard-title">${escapeHtmlText(title)}</span>${list.map((h) => `<i class="${h.name === null ? 'unsure' : (h.name === state.from ? 'from' : 'to')}${h.name !== null && !h.right ? ' wrong' : ''}" title="${h.name === null ? 'Not sure which chord' : h.right ? `${escapeHtmlText(h.name)}, as due` : `${escapeHtmlText(h.name)}: ${escapeHtmlText(h.due)} was due`}">${escapeHtmlText(h.name ?? '?')}</i>`).join('')}`;
+        }
         // ── 5.1: Test the chord listener (the foot of the home screen) ──
         // Each strum, listed with the chord heard: to see whether the microphone hears your chords
         function prEarTestShow(open) {
@@ -11947,7 +12352,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           const count = Number(raw);
           if (!attempt || raw === '' || !Number.isInteger(count) || count < 0 || count > 999) { $p('prSaveStatus').textContent = 'Enter a whole number from 0 to 999.'; return; }
           const best = PP.bestScore(pr.progress, attempt.exId, attempt.label);
-          pr.progress = PP.logScore(pr.progress, attempt.exId, { date: todayKey(), count, label: attempt.label });
+          pr.progress = PP.logScore(pr.progress, attempt.exId, { date: todayKey(), time: prNowTime(), count, label: attempt.label });
           prSaveProgress(); pr.pendingScore = null; $p('prScoreEntry').hidden = true;
           $p('prBigMain').textContent = String(count);
           $p('prBigSub').textContent = best === null ? 'Your first score for this pair' : 'Clean changes (earlier best ' + best + ')';
@@ -11977,11 +12382,11 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           const tempo = Number(effectiveConfig()?.song?.tempo);
           if (!pr.opened && tempo) $p('prTempo').value = String(Math.max(50, Math.min(120, tempo)));
           pr.opened = true;
-          // 4.94.2: already open (an exercise opened from Free Practice's home, say): the page behind
+          // 4.94.2: already open (an exercise opened from My Practice's home, say): the page behind
           // stays as it is (taking it again would keep it inert after Close)
           const already = !practiceEl.hidden;
           if (!already) pr.returnFocus = document.activeElement;
-          if (!already) pr.inertElements = [...document.body.children].filter((el) => el !== practiceEl && el !== $p('prHelpDialog') && el !== $p('prPlanPreview') && el.id !== 'askDialog' && !['SCRIPT','STYLE'].includes(el.tagName) && !el.contains(practiceEl)).map((el) => ({ el, inert: el.inert }));
+          if (!already) pr.inertElements = [...document.body.children].filter((el) => el !== practiceEl && el !== $p('prHelpDialog') && el.id !== 'askDialog' && !['SCRIPT','STYLE'].includes(el.tagName) && !el.contains(practiceEl)).map((el) => ({ el, inert: el.inert }));
           if (!already) for (const item of pr.inertElements) item.el.inert = true;
           practiceEl.hidden = false;
           practiceEl.focus();
@@ -11997,6 +12402,8 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           if (player && player.playing) prStop();
           prSessionEnd();
           pr.routine = null;
+          pr.fromSong = null;   // 5.3
+          pr.openSong = null;
           $p('prRoutineBar').hidden = true;
           practiceEl.hidden = true;
           for (const item of pr.inertElements || []) item.el.inert = item.inert;
@@ -12785,8 +13192,8 @@ function showTab(tab) {
             minute.title = `One-minute changes: how many clean changes from ${c.from} to ${c.to} in a minute? It listens, counts them and gives tips after. Your scores are kept`;
             minute.addEventListener('click', () => { document.getElementById('learnChangesDialog').close(); practiseChange('one-minute', c.from, c.to); });
             const practise = Object.assign(document.createElement('button'), { type: 'button', textContent: 'To a beat' });
-            practise.title = `Back and forth between ${c.from} and ${c.to}, in time with a click (Free Practice)`;
-            practise.addEventListener('click', () => { document.getElementById('learnChangesDialog').close(); practiseChange('chord-change', c.from, c.to); });
+            practise.title = `Changes on the beat: one strum of ${c.from} on beat 1, change, one strum of ${c.to} on the next beat 1, in time with a click`;
+            practise.addEventListener('click', () => { document.getElementById('learnChangesDialog').close(); practiseChange('change-beat', c.from, c.to); });   // 5.3
             if (c.missing) { practise.disabled = true; minute.disabled = true; }
             actions.append(minute, practise);
             row.append(shapes, text, actions);
@@ -12798,7 +13205,7 @@ function showTab(tab) {
           document.getElementById('learnChangesDialog').showModal();
         }
         document.getElementById('learnChangesButton').addEventListener('click', openLearnChanges);
-        // 4.99.6: Practise a song: a plan of Free Practice exercises from this song (src/song-practice.js)
+        // 4.99.6: Practise a song: a plan of My Practice exercises from this song (src/song-practice.js)
         // 4.99.17: the song's own plan (the Practice tab, learn/practice-plan.txt) if it has one
         const PLAN_FILE = 'practice-plan.txt';
         let planCache = { folder: undefined, text: '' };
@@ -12920,9 +13327,9 @@ function showTab(tab) {
             const L = learnSong(songCapo(effectiveConfig()));   // the song as written (no shift): the plan's chords are in its own key
             choices = window.ukemusic.songPlanStepChoices({ ir: L.ir, changes: window.ukemusic.learn.songChanges(L.ir, L.library, { tuningName: L.instrument.tuningName }) });
           } catch (_e) { choices = window.ukemusic.songPlanStepChoices({}); }
-          // 4.99.20: the song's own steps first; Free Practice's exercises behind More exercises…
-          const exercises = choices.filter((c) => c.group.startsWith('Free Practice'));
-          const shown = all ? exercises : choices.filter((c) => !c.group.startsWith('Free Practice'));
+          // 4.99.20: the song's own steps first; My Practice's exercises behind More exercises…
+          const exercises = choices.filter((c) => c.group.startsWith('My Practice'));
+          const shown = all ? exercises : choices.filter((c) => !c.group.startsWith('My Practice'));
           add.replaceChildren(new Option('+ Add step', ''));
           if (all) add.appendChild(new Option('◀ The song\'s own steps', '__song'));
           const groups = new Map();
@@ -15276,7 +15683,7 @@ function showTab(tab) {
         document.getElementById('newSongCancel').addEventListener('click', () => newSongDialog.close());
         newSongDialog.addEventListener('click', (event) => { if (event.target === newSongDialog) newSongDialog.close(); });
         document.getElementById('libWrite').addEventListener('click', () => { newSongDialog.close(); fromLibrary(newFile); });
-        // 4.94: Free Practice from the home screen's tab: under the top bar, so Songs takes you back
+        // 4.94: My Practice from the home screen's tab: under the top bar, so Songs takes you back
         document.getElementById('libPractice').addEventListener('click', () => {
           const library = document.getElementById('library');
           const bar = library.querySelector('.library-bar');
@@ -15673,7 +16080,7 @@ function showTab(tab) {
               // 5.2.1: One-minute changes first (it listens); the beat is the next item
               contextRuns.set('practise', () => practiseChange('one-minute', chord, to));
               items.push({ id: 'practise', label: `Practise changing ${chord} to ${to} (one minute)` });
-              contextRuns.set('practise-beat', () => practiseChange('chord-change', chord, to));
+              contextRuns.set('practise-beat', () => practiseChange('change-beat', chord, to));   // 5.3: Changes on the beat
               items.push({ id: 'practise-beat', label: `Practise changing ${chord} to ${to} to a beat` });
             }
             items.push({ separator: true });

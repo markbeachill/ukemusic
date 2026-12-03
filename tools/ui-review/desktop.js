@@ -143,7 +143,7 @@ async function launch() {
   });
   async function library() {
     await closeDialogs();
-    // 4.94.2: Free Practice left open (from a song's Learn tab, say) covers the library
+    // 4.94.2: My Practice left open (from a song's Learn tab, say) covers the library
     await page.evaluate(() => { const b = document.getElementById('practiceClose'); if (b && !document.getElementById('practice').hidden) b.click(); });
     await page.evaluate(() => window.ukemusicShowLibrary());
     await page.waitForTimeout(500);
@@ -327,7 +327,7 @@ async function launch() {
     await page.evaluate(() => document.getElementById('planReset').click()); await page.waitForTimeout(400);
     await page.click('#askOk').catch(() => {}); await page.waitForTimeout(600);
   });
-  await safe('R12', async () => { await tab('Learn'); await page.click('#learnDrillButton'); await page.waitForTimeout(1500); await shot('R12', 'Shapes: drill this song\'s chord shapes in Free Practice'); await page.click('#practiceClose').catch(() => page.keyboard.press('Escape')); await page.waitForTimeout(600); });
+  await safe('R12', async () => { await tab('Learn'); await page.click('#learnDrillButton'); await page.waitForTimeout(1500); await shot('R12', 'Shapes: drill this song\'s chord shapes in My Practice'); await page.click('#practiceClose').catch(() => page.keyboard.press('Escape')); await page.waitForTimeout(600); });
 
   // ── A: Picking (the Accompaniment button on the web player) ──
   await safe('A1', async () => { await open("Brahms' Lullaby"); await tab('Pick'); await shot('A1', 'Picking: choose a picking pattern'); });
@@ -431,7 +431,7 @@ async function launch() {
     } finally { await simple(false); }
   });
 
-  // ── F: Free Practice ──
+  // ── F: My Practice ──
   await safe('F', async () => {
     await library(); await page.click('#libPractice'); await page.waitForSelector('#practice:not([hidden])', { timeout: 15000 }); await page.waitForTimeout(1500);
     await practiceShots(page, shot, log, { phone: false });

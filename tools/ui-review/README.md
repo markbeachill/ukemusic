@@ -34,7 +34,7 @@ npm run ui-review -- --page           only remake the page, from the pictures al
 npm run ui-review -- --out "D:\UI review 4.52"     somewhere else (to keep an earlier review)
 ```
 
-Section letters are in `catalog.json`: L Library, S Song sheet, P Playing, R Learn, A Accompaniment, E Writing and editing, X Export and download, G Settings, F Free Practice, D Devices and sync. The other pictures from the last run are kept, so a part can be redone on its own.
+Section letters are in `catalog.json`: L Library, S Song sheet, P Playing, R Learn, A Accompaniment, E Writing and editing, X Export and download, G Settings, F My Practice, D Devices and sync. The other pictures from the last run are kept, so a part can be redone on its own.
 
 ## The review page
 
@@ -63,7 +63,7 @@ If a step fails every time, the app has probably changed (a button renamed or mo
 | `run.js` | `npm run ui-review`: runs the rest in order. Builds the web player (`node web/make.js`) and serves it on this computer while the iPad and iPhone pictures are taken. |
 | `desktop.js` | Opens the desktop app (with Playwright's Electron support), goes to each screen and takes its picture. |
 | `web.js` | The same for the web player, as an iPad or an iPhone. |
-| `practice.js` | The Free Practice screens: the same for both apps, so one set of steps. |
+| `practice.js` | The My Practice screens: the same for both apps, so one set of steps. |
 | `catalog.json` | The sections, each screen's id and name, and (`notIn`) the screens each app doesn't have. |
 | `build.js` | Puts the pictures and the page together in the `UI review` folder. |
 | `page.html` | The review page (the list of screens is put into it by `build.js`). |

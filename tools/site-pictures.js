@@ -217,7 +217,7 @@ async function desktop() {
       await open('Picking Song'); await tab('Pick'); await page.click('#learnPickButton'); await page.waitForSelector('#learnPickDialog[open]'); await page.waitForTimeout(700);
       await shot('picking'); await closeDialogs();
     });
-    // Free Practice
+    // My Practice
     // (4.87: the first visit shows six slides first: closed, for the home screen behind them)
     const practiceHome = async () => {
       await library(); await page.click('#libPractice'); await page.waitForSelector('#practice:not([hidden])', { timeout: 15000 }); await page.waitForTimeout(1500);
@@ -249,7 +249,7 @@ async function desktop() {
       await page.evaluate(() => document.getElementById('prStart').click()); await page.waitForTimeout(13000);
       await shot('learn-strum'); await page.evaluate(() => document.getElementById('prStop').click()); await page.click('#practiceClose').catch(() => {}); await page.waitForTimeout(500);
     });
-    // 4.99.8: Learn → Practise this song: the plan running in Free Practice (its first step, the shapes)
+    // 4.99.8: Learn → Practise this song: the plan running in My Practice (its first step, the shapes)
     await scene('song-practice', async () => {
       await open('The Wild Rover'); await tab('Learn'); await page.click('#songPracticeButton'); await page.waitForTimeout(2500);
       await page.evaluate(() => { const d = document.getElementById('prHelpDialog'); if (d && d.open) d.close(); }); await page.waitForTimeout(3500);

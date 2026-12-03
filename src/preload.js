@@ -135,7 +135,7 @@ function ensureEditorManager() {
 contextBridge.exposeInMainWorld('ukemusic', {
   // 4.61: the web player (the same code, built for the browser) or the desktop app
   isWeb: typeof process !== 'undefined' && process.platform === 'web',
-  // 4.61: Chords by key (Free Practice): the page, and the desktop's PDF of it in "Practice sheets"
+  // 4.61: Chords by key (My Practice): the page, and the desktop's PDF of it in "Practice sheets"
   keyCharts: {
     chartHtml: (options) => require('./key-charts').chartHtml(options),
     chartKeys: (instrumentId) => require('./key-charts').chartKeys(instrumentId),
@@ -314,6 +314,8 @@ contextBridge.exposeInMainWorld('ukemusic', {
     definitionFromFrets: (frets, name, fingers) => training.definitionFromFrets(frets, name, fingers),
     applyShuffle: (schedule, shapes, instrument) => training.applyShuffle(schedule, shapes, instrument),
     addClicks: (schedule) => training.addClicks(schedule),
+    dropDownbeatClicks: (schedule) => training.dropDownbeatClicks(schedule),   // 5.3
+    expectedChange: (o) => training.expectedChange(o),
     changeTips: (from, to, library, instrument) => training.changeTips(from, to, library, instrument),
     partnersFor: (target) => training.partnersFor(target)
   },
@@ -366,7 +368,10 @@ contextBridge.exposeInMainWorld('ukemusic', {
     streak: (data, today) => practiceProgress.streak(data, today),
     todaySeconds: (data, today) => practiceProgress.todaySeconds(data, today),
     formatMinutes: (s) => practiceProgress.formatMinutes(s),
-    defaults: () => practiceProgress.emptyProgress().routines
+    defaults: () => practiceProgress.emptyProgress().routines,
+    logEntry: (data, entry) => practiceProgress.logEntry(data, entry),   // 5.3: My Practice
+    markDone: (data, key, o) => practiceProgress.markDone(data, key, o),
+    doneToday: (data, date) => practiceProgress.doneToday(data, date)
   },
   practiceHelp: require('./practice-help'),
   // 4.87: the home screen's path, today's session and week; the drawings on cards and slides

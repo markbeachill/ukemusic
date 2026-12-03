@@ -1,5 +1,22 @@
 # Changelog
 
+## v5.3.0 · My Practice: your own routine, the songs you're working on, your history
+
+- **Free Practice is now My Practice**, and its home screen is yours to shape. **Today's practice** (three exercises the app picked) is gone; in its place:
+  - **My routine**: one list of exercises and songs that you choose. Tick what to play today and press **Play my routine**: the ticked ones play one after another, top to bottom, with the same bar as before (Step back, Next step, End). An item you've played today shows **✓ done** with the time, and the button then says **Carry on**. Move items with ↑ ↓, take them out with ✕, change their minutes, and click one to open it with its settings: **Save these settings to my routine** keeps a change.
+  - The first time, the list starts with what Today's practice would have given you, ticked, and the steps of any routines you made yourself, unticked, so nothing is lost. The Routines category has gone from All exercises.
+  - **Suggestions** under the list, each with its reason: your slowest change ("Am → F is your slowest change (best 22 in a minute). Add Changes on the beat for it?"), the next Getting started step, a song you're working on that isn't in the routine, or an item you haven't played for a fortnight. **Add** it, or **Not now** hides it for a week. The app suggests; you choose.
+  - **Opening an exercise from All exercises is trying it out**: your routine isn't changed, and **+ Add to my routine** adds it with the settings it has then.
+  - **Songs I'm working on** (it was Practise a song): each song's plan, with a tick on each step so you can leave some out today, **▶ Practise**, **Edit plan**, and **+ Add to my routine**, which puts the whole plan in the routine as one item. Twelve songs are kept (it was six).
+  - **History**: your week, a line showing how your best result has gone day by day (a one-minute score, or the tempo you played cleanly), and **All history**: every day you practised, what you played, for how long, and your scores and clean rounds. From now on every exercise you play is kept for this (the last 3,000).
+  - On a phone the three parts are tabs: **Routine**, **Songs** and **History**.
+- **A song's Learn → Practise this song** opens My Practice on Songs, with that song's plan open, instead of a box over the song. Tick the steps you want and press **▶ Practise**; at the end, **Back to** the song closes My Practice and you're where you were.
+- **New exercise: Changes on the beat** (Chords). One strum on beat 1, change chord during the rest of the bar, one strum of the new chord on the next beat 1, at a tempo you set. It's the step after One-minute changes: the change has to land in time, not just fast. Then every 2 beats, then every beat (**Change**).
+  - The click is off on beat 1, so your strum is the only sound there: you hear yourself, and so does the microphone. **Click on beat 1 too** puts it back.
+  - With **Count my changes by listening** on, it shows the chord it heard at each strum, crossed out when it wasn't the chord due then. Timing (early or late) comes in a later version.
+  - **To a beat** in Learn → Changes, **Practise changing C to F to a beat** on the editor's right-click, and a song plan's **to a beat** steps now open Changes on the beat (they were Chord switching).
+- The plan for this, and for the feedback to come (timing against the click, "clean" measured instead of pressed, clean several times in a row, then rhythm), is in `docs/explanation/my-practice-plan.md`.
+
 ## v5.2.1 · Practising a change is One-minute changes, listening; what an update keeps, explained
 
 - **Practising a chord change now opens One-minute changes**, with **Count by listening** on: a minute of changes, counted by the microphone, with tips after the minute (a string that was often quiet, an extra note) and your score kept. It used to open Chord switching, back and forth to a beat. Where:
