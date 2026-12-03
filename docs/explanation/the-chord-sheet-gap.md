@@ -66,7 +66,24 @@ The obvious answer to "the sheet has no timing" is "play along with the recordin
 1. **A play-along doesn't wait.** It runs at full speed through the awkward change and the tricky strum. It works once you are nearly there, but it gives no help with the slow middle stage: one change, one strum, one section, slower, then faster.
 2. **Keeping time is the hard part.** Holding a strum steady through a difficult change is exactly what beginners can't do yet. Dropping into a play-along before that means losing the count, stopping and restarting, which practises getting lost.
 
-So the play-along is the **last** step of learning a song, not the first. Between the bare sheet and the play-along there is a gap where the learner needs the song's timing, at a speed they choose, in pieces.
+So playing along with the **recording** is the last step of learning a song, not the first. Playing **the song** can start on day one: with its timing filled in, at a speed the learner chooses, and in pieces. That's the gap between the bare sheet and the recording.
+
+### The objection: "but where's the fun?"
+
+*Playing the song is practice, and it's the fun kind. Why break it up?*
+
+**It's right about motivation.** Playing the whole song is why people pick up a uke. Practice has to be something people keep doing, and drills on their own make people quit. Playing all the way through has learning value too: flow, getting back in after a mistake, the shape of the whole song.
+
+**It misses why people stall.** Playing along is only fun once you can more or less keep up. Before that you fall behind, fudge the hard change and fill the gaps with extra bars. It feels like playing, but each run-through repeats the same mistakes. That is the "fun but stuck" place many self-taught players live in.
+
+**Often the song becomes the only practice.** Courses and video lessons say the drills are essential (chord changes against the clock, the strum on one chord, the awkward line slowly) but give little real help doing them: a drill is mentioned in passing, isn't spelled out, and isn't tied to the song being learned. So learners pass over the drills and go to the sing-along. The play-along stops being the reward for practice and becomes the whole of it.
+
+**The answer is both, with the drills made easy.**
+- **Play the song from day one,** at a tempo you can manage and a section at a time, with the timing filled in. That is playing, not a drill: it's the recording made reachable. Save the recording for when you can keep up.
+- **Spell the drills out and take them from the song.** The changes to practise are this song's hardest changes; the strum is this song's strum; the line to loop is the line you stumbled on. Learn ranks the changes, Free Practice drills any pair or strum, and **Practise this song** (4.99.6) turns the song into a short plan of steps with a preview.
+- **Make them easy to start, and short,** so they don't get skipped: one button, a minute or two, then back to the song.
+
+So the fun moves earlier rather than being pushed back, and the drills stop being the part people skip. This is also a presentation point (section 8): "play the song today, at your speed" is a stronger promise than "practise properly first".
 
 ## 5. Ukulele vs guitar
 
