@@ -53,7 +53,7 @@ t('the plan ukemusic makes is its own text, and follows the song', () => {
   const plan = SP.songPlan({ title: 'Test', ir, changes, tempo: 100 });
   assert.strictEqual(plan.own, false);
   assert.deepStrictEqual(plan.steps.map((s) => s.label), ['Practise the chord shapes', 'Hard change: G7 → C', 'Hard change: C → F', 'Learn the strum', 'Play the chords in order']);
-  assert.deepStrictEqual(plan.steps.map((s) => s.settings.prTempo), [60, 60, 60, 70, 85]);
+  assert.deepStrictEqual(plan.steps.map((s) => s.settings.prTempo), [60, undefined, undefined, 70, 85]);   // 5.2.1: the changes are One-minute changes: no tempo
   assert.strictEqual(plan.steps[3].strum, 'D>DD');
   // a chord changed in the song: the following words follow it
   const ir2 = parse(SONG.replace(/G7/g, 'G'));
@@ -107,7 +107,8 @@ t('4.99.18: + Add step offers the song\'s own chords, changes, strum and section
   const list = SP.stepChoices({ ir, changes });
   const lines = list.map((c) => c.line);
   assert.ok(lines.includes('2 min  Shapes C F G7'));
-  assert.ok(lines.includes('2 min  Change G7 to C at 60'));
+  assert.ok(lines.includes('1 min  Change G7 to C'));   // 5.2.1: One-minute changes
+  assert.ok(lines.includes('2 min  Change G7 to C to a beat at 60'));
   assert.ok(lines.includes('3 min  Strum D>DD at 70%'));
   assert.ok(lines.includes('3 min  Section Chorus at 85%'));
   assert.ok(lines.includes('3 min  Exercise: Spider walk'));
@@ -117,7 +118,7 @@ t('4.99.18: + Add step offers the song\'s own chords, changes, strum and section
 
 t('4.99.18: the learn sheet prints the song\'s own plan in place of the usual steps', () => {
   const L = require('../src/learn');
-  const own = SP.songPlan({ title: 'T', ir, changes, planText: 'Sing as you play.\n2 min Change G7 to C ; the one we rush\nThen: the song from memory' });
+  const own = SP.songPlan({ title: 'T', ir, changes, planText: 'Sing as you play.\n2 min Change G7 to C at 60 ; the one we rush\nThen: the song from memory' });
   const html = L.learnSheetHtml({ title: 'T', plan: own });
   assert.match(html, /<h2>Practising it <span class="ptime">\(about 2 minutes/);
   assert.match(html, /<p class="pintro">Sing as you play\.<\/p>/);

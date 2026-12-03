@@ -216,7 +216,7 @@ The **Learn** tab helps you play a song without the sheet. Its buttons, from lef
 - **Next chord?** A quiz on each change: you're playing C, what comes next? Hear each answer before you choose.
 - **Practise this song:** a plan in Free Practice made from the song, a few minutes a step, one after another: its chord shapes, its two hardest changes, its strum in steps (at 70% of its tempo), then its chords in order with the strum (85%). If the song has trouble spots, their changes come first. **◀ Back** goes through a step again. At the end, **Play it from memory** takes you back to the song, in the key you practised it in. Free Practice keeps the plan: **Practise a song**, on its home screen, starts it again.
 - **Practise trouble spots:** the places you peeked at or got wrong, looped slowly.
-- **Changes:** every chord change in the song, hardest first, with what each finger does, and a drill or a one-minute challenge for each. **Shapes** drills the song's chord shapes in Free Practice.
+- **Changes:** every chord change in the song, hardest first, with what each finger does, and **Practise** for each: One-minute changes, which listens and counts your clean changes. **To a beat** practises it in time with a click instead. **Shapes** drills the song's chord shapes in Free Practice.
 - **Numbers** on the sheet (I, IV, V…), and **Play in new key** from memory.
 - **Learn sheet:** one page to print, with the chords and how each feels, the parts, the patterns, the hardest changes and the circle of fifths.
 - **Circle of fifths** and **Patterns:** how the song is put together.
@@ -242,7 +242,7 @@ One line per step: the minutes, what to do, **at** a tempo (60, or 70% of the so
 ```
 Count three in every bar, and sing as you play.
 2 min  Shapes
-2 min  Trouble spots
+1 min  Trouble spots
 2 min  Change G7 to C at 60     ; the one we always rush
 3 min  Strum at 70%
 3 min  Section Chorus at 85%
@@ -257,10 +257,13 @@ Then: the song from memory
 | **Trouble spots** | the changes into your trouble spots, if you have any |
 | **Hard changes 2** | the song's two hardest changes (any number up to 6) |
 | **Change G7 to C** | that change |
+| **… to a beat** | after a change step (**Hard changes 2 to a beat**): back and forth in time with the click, for the minutes written, in place of One-minute changes |
 | **Strum** | the song's strum, in steps; **Strum D-DU-UDU**: that one |
 | **Chords in order** | the song itself from its first chord (about 16 changes), as it plays: its bars, strum and timing |
 | **Section Chorus** | that section, as the song plays it, with its words |
 | **Exercise:** *name* | any Free Practice exercise, by its name (**+ Add step** lists them) |
+
+**Trouble spots**, **Hard changes** and **Change** steps are **One-minute changes**: a minute of changes for each pair, counted by listening, with tips after the minute and your score kept. Add **to a beat**, or a tempo (**at 60**), and the step is Chord switching instead: back and forth in time with the click, for the minutes written.
 
 **Shapes**, **Hard changes**, **Strum** and **Chords in order** on their own follow the song: change its chords and they change too. Chords you write stay as written, in the song's own key; play the song in another key or with a capo and they move with it. A chord the song no longer has, or a line ukemusic can't read, is marked under the text. **+ Add step** puts in a ready-made line, filled from the song: its own chords, each of its hardest changes, its strum and its sections, as well as every Free Practice exercise.
 
@@ -301,7 +304,7 @@ A song with tab? **Tab in steps** teaches it in four steps: the chords strummed,
 
 ![One-minute changes from C to F, with Count by listening on](../site/img/one-minute.webp)
 
-**One-minute changes:** how many clean changes between two chords in a minute? Three beeps to get ready, a beep at ten seconds to go, three to stop. Turn on **Count by listening** and the microphone hears which of the two chords you strum and counts each change (strumming the same chord again doesn't count); or count in your head. The chords it hears line up beside the count, and after the minute it says what most often wasn't quite right, such as a string that was often quiet or an extra note. The choice is kept. To see whether it hears your chords, use **Test the chord listener** at the foot of Free Practice: strum, and it lists the chord it heard for each strum.
+**One-minute changes:** how many clean changes between two chords in a minute? Three beeps to get ready, a beep at ten seconds to go, three to stop. **Count by listening** is on unless you turn it off: the microphone hears which of the two chords you strum and counts each change (strumming the same chord again doesn't count); or count in your head. The chords it hears line up beside the count, and after the minute it says what most often wasn't quite right, such as a string that was often quiet or an extra note. The choice is kept. To see whether it hears your chords, use **Test the chord listener** at the foot of Free Practice: strum, and it lists the chord it heard for each strum.
 
 **Practise a song**, near the top, lists the songs you've practised with **Learn → Practise this song** (see [Learning a song by heart](#learning-a-song-by-heart)): press one to go through its plan again.
 

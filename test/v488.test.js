@@ -27,7 +27,7 @@ test('one-minute changes: three beeps and a higher go, a beep at ten seconds, th
 });
 
 test('one-minute changes: Count by listening counts strums (one a chord), never its own beeps, and lets go of the microphone', () => {
-  assert.match(MARKUP, /<input id="prListen" type="checkbox"> Count my changes by listening/);
+  assert.match(MARKUP, /<input id="prListen" type="checkbox"(?: checked)?> Count my changes by listening/);
   assert.match(MARKUP, /<button id="prListenToggle" type="button" class="pr-listen" hidden aria-pressed="false"/);
   assert.match(JS, /getUserMedia\(\{ audio: \{ echoCancellation: false, noiseSuppression: false, autoGainControl: false \} \}\)/);
   assert.match(JS, /level > Math\.max\(0\.02, ear\.floor \* 5\) && level > ear\.prev \* 1\.8 && now - ear\.last > 280/);

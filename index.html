@@ -4699,7 +4699,7 @@
               <span class="pr-pair"><select id="prFromRoot"></select><select id="prFromType" aria-label="Coming from: type"></select></span>
             </div>
             <div class="pr-chips" id="prPartners"></div>
-            <label class="pr-check" data-not="change"><input id="prListen" type="checkbox"> Count my changes by listening (the microphone hears which chord you strum)</label>
+            <label class="pr-check" data-not="change"><input id="prListen" type="checkbox" checked> Count my changes by listening (the microphone hears which chord you strum)</label>
             <label class="pr-field" data-not="oneminute">Change
               <select id="prEvery">
                 <option value="bar">every bar</option>
@@ -4913,6 +4913,7 @@
         <div class="pr-slide-nav"><button type="button" id="prSlideBack">← Back</button><span id="prSlideDots" class="pr-slide-dots" aria-hidden="true"></span><button type="button" id="prSlideNext" class="primary" autofocus>Next →</button></div>
       </form>
     </dialog>
+
 
 
 
@@ -12779,14 +12780,15 @@ function showTab(tab) {
             text.append(title, tip);
             const actions = document.createElement('div');
             actions.className = 'lc-actions';
-            const practise = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Practise' });
-            practise.title = `Back and forth between ${c.from} and ${c.to}, in time (Free Practice)`;
-            practise.addEventListener('click', () => { document.getElementById('learnChangesDialog').close(); practiseChange('chord-change', c.from, c.to); });
-            const minute = Object.assign(document.createElement('button'), { type: 'button', textContent: 'One minute' });
-            minute.title = `How many clean changes from ${c.from} to ${c.to} in a minute? Your scores are kept`;
+            // 5.2.1: Practise is One-minute changes (it listens and gives tips after); the beat is the other button
+            const minute = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Practise', className: 'primary' });
+            minute.title = `One-minute changes: how many clean changes from ${c.from} to ${c.to} in a minute? It listens, counts them and gives tips after. Your scores are kept`;
             minute.addEventListener('click', () => { document.getElementById('learnChangesDialog').close(); practiseChange('one-minute', c.from, c.to); });
+            const practise = Object.assign(document.createElement('button'), { type: 'button', textContent: 'To a beat' });
+            practise.title = `Back and forth between ${c.from} and ${c.to}, in time with a click (Free Practice)`;
+            practise.addEventListener('click', () => { document.getElementById('learnChangesDialog').close(); practiseChange('chord-change', c.from, c.to); });
             if (c.missing) { practise.disabled = true; minute.disabled = true; }
-            actions.append(practise, minute);
+            actions.append(minute, practise);
             row.append(shapes, text, actions);
             list.appendChild(row);
           }
@@ -15668,8 +15670,11 @@ function showTab(tab) {
             items.push({ id: 'shape', label: `Chord shape for ${chord}…` });
             if (hit.next) {
               const to = shownChord(hit.next);
-              contextRuns.set('practise', () => practiseChange('chord-change', chord, to));
-              items.push({ id: 'practise', label: `Practise changing ${chord} to ${to}` });
+              // 5.2.1: One-minute changes first (it listens); the beat is the next item
+              contextRuns.set('practise', () => practiseChange('one-minute', chord, to));
+              items.push({ id: 'practise', label: `Practise changing ${chord} to ${to} (one minute)` });
+              contextRuns.set('practise-beat', () => practiseChange('chord-change', chord, to));
+              items.push({ id: 'practise-beat', label: `Practise changing ${chord} to ${to} to a beat` });
             }
             items.push({ separator: true });
           }
