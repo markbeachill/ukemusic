@@ -12,7 +12,7 @@ A sheet pasted from the web usually **looks** right in ukemusic and **plays** wr
 
 Tested on a traditional waltz from a chord site (below), the pasted sheet plays its first verse and chorus in **17 bars of 4/4**; the song, as commonly sung, is a waltz with about **16 bars of 3/4 in the verse alone**, and a later `[Chorus]` that means "play the chorus again" plays nothing.
 
-Of the three AI prompts, only **ready to practise** (and the in-app version of it) sets out to fix this. **Tidy a sheet** deliberately keeps the one-bar assumption.
+Of the three AI prompts, only **ready to practise** (and the in-app version of it) sets out to fix this. **Tidy a sheet** deliberately keeps the one-bar assumption. **SongFix2**, the owner's local review system that the in-app version connects to, goes furthest: it checks timing against written references and counts bars with the app's own rules (section 4a).
 
 ## 1. The problems, spelled out
 
@@ -134,7 +134,34 @@ What it doesn't cover, judged against The Wild Rover:
 - Ready to practise: *make it playable.* Fills the timing from what the AI knows of the song, and says what it guessed.
 - With the song's files: *the same, round-trip,* with the song's own settings going out and a check of bars and words coming back.
 
-*A note on the third prompt.* Bring back also reads `REVIEW.md` and an edit list, `EDITS.txt`, which neither prompt in the repo asks for. If the system you use produces those from instructions of its own, it isn't in the repo, and it's worth adding here.
+## 4a. SongFix2: the full review the in-app system connects to
+
+SongFix2 is the owner's own review system, kept in a local `SongFix2` folder beside the app and deliberately **not** in Git: a long prompt (`SONGFIX.md`), a Python script (`songfix2.py`) and a casebook of lessons (`lessons/`). The in-app system is its front door: the **AI chat zip** is one of SongFix2's inputs, and **Bring back** reads what SongFix2 returns (`REVIEW.md`, an edit list `EDITS.txt`). Described here from its README and `SONGFIX.md` as of 3 December 2026.
+
+**What it does differently from the two prompts.** It reviews a chart that is already in ukemusic, against **written references** (a score of the original, one or more ukulele arrangements, audio only when asked), and changes nothing without approval:
+
+- **A 13-point checklist**, each finding its own lettered row, every row with an evidence label: VERIFIED (against a named source), USER-CONFIRMED, INFERRED, PROPOSED or UNRESOLVED. *"The chart itself is not evidence that a chord, cue or length is right."*
+- **Bars counted by the app's own rules.** `tools/bars.js` runs ukemusic's playback code from `../src` and gives beats and bars for the song, each section and each line; every timing change shows the **old and new counts**. Without the folder (uploaded files), the count is done by hand and labelled provisional.
+- **The timing problems by name:** chord cues word by word, with pickups and chord attacks that lead the word; holds at every section change; the same correction wherever the same phrase recurs; recaps and alternate endings that would be played; a tempo row on every run; time and strum proposed when missing; slash-notation sources translated into ukemusic lengths.
+- **Approval, then verification:** one table, "Approve A, C and D", then `check` (words, chords, key, bars, settings, notes unchanged except as approved) and a private HTML comparison.
+
+**Against the 15 problems (section 1)** it covers every row except the raw-sheet ones (14, alignment lost in copying, and 9 as pasted text), because it starts after Paste. It is the only one of the four that checks timing against evidence rather than the AI's memory of the song.
+
+**What its casebook shows about the gap.** In four of the six songs reviewed so far, a chart that already played turned out to play the wrong number of bars (Forget You and Amazing Grace kept theirs):
+
+| Song (owner's chart) | Bars before → after | What was wrong |
+|---|---|---|
+| Folsom Prison (in G) | 62 → 50 | A chord recap after the ending was being played |
+| Baby Love | 101 → 85 | Phrases a bar too long against the arrangement |
+| How Long | 97 → 89 | Two chords that share a bar, written as two bars, eight times |
+| Heh Mr Tamborine Man | 123 → 118 → 120 | Intro and recap, then holds before the chorus |
+| Amazing Grace | 80 → 80 | Checked: pickups left room; 3/4 written in, timing unchanged |
+
+That is the chord sheet gap measured: the errors are in bars, not chords, and they are invisible until counted.
+
+**It also found the ready-to-practise prompt's weak spots**, and several fixes went back into `ai-practice.txt` (keep notation that already works, take nothing out without saying so, the chart isn't evidence). From a chat answer for Amazing Grace (22 November 2026): the AI rewrote `[Cx3]` as `[C x3]` (churn), dropped comment lines without returning them, and called each plain chord "one complete bar", which is true only on the beat.
+
+**One thing in SONGFIX.md is out of date.** It says *"Ukemusic plays the tempo in song.ini"* and puts approved tempo and `beats_per_bar` in song.ini. Since 4.99.28 a song's tempo, time and strum are lines in the song's text (`{tempo: N}`, `{time: 3/4}`, its first strum), and the app moves them out of an older song.ini when it reads the song. Approved tempo and time should now go in the chart.
 
 ## 5. A short checklist for a sheet from the web
 
