@@ -109,6 +109,13 @@ button { cursor: pointer; }
 .songs { display: grid; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
 .song-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; text-align: left; padding: 14px 16px; border: 0; border-top: 1px solid var(--line); background: none; }
 .song-row:first-child { border-top: 0; }
+/* 5.6: a song and its Practise button */
+.song-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-top: 1px solid var(--line); }
+.song-line:first-child { border-top: 0; }
+.song-line .song-row { border-top: 0; }
+.song-line:hover { background: var(--accent-soft); }
+.song-practise { margin-right: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.song-practise:hover { background: var(--accent-soft); }
 .song-row:hover { background: var(--accent-soft); }
 .song-row .t { font-weight: 700; font-size: 17px; min-width: 0; overflow-wrap: anywhere; }
 .song-row .a { grid-column: 1; color: var(--muted); font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
@@ -659,7 +666,7 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
         <button id="editTabWords" type="button" role="tab" aria-selected="true">Words &amp; chords</button>
         <button id="editTabInfo" type="button" role="tab" aria-selected="false">Details</button>
         <button id="editTabNotes" type="button" role="tab" aria-selected="false">Notes</button>
-        <button id="editTabPlan" data-feature="songPracticePlan" type="button" role="tab" aria-selected="false" title="How to practise this song: the plan Learn → Practise this song runs. Change it to make it your own">Practice</button>
+        <button id="editTabPlan" data-feature="songPracticePlan" type="button" role="tab" aria-selected="false" title="Practise this song in My Practice: its steps (shapes, hard changes, strum, then the song). Change steps there makes the plan your own">Practice</button>
       </div>
     </header>
     <main class="panel gutter edit-main"><p id="autosaveNote" class="note">Changes save automatically on this device. Dropbox-linked songs also sync to the shared folder.</p><div id="saveRecovery" role="alert" hidden><p>Your changes have not been saved. Keep this editor open, retry, or save a local copy.</p><button id="retrySave" class="btn" type="button">Retry save</button> <button id="saveLocalCopy" class="btn" type="button">Save a local copy</button></div>
@@ -1181,11 +1188,11 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     } catch (_e) { /* the first draw, before your instrument is read: no label */ }
     // 4.69: built-in songs, and yours that started as one, say so
     const origin = s.from === 'built-in' ? '<span class="badge mine" title="A built-in song you have changed. Delete it to go back to the built-in one.">Built-in, changed</span>' : '';
-    return `<button class="song-row${s.builtIn ? ' built' : ''}" type="button" data-id="${esc(s.id)}">
+    return `<div class="song-line"><button class="song-row${s.builtIn ? ' built' : ''}" type="button" data-id="${esc(s.id)}">
           <span class="t">${esc(s.title)}${origin}</span>
           <span class="a">${esc([s.settings?.song?.artist, s.settings?.song?.year].filter(Boolean).join(', ') || ' ')}${s.edited && !s.from ? '<span class="changed" title="Changed on this device since it last came from the desktop app (Back up all songs takes it there)"> · changed here</span>' : ''}${ownName ? `<span class="inst" title="This song has an instrument of its own"> · ${esc(ownName)}</span>` : ''}</span>
           <span class="k">${k ? esc(U.keys.describe(k)) : ''}</span>
-        </button>`;
+        </button><button class="song-practise" type="button" data-id="${esc(s.id)}" title="Practise ${esc(s.title)} in My Practice: its shapes, its hardest changes, its strum, then the song" aria-label="Practise ${esc(s.title)}">Practise</button></div>`;
   }
   // 5.0 (UI review D5): "New here? Open Amazing Grace and press Play.", until a song has been played
   // or the ✕ is tapped (on this device)
@@ -1217,6 +1224,8 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     if (!showBuiltIn && builtins.size) parts.push(`<div class="group-foot"><button id="showBuiltIn" class="link-button" type="button">Show the ${builtins.size} built-in songs</button></div>`);
     $('songList').innerHTML = parts.join('') || '<div class="empty">Loading the songs…</div>';
     for (const row of $('songList').querySelectorAll('.song-row')) row.addEventListener('click', () => openSong(row.dataset.id));
+    // 5.6: Practise: the song into My Practice (its steps, on the Songs tab)
+    for (const b of $('songList').querySelectorAll('.song-practise')) b.addEventListener('click', () => { openSong(b.dataset.id); if (view.song?.id === b.dataset.id) practiseSongPlan(); });
     const hide = $('hideBuiltIn'); if (hide) hide.addEventListener('click', () => setShowBuiltIn(false));
     const show = $('showBuiltIn'); if (show) show.addEventListener('click', () => setShowBuiltIn(true));
     try { renderSetlists(); } catch (_e) { /* not set up yet: it draws itself when it is */ }
@@ -2111,10 +2120,9 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
       $(panel).setAttribute('role', 'tabpanel');
       $(panel).setAttribute('aria-labelledby', tab);
     }
-    if (name === 'editTabPlan') renderPlanTab();
   }
   document.querySelector('#editView [role="tablist"]').addEventListener('keydown', event => {
-    const tabs = ['editTabWords','editTabInfo','editTabNotes','editTabPlan']; const i = tabs.indexOf(document.activeElement.id);
+    const tabs = ['editTabWords','editTabInfo','editTabNotes']; const i = tabs.indexOf(document.activeElement.id);
     if (i < 0 || !['ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return;
     event.preventDefault(); const n = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (i + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
     showEditTab(tabs[n]); $(tabs[n]).focus();
@@ -2122,7 +2130,8 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
   $('editTabWords').addEventListener('click', () => showEditTab('editTabWords'));
   $('editTabInfo').addEventListener('click', () => showEditTab('editTabInfo'));
   $('editTabNotes').addEventListener('click', () => showEditTab('editTabNotes'));
-  $('editTabPlan').addEventListener('click', () => showEditTab('editTabPlan'));
+  // 5.6: Practice opens My Practice on this song (its steps are changed there)
+  $('editTabPlan').addEventListener('click', async () => { await flushEdit(); practiseSongPlan(); });
   // the details: the song's own facts (song.ini in the desktop app)
   $('fKey').innerHTML = '<option value="auto">Work it out</option>' + U.keys.choices().map((k) => `<option value="${esc(k)}">${esc(k)}</option>`).join('');
   $('fCapo').innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i}">${i ? i : 'None'}</option>`).join('');
@@ -3463,14 +3472,29 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
     stop();
     window.ukemusicPractiseSong(plan, { preview });   // 4.99.20: a preview first
   }
-  // 4.99.20: Edit plan (from the preview): ✎ Edit → Practice (with all features)
+  // 5.6: Change steps (a song's card in My Practice): the plan editor, with the song open, in My
+  // Practice's own dialog (it was ✎ Edit → Practice); Done puts it back
   window.ukemusicCanEditSongPlan = () => !document.documentElement.hasAttribute('data-simple');
-  window.ukemusicEditSongPlan = (song) => {
-    const close = document.getElementById('practiceClose');
-    if (close) close.click();
-    if (song && song.id && view.song?.id !== song.id && songs.has(song.id)) openSong(song.id);
-    setTimeout(() => { $('editBtn').click(); setTimeout(() => showEditTab('editTabPlan'), 300); }, 300);
+  const planPanel = $('editPlanPanel');
+  const planPanelHome = { parent: planPanel.parentElement, next: planPanel.nextElementSibling };
+  window.ukemusicEditSongPlan = async (song, host) => {
+    if (song && song.id && view.song?.id !== song.id) { if (!songs.has(song.id)) return false; openSong(song.id); }
+    if (!view.song) return false;
+    host.replaceChildren(planPanel);
+    planPanel.hidden = false;
+    renderPlanTab();
+    return true;
   };
+  window.ukemusicSongPlanDone = async () => {
+    clearTimeout(planTimer);
+    if (view.song && $('planText').value !== (view.song.practicePlan || U.songPlanAutoText)) setPlan($('planText').value);
+    await flushEdit();
+    planPanel.hidden = true;
+    planPanelHome.parent.insertBefore(planPanel, planPanelHome.next);
+    return view.song ? songPlanFor() : null;
+  };
+  // 5.6: Go to my songs (My Practice, no songs yet): the song list
+  window.ukemusicShowSongs = () => { if (view.song) $('backBtn').click(); };
   $('learnPracticeBtn').addEventListener('click', () => practiseSongPlan());
   // 4.99.17: Edit → Practice: the plan as steps, and as text to change; yours once you change it
   // (kept with the song), ukemusic's own until then

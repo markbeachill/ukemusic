@@ -38,7 +38,7 @@
     { id: 'shapesAcross', app: 'both', where: 'Song → Instrument, and Settings; web: the song page, and Settings', name: 'The shapes you know on another instrument: ukulele shapes on a baritone, baritone shapes on a ukulele', level: 'all' }, // 4.99
     { id: 'tempoTime', app: 'desktop', where: 'Song', name: 'Tempo and time', level: 'simple' },
     { id: 'songStrum', app: 'desktop', where: 'Song', name: 'The song\'s strum', level: 'all' },
-    { id: 'songPractice', app: 'both', where: 'Learn → Practise this song; web: Learn; My Practice → Songs I\'m working on', name: 'Practise a song: a plan of My Practice exercises from the song', level: 'simple' }, // 4.99.6
+    { id: 'songPractice', app: 'both', where: 'Learn → Practise this song; Practise in the song list; My Practice → Songs', name: 'Practise a song: a plan of My Practice exercises from the song', level: 'simple' }, // 4.99.6
     { id: 'strumBuilder', app: 'both', where: 'Song → Build a strum…, Help → Strum Builder, the strum library; web: the song\'s Strum menu', name: 'The strum builder and My strums', level: 'all' }, // 4.99.4
     // ── Desktop: Display ──
     { id: 'style', app: 'desktop', where: 'Display', name: 'Style sets, the Stage look, the stylesheet', level: 'all' },
@@ -86,7 +86,7 @@
     // ── Desktop: song tabs ──
     { id: 'detailsMore', app: 'desktop', where: 'the song: Details tab', name: 'Album, source, difficulty, licence', level: 'simple' },
     { id: 'songLinks', app: 'desktop', where: 'the song: Links tab', name: 'Links', level: 'simple' },
-    { id: 'songPracticePlan', app: 'both', where: 'the song: Practice tab; web: Edit → Practice', name: 'A song\'s own practice plan, to change', level: 'all' }, // 4.99.17
+    { id: 'songPracticePlan', app: 'both', where: 'My Practice → Songs → Change steps (the song\'s Practice tab opens it)', name: 'A song\'s own practice plan, to change', level: 'all' }, // 4.99.17
     { id: 'songExports', app: 'desktop', where: 'the song: Exports tab', name: 'Exports', level: 'simple' },
     { id: 'songChordPro', app: 'desktop', where: 'the song: ChordPro tab', name: 'ChordPro fields', level: 'simple' },
     // ── Settings (greyed in the simple view, not hidden) ──

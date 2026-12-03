@@ -75,6 +75,7 @@
 | **[My Practice](https://markbeachill.github.io/ukemusic/practice/)** | | |
 | 43 exercises: warm-ups, chords, strumming, picking, scales, improvising | ✓ | ✓ |
 | My routine: your own list of exercises and songs, ticked to play in order, with your history | ✓ | ✓ |
+| Four tabs (Today, Exercises, Songs, History); + Add an exercise as often as you like, each with its own chords and tempo | ✓ | ✓ |
 | The microphone hears your chords, whether each change is on the beat, and every stroke of your strum | ✓ | ✓ |
 | Your practice on every device, through Dropbox | ✓ | ✓ |
 | Progressions from memory, major and minor | ✓ | ✓ |

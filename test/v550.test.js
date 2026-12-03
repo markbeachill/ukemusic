@@ -149,7 +149,8 @@ test('the worklet\'s own code runs: the tracker, as text, hears the same strokes
 
 test('5.5.0: version, release notes, handover, the guide', () => {
   const version = require('../package.json').version;
-  assert.strictEqual(version, '5.5.0');
+  const [maj, min] = version.split('.').map(Number);
+  assert.ok(maj > 5 || (maj === 5 && min >= 5), version);   // 5.6.0 and later move on
   const lock = require('../package-lock.json');
   assert.strictEqual(lock.version, version);
   assert.strictEqual(lock.packages[''].version, version);
@@ -157,7 +158,7 @@ test('5.5.0: version, release notes, handover, the guide', () => {
   assert.match(log, /^## v5\.5\.0 · The strumming exercises hear your strum/m);
   assert.ok(log.indexOf('## v5.5.0 ·') < log.indexOf('## v5.4.0 ·'));
   assert.match(read('HANDOVER.md'), /^\| 5\.5\.0 \|/m);
-  assert.match(read('HANDOVER.md'), /^\*\*Version:\*\* 5\.5\.0/m);
+  assert.match(read('HANDOVER.md'), new RegExp(`^\\*\\*Version:\\*\\* ${version.replace(/\./g, '\\.')}`, 'm'));
   assert.match(read('docs/user-guide.md'), /\*\*Hearing your strum\*\* \(every Strumming & rhythm exercise\)/);
   assert.match(read('src/practice-help.js'), /the app plays only the click and hears each stroke/);
 });

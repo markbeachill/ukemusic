@@ -54,6 +54,7 @@ const SECTIONS = [
     rows: [
       { f: '43 exercises: warm-ups, chords, strumming, picking, scales, improvising', web: true, desktop: true, home: true },
       { f: 'My routine: your own list of exercises and songs, ticked to play in order, with your history', web: true, desktop: true },   // 5.3
+      { f: 'Four tabs (Today, Exercises, Songs, History); + Add an exercise as often as you like, each with its own chords and tempo', web: true, desktop: true },   // 5.6
       { f: 'The microphone hears your chords, whether each change is on the beat, and every stroke of your strum', web: true, desktop: true },   // 5.1, 5.4, 5.5
       { f: 'Your practice on every device, through Dropbox', web: true, desktop: true },   // 5.4
       { f: 'Progressions from memory, major and minor', web: true, desktop: true },

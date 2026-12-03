@@ -612,12 +612,55 @@
 .pr-well-done-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-weight: 400; }
 .pr-well-done-actions button.primary { background: #15803d; border-color: #15803d; color: #fff; font-weight: 700; }
 /* ── 5.3: My Practice: your routine on the left; the songs you're working on and your history on the right. On a phone, tabs ── */
-.pr-mine { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: "routine songs" "routine history"; grid-template-rows: auto 1fr; gap: 16px; align-items: start; }
-.pr-mine-tabs { display: none; }
+.pr-mine { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+/* 5.6: four tabs on every screen, kept in sight as the tab's list scrolls */
+.pr-mine-tabs { display: flex; position: sticky; top: 0; z-index: 3; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--panel-bg); box-shadow: 0 0 0 6px var(--toolbar-bg); }
+.practice .pr-mine-tabs button { flex: 1; border: 0; border-radius: 0; padding: 10px 4px; min-height: 44px; font-size: 16px; font-weight: 700; background: none; color: var(--muted); }
+.practice .pr-mine-tabs button + button { border-left: 1px solid var(--border); }
+.practice .pr-mine-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+.pr-mine[data-tab="routine"] .pr-mine-panel:not([data-panel="routine"]),
+.pr-mine[data-tab="exercises"] .pr-mine-panel:not([data-panel="exercises"]),
+.pr-mine[data-tab="songs"] .pr-mine-panel:not([data-panel="songs"]),
+.pr-mine[data-tab="history"] .pr-mine-panel:not([data-panel="history"]) { display: none; }
 .pr-mine-panel { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; min-width: 0; display: grid; gap: 8px; align-content: start; }
-.pr-routine-panel { grid-area: routine; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
-.pr-song-plans { grid-area: songs; }
-.pr-history { grid-area: history; }
+.pr-routine-panel, .pr-song-plans, .pr-history { max-width: 860px; width: 100%; justify-self: center; }
+.pr-routine-panel { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.pr-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pr-exercises { gap: 12px; }
+.pr-exercises .pr-cats { margin: 0; }
+.pr-exercises .pr-foot { margin-top: 8px; }
+.pr-path-section { border: 0; padding: 0; background: none; border-radius: 0; margin-bottom: 4px; }
+.pr-path-section .pr-path-lead { margin: 0 0 10px; }
+.pr-path-section .pr-path { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.pr-path li { display: grid; grid-template-rows: 1fr auto; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--panel-bg); }
+.practice .pr-path li .pr-path-step { border: 0; border-radius: 0; }
+.practice .pr-path li .pr-path-step.next { border: 0; box-shadow: inset 0 0 0 2px var(--pr-cat); }
+.pr-path .pr-card-foot { padding: 0 10px 8px; }
+/* 5.6: a card opens the exercise; + Add puts it in My routine (again, for another copy) */
+.practice .pr-card { padding: 0; gap: 0; cursor: default; }
+.practice .pr-card-open { display: flex; flex-direction: column; gap: 6px; flex: 1; text-align: left; padding: 0 0 8px; border: 0; border-radius: 0; background: none; font: inherit; color: inherit; cursor: pointer; min-height: 0; }
+.pr-card-open > :not(.pr-card-pic) { padding: 0 14px; }
+.pr-card:hover .pr-card-open .pr-card-top strong, .pr-card-open:focus-visible .pr-card-top strong { text-decoration: underline; }
+.pr-card-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; min-height: 34px; }
+.pr-card > .pr-card-foot { padding: 0 14px 12px; }
+.pr-card-count { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+.practice .pr-card-add { margin-left: auto; font-size: 13.5px; font-weight: 700; padding: 4px 12px; border-radius: 8px; border: 1.5px solid var(--accent); color: var(--accent); background: var(--panel-bg); }
+.practice .pr-card-add:hover { background: color-mix(in srgb, var(--accent) 10%, var(--panel-bg)); }
+.pr-card-foot .pr-add-form { flex: 1 1 100%; padding: 6px; gap: 6px; }
+.pr-card-foot .pr-add-form button, .pr-card-foot .pr-add-form select { font-size: 13px; padding: 4px 8px; }
+.pr-card-foot .pr-add-form .primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.pr-song-empty { display: grid; gap: 8px; justify-items: start; }
+.pr-song-empty p { margin: 0; }
+.pr-history .pr-safe { margin-top: 8px; }
+/* 5.6: a song's steps, changed in My Practice */
+.pr-plan-dialog { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 32px); padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--panel-bg); color: var(--text); }
+.pr-plan-dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
+.pr-plan-dialog-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--panel-bg); }
+.pr-plan-dialog-head h2 { margin: 0; font-size: 18px; }
+.pr-plan-dialog-head .primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; padding: 6px 16px; }
+.pr-plan-host { padding: 12px 16px 16px; }
+.pr-plan-host #planPractise, .pr-plan-host #planNoSong { display: none; }
+.pr-plan-host > * { position: static; inset: auto; overflow: visible; padding: 0; }
 .pr-mine-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .pr-home .pr-mine-head h2 { margin: 0; }
 .pr-mine-lead { margin: 0; font-size: 13.5px; }
@@ -675,14 +718,17 @@
 .pr-day-block li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
 .pr-mine-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; }
 @media (max-width: 760px) {
-  .pr-mine { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabs" "panel"; grid-template-rows: auto auto; gap: 8px; }
-  .pr-mine-tabs { grid-area: tabs; display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--panel-bg); }
-  .practice .pr-mine-tabs button { flex: 1; border: 0; border-radius: 0; padding: 9px 0; min-height: 42px; font-weight: 700; background: none; color: var(--muted); }
-  .practice .pr-mine-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
-  .pr-mine-panel { grid-area: panel; padding: 12px; border-radius: 14px; }
-  .pr-mine[data-tab="routine"] .pr-mine-panel:not([data-panel="routine"]),
-  .pr-mine[data-tab="songs"] .pr-mine-panel:not([data-panel="songs"]),
-  .pr-mine[data-tab="history"] .pr-mine-panel:not([data-panel="history"]) { display: none; }
+  .pr-mine { gap: 8px; }
+  .practice .pr-mine-tabs button { font-size: 14.5px; padding: 9px 0; min-height: 42px; }
+  .pr-mine-panel { padding: 12px; border-radius: 14px; }
+  .pr-path-section .pr-path { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; overflow: visible; }
+  .practice .pr-card-open { display: grid; grid-template-columns: 104px minmax(0, 1fr); padding: 0; column-gap: 0; row-gap: 2px; align-items: start; }
+  .pr-card-open > .pr-card-pic { grid-row: 1 / 5; height: auto; align-self: stretch; padding: 22px 8px 8px; border-bottom: 0; border-right: 1px solid var(--pr-line); margin: 0; display: grid; align-content: center; }
+  .pr-card-open > :not(.pr-card-pic) { padding: 0 12px; }
+  .pr-card-open .pr-card-top { padding-top: 10px; }
+  .pr-card-open .pr-card-meta { padding-bottom: 6px; }
+  .practice .pr-card { display: flex; flex-direction: column; }
+  .pr-card > .pr-card-foot { padding: 6px 12px 8px; border-top: 1px solid var(--border); }
   .practice .pr-play-routine { width: 100%; }
   .pr-item { gap: 8px; padding: 6px; }
   .pr-item-what { white-space: normal; }

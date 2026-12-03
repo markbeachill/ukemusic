@@ -32,7 +32,7 @@ const EXTRA = {
 };
 function forExercise(id) {
   const e = exercise(id);
-  if (!e) return { title: 'My Practice', steps: ['Tick what to play in My routine, then press Play my routine. Or try any exercise from All exercises.', 'Getting started suggests an order for a beginner. How it works is always optional.'], goal: 'Practise slowly enough to stay relaxed and in time.' };
+  if (!e) return { title: 'My Practice', steps: ['Tick what to play in My routine (Today), then press Play my routine. Or try any exercise from Exercises.', 'Getting started suggests an order for a beginner. How it works is always optional.'], goal: 'Practise slowly enough to stay relaxed and in time.' };
   const base = MODES[e.mode];
   return { title: e.title, aim: e.aim, steps: [...base.steps, ...(EXTRA[id] ? [EXTRA[id]] : [])], goal: base.goal };
 }
@@ -54,8 +54,8 @@ const SLIDES = {
 };
 const TOUR = [
   { title: 'Welcome to My Practice', text: 'Forty-three short exercises for the things songs need: clean chords, steady strumming, picking, scales and making things up. A few minutes most days beats an hour on Sunday.', pic: 'kinds' },
-  { title: 'Your routine', text: 'My routine is your own list. Tick what to play today, then Play my routine takes you through the ticked ones, one after another. The app suggests things to add; you choose.', pic: 'today' },
-  { title: 'Getting started', text: 'New to the instrument? There’s a suggested order, one new thing at a time, from your first strum to your first tune. Nothing is locked: play whatever you like.', pic: 'path' },
+  { title: 'Your routine', text: 'Four tabs: Today, Exercises, Songs and History. Today is your routine: tick what to play, then Play my routine takes you through the ticked ones, one after another. + Add in Exercises puts an exercise in it (twice, if you want it with other chords).', pic: 'today' },
+  { title: 'Getting started', text: 'New to the instrument? Exercises starts with Getting started: a suggested order, one new thing at a time, from your first strum to your first tune. Nothing is locked: play whatever you like.', pic: 'path' },
   { title: 'In an exercise', text: 'Start counts you in, then you play along. Show me plays one slow round for you to watch. Slow is good: − and + set the speed.', pic: 'buttons' },
   { title: 'You’re the judge', text: 'The app can’t hear you. When a round was clean, press That was clean: it remembers your best speed, and ticks the step in Getting started.', pic: 'clean' },
   { title: 'A little, most days', text: 'History shows your week, how a score or tempo has gone, and every day you practised. Your progress is kept on this device; make a backup now and then under Keep your practice safe.', pic: 'weekpic' }

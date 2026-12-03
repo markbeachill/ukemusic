@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.6.0 · My Practice in four tabs, exercises you add from a catalogue, songs from where songs are
+
+- **Four tabs, the same on a computer and a phone:** **Today** (your routine), **Exercises**, **Songs** and **History**. Each tab shows one thing; nothing hangs underneath it, and the tabs stay at the top as you scroll. It opens on Today.
+- **Exercises is a catalogue.** Every exercise, by kind, with its picture and a line on what it's for. **Getting started** is the first kind until you've done it. **+ Add** puts an exercise in your routine, and you can add the same one again with other settings: One-minute changes for Am → F and again for C → G7, say. Each card says how many are in your routine (**✓ In my routine ×2**). **Add and set it up…** adds it and opens it, to choose its chords and tempo. The long **+ Add an exercise** list is gone: that button now opens the Exercises tab.
+- **Songs come from where songs are.** **Practise** beside each song in the song list (and in its ⋯ menu on the desktop) puts it in My Practice with its steps, like **Learn → Practise this song**. The **+ Add a song** list is gone: that button opens the Songs tab, which says how to add one when it's empty.
+- **A song's steps are changed in My Practice.** **Change steps** on a song's card opens the plan editor (minutes, tempos, notes, + Add step, Edit as text) over My Practice, and **Done** comes back to the card with the new steps. The song's own **Practice** tab (beside Notes on the desktop, under Edit on the web) now opens My Practice on that song, rather than the older plan screen inside the song. This was why a song's Practise seemed to live in the old screens.
+- **Keep your practice safe** is in History; **How My Practice works**, the guide to print and the chord listener test are at the foot of Exercises.
+
 ## v5.5.0 · The strumming exercises hear your strum: every stroke, played, missed or added
 
 - **Every stroke heard.** In the Strumming & rhythm exercises, with **🎤 Use the microphone** ticked, a new listener hears each stroke as it happens, down to about 70 ms apart (eighths at any tempo you'd strum, sixteenths up to about 100 bpm). It runs on every block of sound in the background, so nothing is missed while the screen is busy.

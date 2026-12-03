@@ -225,7 +225,11 @@ async function desktop() {
     };
     await scene('practice', async () => {
       await practiceHome();
-      await shot('practice'); await page.click('#practiceClose').catch(() => {}); await page.waitForTimeout(500);
+      // 5.6: the Exercises tab, Chords & changes: the cards, each with + Add (One-minute changes in the routine twice)
+      await page.click('#prTabExercises'); await page.click('#prCats [data-cat="chords"]'); await page.waitForTimeout(400);
+      for (let i = 0; i < 2; i += 1) { await page.click('.pr-card[data-ex="one-minute"] .pr-card-add'); await page.click('.pr-card[data-ex="one-minute"] .pr-add-form .primary'); }
+      await page.evaluate(() => { document.getElementById('prHome').scrollTop = 0; document.activeElement?.blur(); }); await page.waitForTimeout(300);
+      await shot('practice'); await page.click('#prTabRoutine').catch(() => {}); await page.click('#practiceClose').catch(() => {}); await page.waitForTimeout(500);
     });
     // 4.88: one-minute changes, with Count by listening on (the microphone counts the strums)
     await scene('one-minute', async () => {

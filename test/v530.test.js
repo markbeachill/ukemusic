@@ -156,7 +156,7 @@ test('the screens: My Practice in both apps; the old preview dialog and Routines
 
 test('the docs say how it works, and the plan is kept', () => {
   assert.match(read('docs/user-guide.md'), /\*\*My routine\*\* is your own list/);
-  assert.match(read('docs/user-guide-phone.md'), /Three tabs: \*\*Routine\*\*/);
+  assert.match(read('docs/user-guide-phone.md'), /(Three|Four) tabs: \*\*(Routine|Today)\*\*/);   // 5.6: four
   assert.ok(fs.existsSync(path.join(ROOT, 'docs', 'explanation', 'my-practice-plan.md')));
   assert.match(read('CHANGELOG.md'), /^## v5\.3\.0 · My Practice/m);
 });

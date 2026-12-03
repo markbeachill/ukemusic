@@ -140,14 +140,14 @@ test('the guide to print, and the guide page on the website, are made from the s
   assert.match(read('.gitignore'), /^site\/practice-guide\.html$/m, 'made by the build, like the other pages');
 });
 
-test('the home screen: My Practice (5.3: it was today and the week), getting started, then the catalogue; no "Start here" left', () => {
-  const order = ['id="prRoutineList"', 'id="prSongPlanCards"', 'id="prWeek"', 'id="prPathSection"', 'id="prCats"', 'id="prCards"', 'id="prTourButton"', 'id="prGuidePrint"', 'id="prExport"'].map((x) => MARKUP.indexOf(x));
+test('the home screen: My Practice (5.6: the tabs Today, Exercises with getting started, Songs, History); no "Start here" left', () => {
+  const order = ['id="prRoutineList"', 'id="prCats"', 'id="prPathSection"', 'id="prCards"', 'id="prTourButton"', 'id="prGuidePrint"', 'id="prSongPlanCards"', 'id="prWeek"', 'id="prExport"'].map((x) => MARKUP.indexOf(x));
   assert.ok(order.every((n, i) => n > 0 && (i === 0 || n > order[i - 1])), order.join(','));
   assert.ok(!/Start here|prBeginnerCards/.test(MARKUP + JS));
   assert.match(MARKUP, /Nothing is locked: play any exercise you like\./);
   assert.match(JS, /pr\.routine = \{ routine: \{ name: 'My routine', steps: run\.steps \}, step: 0, mine: true \};\n\s*prRoutineStep\(\);/, '5.3: Play my routine runs the ticked items like a routine');
-  assert.match(JS, /card\.innerHTML = `<span class="pr-card-pic">\$\{PIC\.forExercise\(e, prFamily\(\)\)\}<span class="pr-state \$\{state\}">/);
-  assert.match(JS, /b\.style\.setProperty\('--pr-cat', prColour\(c\.id\)\);/);
+  assert.match(JS, /open\.innerHTML = `<span class="pr-card-pic">\$\{PIC\.forExercise\(e, prFamily\(\)\)\}<span class="pr-state \$\{state\}">/);
+  assert.match(JS, /b\.style\.setProperty\('--pr-cat', c\.colour \|\| prColour\(c\.id\)\);/);
   assert.match(CSS, /\.practice \.pr-cat\.active \{ background: var\(--pr-cat\);/);
   // emoji are gone from the category buttons (they looked different on every device)
   assert.ok(!/pr-cat-icon/.test(JS));
