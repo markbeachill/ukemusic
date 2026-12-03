@@ -977,7 +977,7 @@ function wordsText(each) {
 function planHtml(plan) {
   const total = plan.steps.reduce((n, s) => n + (Number(s.minutes) || 0), 0);
   const steps = plan.steps.map((s) => `<li><b>${esc(s.label || s.id)}</b> <span class="pmin">${esc(s.minutes)} min${s.settings && s.settings.prTempo ? ` at ${esc(s.settings.prTempo)} bpm` : ''}</span>${s.note ? `<br><span class="pnote">${esc(s.note)}</span>` : ''}</li>`).join('');
-  return `<h2>Practising it <span class="ptime">(about ${total} minutes: Learn → Practise this song)</span></h2>${plan.intro ? `<p class="pintro">${esc(plan.intro)}</p>` : ''}<ol class="steps plan">${steps}</ol>${plan.after ? `<p class="pafter">Then: ${esc(plan.after)}</p>` : ''}<p class="pafter">Come back to it in a day or two, and again in a week.</p>`;
+  return `<h2>Practising it <span class="ptime">(about ${total} minute${total === 1 ? '' : 's'}: Learn → Practise this song)</span></h2>${plan.intro ? `<p class="pintro">${esc(plan.intro)}</p>` : ''}<ol class="steps plan">${steps}</ol>${plan.after ? `<p class="pafter">Then: ${esc(plan.after)}</p>` : ''}<p class="pafter">Come back to it in a day or two, and again in a week.</p>`;
 }
 
 function learnSheetHtml(info) {

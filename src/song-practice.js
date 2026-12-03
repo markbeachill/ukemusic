@@ -66,9 +66,10 @@ const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 //
 //   Practise Amazing Grace a section at a time.     <- before the steps: shown when it starts
 //   2 min  Shapes                       ; the song's own chords (or: Shapes C F G7)
-//   2 min  Trouble spots                ; your trouble spots' changes, if you have any
-//   2 min  Hard changes 2               ; the song's two hardest changes
-//   2 min  Change G7 to C at 60
+//   1 min  Trouble spots                ; your trouble spots' changes, if you have any
+//   1 min  Hard changes 2               ; the song's two hardest changes
+//   1 min  Change G7 to C               ; 5.2.1: a change is One-minute changes (listening)
+//   2 min  Change G7 to C to a beat     ;   ...or Chord switching, in time ("at 60" too)
 //   3 min  Strum at 70%                 ; the song's strum (or: Strum D-DU-UDU)
 //   3 min  Chords in order at 85%
 //   3 min  Section Chorus               ; that section's chords in order
@@ -78,17 +79,21 @@ const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 // Words with no chords (Shapes, Hard changes, Strum, Chords in order) follow the song as it is:
 // change its chords and they change too. Chords written in the plan stay as written, in the
 // song's own key (played in another key or with a capo, they move with it). # starts a comment.
+// 5.2.1: a change (Trouble spots, Hard changes, Change) is One-minute changes: a minute of clean
+// changes, counted by listening, with tips after. "to a beat" (or "in time", or a tempo: "at 60")
+// makes it Chord switching instead, back and forth to the click, for the time written.
 
 const AUTO_TEXT = `# Made from the song. Change any line to make it yours:
 # minutes, what to do, "at" a tempo, and ; a note.
 2 min  Shapes
-2 min  Trouble spots
-2 min  Hard changes 2
+1 min  Trouble spots
+1 min  Hard changes 2
 3 min  Strum at 70%
 3 min  Chords in order at 85%
 Then: the song itself, from memory, at its own speed
 `;
 
+const CHANGE_KINDS = ['trouble', 'hard', 'change'];
 const DEFAULT_MINUTES = { shapes: 2, trouble: 2, hard: 2, change: 2, strum: 3, order: 3, section: 3, exercise: 3 };
 const DEFAULT_TEMPO = { shapes: { abs: 60 }, trouble: { abs: 60 }, hard: { abs: 60 }, change: { abs: 60 }, strum: { pct: 70 }, order: { pct: 85 }, section: { pct: 85 } };
 const CHORD_TOKEN = /^[A-G][#b]?[A-Za-z0-9#+°ø()/-]*$/;
@@ -151,11 +156,16 @@ function parsePlan(text) {
     if (semi >= 0) { note = body.slice(semi + 1).trim(); body = body.slice(0, semi).trim(); }
     let minutes = null;
     if ((m = body.match(/^(\d{1,2})\s*(?:min|mins|minutes?)\b\.?\s*(.*)$/i))) { minutes = Math.max(1, Math.min(30, Number(m[1]))); body = m[2].trim(); }
+    // 5.2.1: "to a beat" / "in time": a change to the click, not One-minute changes
+    let beat = false;
+    const BEAT = /^(.*?)\s+(?:to\s+(?:a|the)\s+beat|in\s+time)$/i;
+    if ((m = body.match(BEAT))) { beat = true; body = m[1].trim(); }
     let tempo = null;
     if ((m = body.match(/^(.*?)\s+at\s+(\d{2,3})\s*(%|bpm)?$/i))) {
       body = m[1].trim();
       tempo = m[3] === '%' ? { pct: Math.max(30, Math.min(150, Number(m[2]))) } : { abs: Math.max(30, Math.min(240, Number(m[2]))) };
     }
+    if ((m = body.match(BEAT))) { beat = true; body = m[1].trim(); }
     const step = readStep(body);
     if (step && step.problem) { problems.push({ line, message: step.problem }); return; }
     if (!step) {
@@ -163,7 +173,8 @@ function parsePlan(text) {
       problems.push({ line, message: `Not a step ukemusic knows: "${body || trimmed}"` });
       return;
     }
-    steps.push({ line, minutes: minutes || DEFAULT_MINUTES[step.kind], tempo, note, what: body, ...step });   // 4.99.22: what (the words between the minutes and the tempo), for the plan's rows
+    if (CHANGE_KINDS.includes(step.kind)) step.beat = beat || Boolean(tempo);
+    steps.push({ line, minutes: minutes || DEFAULT_MINUTES[step.kind], tempo, note, what: beat ? `${body} to a beat` : body, ...step });   // 4.99.22: what (the words between the minutes and the tempo), for the plan's rows
   });
   return { intro: intro.join(' '), steps, after, problems };
 }
@@ -239,9 +250,11 @@ function resolvePlan(parsed, { title = 'this song', ir = [], changes = [], strum
     return gone.length ? `${gone.join(', ')} not in the song any more` : '';
   };
   // 4.99.20: a change's heading is the change itself (Am → G7); what kind it is goes with the step count
+  // 5.2.1: One-minute changes (a minute, counted by listening), unless the plan says "to a beat"
   const change = (st, from, to, label, kind) => {
     used.push(`${from}>${to}`);
-    steps.push({ line: st.line, id: 'chord-change', minutes: st.minutes, label, heading: `${from} → ${to}`, kind, from, to, note: st.note, settings: { prEvery: 'bar', prTempo: at(st) } });
+    if (st.beat) steps.push({ line: st.line, id: 'chord-change', minutes: st.minutes, label, heading: `${from} → ${to}`, kind, from, to, note: st.note, settings: { prEvery: 'bar', prTempo: at(st) } });
+    else steps.push({ line: st.line, id: 'one-minute', minutes: 1, label, heading: `${from} → ${to}`, kind, from, to, note: st.note, settings: {} });
   };
   for (const st of parsed.steps) {
     if (st.kind === 'shapes') {
@@ -311,9 +324,13 @@ function stepChoices({ ir = [], changes = [], strum = '' } = {}) {
   const G = 'From the song';
   add(G, 'Shapes (all the song\'s)', '2 min  Shapes');
   if (chords.length > 2) add(G, `Shapes: ${chords.slice(0, 3).join(' ')}`, `2 min  Shapes ${chords.slice(0, 3).join(' ')}`);
-  add(G, 'Your trouble spots', '2 min  Trouble spots');
-  add(G, 'Hard changes (the two hardest)', '2 min  Hard changes 2');
-  for (const c of (changes || []).filter((x) => x && x.from && x.to && !x.missing && x.from !== x.to).slice(0, 4)) add(G, `Change ${c.from} to ${c.to}`, `2 min  Change ${c.from} to ${c.to} at 60`);
+  add(G, 'Your trouble spots (one minute each)', '1 min  Trouble spots');
+  add(G, 'Hard changes (the two hardest, one minute each)', '1 min  Hard changes 2');
+  add(G, 'Hard changes to a beat', '2 min  Hard changes 2 to a beat');
+  for (const c of (changes || []).filter((x) => x && x.from && x.to && !x.missing && x.from !== x.to).slice(0, 4)) {
+    add(G, `Change ${c.from} to ${c.to} (one minute)`, `1 min  Change ${c.from} to ${c.to}`);
+    add(G, `Change ${c.from} to ${c.to} to a beat`, `2 min  Change ${c.from} to ${c.to} to a beat at 60`);
+  }
   add(G, 'The strum (the song\'s)', '3 min  Strum at 70%');
   const own = songStrum(ir) || strum;
   if (own) add(G, `Strum ${own}`, `3 min  Strum ${own} at 70%`);

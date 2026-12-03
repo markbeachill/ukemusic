@@ -18,7 +18,7 @@ test('your trouble spots\' changes come first', () => {
   const plan = SP.songPlan({ title: 'T', ir, trouble: [{ chord: 'G7', line: 1, count: 2 }], changes: [{ from: 'F', to: 'G7' }, { from: 'Am', to: 'F' }], song: { folder: 'T', transpose: 2 } });
   assert.deepStrictEqual(plan.steps.map((s) => s.label).slice(0, 3), ['Practise the chord shapes', 'Trouble spot: F → G7 (line 1)', 'Hard change: Am → F']);   // 4.99.20: names as the step's heading
   assert.deepStrictEqual(plan.song, { folder: 'T', transpose: 2 });
-  assert.strictEqual(SP.songPlan({ title: 'T', ir, changes: [{ from: 'F', to: 'G7' }, { from: 'Am', to: 'F' }] }).steps.filter((s) => s.id === 'chord-change').length, 2, 'no trouble spots: the two hardest');
+  assert.strictEqual(SP.songPlan({ title: 'T', ir, changes: [{ from: 'F', to: 'G7' }, { from: 'Am', to: 'F' }] }).steps.filter((s) => s.id === 'one-minute').length, 2, 'no trouble spots: the two hardest');
 });
 
 test('Free Practice: Back a step; the end offers the song from memory, and a step again', () => {
