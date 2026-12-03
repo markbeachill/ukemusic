@@ -37,7 +37,15 @@ module.exports = async function practiceShots(p, shot, log, { phone = false } = 
   };
   // 4.87: the first visit shows the tour; an exercise's slides show the first time each kind opens
   await safe('tour', async () => {
-    if (await p.evaluate(() => document.getElementById('prHelpDialog').open)) { await shot('F18', 'First visit: how Free Practice works, in six slides'); await p.evaluate(() => document.getElementById('prHelpDialog').close()); }
+    // it opens by itself only on the very first visit: an earlier step (Learn's drill, R12) may have
+    // been it, so if it isn't open, open the same slides with the home screen's ? button
+    if (!await p.evaluate(() => document.getElementById('prHelpDialog').open)) {
+      await jsClick('prHelpButton');
+      await p.waitForSelector('#prHelpDialog[open]', { timeout: 5000 });
+      await p.waitForTimeout(500);
+    }
+    await shot('F18', 'First visit: how Free Practice works, in six slides');
+    await p.evaluate(() => document.getElementById('prHelpDialog').close());
     await p.evaluate(() => { const s = window.ukemusicPracticeState; s.progress.seen = Object.fromEntries(['tour', 'spider', 'change', 'oneminute', 'drill', 'strum', 'blues', 'notes', 'noodle', 'metronome'].map((k) => [k, true])); s.save(); });
     await p.waitForTimeout(300);
   });

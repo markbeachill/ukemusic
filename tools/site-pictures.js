@@ -258,7 +258,9 @@ async function desktop() {
     // 4.99.8: Bari, uke shapes: the ukulele's chords, each saying what it sounds as (changes nothing: Discard)
     await scene('shapes-sounds', async () => {
       await open('The Wild Rover'); await tab('ThisSong'); await page.selectOption('#instrumentSelect', 'ukeonbaritone'); await page.waitForTimeout(1800);
-      await shot('shapes-sounds'); await page.click('#barDiscard').catch(() => {}); await page.waitForTimeout(800);
+      // Discard asks first (an in-app question): answer it, or the song stays on baritone for the exports
+      await shot('shapes-sounds'); await page.click('#barDiscard').catch(() => {}); await page.click('#askOk').catch(() => {}); await page.waitForTimeout(800);
+      if (await page.evaluate(() => document.getElementById('instrumentSelect').value === 'ukeonbaritone')) throw new Error('the instrument was not put back after Discard');
     });
     // the Session screen running a setlist: song 2 of 5
     await scene('session-setlist', async () => {
