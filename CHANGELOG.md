@@ -1,6 +1,12 @@
 # Changelog
 
-## v5.2.1 · Minor updates: what an update keeps, explained
+## v5.2.1 · Practising a change is One-minute changes, listening; what an update keeps, explained
+
+- **Practising a chord change now opens One-minute changes**, with **Count by listening** on: a minute of changes, counted by the microphone, with tips after the minute (a string that was often quiet, an extra note) and your score kept. It used to open Chord switching, back and forth to a beat. Where:
+  - **Learn → Changes**: **Practise** on a change is One-minute changes; **To a beat** is the old drill.
+  - **Right-click a chord** in the editor: **Practise changing C to F (one minute)**, or **… to a beat**.
+  - **Practise this song** (a song's practice plan): its **Trouble spots**, **Hard changes** and **Change** steps are One-minute changes, a minute for each of the song's hardest pairs. Write **to a beat** after the step (**Hard changes 2 to a beat**), or give it a tempo (**at 60**), for the beat drill instead; plans you've already written with a tempo stay as they were. **+ Add step** offers both.
+- **Count by listening** is on unless you've turned it off. If the microphone isn't available, you count in your head as before.
 
 - **Web player:** under **More**, a line now says that updates never change your songs, settings or practice, that they're kept in this browser on this device only, and that clearing the browser's website data loses them, so back up or use Dropbox. **More** opens the guide.
 - **The phone and tablet guide** says in full what an update keeps, when your songs can be lost (clearing website data, a private window, Safari on an iPhone or iPad after a few weeks unused), that each device keeps its own copy, and what Dropbox and Back up all songs keep safe.

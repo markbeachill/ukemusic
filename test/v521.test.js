@@ -41,7 +41,7 @@ test('5.2.1: version, release notes and handover (after 5.2.0)', () => {
   assert.strictEqual(lock.version, '5.2.1');
   assert.strictEqual(lock.packages[''].version, '5.2.1');
   const log = read('CHANGELOG.md');
-  assert.match(log, /^## v5\.2\.1 · Minor updates/m);
+  assert.match(log, /^## v5\.2\.1 · Practising a change is One-minute changes/m);
   assert.ok(log.indexOf('## v5.2.1 ·') < log.indexOf('## v5.2.0 ·'), 'newest first');
   assert.match(read('HANDOVER.md'), /^\| 5\.2\.1 \|/m);
   assert.match(read('HANDOVER.md'), /^\*\*Version:\*\* 5\.2\.1/m);
@@ -60,4 +60,26 @@ test('5.2.1: the AI chat fills in the timing a web sheet leaves out (ready to pr
   assert.ok(html.indexOf('id="convertAiPractice"') < html.indexOf('id="convertAiPrompt"'));
   assert.match(read('web/features.js'), /AI prompts to fill in the bars, strum and tempo a chord sheet leaves out/);
   assert.ok(fs.existsSync(path.join(__dirname, '..', 'docs', 'explanation', 'the-chord-sheet-gap.md')));
+});
+
+test('5.2.1: practising a change is One-minute changes (listening), the beat when asked for', () => {
+  const SP = require('../src/song-practice');
+  const changes = [{ from: 'F', to: 'G7' }, { from: 'C', to: 'F' }];
+  const plan = SP.songPlan({ title: 'T', ir: [], changes });
+  const hard = plan.steps.filter((s) => s.kind === 'Hard change');
+  assert.deepStrictEqual(hard.map((s) => [s.id, s.minutes, s.from, s.to]), [['one-minute', 1, 'F', 'G7'], ['one-minute', 1, 'C', 'F']]);
+  // "to a beat", "in time" or a tempo: Chord switching, for the minutes written
+  const beat = SP.songPlan({ title: 'T', ir: [], changes, planText: '2 min  Hard changes 2 to a beat\n3 min  Change C to F at 70\n1 min  Change G7 to C in time' });
+  assert.deepStrictEqual(beat.steps.map((s) => [s.id, s.minutes]), [['chord-change', 2], ['chord-change', 2], ['chord-change', 3], ['chord-change', 1]]);
+  assert.strictEqual(beat.steps[2].settings.prTempo, 70);
+  // the plan's rows keep the words when a row is rewritten
+  assert.strictEqual(SP.parsePlan('2 min  Hard changes 2 to a beat').steps[0].what, 'Hard changes 2 to a beat');
+  assert.ok(SP.stepChoices({ changes }).some((c) => /to a beat/.test(c.line)));
+  // Learn → Changes and the right-click: one minute first, the beat second
+  const html = read('index.html');
+  assert.match(html, /textContent: 'Practise', className: 'primary' }\);\s*\n[^\n]*\n\s*minute\.addEventListener\('click', \(\) => \{[^}]*practiseChange\('one-minute'/);
+  assert.match(html, /contextRuns\.set\('practise', \(\) => practiseChange\('one-minute'/);
+  assert.match(html, /contextRuns\.set\('practise-beat', \(\) => practiseChange\('chord-change'/);
+  // counting by listening is on unless turned off
+  assert.match(read('web/pr_markup.html'), /<input id="prListen" type="checkbox" checked>/);
 });

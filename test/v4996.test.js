@@ -28,7 +28,7 @@ test('the plan: shapes, two hard changes, the strum in steps, the chords in orde
   const changes = learn.songChanges(ir, loadChordLibrary(null, 'soprano'), { tuningName: 'GCEA' });
   const plan = SP.songPlan({ title: 'Test song', ir, changes, tempo: 100 });
   assert.strictEqual(plan.name, 'Practise: Test song');
-  assert.deepStrictEqual(plan.steps.map((s) => s.id), ['shape-drill', 'chord-change', 'chord-change', 'learn-strum', 'metronome-strum']);
+  assert.deepStrictEqual(plan.steps.map((s) => s.id), ['shape-drill', 'one-minute', 'one-minute', 'learn-strum', 'metronome-strum']); // 5.2.1: a change is One-minute changes
   for (const s of plan.steps) assert.ok(PL.exercise(s.id), s.id);
   assert.strictEqual(plan.steps[0].settings.prDrillSet, 'C F G7 Am');
   assert.ok(plan.steps[1].from && plan.steps[1].to);
