@@ -39,7 +39,7 @@
 - **Learn songs:** play along on real ukulele (or nylon guitar) sounds, karaoke, learn a song by heart with the chords fading out, and drills for its hardest chord changes.
 - **Add songs from the web:** paste a chord sheet from any website (or import your club's ChordPro songbook) and get the chord sheet, the shapes, the strum, Stage copies for gigs, and songbooks. Writing your own is just typing the words with the chords in square brackets.
 - **Free, offline, no account:** no adverts, nothing to pay, and your songs stay on your device.
-- **AI prompts to copy:** two prompts for an AI chat (Claude, ChatGPT, Gemini…): one tidies a difficult chord sheet into ukemusic's format, the other gets a song ready to practise and starts with a menu, so you choose what it does. They're on the website's [Add songs from the web](https://markbeachill.github.io/ukemusic/songs.html#ai-prompts) page and in the apps, and kept in [`src/ai-prompts/`](src/ai-prompts/) so they're easy to change.
+- **AI prompts to copy:** most chord sheets leave out how long each chord lasts, the strum and the tempo, so there's a prompt for an AI chat (Claude, ChatGPT, Gemini…) that fills them in and gets a song ready to practise. It starts with a menu, so you choose what it does. A second prompt tidies a sheet that won't paste cleanly, such as a PDF, into ukemusic's format. They're on the website's [Add songs from the web](https://markbeachill.github.io/ukemusic/songs.html#ai-prompts) page and in the apps, and kept in [`src/ai-prompts/`](src/ai-prompts/) so they're easy to change.
 - **Music to start with:** 16 public-domain songs with their words, chords and strums (Amazing Grace, Danny Boy, Scarborough Fair, The Wild Rover and more), each with a note of where it comes from. Six are beginner songs in teaching order, from two chords to three ([a course in six songs](https://markbeachill.github.io/ukemusic/teach.html#beginner-songs)).
 - **Try it now:** the [web player](https://markbeachill.github.io/ukemusic/app/) runs in any current browser on a phone, tablet or computer, and works offline once opened. The desktop app is for Windows, Mac and Linux ([download](https://github.com/markbeachill/ukemusic/releases/latest)).
 
@@ -51,7 +51,7 @@
 | **[Get songs in](https://markbeachill.github.io/ukemusic/songs.html)** | | |
 | Paste a chord sheet from any website | ✓ | ✓ |
 | Import ChordPro files, or a whole songbook folder | ✓ Files, or a zipped folder | ✓ |
-| AI prompts for difficult sheets and PDFs | ✓ | ✓ |
+| AI prompts to fill in the bars, strum and tempo a chord sheet leaves out, or tidy a PDF | ✓ | ✓ |
 | Public-domain songs to start with, ready to play | ✓ | ✓ |
 | A simple view to start with; all features when you want them | ✓ | ✓ |
 | A song opens as the sheet to play from; ✎ Edit words & chords to change it, or write your own | ✓ | ✓ |

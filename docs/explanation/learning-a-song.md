@@ -145,13 +145,57 @@ The analysis feeds four ways of practising, each based on well-supported finding
 
 **What would test it properly.** A larger set of songs with their keys and sections marked by hand, to measure the key and part detection. And players: learning comparable songs with and without the learn sheet, and seeing which they can still play a week later.
 
+## 11. What *Learn Faster, Perform Better* adds (December 2026)
+
+*Added in 5.2.1 (3 December 2026). A comparison of Learn and Free Practice with Molly Gebrian's book for musicians, and what it would take to hear a strum pattern. Findings and directions, not a plan.*
+
+The research this paper rests on is about **remembering** a song: recalling it, spacing practice out, learning in chunks. Gebrian's book (Gebrian, 2024) is mostly about **motor learning**, getting the hands to do it, and it treats practising as problem solving: find what goes wrong and work on that, rather than playing through (after Ericsson et al., 1993). Motor learning needs feedback on how you actually played. That is the main gap.
+
+### Where Learn already matches the book
+
+- **Recall, not re-reading:** Play from memory and Next chord? (section 9).
+- **Spacing:** the learn sheet's "come back in a day or two"; Today's practice picks the exercise you've left longest.
+- **Work on the weak spots:** Trouble spots, and the hardest changes ranked (section 7).
+- **Varied practice:** Free Practice keeps a best tempo for each setting of an exercise (its contexts), not one per exercise.
+
+### The gaps
+
+| The book | ukemusic now | The gap |
+|---|---|---|
+| Fix a mistake, then play it right several times in a row | **✓ That was clean** is the player's own say-so; `src/practice-progress.js` says "The app can't hear you" | Nothing measures "right", so "five in a row" can't be counted |
+| "Interleaved clicking up": bring a passage up to speed by going up and back down (60, 64, 62, 66…) | After a clean run, the next tempo is +5 BPM (`logClean`) | Only ever up, in equal steps |
+| Practise the hard part, in context | Learn tests which chord comes next | Nothing tests the rhythm: the strum, or where a change falls in the bar |
+| Mental practice: imagining playing changes the motor cortex much as playing does | Play from memory fades the chords while you play | No "play it in your head" step, such as hearing a line with the chords hidden before playing it |
+| Spaced, short sessions; sleep consolidates | Advice on the learn sheet; Today's practice rotates exercises | A song is never brought back on a set day ("this song again on Friday") |
+
+The first three share a cause: the app can't hear **how** you played, only (since 5.1) **which chord**. So the most useful single direction is rhythm feedback.
+
+### Can the app hear a strum pattern?
+
+What exists (5.1, `src/chord-ear.js` and `prEarStart` in `web/pr_js.js`): the microphone's loudness is read every 20 ms; a jump of 1.8 times over the last reading, well above the room's level, counts as a strum, at most one every 0.28 s; 0.2 s later the notes in the sound are matched with the chords it's listening for. That counts strums and names chords. It doesn't time them against the beat.
+
+| What | Realistic? | What it needs |
+|---|---|---|
+| **When each stroke lands** against the click: early, late, missing, extra | Yes | A finer onset detector (spectral flux, or an AudioWorklet at audio rate): the 0.28 s gap misses eighth notes above about 107 BPM. A tap-along step to measure the delay of the microphone and speakers (tens to a couple of hundred ms, and different on each device) |
+| **The pattern, from its timing** | Mostly | D-DU-UDU is mostly *which eighth-note slots sound*: the missed strokes (`-`) are the silent slots. Matching the onsets to the grid tells most patterns apart without knowing direction |
+| **Accents** | Yes | Loudness per stroke, relative to the others |
+| **Chucks** (muted strums) | Likely | A stroke with a sharp start and almost no notes in it |
+| **Down versus up** | Hard | The only direct clue is the order the strings sound in, a few milliseconds apart; on a re-entrant uke (high G) even that order doesn't run low to high. Indirect clues (upstrokes are often lighter, hit fewer strings and sound brighter) give a guess, not a verdict. Better left out at first |
+| **Swing** | Yes, once onsets are timed | The off-beat's position between beats |
+
+Rhythm feedback would close the first gap for strumming: a run is clean when every stroke lands within a set margin, so "clean" is measured and "five in a row" counted, and tempo could then be stepped up and down by the app. It would also give Learn its missing rhythm test: play a line from memory and see whether the changes landed on the beat.
+
+**Limits.** A phone or laptop microphone across a room, other players in a uke group, and the app's own click or backing (only its cue beeps are ignored by the ear now) all blur onsets. Group practice is the hardest case; one player with the app's click in headphones the easiest.
+
 ## References
 
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin*, 132(3), 354–380.
 - Chaffin, R., & Imreh, G. (2002). Practicing perfection: Piano performance as expert memory. *Psychological Science*, 13(4), 342–349.
 - Chase, W. G., & Simon, H. A. (1973). Perception in chess. *Cognitive Psychology*, 4(1), 55–81.
+- Ericsson, K. A., Krampe, R. T., & Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. *Psychological Review*, 100(3), 363–406.
 - Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.
 - Wightman, D. C., & Lintern, G. (1985). Part-task training for tracking and manual control. *Human Factors*, 27(3), 267–283.
+- Gebrian, M. (2024). *Learn Faster, Perform Better: A Musician's Guide to the Neuroscience of Practicing*. Oxford University Press. A summary: B. Robinson, "How neuroscience helps musicians 'Learn Faster, Perform Better'", *Interlude*, July 2026, https://interlude.hk/how-neuroscience-helps-musicians-learn-faster-perform-better/
 - Krumhansl, C. L. (1990). *Cognitive Foundations of Musical Pitch*. Oxford University Press.
 - Miller, G. A. (1956). The magical number seven, plus or minus two. *Psychological Review*, 63(2), 81–97.
 - Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. *Psychological Science*, 17(3), 249–255.
