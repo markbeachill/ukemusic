@@ -101,6 +101,27 @@ Musicians have built many partial fixes. Each adds bars or strum, and each gives
 
 **Where ukemusic's format sits.** It keeps chords in the lyrics, and adds timing inside the same text: `[C][]` for two bars, `[C x3]`, lines of bars `| C | G C | % |` for intros and instrumentals, a strum line `{D-DU-UDU}` that can change by section, and `{tempo}` and `{time}` lines (see [WRITING.md](../../WRITING.md)). It's the "one chord = one bar unless told otherwise" idea from Nashville and slash charts, written into a lyric sheet. That is unusual, and it's what makes playback, karaoke, Learn and Free Practice possible.
 
+**What this means for people who edit sheets.** Learners don't expect a lyric sheet to hold timing. They read where a chord sits over the words as its timing, which JustinGuitar advises against [4]. When asked "how many bars?", the answer is to switch format: a chart with bars and slashes and no lyrics [13]. The Beginner Songbook states its rule in a sentence ("strum four times each time a chord is shown") rather than on the sheet [3]. Timing stays in the player's head, not on the page.
+
+## 6a. Findings: what ukemusic does with a sheet's timing marks
+
+Checked on 3 December 2026 (5.2.1) by passing sample lines through the paste conversion (`convertChordSheet` in `src/chord-sheet.js`).
+
+**1. It drops or ignores the informal marks people already use.**
+
+| Pasted | Becomes | What's lost |
+|---|---|---|
+| `Am / / / \| F / / / \|` | `[Am] [F]` | The slashes and bar lines; it happens to stay one bar each |
+| `\| G / C / \| D \|` | kept as typed, but not read as bars | The whole line: slashes aren't part of ukemusic's bar lines (`\| G C \| D \|` is), so it isn't played as bars |
+| `C  G  x2` (chords above words) | `[C]…[G]…` | The `x2`, without a warning |
+| `C///  G///` | left as text | Not recognised as chords at all |
+| `Intro: C G (2 bars each)` | left as text | The intro's bars |
+| `D DU UDU` above the song | left as text | The strum: it doesn't become a `{D-DU-UDU}` line |
+
+Lines of bars written properly (`| C | G7 C | % |`, with `(x2)`) and songbook marks in brackets (`[C↓]`, `Dm:2`) do come through. The loss is in the looser marks that web and club sheets use most.
+
+**2. It doesn't distinguish "no timing given" from "one bar".** Every chord without a length is played for one bar. That is the same unwritten rule as the Beginner Songbook's, applied silently. A pasted sheet looks right and plays wrong wherever the rule doesn't fit (a chord held for two bars, two chords in a bar). Nothing records that the timing was assumed rather than given, so playback, karaoke, Learn and Free Practice all treat a guess as if it were the song. This is the chord sheet gap inside the app: the missing information becomes invisible at the moment it's brought in.
+
 ## 7. Has anyone named the gap?
 
 **The complaint, yes; the gap, not really.**
