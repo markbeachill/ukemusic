@@ -93,7 +93,7 @@ Tap **Learn** in the player.
 
 - **Play with fewer chords:** karaoke with the chords fading. Each part shows its chords the first time it comes, then a **?** (tap it to see the chord). Choose **Chord numbers** or **No chords** when you're ready.
 - **Next chord?** A quiz on each change: you're playing C, what comes next? Hear each answer before you choose.
-- **Practise this song:** a plan in My Practice from the song: its shapes, its two hardest changes, its strum in steps, then its chords in order. My Practice keeps it under **Practise a song**. With all features, **✎ Edit → Practice** shows the plan and lets you change it: a row per step (its minutes, tempo and note; move it up or down, or remove it), **+ Add step**, and **Edit as text** for the whole plan: see [A song's own practice plan](user-guide.md#a-songs-own-practice-plan). The plan is kept with the song: in your backups, and through Dropbox with the desktop app.
+- **Practise this song:** a plan in My Practice from the song: its shapes, its two hardest changes, its strum in steps, then its chords in order. My Practice keeps it under **Songs**. **Practise** beside a song in the song list does the same. With all features, **Change steps** on the song's card in My Practice shows the plan and lets you change it: a row per step (its minutes, tempo and note; move it up or down, or remove it), **+ Add step**, and **Edit as text** for the whole plan: see [A song's own practice plan](user-guide.md#a-songs-own-practice-plan). The plan is kept with the song: in your backups, and through Dropbox with the desktop app.
 - **Learn sheet:** one page with the chords and how each feels, the parts and the hardest changes. Print it or save it as a PDF.
 - **Chord patterns**, **Pick** (fingerpicking) and the **Circle of fifths**.
 
@@ -135,11 +135,11 @@ Tap **✎ Edit**. Changes save on this device as you type: there's no Save butto
 
 Tap **My Practice** at the top. It has 43 exercises with no song needed: warm-ups, chord changes, strumming, fingerpicking, scales and making up tunes.
 
-![My Practice on a phone: Routine, Songs and History](../site/img/guide/iphone-F1.jpg)
+![My Practice on a phone: Today, Exercises, Songs and History](../site/img/guide/iphone-F1.jpg)
 
-- Three tabs: **Routine** (your own list: tick what to play, then **Play my routine**), **Songs** (the songs you're working on, each with its plan) and **History** (your week, a trend and every day).
+- Four tabs: **Today** (your routine: tick what to play, then **Play my routine**), **Exercises** (every exercise: **+ Add** puts one in your routine, again for another copy with other chords), **Songs** (the songs you're working on, each with its plan) and **History** (your week, a trend and every day).
 - The app suggests things to add under your routine; tap **Add** or **Not now**.
-- **Getting started** suggests an order for a beginner, one new thing at a time.
+- **Getting started**, first in Exercises, suggests an order for a beginner, one new thing at a time.
 - **Learn a strum** takes any strum (the library's, or one of My strums) in steps: listen, copy it on muted strings, on one chord, then with the changes.
 - Each exercise has a moving fretboard and a metronome. **How it works** shows, in pictures, what it does and which finger is which.
 

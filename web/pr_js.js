@@ -15,7 +15,7 @@
         const CE = window.ukemusic.chordEar;
         const SE = window.ukemusic.strumEar;           // 5.5: every stroke of a strum pattern           // 5.1: which chord the microphone hears
         const PIC = window.ukemusic.practicePictures;  // 4.87: the drawings on cards and slides
-        const pr = { view: 'home', cat: 'warmup', mode: 'strum', exId: null, schedule: null, from: 0, raf: null, stopping: false, shown: {}, changesBase: 0, barBase: 0, tick: null, progress: null, session: null, routine: null };
+        const pr = { view: 'home', cat: null, mode: 'strum', exId: null, schedule: null, from: 0, raf: null, stopping: false, shown: {}, changesBase: 0, barBase: 0, tick: null, progress: null, session: null, routine: null };
         const $p = (id) => document.getElementById(id);
         const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
         const todayKey = () => {
@@ -247,18 +247,22 @@
           prRenderHistory();
           prMineTab(pr.mineTab || 'routine');
         }
-        // on a phone, one part at a time
+        // 5.6: four tabs on every screen (Today, Exercises, Songs, History): one part at a time
         function prMineTab(tab) {
           pr.mineTab = tab;
           $p('prMine').dataset.tab = tab;
-          for (const b of $p('prMine').querySelectorAll('[role="tab"]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+          for (const b of $p('prMine').querySelectorAll('[role="tab"]')) {
+            b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+            b.tabIndex = b.dataset.tab === tab ? 0 : -1;
+          }
+          const home = $p('prHome');
+          if (home && home.scrollTop > $p('prMine').offsetTop) home.scrollTop = $p('prMine').offsetTop;   // the tab's top, not halfway down the last one
         }
         function prRenderRoutine() {
           const items = prMyItems();
           const today = todayKey();
           const done = PP.doneToday(pr.progress, today);
           const list = $p('prRoutineList');
-          $p('prAddBox').replaceChildren();
           list.replaceChildren(...items.map((item, k) => {
             const li = document.createElement('li');
             li.className = `pr-item${item.on ? '' : ' off'}${done[item.key] ? ' done' : ''}`;
@@ -298,7 +302,7 @@
             down.addEventListener('click', () => move(k + 1));
             const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'pr-item-remove', textContent: '✕', title: 'Take it out of my routine' });
             remove.setAttribute('aria-label', `Take ${title} out of my routine`);
-            remove.addEventListener('click', () => { items.splice(k, 1); prSaveProgress(); prRenderRoutine(); prRenderSuggestions(); prRenderSongPlans(); });
+            remove.addEventListener('click', () => { items.splice(k, 1); prSaveProgress(); prRenderRoutine(); prRenderSuggestions(); prRenderSongPlans(); prRenderAddCounts(); });
             const tools = document.createElement('span');
             tools.className = 'pr-item-tools';
             tools.append(up, down, remove);
@@ -306,7 +310,7 @@
             li.append(tick, open, right);
             return li;
           }));
-          if (!items.length) list.appendChild(Object.assign(document.createElement('li'), { className: 'pr-item-empty muted', textContent: 'Nothing here yet. Add an exercise or a song, or take a suggestion below.' }));
+          if (!items.length) list.appendChild(Object.assign(document.createElement('li'), { className: 'pr-item-empty muted', textContent: 'Nothing here yet. Add an exercise or a song (the Exercises and Songs tabs), or take a suggestion below.' }));
           // the button: what's left today, or all of it again
           const left = PLN.runSteps(pr.progress, items, { today, skipDone: true });
           const all = PLN.runSteps(pr.progress, items, { today });
@@ -369,48 +373,58 @@
           box.replaceChildren(row);
           box.hidden = false;
         }
-        // + Add an exercise / + Add a song: a line under the list
-        function prAddForm(kind) {
-          const holder = $p('prAddBox');
-          const form = document.createElement('div');
-          form.className = 'pr-add-form';
+        // 5.6: + Add, in Exercises: an exercise into My routine, as often as you like (One-minute
+        // changes for Am → F and again for C → G7, say): each copy keeps its own settings
+        function prAddItem(id, minutes = 3) {
           const items = prMyItems();
-          const cancel = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Cancel' });
-          cancel.addEventListener('click', () => prRenderHome());
-          if (kind === 'song') {
-            const plans = (pr.progress.songPlans || []).filter((p) => !items.some((it) => it.song === p.title));
-            if (!plans.length) {
-              form.append(Object.assign(document.createElement('p'), { className: 'muted', textContent: (pr.progress.songPlans || []).length ? 'Every song you’re working on is in your routine already.' : 'No songs yet: open a song, then Learn → Practise this song. It comes here, and you can add it then.' }), cancel);
-            } else {
-              const sel = document.createElement('select');
-              sel.setAttribute('aria-label', 'Song to add');
-              sel.append(...plans.map((p) => new Option(p.title, p.title)));
-              const add = Object.assign(document.createElement('button'), { type: 'button', className: 'primary', textContent: 'Add' });
-              add.addEventListener('click', () => { items.push({ key: `song:${sel.value}`, song: sel.value, on: true }); prSaveProgress(); prRenderHome(); });
-              form.append(sel, add, cancel);
+          const saved = pr.progress.preferences?.[prPrefKey(id, prFamily())];
+          const item = { key: PLN.newKey(id), id, minutes: id === 'one-minute' ? 1 : minutes, on: true, ...(saved ? { settings: JSON.parse(JSON.stringify(saved)) } : {}) };
+          items.push(item);
+          prSaveProgress();
+          prRenderRoutine();
+          prRenderSuggestions();
+          return item;
+        }
+        const prCountInRoutine = (id) => (pr.progress ? prMyItems().filter((it) => it.id === id).length : 0);
+        const prInRoutineText = (n) => (n ? `✓ In my routine${n > 1 ? ` ×${n}` : ''}` : '');
+        function prRenderAddCounts() {
+          for (const c of practiceEl.querySelectorAll('.pr-card-count[data-ex]')) c.textContent = prInRoutineText(prCountInRoutine(c.dataset.ex));
+        }
+        function prAddFoot(id, title) {
+          const foot = document.createElement('div');
+          foot.className = 'pr-card-foot';
+          const count = Object.assign(document.createElement('span'), { className: 'pr-card-count', role: 'status' });
+          count.dataset.ex = id;
+          const add = Object.assign(document.createElement('button'), { type: 'button', className: 'pr-card-add', textContent: '+ Add' });
+          add.title = `Add ${title} to My routine. Add it again for another copy with other settings (other chords, say)`;
+          add.setAttribute('aria-label', `Add ${title} to my routine`);
+          const plain = () => { count.textContent = prInRoutineText(prCountInRoutine(id)); foot.replaceChildren(count, add); };
+          add.addEventListener('click', () => {
+            const form = document.createElement('div');
+            form.className = 'pr-add-form';
+            const parts = [];
+            let mins = null;
+            if (id !== 'one-minute') {
+              mins = document.createElement('select');
+              mins.setAttribute('aria-label', `Minutes for ${title}`);
+              mins.append(...[1, 2, 3, 4, 5, 6, 8, 10, 15, 20].map((m) => new Option(`${m} min`, String(m))));
+              mins.value = '3';
+              parts.push(mins);
             }
-          } else {
-            const sel = document.createElement('select');
-            sel.setAttribute('aria-label', 'Exercise to add');
-            for (const c of PL.CATEGORIES.filter((x) => x.id !== 'routine')) {
-              const group = document.createElement('optgroup');
-              group.label = c.name;
-              for (const e of PL.EXERCISES.filter((x) => x.cat === c.id)) group.appendChild(new Option(prExerciseFor(e).title, e.id));
-              sel.appendChild(group);
-            }
-            const add = Object.assign(document.createElement('button'), { type: 'button', className: 'primary', textContent: 'Add' });
-            add.title = 'Added with your own settings for it, if you’ve changed any; open it from the list to change them';
-            add.addEventListener('click', () => {
-              const id = sel.value;
-              const saved = pr.progress.preferences?.[prPrefKey(id, prFamily())];
-              items.push({ key: PLN.newKey(id), id, minutes: id === 'one-minute' ? 1 : 3, on: true, ...(saved ? { settings: JSON.parse(JSON.stringify(saved)) } : {}) });
-              prSaveProgress();
-              prRenderHome();
-            });
-            form.append(sel, add, cancel);
-          }
-          holder.replaceChildren(form);
-          form.querySelector('select, button')?.focus();
+            const yes = Object.assign(document.createElement('button'), { type: 'button', className: 'primary', textContent: 'Add' });
+            yes.title = 'Into My routine, ticked, with your own settings for it if you’ve changed any';
+            yes.addEventListener('click', () => { prAddItem(id, Number(mins?.value || 3)); plain(); count.textContent = `${prInRoutineText(prCountInRoutine(id))} · added`; add.focus(); });
+            const setUp = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Add and set it up…' });
+            setUp.title = 'Add it, then open it: choose its chords, tempo and the rest, and press Save these settings to my routine';
+            setUp.addEventListener('click', () => { const item = prAddItem(id, Number(mins?.value || 3)); prOpen(id, { settings: item.settings || {}, item: item.key }); });
+            const no = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Cancel' });
+            no.addEventListener('click', () => { plain(); add.focus(); });
+            form.append(...parts, yes, setUp, no);
+            foot.replaceChildren(form);
+            yes.focus();
+          });
+          plain();
+          return foot;
         }
         // the app suggests; you choose (Not now: not for a week)
         function prRenderSuggestions() {
@@ -501,8 +515,8 @@
         function prRenderPath() {
           const steps = PLN.pathState(pr.progress);
           const doneCount = steps.filter((x) => x.state === 'done').length;
-          $p('prPathNote').textContent = doneCount === steps.length ? 'all done ✓' : `a suggested order · ${doneCount} of ${steps.length} done`;
-          if (pr.pathFor !== doneCount) { $p('prPathSection').open = doneCount < steps.length; pr.pathFor = doneCount; }
+          $p('prPathNote').textContent = doneCount === steps.length ? 'All done ✓' : `${doneCount} of ${steps.length} done.`;
+          pr.pathDone = doneCount === steps.length;
           $p('prPath').replaceChildren(...steps.map((st) => {
             const li = document.createElement('li');
             const b = document.createElement('button');
@@ -510,7 +524,7 @@
             b.title = st.why;
             b.innerHTML = `<span class="pr-path-num">${st.state === 'done' ? '✓' : st.number}</span><span class="pr-path-words"><strong>${escapeHtmlText(st.name)}</strong><span>${escapeHtmlText(st.state === 'next' ? st.why : prExerciseFor(PL.EXERCISES.find((x) => x.id === st.id)).title)}</span></span>`;
             b.addEventListener('click', () => prOpen(st.id));
-            li.appendChild(b);
+            li.append(b, prAddFoot(st.id, st.name));   // 5.6
             return li;
           }));
         }
@@ -533,27 +547,33 @@
           for (const holder of practiceEl.querySelectorAll('.pr-foot-pic[data-pic]')) if (!holder.firstChild) holder.innerHTML = PIC.named(holder.dataset.pic);
           prUpdateMobile();
           if (pr.cat === 'routine') pr.cat = 'warmup';   // 5.3: routines are My routine now
-          $p('prCats').replaceChildren(...PL.CATEGORIES.filter((c) => c.id !== 'routine').map((c) => {
+          if (!pr.cat) pr.cat = pr.pathDone ? 'warmup' : 'start';   // 5.6: Getting started first, until it's done
+          const START = { id: 'start', name: 'Getting started', aim: '', colour: 'var(--accent)' };
+          $p('prCats').replaceChildren(...[START, ...PL.CATEGORIES.filter((c) => c.id !== 'routine')].map((c) => {
             const b = document.createElement('button');
             b.type = 'button';
             b.className = `pr-cat${c.id === pr.cat ? ' active' : ''}`;
             b.dataset.cat = c.id;
-            b.style.setProperty('--pr-cat', prColour(c.id));
+            b.style.setProperty('--pr-cat', c.colour || prColour(c.id));
             b.setAttribute('aria-pressed', String(c.id === pr.cat));
-            const count = PL.EXERCISES.filter((e) => e.cat === c.id).length;
+            const count = c.id === 'start' ? $p('prPath').children.length : PL.EXERCISES.filter((e) => e.cat === c.id).length;
             b.innerHTML = `<span class="pr-cat-dot" aria-hidden="true"></span><span>${escapeHtmlText(c.name)}</span><span class="pr-cat-count">${count}</span>`;
             b.addEventListener('click', () => { pr.cat = c.id; prRenderHome(); });
             return b;
           }));
-          const cat = PL.CATEGORIES.find((c) => c.id === pr.cat) || PL.CATEGORIES[0];
+          const cat = pr.cat === 'start' ? START : (PL.CATEGORIES.find((c) => c.id === pr.cat) || PL.CATEGORIES[0]);
           $p('prCatTitle').textContent = cat.name;
           $p('prCatAim').textContent = cat.aim;
-          practiceEl.querySelector('.pr-home-main').style.setProperty('--pr-cat', prColour(cat.id));
+          $p('prPathSection').hidden = cat.id !== 'start';
+          practiceEl.querySelector('.pr-home-main').style.setProperty('--pr-cat', cat.colour || prColour(cat.id));
+          // 5.6: a card opens the exercise; its + Add puts it in My routine (again and again, if you like)
           $p('prCards').replaceChildren(...PL.EXERCISES.filter((x) => x.cat === cat.id).map((x) => prExerciseFor(x)).map((e) => {
-            const card = document.createElement('button');
-            card.type = 'button';
+            const card = document.createElement('article');
             card.className = 'pr-card';
             card.dataset.ex = e.id;
+            const open = document.createElement('button');
+            open.type = 'button';
+            open.className = 'pr-card-open';
             const p = pr.progress.exercises[e.id];
             const meta = [];
             if (p && p.last_date) meta.push(`last ${p.last_date.slice(5).split('-').reverse().join('/')}`);
@@ -569,11 +589,12 @@
             if (p && p.seconds) meta.push(PP.formatMinutes(p.seconds));
             const state = PLN.cardState(pr.progress, e.id);
             card.classList.add(`pr-${state}`);
-            card.innerHTML = `<span class="pr-card-pic">${PIC.forExercise(e, prFamily())}<span class="pr-state ${state}">${{ new: 'New', tried: 'Started', clean: '✓ Clean' }[state]}</span></span>
+            open.innerHTML = `<span class="pr-card-pic">${PIC.forExercise(e, prFamily())}<span class="pr-state ${state}">${{ new: 'New', tried: 'Started', clean: '✓ Clean' }[state]}</span></span>
               <span class="pr-card-top"><strong>${escapeHtmlText(e.title)}</strong><span class="pr-badge ${e.level.toLowerCase()}">${e.level}</span></span>
               <span class="pr-card-aim">${escapeHtmlText(e.aim)}</span>
               <span class="pr-card-meta">${meta.length ? escapeHtmlText(meta.join(' · ')) : 'Not tried yet'}</span>`;
-            card.addEventListener('click', () => prOpen(e.id));
+            open.addEventListener('click', () => prOpen(e.id));
+            card.append(open, prAddFoot(e.id, e.title));
             return card;
           }));
           if (cat.id === 'chords') $p('prCards').appendChild(prChartCard());
@@ -820,6 +841,7 @@
           const plans = (pr.progress && pr.progress.songPlans) || [];
           const items = prMyItems();
           $p('prSongPlansNote').hidden = plans.length > 0;
+          $p('prTabSongs').textContent = plans.length ? `Songs ${plans.length}` : 'Songs';
           $p('prSongPlanCards').replaceChildren(...plans.map((p) => {
             const card = document.createElement('article');
             card.className = `pr-song-card${pr.openSong === p.title ? ' open' : ''}`;
@@ -864,9 +886,9 @@
             go.addEventListener('click', () => prRunSongPlan(p.title));
             actions.appendChild(go);
             if (p.routine.song && window.ukemusicEditSongPlan && (!window.ukemusicCanEditSongPlan || window.ukemusicCanEditSongPlan())) {
-              const edit = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Edit plan' });
+              const edit = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Change steps' });
               edit.title = 'Change the plan itself: its steps, their minutes and tempos (kept with the song)';
-              edit.addEventListener('click', () => window.ukemusicEditSongPlan(p.routine.song));
+              edit.addEventListener('click', () => prEditSongSteps(p));   // 5.6: here, not in the song's screen
               actions.appendChild(edit);
             }
             const add = Object.assign(document.createElement('button'), { type: 'button', textContent: inRoutine ? (inRoutine.on ? '✓ In my routine' : 'Tick it in my routine') : '+ Add to my routine' });
@@ -895,6 +917,33 @@
             card.append(top, steps, actions);
             return card;
           }));
+        }
+        // 5.6: a song's steps, changed in My Practice: the app puts its plan editor (with the song
+        // loaded) in prPlanHost; Done takes it back and the card shows the new steps
+        async function prEditSongSteps(p) {
+          let ok = false;
+          try { ok = await window.ukemusicEditSongPlan(p.routine.song, $p('prPlanHost')); } catch (_e) { ok = false; }
+          if (!ok) return;
+          $p('prPlanDialogTitle').textContent = `${p.title}: its steps`;
+          pr.planEditing = p.title;
+          $p('prPlanDialog').showModal();
+        }
+        async function prSongStepsDone() {
+          if (!pr.planEditing) return;
+          const title = pr.planEditing;
+          pr.planEditing = null;
+          let plan = null;
+          try { plan = window.ukemusicSongPlanDone ? await window.ukemusicSongPlanDone() : null; } catch (_e) { plan = null; }
+          if (plan && plan.steps && plan.steps.length) prKeepSongPlan(plan);
+          pr.openSong = plan?.title || title;
+          prRenderSongPlans();
+          prRenderRoutine();
+          prFocusSong(pr.openSong);
+        }
+        // 5.6: Go to my songs (no songs yet): the song list, to press Practise beside one
+        function prGoSongs() {
+          closePractice();
+          if (window.ukemusicShowSongs) window.ukemusicShowSongs();
         }
         window.ukemusicPractiseSong = prSongPractice;
         // A run: the steps one after another, each for its minutes (counted while playing). 5.3: an
@@ -1193,9 +1242,25 @@
           $p('prRoutineSkip').addEventListener('click', prRoutineNext);
           // 5.3: My Practice
           $p('prPlayRoutine').addEventListener('click', prPlayMine);
-          $p('prAddExercise').addEventListener('click', () => prAddForm('exercise'));
-          $p('prAddSong').addEventListener('click', () => prAddForm('song'));
-          for (const b of $p('prMine').querySelectorAll('[role="tab"]')) b.addEventListener('click', () => prMineTab(b.dataset.tab));
+          // 5.6: + Add an exercise / + Add a song: the tabs they're added from
+          $p('prAddExercise').addEventListener('click', () => { prMineTab('exercises'); $p('prTabExercises').focus(); });
+          $p('prAddSong').addEventListener('click', () => { prMineTab('songs'); $p('prTabSongs').focus(); });
+          $p('prGoSongs').addEventListener('click', prGoSongs);
+          $p('prPlanDialogDone').addEventListener('click', () => $p('prPlanDialog').close());
+          $p('prPlanDialog').addEventListener('close', prSongStepsDone);
+          const tabs = [...$p('prMine').querySelectorAll('[role="tab"]')];
+          for (const b of tabs) {
+            b.addEventListener('click', () => prMineTab(b.dataset.tab));
+            b.addEventListener('keydown', (event) => {   // the arrow keys move along the tabs
+              const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+              if (!step) return;
+              event.preventDefault();
+              event.stopPropagation();
+              const next = tabs[(tabs.indexOf(b) + step + tabs.length) % tabs.length];
+              prMineTab(next.dataset.tab);
+              next.focus();
+            });
+          }
           $p('prHistoryAll').addEventListener('click', () => {
             const box = $p('prHistoryDays');
             box.hidden = !box.hidden;
@@ -2976,7 +3041,7 @@
           // stays as it is (taking it again would keep it inert after Close)
           const already = !practiceEl.hidden;
           if (!already) pr.returnFocus = document.activeElement;
-          if (!already) pr.inertElements = [...document.body.children].filter((el) => el !== practiceEl && el !== $p('prHelpDialog') && el.id !== 'askDialog' && !['SCRIPT','STYLE'].includes(el.tagName) && !el.contains(practiceEl)).map((el) => ({ el, inert: el.inert }));
+          if (!already) pr.inertElements = [...document.body.children].filter((el) => el !== practiceEl && el !== $p('prHelpDialog') && el !== $p('prPlanDialog') && el.id !== 'askDialog' && !['SCRIPT','STYLE'].includes(el.tagName) && !el.contains(practiceEl)).map((el) => ({ el, inert: el.inert }));
           if (!already) for (const item of pr.inertElements) item.el.inert = true;
           practiceEl.hidden = false;
           practiceEl.focus();

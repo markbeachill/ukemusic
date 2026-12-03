@@ -214,7 +214,7 @@ The **Learn** tab helps you play a song without the sheet. Its buttons, from lef
 
 - **Play with fewer chords** (From memory): karaoke with the chords fading. Each part shows its chords the first time it comes, then a **?**; next time try the numbers only, then nothing. The ones you peek at become your trouble spots.
 - **Next chord?** A quiz on each change: you're playing C, what comes next? Hear each answer before you choose.
-- **Practise this song:** a plan in My Practice made from the song, a few minutes a step, one after another: its chord shapes, its two hardest changes, its strum in steps (at 70% of its tempo), then its chords in order with the strum (85%). If the song has trouble spots, their changes come first. **◀ Back** goes through a step again. At the end, **Play it from memory** takes you back to the song, in the key you practised it in. My Practice keeps the plan: **Practise a song**, on its home screen, starts it again.
+- **Practise this song:** a plan in My Practice made from the song, a few minutes a step, one after another: its chord shapes, its two hardest changes, its strum in steps (at 70% of its tempo), then its chords in order with the strum (85%). If the song has trouble spots, their changes come first. **◀ Back** goes through a step again. At the end, **Play it from memory** takes you back to the song, in the key you practised it in. My Practice keeps the plan: its **Songs** tab starts it again.
 - **Practise trouble spots:** the places you peeked at or got wrong, looped slowly.
 - **Changes:** every chord change in the song, hardest first, with what each finger does, and **Practise** for each: One-minute changes, which listens and counts your clean changes. **To a beat** practises it in time with a click instead. **Shapes** drills the song's chord shapes in My Practice.
 - **Numbers** on the sheet (I, IV, V…), and **Play in new key** from memory.
@@ -231,9 +231,9 @@ The **Learn** tab helps you play a song without the sheet. Its buttons, from lef
 
 ### A song's own practice plan
 
-With all features, a song has a **Practice** tab (beside Notes). It shows the plan **Practise this song** runs, step by step, and the plan as text to change. Until you change it, ukemusic makes it from the song each time. Change any line and it's yours, saved as you type: kept in the song's folder (learn/practice-plan.txt), so it goes wherever the song goes, and never rewritten unless you press **Start again from the song**. A club leader can write one for the group; an advanced player can make it harder. It goes with the song: through Dropbox to and from the web player, in library packs (so a club's songs come with the leader's plans), in the web player's backups and Songs for the web, and when you copy a song to another library.
+With all features, a song's card in My Practice (**Songs**) has **Change steps**: the plan **Practise this song** runs, step by step, and the plan as text to change. (The song's **Practice** tab, beside Notes, opens My Practice on that song.) Until you change it, ukemusic makes it from the song each time. Change any line and it's yours, saved as you type: kept in the song's folder (learn/practice-plan.txt), so it goes wherever the song goes, and never rewritten unless you press **Start again from the song**. A club leader can write one for the group; an advanced player can make it harder. It goes with the song: through Dropbox to and from the web player, in library packs (so a club's songs come with the leader's plans), in the web player's backups and Songs for the web, and when you copy a song to another library.
 
-![The Practice tab: the song's plan as steps, with a note on one, and the plan as text below](../site/img/guide/desktop-R14.jpg)
+![Change steps: the song's plan as steps, with a note on one, and the plan as text below](../site/img/guide/desktop-R14.jpg)
 
 Each step is a row: change its minutes, its tempo (60, or 70% of the song's; empty for the usual) and its note, move it up or down, or remove it. **+ Add step** puts in another. **Edit as text** shows the whole plan as text, for writing or pasting one in: a club leader's way in.
 
@@ -271,7 +271,7 @@ The **learn sheet** prints your plan, with its notes and how long it takes, in p
 
 **Playing a passage.** **Section** and **Chords in order** steps play that part of the song as the song does (a chord held for two bars stays held; two changes in a bar stay two), with its words, round and round. **↺ Again** starts it from the top, **Slower** takes 5 bpm off, and **✓ That was clean** marks a clean time round. The step's minutes are a guide: when they're up it doesn't move on by itself; press **Next step** when it's clean.
 
-**Running a plan.** **Practise this song** first shows the plan: how many steps, about how long, and each step (choose one to start there), with **Edit plan**. While it runs, the step is the heading (**Hard change: Am → G7**), and the line under it says the step, its time left and **Step back**, **Next step** and **End plan**. The help slides don't open in the middle of a plan; **?** has them. At the end: **Play it from memory**, **Play it with the chords**, or **Do one step again**, which comes back to the end afterwards.
+**Running a plan.** **Practise this song** (in Learn, or **Practise** beside the song in your song list) first shows the song's card in My Practice: how many steps, about how long, and each step (untick one to leave it out), with **Change steps**. While it runs, the step is the heading (**Hard change: Am → G7**), and the line under it says the step, its time left and **Step back**, **Next step** and **End plan**. The help slides don't open in the middle of a plan; **?** has them. At the end: **Play it from memory**, **Play it with the chords**, or **Do one step again**, which comes back to the end afterwards.
 
 How Learn works things out, and how far to trust it: [How Learn works](explanation/how-learn-works.md).
 
@@ -294,14 +294,17 @@ A song with tab? **Tab in steps** teaches it in four steps: the chords strummed,
 
 **My Practice** (the tab on the home screen, or in the web player) has 43 exercises, no song needed: warm-ups, chord changes, strumming, fingerpicking, scales and making up tunes.
 
-![My Practice: your routine, the songs you're working on, your history, and the exercises](../site/img/practice.webp)
+![My Practice: the tabs Today, Exercises, Songs and History, on Exercises: the chord exercises, each with + Add](../site/img/practice.webp)
 
-- **My routine** is your own list of exercises and songs. Tick what to play today and press **Play my routine**: the ticked ones play one after another, top to bottom. An item finished today shows **✓ done** with the time, and the button then says **Carry on**. Click an item to open it with its settings; **Save these settings to my routine** keeps a change. **+ Add an exercise** and **+ Add a song** add to the list, and ↑ ↓ ✕ move or remove an item.
+Four tabs, the same on a computer and a phone: **Today**, **Exercises**, **Songs** and **History**.
+
+- **My routine** is your own list of exercises and songs. Tick what to play today and press **Play my routine**: the ticked ones play one after another, top to bottom. An item finished today shows **✓ done** with the time, and the button then says **Carry on**. Click an item to open it with its settings; **Save these settings to my routine** keeps a change. **+ Add an exercise** and **+ Add a song** go to the Exercises and Songs tabs, and ↑ ↓ ✕ move or remove an item.
 - **Suggestions** under the list (your slowest change, the next Getting started step, a song not in your routine): **Add** it, or **Not now** for a week. The app suggests; you choose.
-- **Songs I'm working on**: each song you've practised, with its plan. Tick the steps you want, then **▶ Practise**. A song's **Learn → Practise this song** opens it here, and **Back to** the song when you've finished.
-- **History**: your week, how a score or tempo has gone, and **All history**, day by day.
-- Opening an exercise from **All exercises** is trying it out: your routine isn't changed unless you press **+ Add to my routine**.
-- **Getting started** is a suggested order for a beginner, one new thing at a time. Nothing is locked.
+- **Exercises**: every exercise, by kind, with a picture and a line on what it's for. **+ Add** puts it in your routine; add it again for a second copy with other settings (One-minute changes for Am → F and again for C → G7, say). **Add and set it up…** adds it and opens it, to choose its chords and tempo and **Save these settings to my routine**. Each card says how many copies are in your routine.
+- **Songs** (Songs I'm working on): each song you've practised, with its plan. Tick the steps you want, then **▶ Practise**; **Change steps** changes the plan itself. Songs come here from where songs are: **Practise** beside a song in your song list, a song's **Learn → Practise this song**, or its **Practice** tab. **Back to** the song when you've finished.
+- **History**: your week, how a score or tempo has gone, and **All history**, day by day. **Keep your practice safe** is here too.
+- Opening an exercise from **Exercises** is trying it out: your routine isn't changed unless you press **+ Add to my routine**.
+- **Getting started** (the first kind in Exercises, until it's done) is a suggested order for a beginner, one new thing at a time. Nothing is locked.
 - Open any exercise, then **Start** and **Stop** (or Space). The notes or chords show on a fretboard in time with the metronome. The speed is at the bottom; the settings are behind the ⚙.
 - **How it works** shows, in pictures, what the exercise does and which finger is which.
 - **That was clean** (beside Start and Stop) records a clean round at that speed; ukemusic remembers your best.
@@ -311,9 +314,9 @@ A song with tab? **Tab in steps** teaches it in four steps: the chords strummed,
 
 ![One-minute changes from C to F, with Use the microphone ticked](../site/img/one-minute.webp)
 
-**One-minute changes:** how many clean changes between two chords in a minute? Three beeps to get ready, a beep at ten seconds to go, three to stop. **🎤 Use the microphone** (the tick box above the chords) is ticked unless you untick it: the microphone hears which of the two chords you strum and counts each change (strumming the same chord again doesn't count); or count in your head. The chords it hears line up beside the count, and after the minute it says what most often wasn't quite right, such as a string that was often quiet or an extra note. The choice is kept. To see whether it hears your chords, use **Test the chord listener** at the foot of My Practice: strum, and it lists the chord it heard for each strum.
+**One-minute changes:** how many clean changes between two chords in a minute? Three beeps to get ready, a beep at ten seconds to go, three to stop. **🎤 Use the microphone** (the tick box above the chords) is ticked unless you untick it: the microphone hears which of the two chords you strum and counts each change (strumming the same chord again doesn't count); or count in your head. The chords it hears line up beside the count, and after the minute it says what most often wasn't quite right, such as a string that was often quiet or an extra note. The choice is kept. To see whether it hears your chords, use **Test the chord listener** at the foot of My Practice's Exercises tab: strum, and it lists the chord it heard for each strum.
 
-**Practise a song**, near the top, lists the songs you've practised with **Learn → Practise this song** (see [Learning a song by heart](#learning-a-song-by-heart)): press one to go through its plan again.
+The **Songs** tab lists the songs you've practised with **Learn → Practise this song** or **Practise** in the song list (see [Learning a song by heart](#learning-a-song-by-heart)): press **▶ Practise** to go through its plan again.
 
 **Learn a strum** (in Strumming & rhythm) takes any strum, from the library or **My strums** (see [Strums: the library and the builder](#strums-the-library-and-the-builder)), in four steps: **Listen** (2 bars), **Muted** (4 bars: rest your fretting hand lightly across the strings and copy the movement), **On one chord** (4), then **With the changes** (8). The bar shows each step as it comes. Tick **Add 5 bpm after a clean round** and each **That was clean** makes the next round faster. **Strum switch** plays two strums in turn, two bars each.
 

@@ -12,7 +12,7 @@ module.exports = async function practiceShots(p, shot, log, { phone = false } = 
     }
   };
   const pick = (sel, text) => ({ click: () => p.evaluate(([sel, text]) => { const e = [...document.querySelectorAll(sel)].find((x) => x.textContent.includes(text)); if (!e) throw new Error('no ' + text); e.scrollIntoView({ block: 'center' }); e.click(); }, [sel, text]) });
-  const card = (title) => pick('#prCards .pr-card, #prRecentCards button', title);
+  const card = (title) => pick('#prCards .pr-card-open, #prRecentCards button', title);   // 5.6: the card's open button (+ Add is beside it)
   const cat = (name) => pick('#prCats .pr-cat', name);
   const jsClick = (id) => p.evaluate((id) => { const e = document.getElementById(id); if (e && !e.disabled) e.click(); }, id);
   const back = async () => {
@@ -49,10 +49,10 @@ module.exports = async function practiceShots(p, shot, log, { phone = false } = 
     await p.evaluate(() => { const s = window.ukemusicPracticeState; s.progress.seen = Object.fromEntries(['tour', 'spider', 'change', 'oneminute', 'drill', 'strum', 'blues', 'notes', 'noodle', 'metronome'].map((k) => [k, true])); s.save(); });
     await p.waitForTimeout(300);
   });
-  await safe('home', async () => { await shot('F1', 'My Practice: today’s practice, your week and the first steps'); });
+  await safe('home', async () => { await jsClick('prTabRoutine'); await p.waitForTimeout(300); await shot('F1', 'My Practice: the tabs Today, Exercises, Songs and History; Today is your routine'); });
   await safe('start', async () => {
-    await p.evaluate(() => document.querySelector('.pr-catalogue').scrollIntoView()); await p.waitForTimeout(400);
-    await shot('F2', 'All exercises: a colour and a picture for each kind');
+    await jsClick('prTabExercises'); await p.waitForTimeout(400);   // 5.6: the exercises have a tab of their own
+    await shot('F2', 'Exercises: Getting started first, then a colour and a picture for each kind, each with + Add');
   });
   await safe('cat', async () => { await cat('Strumming').click(); await p.waitForTimeout(500); await shot('F3', 'A category: Strumming & rhythm'); });
   await exercise('Warm-ups', 'Spider walk (1-2-3-4)', 'F4', 'Spider walk, playing: the fretboard, the finger and the tab');
@@ -76,9 +76,9 @@ module.exports = async function practiceShots(p, shot, log, { phone = false } = 
     await shot('F15', phone ? 'An exercise\'s settings (on a phone they take the screen)' : 'An exercise\'s settings (a panel beside the exercise)');
     await back();
   });
-  await safe('routine', async () => { await cat('My routine').click(); await p.waitForTimeout(500); await shot('F16', 'My routine: ready-made routines and your own'); });
+  await safe('routine', async () => { await jsClick('prTabSongs'); await p.waitForTimeout(500); await shot('F16', 'Songs: the songs you\'re working on, each with its steps'); });   // 5.6
   await safe('safe', async () => {
-    await cat('Warm-ups').click(); await p.waitForTimeout(300);
+    await jsClick('prTabHistory'); await p.waitForTimeout(300);   // 5.6: Keep your practice safe is in History
     const s = p.locator('#prHome summary', { hasText: 'Keep your practice safe' }).first();
     await s.click(); await p.waitForTimeout(400);
     await s.scrollIntoViewIfNeeded();
