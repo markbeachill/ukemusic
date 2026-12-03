@@ -246,13 +246,18 @@ async function desktop() {
       await practiceHome();
       await page.evaluate(() => window.ukemusicPractice('learn-strum')); await page.waitForTimeout(1200);
       await page.evaluate(() => { const d = document.getElementById('prHelpDialog'); if (d && d.open) d.close(); });
+      // 5.5: the app teaching (its strum playing), not listening: microphone off for this picture
+      await page.evaluate(() => { const box = document.getElementById('prListen'); if (box.checked) box.click(); });
       await page.evaluate(() => document.getElementById('prStart').click()); await page.waitForTimeout(13000);
       await shot('learn-strum'); await page.evaluate(() => document.getElementById('prStop').click()); await page.click('#practiceClose').catch(() => {}); await page.waitForTimeout(500);
     });
     // 4.99.8: Learn → Practise this song: the plan running in My Practice (its first step, the shapes)
     await scene('song-practice', async () => {
       await open('The Wild Rover'); await tab('Learn'); await page.click('#songPracticeButton'); await page.waitForTimeout(2500);
-      await page.evaluate(() => { const d = document.getElementById('prHelpDialog'); if (d && d.open) d.close(); }); await page.waitForTimeout(3500);
+      await page.evaluate(() => { const d = document.getElementById('prHelpDialog'); if (d && d.open) d.close(); }); await page.waitForTimeout(800);
+      // 5.3: Practise opens the song's plan in My Practice (Songs I'm working on): run it, to its first step
+      await page.evaluate(() => [...document.querySelectorAll('#prSongPlanCards button')].find((b) => /Practise/.test(b.textContent))?.click()); await page.waitForTimeout(3500);
+      await page.evaluate(() => { const d = document.getElementById('prHelpDialog'); if (d && d.open) d.close(); }); await page.waitForTimeout(500);
       await shot('song-practice'); await page.evaluate(() => document.getElementById('prRoutineEnd').click()); await page.click('#practiceClose').catch(() => {}); await page.waitForTimeout(500);
     });
     // 4.99.8: Bari, uke shapes: the ukulele's chords, each saying what it sounds as (changes nothing: Discard)

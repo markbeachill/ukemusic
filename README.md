@@ -74,7 +74,9 @@
 | A song's own practice plan: change the steps, add notes, keep it with the song | ✓ | ✓ |
 | **[My Practice](https://markbeachill.github.io/ukemusic/practice/)** | | |
 | 43 exercises: warm-ups, chords, strumming, picking, scales, improvising | ✓ | ✓ |
-| Routines, and your progress (days, best tempos, scores) | ✓ | ✓ |
+| My routine: your own list of exercises and songs, ticked to play in order, with your history | ✓ | ✓ |
+| The microphone hears your chords, whether each change is on the beat, and every stroke of your strum | ✓ | ✓ |
+| Your practice on every device, through Dropbox | ✓ | ✓ |
 | Progressions from memory, major and minor | ✓ | ✓ |
 | Learn a strum in steps: hear it, copy it muted, on one chord, then with the changes | ✓ | ✓ |
 | Chords by key, a sheet to print | ✓ Print | ✓ PDF |
