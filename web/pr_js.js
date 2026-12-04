@@ -522,7 +522,7 @@
             const b = document.createElement('button');
             b.type = 'button'; b.className = `pr-path-step ${st.state}`; b.dataset.ex = st.id; b.style.setProperty('--pr-cat', prColour(st.cat));
             b.title = st.why;
-            b.innerHTML = `<span class="pr-path-num">${st.state === 'done' ? '✓' : st.number}</span><span class="pr-path-words"><strong>${escapeHtmlText(st.name)}</strong><span>${escapeHtmlText(st.state === 'next' ? st.why : prExerciseFor(PL.EXERCISES.find((x) => x.id === st.id)).title)}</span></span>`;
+            b.innerHTML = `<span class="pr-path-num">${st.number}</span>${st.state === 'done' ? '<span class="pr-path-tick" aria-label="done">✓</span>' : ''}<span class="pr-path-words"><strong>${escapeHtmlText(st.name)}</strong><span>${escapeHtmlText(st.state === 'next' ? st.why : prExerciseFor(PL.EXERCISES.find((x) => x.id === st.id)).title)}</span></span>`;
             b.addEventListener('click', () => prOpen(st.id));
             li.append(b, prAddFoot(st.id, st.name));   // 5.6
             return li;
@@ -588,7 +588,7 @@
             }
             if (p && p.seconds) meta.push(PP.formatMinutes(p.seconds));
             const state = PLN.cardState(pr.progress, e.id);
-            card.classList.add(`pr-${state}`);
+            card.classList.add(`pr-card-${state}`);   // 5.8.1: was pr-clean, the That was clean button's class: a clean card became a green circle
             open.innerHTML = `<span class="pr-card-pic">${PIC.forExercise(e, prFamily())}<span class="pr-state ${state}">${{ new: 'New', tried: 'Started', clean: '✓ Clean' }[state]}</span></span>
               <span class="pr-card-top"><strong>${escapeHtmlText(e.title)}</strong><span class="pr-badge ${e.level.toLowerCase()}">${e.level}</span></span>
               <span class="pr-card-aim">${escapeHtmlText(e.aim)}</span>
@@ -674,6 +674,17 @@
           prIntro('tour');
         }
 
+        // 5.8.1: ← says where it goes: the song's page, Today, or the tab you opened the exercise from
+        function prBackLabel() {
+          const r = pr.routine;
+          const tabs = { routine: 'Today', exercises: 'Exercises', songs: 'Songs', history: 'History' };
+          const to = r && r.songTitle && !r.mine ? r.songTitle : (r && r.mine ? 'Today' : tabs[pr.mineTab] || 'My Practice');
+          const btn = $p('prBack');
+          const label = btn.querySelector?.('.pr-wide-label');
+          if (label) label.textContent = ` ${to}`;
+          btn.title = r ? `Stop here and go back to ${r.songTitle && !r.mine ? `${to}'s page` : 'Today'} (Esc)` : `Back to ${to} (Esc)`;
+          btn.setAttribute?.('aria-label', `Back to ${to}`);
+        }
         // Open an exercise: its trainer, with its preset (and your last tempo)
         function prOpen(exId, { keepGoing = false, settings = null, reset = false, item = null } = {}) {
           if (!PL.EXERCISES.some((x) => x.id === exId)) return;
@@ -697,6 +708,7 @@
           $p('prHome').hidden = true;
           practiceEl.querySelector('.practice-body').hidden = false;
           $p('prBack').hidden = false;
+          prBackLabel();
           $p('prTitle').textContent = e.title;
           $p('prLevel').textContent = e.level;
           $p('prLevel').className = `pr-level pr-badge ${e.level.toLowerCase()}`;
@@ -863,7 +875,7 @@
           const items = prMyItems();
           if (pr.openSong && !prSongEntry(pr.openSong)) pr.openSong = null;
           $p('prSongPlansNote').hidden = plans.length > 0;
-          $p('prTabSongs').textContent = plans.length ? `Songs ${plans.length}` : 'Songs';
+          // 5.8.1: just Songs (it said Songs 7)
           $p('prSongList').hidden = Boolean(pr.openSong);
           $p('prSongPage').hidden = !pr.openSong;
           // the list: a row for each song; tap it for its page
