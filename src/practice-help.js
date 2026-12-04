@@ -54,11 +54,11 @@ const SLIDES = {
 };
 const TOUR = [
   { title: 'Welcome to My Practice', text: 'Forty-three short exercises for the things songs need: clean chords, steady strumming, picking, scales and making things up. A few minutes most days beats an hour on Sunday.', pic: 'kinds' },
-  { title: 'Your routine', text: 'Four tabs: Today, Exercises, Songs and History. Today is your routine: tick what to play, then Play my routine takes you through the ticked ones, one after another. + Add in Exercises puts an exercise in it (twice, if you want it with other chords).', pic: 'today' },
+  { title: 'Your routine', text: 'Four tabs: Today, Exercises, Songs and History. Today is your routine: tick what to play, then Play my routine takes you through the ticked ones, one after another. + Add in Exercises puts an exercise in it (twice, if you want it with other chords). Songs is the songs you’re working on, each with its own steps.', pic: 'today' },
   { title: 'Getting started', text: 'New to the instrument? Exercises starts with Getting started: a suggested order, one new thing at a time, from your first strum to your first tune. Nothing is locked: play whatever you like.', pic: 'path' },
   { title: 'In an exercise', text: 'Start counts you in, then you play along. Show me plays one slow round for you to watch. Slow is good: − and + set the speed.', pic: 'buttons' },
-  { title: 'You’re the judge', text: 'The app can’t hear you. When a round was clean, press That was clean: it remembers your best speed, and ticks the step in Getting started.', pic: 'clean' },
-  { title: 'A little, most days', text: 'History shows your week, how a score or tempo has gone, and every day you practised. Your progress is kept on this device; make a backup now and then under Keep your practice safe.', pic: 'weekpic' }
+  { title: 'It listens, or you judge', text: 'With 🎤 Use the microphone ticked, One-minute changes, Changes on the beat and the strumming exercises hear what you play. Elsewhere you’re the judge: when a round was clean, press That was clean. It remembers your best speed, and ticks the step in Getting started.', pic: 'clean' },
+  { title: 'A little, most days', text: 'History shows your week, how a score or tempo has gone, and every day you practised. Your progress is kept on this device and goes with your songs through Dropbox; Keep your practice safe makes a backup.', pic: 'weekpic' }
 ];
 // which finger is which, where the screen is about to use the numbers or the letters
 function handSlides(e) {

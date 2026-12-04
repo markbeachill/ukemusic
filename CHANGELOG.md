@@ -1,5 +1,14 @@
 # Changelog
 
+## v5.8.1 · Minor updates: How it works can be clicked again, and My Practice tidied
+
+- **How it works works on the web again.** In the web player, opening My Practice from its tab left the How it works slides on screen but not clickable (Next, Back and Close did nothing, so the first-visit slides could only be closed by reloading). The slides, and the Ask dialog, now stay clickable. The desktop app wasn't affected.
+- **The slides say what My Practice does now.** The tour no longer says the app can't hear you: with the microphone ticked, One-minute changes, Changes on the beat and the strumming exercises listen, and That was clean is for the rest. It mentions the Songs tab, and that your practice goes with Dropbox. The website's My Practice guide says the same.
+- **No more green circles.** An exercise you'd played cleanly turned into a big green circle on Exercises (its card borrowed the That was clean button's style). Cards stay square, with ✓ Clean in the corner.
+- **← says where it goes.** In an exercise, the button top left said "All exercises" even when you'd come from a song. It now names where it goes back to: the song's page, Today, Exercises, Songs or History.
+- **Getting started keeps its numbers.** A done step showed only a tick in its circle (7 became ✓); now the number stays, filled in, with a small tick in the corner.
+- **Tidier My Practice.** The kinds of exercise are a grid of equal buttons, not pills of seven widths. The Songs tab says just "Songs" (it said "Songs 7"). In the web player the bar under the tabs no longer says My Practice a second time. One-minute changes has a square picture (two chords and a timer) like the others.
+
 ## v5.8.0 · A page for each song in My Practice: skip a step, play just one, edit in place
 
 - **Songs is a list, and each song has its own page.** Tap a song in My Practice → **Songs** to open its page: its steps, one under another, with **▶ Practise all** at the top. A song's **Practise** (beside it in the song list, **Learn → Practise this song**, or its **Practice** tab) goes straight to this page.

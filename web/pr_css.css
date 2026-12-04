@@ -809,3 +809,14 @@
   .practice .pr-home :where(.pr-song-page, .pr-mine-head) button { font-size: 15px; }
   .pr-song-nav button { flex: 1 1 auto; }
 }
+/* 5.8.1: the kinds of exercise as a grid of equal buttons (they were pills of seven widths) */
+@media (min-width: 761px) {
+  .pr-exercises .pr-cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .pr-exercises .pr-cats .pr-cat { display: flex; width: 100%; border-radius: 12px; }
+  .pr-exercises .pr-cats .pr-cat-count { margin-left: auto; }
+}
+/* 5.8.1: a done step keeps its number, with a tick in the corner */
+.practice .pr-path-step { position: relative; }
+.pr-path-tick { position: absolute; top: 6px; right: 9px; font-weight: 800; font-size: 14px; color: var(--pr-ink, var(--pr-cat)); }
+/* 5.8.1: under the web player's My Practice tab, the tab says My Practice: the bar doesn't say it again */
+.practice.pr-under-home[data-view="home"] .pr-title { visibility: hidden; }
