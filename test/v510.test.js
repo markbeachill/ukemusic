@@ -159,7 +159,7 @@ test('One-minute changes fits a PC window: the chords beside the count, what it 
   assert.ok(pr.includes('CE.advice(om.checks, shapes, CE.stringNames(prTuning(), prSoundShift()))'));
 });
 
-test('every exercise fits a PC window and a phone: That was clean by Start, the aim small while playing, the name once', () => {
+test('every exercise fits a PC window and a phone: That was clean by Start, the name once', () => {
   const go = markup.slice(markup.indexOf('<div class="pr-go">'), markup.indexOf('</aside>'));
   assert.ok(go.includes('id="prClean"') && go.indexOf('id="prClean"') < go.indexOf('id="prStart"'), 'That was clean above Start and Stop');
   const mobile = markup.slice(markup.indexOf('id="prMobileGo"'));
@@ -167,10 +167,11 @@ test('every exercise fits a PC window and a phone: That was clean by Start, the 
   assert.ok(pr.includes("$p('prMobileClean').addEventListener('click', prMarkClean);"));
   assert.ok(pr.includes("practiceEl.classList.toggle('pr-running', $p('prStop').disabled === false);"));
   const css = read('web/pr_css.css');
-  assert.ok(css.includes('.practice.pr-running .pr-goal { font-size: 13px;'), 'the aim, one small line');
+  // 5.10: the aim keeps one look before Start and while playing (it shrank, moving everything under it: test/v5100.test.js)
+  assert.ok(!css.includes('.practice.pr-running .pr-goal'), 'the aim, the same while playing');
   assert.ok(css.includes('#practice.pr-under-home[data-view="player"] { top: 0; }'), 'a phone: no app header in an exercise');
   assert.ok(css.includes('@media (min-width: 761px) and (max-height: 820px)'), 'smaller pictures on a short window');
-  assert.ok(/\.practice\[data-mode="blues"\] \.practice-stage \{ grid-template-areas: "goal goal" "status status" "shapes grid"/.test(css), 'the 12 bars beside the chords');
+  assert.ok(css.includes('.practice[data-mode="blues"] .pr-area-pic { flex-direction: row; flex-wrap: wrap;'), 'the 12 bars beside the chords (5.10: in the picture)');
   // the stage's chord diagrams have no name under them (it's big above); the Chords by key sheet keeps it
   assert.ok(pr.includes('hide_name: !named'));
   assert.ok(pr.includes("diagram: (name) => prDiagram(name, null, null, { named: true })"));
@@ -178,9 +179,10 @@ test('every exercise fits a PC window and a phone: That was clean by Start, the 
   const def = { name: 'C', frets: [0, 0, 0, 3], fingers: [0, 0, 0, 3], base_fret: 1, barre: null };
   assert.ok(svg(def, {}).includes('class="name"'));
   assert.ok(!svg(def, { hide_name: true }).includes('class="name"'));
-  // the hand picture goes after the count-in, and its room above the board
+  // the hand picture goes after the count-in
   assert.ok(pr.includes('prDrawSpider(ex, i, { sounding: audible, handAway: true });'));
-  assert.ok(pr.includes("fb.svg.setAttribute('viewBox', `0 ${top} ${fb.width} ${fb.height - top}`)"));
+  // 5.10: its room above the board stays after the count-in (taking it away moved everything under the board)
+  assert.ok(!pr.includes("fb.svg.setAttribute('viewBox', `0 ${top} ${fb.width} ${fb.height - top}`)"));
   // the beat and where you are come before the tab
   assert.ok(markup.indexOf('id="prWhere"') < markup.indexOf('id="prTab"') && markup.indexOf('id="prBeats"') < markup.indexOf('id="prTab"'));
 });

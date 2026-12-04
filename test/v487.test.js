@@ -160,7 +160,8 @@ test('an exercise: one bar, the settings a panel that opens, Start at the bottom
   assert.match(bar, /id="prSettingsToggle"[^>]*aria-expanded="false" aria-controls="prControls"/);
   for (const id of ['prBack', 'prHelpButton', 'prSettingsToggle', 'practiceClose']) assert.match(bar, new RegExp(`id="${id}"[^>]*(aria-label|title)="`), `${id} is named when it's only an icon`);
   // 5.1: That was clean is beside Start and Stop (test/v510.test.js), so it's never below the bottom
-  assert.ok(MARKUP.indexOf('id="prWhere"') < MARKUP.indexOf('id="prGrid"'));
+  // 5.10: the 12 bars are the blues' picture, above where you are (test/v5100.test.js); npm run practice-fit checks both are on screen
+  assert.ok(MARKUP.indexOf('id="prWhere"') < MARKUP.indexOf('id="prTab"'));
   assert.match(MARKUP, /class="pr-controls-head"><strong>Settings for this exercise<\/strong><button id="prReset"/);
   assert.match(JS, /prSettingsOpen\(Boolean\(window\.matchMedia\?\.\('\(min-width: 1100px\)'\)\.matches\)\);/);
   assert.match(JS, /practiceEl\.style\.setProperty\('--pr-cat', prColour\(e\.cat\)\);/);

@@ -365,7 +365,7 @@
               prSaveProgress();
               pr.editItem = key;
               b.remove();
-              say.textContent = 'Added to your routine, ticked. Changes you make now: Save to my routine.';
+              say.textContent = 'Added to your routine.';   // 5.10: one line, so the note keeps its size
               prShowMineNote();
             });
           }
@@ -727,6 +727,8 @@
           if (listenRow) listenRow.hidden = !(e.mode === 'oneminute' || e.id === 'change-beat' || e.mode === 'strum');   // 5.5: strumming too
           for (const row of practiceEl.querySelectorAll('.pr-rhythm-extra')) row.hidden = e.mode !== 'strum';
           if ($p('prBeatHeard')) $p('prBeatHeard').hidden = true;
+          if ($p('prRhythm')) $p('prRhythm').hidden = true;   // 5.10: the last strum exercise's result doesn't stay on another one
+          prDelayShow(false);   // 5.10: nor its timing check (in a routine, one step opens the next)
           for (const [id, value] of Object.entries(e.set || {})) {
             const el = $p(id);
             if (!el) continue;
@@ -907,7 +909,10 @@
           $p('prSongPlayAll').disabled = !ticked.steps.length;
           $p('prSongPlayAll').hidden = editing;
           $p('prSongEdit').hidden = editing;
-          $p('prSongHint').hidden = editing;
+          // 5.10: Edit becomes Done in the same place, and the line under it says what to do, so the page doesn't jump
+          $p('prSongEditDone').hidden = !editing;
+          $p('prSongEditTitle').hidden = !editing;
+          $p('prSongHint').textContent = editing ? 'Change the steps below, then press Done.' : 'Switch a step off to skip it. ▶ plays just that one.';
           $p('prSongSteps').hidden = editing;
           $p('prSongFoot').hidden = editing;
           $p('prSongEditBox').hidden = !editing;
@@ -1188,15 +1193,15 @@
         function prSetup() {
           if (pr.ready) return;
           pr.ready = true;
-          prStrumOptions($p('prStrum'), 'Island (calypso)', { extra: [['ladder', 'Rhythm ladder: quarters → eighths → triplets → sixteenths → syncopation'], ['own', 'Type your own…']] })
+          prStrumOptions($p('prStrum'), 'Island (calypso)', { extra: [['ladder', 'Rhythm ladder (5 steps)'], ['own', 'Type your own…']] })
           prStrumOptionsB();;
           prStrumOptions($p('prBluesStrum'), 'Swing / shuffle');
           prStrumOptions($p('prChangeStrum'), 'Simple');
           prStrumOptions($p('prNoodleStrum'), 'Island (calypso)');
           $p('prProgression').replaceChildren(new Option('Your own chords', ''), ...PL.PROGRESSIONS.map((p) => new Option(p.name, p.id)));
-          $p('prProgKey').replaceChildren(...PL.KEYS.map((k) => new Option(k, k)));
+          $p('prProgKey').replaceChildren(...PL.KEYS.map((k) => new Option(`in ${k}`, k)));   // 5.10: "in C": it can sit on a line of its own
           $p('prNoodleBacking').replaceChildren(...PL.PROGRESSIONS.map((p) => new Option(p.name, p.id)), new Option('12-bar blues', 'blues'), new Option('One chord (a drone)', 'drone'));
-          $p('prNoodleKey').replaceChildren(...PL.KEYS.map((k) => new Option(k, k)));
+          $p('prNoodleKey').replaceChildren(...PL.KEYS.map((k) => new Option(`in ${k}`, k)));
           $p('prNoodleNotes').replaceChildren(...Object.entries(PL.NOODLE_SETS).map(([id, s]) => new Option(s.name, id)));
           $p('prSpider').replaceChildren(...F.PATTERNS.map((p) => new Option(p.name, p.id)));
           $p('prScaleRoot').replaceChildren(...PL.KEYS.map((k) => new Option(k, k)));
@@ -1964,9 +1969,7 @@
           const withShape = Boolean(note.shape);
           const hidden = Boolean(note.hidden);
           fb.hand.style.display = withShape || ex.noLeftHand || handAway ? 'none' : '';
-          // 5.1: after the count-in the hand picture goes, and the space above the board with it
-          const top = handAway ? fb.Y0 - 34 : 0;
-          if (fb.top !== top) { fb.top = top; fb.svg.setAttribute('viewBox', `0 ${top} ${fb.width} ${fb.height - top}`); }
+          // 5.1: after the count-in the hand picture goes; 5.10: its room above the board stays, so the board doesn't move
           fb.hand.style.transform = `translateX(${(Math.max(1, note.position) - 1) * fb.W}px)`;
           // what's held down: the chord shape (picking), or fingers still down on this string
           let held = [];

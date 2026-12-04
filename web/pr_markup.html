@@ -67,12 +67,11 @@
               <div id="prSongPage" class="pr-song-page" hidden>
                 <!-- 5.8.3: the Songs tab goes back to the list (it had its own back button); the song's button sits by its title -->
                 <div class="pr-song-head"><h2 id="prSongTitle"></h2><span id="prSongMeta" class="muted"></span><button type="button" id="prSongBackSong">Open the song</button></div>
-                <div class="pr-song-actions"><button type="button" id="prSongPlayAll" class="primary">▶ Practise all</button><button type="button" id="prSongEdit">Edit</button></div>
+                <div class="pr-song-actions"><button type="button" id="prSongPlayAll" class="primary">▶ Practise all</button><strong id="prSongEditTitle" class="pr-song-edit-title" hidden>Editing</strong><button type="button" id="prSongEdit">Edit</button><button type="button" id="prSongEditDone" class="primary" hidden>Done</button></div><!-- 5.10: Edit becomes Done in the same place -->
                 <p id="prSongHint" class="muted pr-song-hint">Switch a step off to skip it. ▶ plays just that one.</p>
                 <ol id="prSongSteps" class="pr-song-steps"></ol>
                 <div id="prSongFoot" class="pr-song-foot"><button type="button" id="prSongRoutine">+ Add to my routine</button></div>
                 <div id="prSongEditBox" class="pr-song-edit" hidden>
-                  <div class="pr-song-edit-head"><strong id="prSongEditTitle">Editing</strong><button type="button" id="prSongEditDone" class="primary">Done</button></div>
                   <div id="prPlanHost" class="pr-plan-host"></div>
                   <p id="prSongEditSimple" class="muted" hidden>Changing a song's steps is in the full view (all features).</p>
                   <div class="pr-song-edit-foot"><button type="button" id="prSongRemove" class="pr-danger">Remove this song</button><span class="muted">Takes it off this list and out of your routine. The song itself stays.</span></div>
@@ -321,55 +320,72 @@
           </div>
         </aside>
         <main class="practice-stage">
-          <p id="prGoal" class="pr-goal"></p>
-          <p id="prSaveStatus" class="pr-save-status" role="status"></p>
-          <!-- 5.4: one tick box for the microphone (it was a setting and an on/off button), on unless you untick it -->
-          <label class="pr-check pr-mic pr-listen-row" hidden title="The microphone hears which chord you strum: it counts your changes and says whether each strum was in time"><input id="prListen" type="checkbox" checked> 🎤 Use the microphone <span class="muted">(it hears what you play)</span></label>
-          <div class="pr-duo"><!-- 5.1: One-minute changes puts the chords and the count side by side -->
-          <div class="pr-shapes">
-            <figure class="pr-now"><figcaption id="prNowCaption">Now</figcaption><div id="prNowName" class="pr-chord">–</div><div id="prNowDiagram" class="pr-diagram"></div><div id="prNowNote" class="pr-note"></div></figure>
-            <figure class="pr-next"><figcaption id="prNextCaption">Next</figcaption><div id="prNextName" class="pr-chord small">–</div><div id="prNextDiagram" class="pr-diagram"></div></figure>
+          <!-- 5.10: the stage is the same five areas for every exercise, in this order: the aim, the microphone, the picture,
+               the panel (the beat, what was heard, where you are, the tab, the routine note) and the tips. Each keeps its size from
+               opening the exercise to Stop, so nothing jumps; a new part goes in one of them (npm run practice-steady). -->
+          <div class="pr-area pr-area-aim">
+            <p id="prGoal" class="pr-goal"></p>
+            <p id="prSaveStatus" class="pr-save-status" role="status"></p>
           </div>
-          <div id="prBig" class="pr-big" hidden>
-            <div id="prBigMain" class="pr-big-main"></div>
-            <div id="prBigSub" class="pr-big-sub"></div>
-            <!-- 5.1: the score to save, beside the count (it was above the chords, pushing the count off a PC screen) -->
-            <div id="prScoreEntry" hidden><label>Your clean changes <input id="prScoreTotal" type="number" min="0" max="999" value="0"></label> <button type="button" id="prScoreSave">Save score</button><p>Each change counts once: C to F is one, back to C is another.</p></div>
-            <button id="prCount" type="button" class="pr-count-button" hidden title="For a friend counting for you, or Space, or a page-turner pedal">+1 change <small>(friend, Space or pedal)</small></button>
-            <div id="prHeard" class="pr-heard" hidden aria-live="polite"></div>
-            <ul id="prAdvice" class="pr-advice" hidden></ul>
-            <div id="prScores" class="pr-scores"></div>
+          <div class="pr-area pr-area-mic">
+            <!-- 5.4: one tick box for the microphone (it was a setting and an on/off button), on unless you untick it -->
+            <label class="pr-check pr-mic pr-listen-row" hidden title="The microphone hears which chord you strum: it counts your changes and says whether each strum was in time"><input id="prListen" type="checkbox" checked> 🎤 Use the microphone <span class="muted">(it hears what you play)</span></label>
           </div>
+          <div class="pr-area pr-area-pic">
+            <div class="pr-duo"><!-- 5.1: One-minute changes puts the chords and the count side by side -->
+            <div class="pr-shapes">
+              <figure class="pr-now"><figcaption id="prNowCaption">Now</figcaption><div id="prNowName" class="pr-chord">–</div><div id="prNowDiagram" class="pr-diagram"></div><div id="prNowNote" class="pr-note"></div></figure>
+              <figure class="pr-next"><figcaption id="prNextCaption">Next</figcaption><div id="prNextName" class="pr-chord small">–</div><div id="prNextDiagram" class="pr-diagram"></div></figure>
+            </div>
+            <div id="prBig" class="pr-big" hidden>
+              <div id="prBigMain" class="pr-big-main"></div>
+              <div id="prBigSub" class="pr-big-sub"></div>
+              <!-- 5.1: the score to save, beside the count (it was above the chords, pushing the count off a PC screen) -->
+              <div id="prScoreEntry" hidden><label>Your clean changes <input id="prScoreTotal" type="number" min="0" max="999" value="0"></label> <button type="button" id="prScoreSave">Save score</button><p>Each change counts once: C to F is one, back to C is another.</p></div>
+              <button id="prCount" type="button" class="pr-count-button" hidden title="For a friend counting for you, or Space, or a page-turner pedal">+1 change <small>(friend, Space or pedal)</small></button>
+              <div id="prHeard" class="pr-heard" hidden aria-live="polite"></div>
+              <ul id="prAdvice" class="pr-advice" hidden></ul>
+              <div id="prScores" class="pr-scores"></div>
+            </div>
+            </div>
+            <div id="prGrid" class="pr-grid" hidden></div>
+            <div id="prFret" class="pr-fret" hidden></div>
+            <div id="prLegend" class="pr-legend" hidden>
+              <span data-legend="notes"><i class="lg-now">1</i> play this now</span>
+              <span data-legend="notes"><i class="lg-next">2</i> next</span>
+              <span data-legend="notes"><i class="lg-held">1</i> finger still down</span>
+              <span data-legend="notes"><i class="lg-pluck">◀</i> the string to pluck</span>
+              <span data-legend="noodle"><i class="lg-safe"></i> notes that fit</span>
+              <span data-legend="noodle"><i class="lg-tone"></i> the chord's own notes</span>
+              <span data-legend="noodle"><i class="lg-root"></i> the key note</span>
+              <button id="prHelpButton2" type="button" class="link-button">How it works</button>
+            </div>
+            <div id="prFingerNow" class="pr-finger-now" hidden></div>
           </div>
-          <div id="prFret" class="pr-fret" hidden></div>
-          <div id="prLegend" class="pr-legend" hidden>
-            <span data-legend="notes"><i class="lg-now">1</i> play this now</span>
-            <span data-legend="notes"><i class="lg-next">2</i> next</span>
-            <span data-legend="notes"><i class="lg-held">1</i> finger still down</span>
-            <span data-legend="notes"><i class="lg-pluck">◀</i> the string to pluck</span>
-            <span data-legend="noodle"><i class="lg-safe"></i> notes that fit</span>
-            <span data-legend="noodle"><i class="lg-tone"></i> the chord's own notes</span>
-            <span data-legend="noodle"><i class="lg-root"></i> the key note</span>
-            <button id="prHelpButton2" type="button" class="link-button">How it works</button>
+          <div class="pr-area pr-area-panel">
+            <div class="pr-area-beat">
+              <div id="prSteps" class="k-steps pr-steps" aria-hidden="true"></div>
+              <div id="prBeats" class="pr-beats" aria-hidden="true"></div>
+            </div>
+            <div class="pr-area-heard">
+              <div id="prBeatHeard" class="pr-heard pr-beat-heard" hidden aria-live="polite"></div><!-- 5.3: Changes on the beat: the chord heard at each strum -->
+              <div id="prRhythm" class="pr-heard pr-rhythm" hidden aria-live="polite"></div><!-- 5.5: your strum, heard: each stroke of the bar -->
+              <!-- 5.4: the strum-along check, once a device: how late this device hears (speakers, Bluetooth, the microphone) -->
+              <div id="prDelayCheck" class="pr-delay" hidden>
+                <h3>First, a 20-second timing check</h3>
+                <p>Every device hears a little late (Bluetooth most of all), so the app needs to know by how much before it can say whether you're in time. You do this once on each device.</p>
+                <p><strong>Rest your hand on the strings so they don't ring, and chuck once on each silent beat 1.</strong> The clicks play on 2, 3 and 4: two bars to get ready, then six chucks.</p>
+                <p id="prDelayStatus" class="pr-delay-status" aria-live="polite"></p>
+                <div class="pr-delay-buttons"><button type="button" id="prDelayStart" class="primary">▶ Start the check</button> <button type="button" id="prDelaySkip">Not now</button></div>
+              </div>
+            </div>
+            <div id="prWhere" class="pr-where">Press Start.</div>
+            <pre id="prTab" class="pr-tab" hidden></pre><!-- after where you are, which matters more while playing (5.1) -->
+            <div id="prPlanNote" class="pr-plan-note" role="note" hidden></div>
           </div>
-          <div id="prFingerNow" class="pr-finger-now" hidden></div>
-          <div id="prSteps" class="k-steps pr-steps" aria-hidden="true"></div>
-          <div id="prBeats" class="pr-beats" aria-hidden="true"></div>
-          <div id="prBeatHeard" class="pr-heard pr-beat-heard" hidden aria-live="polite"></div>
-          <div id="prRhythm" class="pr-heard pr-rhythm" hidden aria-live="polite"></div><!-- 5.5: your strum, heard: each stroke of the bar -->
-          <!-- 5.4: the strum-along check, once a device: how late this device hears (speakers, Bluetooth, the microphone) -->
-          <div id="prDelayCheck" class="pr-delay" hidden>
-            <h3>First, a 20-second timing check</h3>
-            <p>Every device hears a little late (Bluetooth most of all), so the app needs to know by how much before it can say whether you're in time. You do this once on each device.</p>
-            <p><strong>Rest your hand on the strings so they don't ring, and chuck once on each silent beat 1.</strong> The clicks play on 2, 3 and 4: two bars to get ready, then six chucks.</p>
-            <p id="prDelayStatus" class="pr-delay-status" aria-live="polite"></p>
-            <div class="pr-delay-buttons"><button type="button" id="prDelayStart" class="primary">▶ Start the check</button> <button type="button" id="prDelaySkip">Not now</button></div>
-          </div><!-- 5.3: Changes on the beat: the chord heard at each strum -->
-          <div id="prPlanNote" class="pr-plan-note" role="note" hidden></div>
-          <div id="prWhere" class="pr-where">Press Start.</div>
-          <pre id="prTab" class="pr-tab" hidden></pre><!-- 5.1: after the beat and where you are, which matter more while playing -->
-          <div id="prGrid" class="pr-grid" hidden></div>
-          <div id="prTips" class="pr-tips"></div>
+          <div class="pr-area pr-area-tips">
+            <div id="prTips" class="pr-tips"></div>
+          </div>
         </main>
       </div>
 <div id="prMobileGo" class="pr-mobile-go" hidden><span class="pr-mobile-tempo"><button id="prMobileSlower" type="button" aria-label="5 bpm slower">−</button><span id="prMobileTempo"></span><button id="prMobileFaster" type="button" aria-label="5 bpm faster">+</button></span><button id="prMobileClean" type="button" class="pr-clean" hidden disabled title="Record a clean round at this speed">✓ That was clean</button><button id="prMobileStart" type="button" class="primary">▶ Start</button><button id="prMobileStop" type="button">■ Stop</button></div>

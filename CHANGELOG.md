@@ -1,5 +1,14 @@
 # Changelog
 
+## v5.10.0 · My Practice keeps still: one layout for every exercise
+
+- **Nothing jumps when you press Start.** Every exercise now has the same five parts, in the same order: the aim, the microphone, the picture (the chords, the fretboard, the 12 bars or the count), the beat with where you are, and the tips. Each part keeps its size from the moment the exercise opens, so pressing Start, playing and Stop change what's shown, not where it is. Before, the aim shrank, the key to the dots vanished and what the microphone heard pushed everything down.
+- **Noodling keeps its shape.** Noodling, the scales, picking and the finger exercises had no layout of their own, so their strum boxes floated to one side. They now use the same layout as everything else: the fretboard on top, the strum and the beat centred under it.
+- **Saving to your routine doesn't move anything.** **+ Add to my routine** and **Save these settings to my routine** change the words in the note, not its size, so the chords and strum boxes stay put.
+- **A song's Edit and Done are in the same place.** On a song's page in My Practice, **Edit** turns into **Done** where it was, and the steps turn into the editor below it.
+- **Nothing cut off.** On a phone an exercise's name goes onto two lines instead of ending in "…". The progression and the backing have their key on a line of their own ("in C"), so a long name like "I–V–vi–IV (the pop progression)" fits. Start and Stop sit under a line at the foot of the settings.
+- The new check (`npm run practice-steady`) now finds no screen that jumps or spills over.
+
 ## v5.9.0 · A check that the practice screens keep still
 
 - **A check for jumping and spilling over.** A new check opens every My Practice exercise at a PC window's size and an iPhone's, presses Start and watches for six seconds. It notes any part of the screen that moves, anything cut off or wider than the screen, and what moves when you press **+ Add to my routine** or **Save these settings to my routine**. It also switches the home screen's tabs and opens a song's page with **Edit** and **Done**. Run it with `npm run practice-steady`.

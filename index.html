@@ -2050,11 +2050,9 @@
 #prScoreEntry p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .pr-advice li.good { list-style: none; margin-left: -1.2em; }
 /* 5.1: every exercise fits a PC window and a phone (measured at 1280×720, 1366×768 and an iPhone 13):
-   That was clean is beside Start and Stop, the aim is one small line while playing, the chord's name
+   That was clean is beside Start and Stop (5.10: the aim and the key to the dots stay as they are while playing), the chord's name
    shows once, less space between the parts, and smaller pictures on a short screen */
 .practice .practice-stage { gap: 10px; padding-top: 12px; }
-.practice.pr-running .pr-goal { font-size: 13px; font-weight: 500; padding: 0; border: 0; background: none; color: var(--muted); }
-.practice.pr-running .pr-legend { display: none; }
 .practice .practice-stage .pr-count-button:disabled { background: #15803d; color: #fff; border-color: #15803d; } /* it was white on white before Start */
 .practice .pr-go { flex-wrap: wrap; }
 .practice .pr-go .pr-clean { flex: 1 0 100%; font-size: 16px; padding: 10px; min-height: 44px; }
@@ -2073,27 +2071,6 @@
   .practice .pr-beats span.one { width: 22px; height: 22px; }
   .practice .pr-grid span { padding: 6px 0; font-size: 17px; }
   .practice .pr-tab { font-size: 14px; }
-}
-/* On a wide window: the chords on the left, the strum, the beat and where you are on the right; the
-   blues' 12 bars beside the chords, the strum under them */
-@media (min-width: 1000px) {
-  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"], [data-mode="blues"]) .practice-stage { display: grid; grid-template-columns: auto minmax(0, max-content); justify-content: center; align-content: start; column-gap: 40px; row-gap: 10px; }
-  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage { grid-template-areas: "goal goal" "status status" "shapes steps" "shapes beats" "shapes heard" "shapes check" "shapes plan" "shapes where" "shapes tips"; grid-template-rows: auto auto auto auto auto auto auto auto 1fr; }
-  .practice[data-mode="blues"] .practice-stage { grid-template-areas: "goal goal" "status status" "shapes grid" "steps steps" "beats beats" "plan plan" "where where" "tips tips"; }
-  .practice[data-mode] .practice-stage > #prGoal { grid-area: goal; justify-self: center; }
-  .practice[data-mode] .practice-stage > #prSaveStatus { grid-area: status; justify-self: center; }
-  .practice[data-mode] .practice-stage .pr-shapes { grid-area: shapes; align-self: start; }
-  .practice[data-mode] .practice-stage > #prSteps { grid-area: steps; align-self: end; max-width: 100%; overflow-x: auto; }
-  .practice[data-mode] .practice-stage > #prBeats { grid-area: beats; }
-  .practice[data-mode] .practice-stage > #prPlanNote { grid-area: plan; }
-  .practice[data-mode="change"] .practice-stage > #prBeatHeard { grid-area: heard; justify-content: flex-start; margin: 0; }
-  .practice[data-mode="strum"] .practice-stage > #prRhythm { grid-area: heard; margin: 0; }   /* 5.5 */
-  .practice:is([data-mode="change"], [data-mode="strum"]) .practice-stage > #prDelayCheck { grid-area: check; }   /* 5.4 */
-  .practice[data-mode] .practice-stage > #prWhere { grid-area: where; }
-  .practice[data-mode] .practice-stage > #prGrid { grid-area: grid; align-self: center; }
-  .practice[data-mode] .practice-stage > #prTips { grid-area: tips; justify-self: center; }
-  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage > #prTips { justify-self: start; align-self: start; text-align: left; max-width: 46ch; }
-  .practice[data-mode="blues"] .practice-stage > :is(#prSteps, #prBeats, #prPlanNote, #prWhere) { justify-self: center; }
 }
 /* A phone: in an exercise, the app's own header goes (its ← and ✕ are in the exercise's bar), and the
    count is above the chords in One-minute changes, so it's seen without scrolling */
@@ -2430,7 +2407,7 @@
 .pr-song-chev { color: var(--muted); font-size: 22px; line-height: 1; }
 .pr-song-page { display: grid; gap: 10px; }
 .pr-song-page[hidden], .pr-song-list-view[hidden] { display: none; }
-.pr-song-actions, .pr-song-foot, .pr-song-edit-head, .pr-song-edit-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pr-song-actions, .pr-song-foot, .pr-song-edit-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pr-song-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .practice .pr-home .pr-song-head #prSongBackSong { margin-left: auto; align-self: center; }
 .pr-home .pr-song-head h2 { margin: 0; font-size: 21px; }
@@ -2453,8 +2430,8 @@
 .practice input.pr-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pr-song-edit { display: grid; gap: 10px; border: 1.5px dashed var(--border); border-radius: 12px; padding: 12px; }
 .pr-song-edit[hidden] { display: none; }
-.pr-song-edit-head { justify-content: space-between; }
-.pr-song-edit-head strong { font-size: 17px; }
+.pr-song-actions .pr-song-edit-title { flex: 1 1 220px; font-size: 17px; min-height: var(--pr-btn-h, 34px); display: flex; align-items: center; }   /* 5.10: in Practise all's place */
+.practice .pr-song-actions [hidden] { display: none; }
 .pr-song-edit-foot { border-top: 1px solid var(--border); padding-top: 10px; }
 .pr-song-edit-foot .muted { font-size: 12.5px; }
 .pr-plan-host:empty { display: none; }
@@ -2486,6 +2463,77 @@
 .pr-path-tick { position: absolute; top: 6px; right: 9px; font-weight: 800; font-size: 14px; color: var(--pr-ink, var(--pr-cat)); }
 /* 5.8.1: under the web player's My Practice tab, the tab says My Practice: the bar doesn't say it again */
 .practice.pr-under-home[data-view="home"] .pr-title { visibility: hidden; }
+/* ── 5.10: one stage for every exercise ──
+   The stage is five areas, the same for every exercise and in the same order (see the markup):
+   aim · microphone · picture (the chords, the fretboard, the 12 bars, the count) ·
+   panel (the beat, what was heard, where you are, the tab, the routine note) · tips.
+   Each area keeps its size from opening the exercise to Stop: what appears while playing has its
+   room kept from the start, so pressing Start (or a button in the routine note) moves nothing.
+   On a wide window, an exercise whose picture is narrow (chords, the count) has it on the left
+   and the panel on the right; one whose picture is wide (the fretboard, the 12 bars) has it on top.
+   Measure with npm run practice-steady; a new part goes into one of the areas. */
+.practice .practice-stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "aim" "mic" "pic" "panel" "tips"; align-content: start; align-items: start; justify-items: stretch; row-gap: 12px; column-gap: 40px; }
+.practice .practice-stage > * { min-width: 0; }
+.practice .pr-area { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.practice .pr-area-aim { grid-area: aim; gap: 4px; }
+.practice .pr-area-mic { grid-area: mic; }
+.practice .pr-area-mic:not(:has(> :not([hidden]))) { display: none; }
+.practice .pr-area-pic { grid-area: pic; }
+.practice .pr-area-panel { grid-area: panel; }
+.practice .pr-area-tips { grid-area: tips; }
+.practice .pr-area-beat, .practice .pr-area-heard { display: flex; flex-direction: column; align-items: inherit; gap: 10px; max-width: 100%; }
+.practice .pr-area-beat:not(:has(> :not([hidden]))), .practice .pr-area-heard:not(:has(> :not([hidden]))) { gap: 0; }
+.practice .pr-area > *, .practice .pr-area-beat > *, .practice .pr-area-heard > * { max-width: 100%; box-sizing: border-box; }
+/* the beat: its row of strum boxes stays one height, the beat dots under it */
+.practice .pr-area-beat .pr-steps { max-width: 100%; overflow-x: auto; }
+/* what was heard: its room is kept while the microphone is ticked, before Start too */
+.practice[data-mode="strum"]:has(.pr-listen-row:not([hidden]) #prListen:checked) .pr-area-heard { min-height: var(--pr-heard-h, 118px); }
+.practice[data-mode="change"]:has(.pr-listen-row:not([hidden]) #prListen:checked) .pr-area-heard { min-height: var(--pr-heard-h, 118px); }
+.practice .pr-area-heard > .pr-heard { margin: 0; }
+/* where you are: one line on a PC, two on a phone, kept */
+.practice .pr-where { min-height: 1.4em; line-height: 1.4; text-align: center; }
+/* the routine note: one size, whatever it says ("Trying it out" / "Saved") */
+.practice .pr-area-panel .pr-plan-note { width: min(640px, 100%); margin: 0; box-sizing: border-box; }
+.practice .pr-plan-note:has(.pr-mine-note) { min-height: 52px; display: flex; align-items: center; }
+.practice .pr-plan-note[hidden] { display: none; }
+.practice .pr-mine-note { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; width: 100%; gap: 6px 12px; }
+.practice .pr-mine-note button { white-space: nowrap; }
+/* the aim: one look, before Start and while playing */
+.practice .pr-area-aim .pr-goal { max-width: min(65ch, 100%); box-sizing: border-box; }
+@media (min-width: 1000px) {
+  /* a narrow picture: the chords on the left, the panel on the right; the columns don't change
+     width with what's in them, so a longer note or result can't move the chords */
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .practice-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: "aim aim" "mic mic" "pic panel" "tips tips"; }
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .pr-area-pic { align-items: flex-end; }
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .pr-area-panel { align-items: flex-start; }
+  .practice:is([data-mode="change"], [data-mode="strum"], [data-mode="drill"]) .pr-area-mic { align-items: center; }
+}
+/* the 12 bars beside the chords, in the picture */
+.practice[data-mode="blues"] .pr-area-pic { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 40px; }
+/* the settings panel: Start and Stop sit in a footer of their own, with a line above it */
+.practice .practice-controls .pr-go { border-top: 1px solid var(--border); margin-top: 10px; padding: 10px 0 12px; z-index: 1; }
+/* the exercise's name: two lines on a phone rather than cut off */
+@media (max-width: 760px) {
+  .practice .practice-bar .pr-title { white-space: normal; overflow: visible; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.2; }
+  .practice .pr-where { min-height: 2.8em; }
+  .practice .pr-plan-note:has(.pr-mine-note) { min-height: 64px; }
+  .practice .pr-mine-note { grid-template-columns: minmax(0, 1fr); }
+  .practice .pr-mine-note button { justify-self: start; }
+}
+/* 5.10: a progression's name is long: the key ("in C") goes on the line under it, so neither is cut off */
+.practice .pr-pair:has(#prProgression, #prNoodleBacking) { flex-wrap: wrap; }
+.practice .pr-pair:has(#prProgression, #prNoodleBacking) select:first-child { flex: 1 1 100%; }
+.practice .pr-pair:has(#prProgression, #prNoodleBacking) select + select { flex: 0 0 7em; }
+/* 5.10: a phone: One-minute changes' count is above the chords (5.1); its room is kept, so the chords don't move as its words change */
+@media (max-width: 760px) {
+  .practice[data-mode="oneminute"] .pr-big { min-height: 160px; align-content: start; }
+}
+/* 5.10: the finger picture's words keep three lines' room on a phone (one line or three, the beat stays put),
+   and a chord's name has room for three letters, so a longer one doesn't push the other chord along */
+.practice .pr-shapes .pr-chord { min-width: 3ch; }
+@media (max-width: 760px) {
+  .practice .pr-finger-now:not([hidden]) { min-height: 76px; box-sizing: border-box; }
+}
       /* ── Karaoke view ─────────────────────────────────── */
       .karaoke {
         position: fixed;
@@ -4907,12 +4955,11 @@
               <div id="prSongPage" class="pr-song-page" hidden>
                 <!-- 5.8.3: the Songs tab goes back to the list (it had its own back button); the song's button sits by its title -->
                 <div class="pr-song-head"><h2 id="prSongTitle"></h2><span id="prSongMeta" class="muted"></span><button type="button" id="prSongBackSong">Open the song</button></div>
-                <div class="pr-song-actions"><button type="button" id="prSongPlayAll" class="primary">▶ Practise all</button><button type="button" id="prSongEdit">Edit</button></div>
+                <div class="pr-song-actions"><button type="button" id="prSongPlayAll" class="primary">▶ Practise all</button><strong id="prSongEditTitle" class="pr-song-edit-title" hidden>Editing</strong><button type="button" id="prSongEdit">Edit</button><button type="button" id="prSongEditDone" class="primary" hidden>Done</button></div><!-- 5.10: Edit becomes Done in the same place -->
                 <p id="prSongHint" class="muted pr-song-hint">Switch a step off to skip it. ▶ plays just that one.</p>
                 <ol id="prSongSteps" class="pr-song-steps"></ol>
                 <div id="prSongFoot" class="pr-song-foot"><button type="button" id="prSongRoutine">+ Add to my routine</button></div>
                 <div id="prSongEditBox" class="pr-song-edit" hidden>
-                  <div class="pr-song-edit-head"><strong id="prSongEditTitle">Editing</strong><button type="button" id="prSongEditDone" class="primary">Done</button></div>
                   <div id="prPlanHost" class="pr-plan-host"></div>
                   <p id="prSongEditSimple" class="muted" hidden>Changing a song's steps is in the full view (all features).</p>
                   <div class="pr-song-edit-foot"><button type="button" id="prSongRemove" class="pr-danger">Remove this song</button><span class="muted">Takes it off this list and out of your routine. The song itself stays.</span></div>
@@ -5161,55 +5208,72 @@
           </div>
         </aside>
         <main class="practice-stage">
-          <p id="prGoal" class="pr-goal"></p>
-          <p id="prSaveStatus" class="pr-save-status" role="status"></p>
-          <!-- 5.4: one tick box for the microphone (it was a setting and an on/off button), on unless you untick it -->
-          <label class="pr-check pr-mic pr-listen-row" hidden title="The microphone hears which chord you strum: it counts your changes and says whether each strum was in time"><input id="prListen" type="checkbox" checked> 🎤 Use the microphone <span class="muted">(it hears what you play)</span></label>
-          <div class="pr-duo"><!-- 5.1: One-minute changes puts the chords and the count side by side -->
-          <div class="pr-shapes">
-            <figure class="pr-now"><figcaption id="prNowCaption">Now</figcaption><div id="prNowName" class="pr-chord">–</div><div id="prNowDiagram" class="pr-diagram"></div><div id="prNowNote" class="pr-note"></div></figure>
-            <figure class="pr-next"><figcaption id="prNextCaption">Next</figcaption><div id="prNextName" class="pr-chord small">–</div><div id="prNextDiagram" class="pr-diagram"></div></figure>
+          <!-- 5.10: the stage is the same five areas for every exercise, in this order: the aim, the microphone, the picture,
+               the panel (the beat, what was heard, where you are, the tab, the routine note) and the tips. Each keeps its size from
+               opening the exercise to Stop, so nothing jumps; a new part goes in one of them (npm run practice-steady). -->
+          <div class="pr-area pr-area-aim">
+            <p id="prGoal" class="pr-goal"></p>
+            <p id="prSaveStatus" class="pr-save-status" role="status"></p>
           </div>
-          <div id="prBig" class="pr-big" hidden>
-            <div id="prBigMain" class="pr-big-main"></div>
-            <div id="prBigSub" class="pr-big-sub"></div>
-            <!-- 5.1: the score to save, beside the count (it was above the chords, pushing the count off a PC screen) -->
-            <div id="prScoreEntry" hidden><label>Your clean changes <input id="prScoreTotal" type="number" min="0" max="999" value="0"></label> <button type="button" id="prScoreSave">Save score</button><p>Each change counts once: C to F is one, back to C is another.</p></div>
-            <button id="prCount" type="button" class="pr-count-button" hidden title="For a friend counting for you, or Space, or a page-turner pedal">+1 change <small>(friend, Space or pedal)</small></button>
-            <div id="prHeard" class="pr-heard" hidden aria-live="polite"></div>
-            <ul id="prAdvice" class="pr-advice" hidden></ul>
-            <div id="prScores" class="pr-scores"></div>
+          <div class="pr-area pr-area-mic">
+            <!-- 5.4: one tick box for the microphone (it was a setting and an on/off button), on unless you untick it -->
+            <label class="pr-check pr-mic pr-listen-row" hidden title="The microphone hears which chord you strum: it counts your changes and says whether each strum was in time"><input id="prListen" type="checkbox" checked> 🎤 Use the microphone <span class="muted">(it hears what you play)</span></label>
           </div>
+          <div class="pr-area pr-area-pic">
+            <div class="pr-duo"><!-- 5.1: One-minute changes puts the chords and the count side by side -->
+            <div class="pr-shapes">
+              <figure class="pr-now"><figcaption id="prNowCaption">Now</figcaption><div id="prNowName" class="pr-chord">–</div><div id="prNowDiagram" class="pr-diagram"></div><div id="prNowNote" class="pr-note"></div></figure>
+              <figure class="pr-next"><figcaption id="prNextCaption">Next</figcaption><div id="prNextName" class="pr-chord small">–</div><div id="prNextDiagram" class="pr-diagram"></div></figure>
+            </div>
+            <div id="prBig" class="pr-big" hidden>
+              <div id="prBigMain" class="pr-big-main"></div>
+              <div id="prBigSub" class="pr-big-sub"></div>
+              <!-- 5.1: the score to save, beside the count (it was above the chords, pushing the count off a PC screen) -->
+              <div id="prScoreEntry" hidden><label>Your clean changes <input id="prScoreTotal" type="number" min="0" max="999" value="0"></label> <button type="button" id="prScoreSave">Save score</button><p>Each change counts once: C to F is one, back to C is another.</p></div>
+              <button id="prCount" type="button" class="pr-count-button" hidden title="For a friend counting for you, or Space, or a page-turner pedal">+1 change <small>(friend, Space or pedal)</small></button>
+              <div id="prHeard" class="pr-heard" hidden aria-live="polite"></div>
+              <ul id="prAdvice" class="pr-advice" hidden></ul>
+              <div id="prScores" class="pr-scores"></div>
+            </div>
+            </div>
+            <div id="prGrid" class="pr-grid" hidden></div>
+            <div id="prFret" class="pr-fret" hidden></div>
+            <div id="prLegend" class="pr-legend" hidden>
+              <span data-legend="notes"><i class="lg-now">1</i> play this now</span>
+              <span data-legend="notes"><i class="lg-next">2</i> next</span>
+              <span data-legend="notes"><i class="lg-held">1</i> finger still down</span>
+              <span data-legend="notes"><i class="lg-pluck">◀</i> the string to pluck</span>
+              <span data-legend="noodle"><i class="lg-safe"></i> notes that fit</span>
+              <span data-legend="noodle"><i class="lg-tone"></i> the chord's own notes</span>
+              <span data-legend="noodle"><i class="lg-root"></i> the key note</span>
+              <button id="prHelpButton2" type="button" class="link-button">How it works</button>
+            </div>
+            <div id="prFingerNow" class="pr-finger-now" hidden></div>
           </div>
-          <div id="prFret" class="pr-fret" hidden></div>
-          <div id="prLegend" class="pr-legend" hidden>
-            <span data-legend="notes"><i class="lg-now">1</i> play this now</span>
-            <span data-legend="notes"><i class="lg-next">2</i> next</span>
-            <span data-legend="notes"><i class="lg-held">1</i> finger still down</span>
-            <span data-legend="notes"><i class="lg-pluck">◀</i> the string to pluck</span>
-            <span data-legend="noodle"><i class="lg-safe"></i> notes that fit</span>
-            <span data-legend="noodle"><i class="lg-tone"></i> the chord's own notes</span>
-            <span data-legend="noodle"><i class="lg-root"></i> the key note</span>
-            <button id="prHelpButton2" type="button" class="link-button">How it works</button>
+          <div class="pr-area pr-area-panel">
+            <div class="pr-area-beat">
+              <div id="prSteps" class="k-steps pr-steps" aria-hidden="true"></div>
+              <div id="prBeats" class="pr-beats" aria-hidden="true"></div>
+            </div>
+            <div class="pr-area-heard">
+              <div id="prBeatHeard" class="pr-heard pr-beat-heard" hidden aria-live="polite"></div><!-- 5.3: Changes on the beat: the chord heard at each strum -->
+              <div id="prRhythm" class="pr-heard pr-rhythm" hidden aria-live="polite"></div><!-- 5.5: your strum, heard: each stroke of the bar -->
+              <!-- 5.4: the strum-along check, once a device: how late this device hears (speakers, Bluetooth, the microphone) -->
+              <div id="prDelayCheck" class="pr-delay" hidden>
+                <h3>First, a 20-second timing check</h3>
+                <p>Every device hears a little late (Bluetooth most of all), so the app needs to know by how much before it can say whether you're in time. You do this once on each device.</p>
+                <p><strong>Rest your hand on the strings so they don't ring, and chuck once on each silent beat 1.</strong> The clicks play on 2, 3 and 4: two bars to get ready, then six chucks.</p>
+                <p id="prDelayStatus" class="pr-delay-status" aria-live="polite"></p>
+                <div class="pr-delay-buttons"><button type="button" id="prDelayStart" class="primary">▶ Start the check</button> <button type="button" id="prDelaySkip">Not now</button></div>
+              </div>
+            </div>
+            <div id="prWhere" class="pr-where">Press Start.</div>
+            <pre id="prTab" class="pr-tab" hidden></pre><!-- after where you are, which matters more while playing (5.1) -->
+            <div id="prPlanNote" class="pr-plan-note" role="note" hidden></div>
           </div>
-          <div id="prFingerNow" class="pr-finger-now" hidden></div>
-          <div id="prSteps" class="k-steps pr-steps" aria-hidden="true"></div>
-          <div id="prBeats" class="pr-beats" aria-hidden="true"></div>
-          <div id="prBeatHeard" class="pr-heard pr-beat-heard" hidden aria-live="polite"></div>
-          <div id="prRhythm" class="pr-heard pr-rhythm" hidden aria-live="polite"></div><!-- 5.5: your strum, heard: each stroke of the bar -->
-          <!-- 5.4: the strum-along check, once a device: how late this device hears (speakers, Bluetooth, the microphone) -->
-          <div id="prDelayCheck" class="pr-delay" hidden>
-            <h3>First, a 20-second timing check</h3>
-            <p>Every device hears a little late (Bluetooth most of all), so the app needs to know by how much before it can say whether you're in time. You do this once on each device.</p>
-            <p><strong>Rest your hand on the strings so they don't ring, and chuck once on each silent beat 1.</strong> The clicks play on 2, 3 and 4: two bars to get ready, then six chucks.</p>
-            <p id="prDelayStatus" class="pr-delay-status" aria-live="polite"></p>
-            <div class="pr-delay-buttons"><button type="button" id="prDelayStart" class="primary">▶ Start the check</button> <button type="button" id="prDelaySkip">Not now</button></div>
-          </div><!-- 5.3: Changes on the beat: the chord heard at each strum -->
-          <div id="prPlanNote" class="pr-plan-note" role="note" hidden></div>
-          <div id="prWhere" class="pr-where">Press Start.</div>
-          <pre id="prTab" class="pr-tab" hidden></pre><!-- 5.1: after the beat and where you are, which matter more while playing -->
-          <div id="prGrid" class="pr-grid" hidden></div>
-          <div id="prTips" class="pr-tips"></div>
+          <div class="pr-area pr-area-tips">
+            <div id="prTips" class="pr-tips"></div>
+          </div>
         </main>
       </div>
 <div id="prMobileGo" class="pr-mobile-go" hidden><span class="pr-mobile-tempo"><button id="prMobileSlower" type="button" aria-label="5 bpm slower">−</button><span id="prMobileTempo"></span><button id="prMobileFaster" type="button" aria-label="5 bpm faster">+</button></span><button id="prMobileClean" type="button" class="pr-clean" hidden disabled title="Record a clean round at this speed">✓ That was clean</button><button id="prMobileStart" type="button" class="primary">▶ Start</button><button id="prMobileStop" type="button">■ Stop</button></div>
@@ -5220,6 +5284,13 @@
         <div class="pr-slide-nav"><button type="button" id="prSlideBack">← Back</button><span id="prSlideDots" class="pr-slide-dots" aria-hidden="true"></span><button type="button" id="prSlideNext" class="primary" autofocus>Next →</button></div>
       </form>
     </dialog>
+
+
+
+
+
+
+
 
 
 
@@ -10384,7 +10455,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
               prSaveProgress();
               pr.editItem = key;
               b.remove();
-              say.textContent = 'Added to your routine, ticked. Changes you make now: Save to my routine.';
+              say.textContent = 'Added to your routine.';   // 5.10: one line, so the note keeps its size
               prShowMineNote();
             });
           }
@@ -10746,6 +10817,8 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           if (listenRow) listenRow.hidden = !(e.mode === 'oneminute' || e.id === 'change-beat' || e.mode === 'strum');   // 5.5: strumming too
           for (const row of practiceEl.querySelectorAll('.pr-rhythm-extra')) row.hidden = e.mode !== 'strum';
           if ($p('prBeatHeard')) $p('prBeatHeard').hidden = true;
+          if ($p('prRhythm')) $p('prRhythm').hidden = true;   // 5.10: the last strum exercise's result doesn't stay on another one
+          prDelayShow(false);   // 5.10: nor its timing check (in a routine, one step opens the next)
           for (const [id, value] of Object.entries(e.set || {})) {
             const el = $p(id);
             if (!el) continue;
@@ -10926,7 +10999,10 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           $p('prSongPlayAll').disabled = !ticked.steps.length;
           $p('prSongPlayAll').hidden = editing;
           $p('prSongEdit').hidden = editing;
-          $p('prSongHint').hidden = editing;
+          // 5.10: Edit becomes Done in the same place, and the line under it says what to do, so the page doesn't jump
+          $p('prSongEditDone').hidden = !editing;
+          $p('prSongEditTitle').hidden = !editing;
+          $p('prSongHint').textContent = editing ? 'Change the steps below, then press Done.' : 'Switch a step off to skip it. ▶ plays just that one.';
           $p('prSongSteps').hidden = editing;
           $p('prSongFoot').hidden = editing;
           $p('prSongEditBox').hidden = !editing;
@@ -11207,15 +11283,15 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         function prSetup() {
           if (pr.ready) return;
           pr.ready = true;
-          prStrumOptions($p('prStrum'), 'Island (calypso)', { extra: [['ladder', 'Rhythm ladder: quarters → eighths → triplets → sixteenths → syncopation'], ['own', 'Type your own…']] })
+          prStrumOptions($p('prStrum'), 'Island (calypso)', { extra: [['ladder', 'Rhythm ladder (5 steps)'], ['own', 'Type your own…']] })
           prStrumOptionsB();;
           prStrumOptions($p('prBluesStrum'), 'Swing / shuffle');
           prStrumOptions($p('prChangeStrum'), 'Simple');
           prStrumOptions($p('prNoodleStrum'), 'Island (calypso)');
           $p('prProgression').replaceChildren(new Option('Your own chords', ''), ...PL.PROGRESSIONS.map((p) => new Option(p.name, p.id)));
-          $p('prProgKey').replaceChildren(...PL.KEYS.map((k) => new Option(k, k)));
+          $p('prProgKey').replaceChildren(...PL.KEYS.map((k) => new Option(`in ${k}`, k)));   // 5.10: "in C": it can sit on a line of its own
           $p('prNoodleBacking').replaceChildren(...PL.PROGRESSIONS.map((p) => new Option(p.name, p.id)), new Option('12-bar blues', 'blues'), new Option('One chord (a drone)', 'drone'));
-          $p('prNoodleKey').replaceChildren(...PL.KEYS.map((k) => new Option(k, k)));
+          $p('prNoodleKey').replaceChildren(...PL.KEYS.map((k) => new Option(`in ${k}`, k)));
           $p('prNoodleNotes').replaceChildren(...Object.entries(PL.NOODLE_SETS).map(([id, s]) => new Option(s.name, id)));
           $p('prSpider').replaceChildren(...F.PATTERNS.map((p) => new Option(p.name, p.id)));
           $p('prScaleRoot').replaceChildren(...PL.KEYS.map((k) => new Option(k, k)));
@@ -11983,9 +12059,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           const withShape = Boolean(note.shape);
           const hidden = Boolean(note.hidden);
           fb.hand.style.display = withShape || ex.noLeftHand || handAway ? 'none' : '';
-          // 5.1: after the count-in the hand picture goes, and the space above the board with it
-          const top = handAway ? fb.Y0 - 34 : 0;
-          if (fb.top !== top) { fb.top = top; fb.svg.setAttribute('viewBox', `0 ${top} ${fb.width} ${fb.height - top}`); }
+          // 5.1: after the count-in the hand picture goes; 5.10: its room above the board stays, so the board doesn't move
           fb.hand.style.transform = `translateX(${(Math.max(1, note.position) - 1) * fb.W}px)`;
           // what's held down: the chord shape (picking), or fingers still down on this string
           let held = [];
