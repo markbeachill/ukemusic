@@ -39,7 +39,8 @@ test('12pt is the smallest text to start with (16px), bold words, gaps closed on
   const pt = 12;
   assert.match(fn, /Number\(config\?\.export\?\.stage_two_min\) \|\| 12/);
   assert.strictEqual(Math.round(pt * (96 / 72) * 2) / 2, 16);
-  assert.match(html, /html\[data-two-pager\] \.inline-line[^{]*\{ font-weight: 600 !important; \}/);
+  // 5.12: plain words (400), bold chords; before, bold words (600)
+  assert.match(html, /html\[data-two-pager\]:not\(\[data-stage-format="heavy"\]\) \.inline-line[^{]*\{ font-weight: 400 !important; \}/);
   assert.match(html, /html\[data-tp-spacing="tight"\] \.line-group:has\(> \.lyrics:empty:only-child\) \{ display: none; \}/);
 });
 

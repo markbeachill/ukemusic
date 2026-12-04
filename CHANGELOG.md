@@ -1,5 +1,14 @@
 # Changelog
 
+## v5.12.0 · Stage PDFs on 1 or 2 pages fill the page, with plain words and bold chords
+
+- **Bigger text when there's room.** **Stage PDF, 2 pages** and **Stage PDF, 1 page** used to stop at your Stage text size, even with half a page left over. They now make the text bigger (up to 30 pt) while every line still fits on one line, so a short song reads from further away.
+- **Down to the bottom margin.** Whatever room is still left is shared out between the lines, so the song reaches the foot of the page instead of stopping part-way down. On 2 pages the parts move over to the second page as the first opens out. The margins stay as they were.
+- **Plain words, bold chords.** On these two copies the words are now in ordinary type and only the chords are bold, so the chords stand out and the words are easier to read when the text is small. The Heavy Stage format keeps its all-bold look.
+- **Fixed: a song with hidden blank lines came out tiny on 1 page.** Once the gaps were closed up, blank lines near the top of a song were measured as if they took most of a page, so a song that fitted easily (Baby Love, say) was printed at the smallest size with a third of the page empty. They now take no room.
+- **Long parts can break across columns and pages.** A part longer than about a third of a page (common in a song with few headings) now starts in the room left at the foot of a column and goes on in the next, instead of leaving that room empty. Short parts still keep together.
+- **The strum box stays on one line.** With the bigger text, a strum box wider than the page is made a little smaller to fit, rather than breaking onto two lines.
+
 ## v5.11.0 · A clearer song plan editor, and the microphone's timing check keeps still
 
 - **Start again is at the top.** On a song's plan (**Edit** on its page in My Practice, or the song's Practice tab), **↺ Start again with automatic choices** now sits beside **Practise this plan**, instead of at the foot of the page.
