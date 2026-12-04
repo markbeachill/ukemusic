@@ -51,8 +51,14 @@
     marker.style.cssText = 'height:0;margin:0;padding:0;clear:both';
     probe.append(marker);
     const kids = [...probe.children];
+    // 5.12: one that isn't shown (display: none, as blank lines are once the gaps are closed)
+    // takes no room; its box is all zeros, which used to throw the measure out by a page
+    const shown = (el) => el === marker || el.getClientRects().length > 0;
     for (let i = 0; i < kids.length - 1; i += 1) {
-      const next = kids[i + 1].getBoundingClientRect().top;
+      if (!shown(kids[i])) { out.push(0); continue; }
+      let j = i + 1;
+      while (!shown(kids[j])) j += 1;
+      const next = kids[j].getBoundingClientRect().top;
       out.push(Math.max(0, next - last));
       last = next;
     }
@@ -101,18 +107,57 @@
     let page = { head: head.map((n) => n.cloneNode(true)), cols: [[]], room: H - headH };
     let colRoom = page.room;
     pages.push(page);
-    blocks.forEach((b, i) => {
-      if (hs[i] > colRoom && page.cols[page.cols.length - 1].length) {
+    const queue = blocks.map((b, i) => [b, hs[i]]);
+    while (queue.length) {
+      let [b, h] = queue.shift();
+      if (h > colRoom && page.cols[page.cols.length - 1].length) {
+        // 5.12: a long part (over a third of a column: a song with few headings has long ones)
+        // starts in the room that's left and goes on in the next column, rather than leaving
+        // that room empty; a short part keeps together
+        const split = h > H * LONG_PART && b.matches('.song-section') ? splitAt(b, colW, colRoom, probe) : null;
+        if (split) {
+          page.cols[page.cols.length - 1].push(split.first);
+          colRoom = 0;
+          [b, h] = [split.rest, heights([split.rest], colW, probe)[0]];
+        }
         if (page.cols.length < cols) { page.cols.push([]); colRoom = page.room; } else {
           page = { head: [], cols: [[]], room: H };
           pages.push(page);
           colRoom = H;
         }
+        if (split && h > colRoom) { queue.unshift([b, h]); continue; }
       }
       page.cols[page.cols.length - 1].push(b);
-      colRoom -= hs[i];
-    });
+      colRoom -= h;
+    }
     return { pages, colW };
+  }
+
+  // 5.12: a part may break between its lines when it's taller than this share of a column
+  const LONG_PART = 0.35;
+
+  // 5.12: a part split so its first piece fits in `room`: { first, rest }, or null when fewer
+  // than two lines (besides its heading) would fit, or none would be left over
+  function splitAt(part, width, room, probe) {
+    const lines = [...part.children];
+    const piece = (nodes, i) => {
+      const el = part.cloneNode(false);
+      el.classList.add('tp-piece');
+      if (i) el.classList.add('tp-rest');
+      el.append(...nodes.map((n) => n.cloneNode(true)));
+      return el;
+    };
+    const visible = (nodes) => nodes.filter((n) => !n.matches('h2, h3, .section') && n.textContent.trim()).length;
+    // the most lines whose piece (margins and all) fits the room
+    const fits = (k) => heights([piece(lines.slice(0, k), 0)], width, probe)[0] <= room;
+    let lo = 0;
+    let hi = lines.length - 1;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      if (fits(mid)) lo = mid; else hi = mid - 1;
+    }
+    if (lo < 2 || visible(lines.slice(0, lo)) < 2) return null;
+    return { first: piece(lines.slice(0, lo), 0), rest: piece(lines.slice(lo), 1) };
   }
 
   // 5.7: the levers a step pulls: spacing ('normal' | 'tight'), the chord shapes ('normal' |

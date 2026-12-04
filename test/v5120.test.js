@@ -38,6 +38,14 @@ test('plain words and bold chords (Heavy keeps all bold); the strum box on one l
   assert.match(src, /querySelectorAll\('\.tp-col, \.tp-head'\)/);
 });
 
+test('hidden lines take no room; long parts break at the foot of a column', () => {
+  assert.match(src, /const shown = \(el\) => el === marker \|\| el\.getClientRects\(\)\.length > 0;/);
+  assert.match(src, /if \(!shown\(kids\[i\]\)\) \{ out\.push\(0\); continue; \}/);
+  assert.match(src, /const LONG_PART = 0\.35;/);
+  assert.match(src, /h > H \* LONG_PART && b\.matches\('\.song-section'\) \? splitAt\(b, colW, colRoom, probe\) : null/);
+  assert.match(src, /if \(lo < 2 \|\| visible\(lines\.slice\(0, lo\)\) < 2\) return null;/);
+});
+
 test('the changelog says so', () => {
   assert.match(read('CHANGELOG.md'), /^## v5\.12\.0 · Stage PDFs on 1 or 2 pages fill the page/m);
   assert.strictEqual(require('../package.json').version, '5.12.0');
