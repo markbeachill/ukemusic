@@ -26,6 +26,7 @@ function jpegSize(file) {
   return { w: 0, h: 0 };
 }
 
+fs.mkdirSync(OUT, { recursive: true });
 fs.rmSync(path.join(OUT, 'images'), { recursive: true, force: true });
 const shots = {};
 const problems = [];
@@ -61,6 +62,10 @@ const sections = catalog.sections.map((s) => ({
 const logFile = path.join(WORK, 'run-log.txt');
 const failed = fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8').split(/\r?\n/).filter((l) => l.includes('!! ')).slice(0, 200) : [];
 if (fs.existsSync(logFile)) fs.copyFileSync(logFile, path.join(OUT, 'run-log.txt'));
+// 5.9.0: Steadiness (npm run practice-steady), measured with the web pictures
+const steadyFile = path.join(WORK, 'steadiness.json');
+let steady = null;
+try { if (fs.existsSync(steadyFile)) steady = JSON.parse(fs.readFileSync(steadyFile, 'utf8')); } catch (_e) { problems.push('steadiness.json could not be read'); }
 const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const data = {
   subtitle: `version ${version} · pictures taken ${today}`,
@@ -68,6 +73,7 @@ const data = {
   shots,
   missing,
   failed,
+  steady,
   intro: {
     desktop: 'The desktop app (Windows, Mac and Linux), in a 1440 × 900 window, with the public-domain songs.',
     ipad: 'The web player on an iPad (820 × 1106, portrait, as Safari shows it), with the public-domain songs. Taken in a browser set to the iPad\'s size, touch and user agent, not on a real iPad.',
@@ -93,4 +99,5 @@ fs.writeFileSync(path.join(OUT, 'README.txt'), [
 console.log(`UI review: ${APPS.map((a) => `${a} ${Object.keys(shots[a]).length}`).join(', ')} pictures, in ${OUT}`);
 for (const app of APPS) if (missing[app].length) console.log(`  Not taken for ${app} (${missing[app].length}): ${missing[app].join(' ')}`);
 if (APPS.some((a) => missing[a].length)) console.log('  Run those again, e.g.  npm run ui-review -- ipad F  (see run-log.txt for why a step failed).');
+if (steady) { const ok = steady.results.filter((r) => r.ok).length; console.log(`  Steadiness: ${ok} of ${steady.results.length} My Practice screens keep still and fit (the Steadiness view).`); }
 for (const p of problems) console.log(`  ! ${p}`);

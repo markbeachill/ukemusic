@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.9.0 · A check that the practice screens keep still
+
+- **A check for jumping and spilling over.** A new check opens every My Practice exercise at a PC window's size and an iPhone's, presses Start and watches for six seconds. It notes any part of the screen that moves, anything cut off or wider than the screen, and what moves when you press **+ Add to my routine** or **Save these settings to my routine**. It also switches the home screen's tabs and opens a song's page with **Edit** and **Done**. Run it with `npm run practice-steady`.
+- **Steadiness in the UI review.** The UI review measures the same with the iPad and iPhone pictures, and its page has a new **Steadiness** view: each screen in green when it keeps still and fits, or in red with what moved and by how much.
+- Nothing on the screens has changed yet: this is the starting point for making every practice screen keep still.
+
 ## v5.8.3 · Minor updates: My Practice's tabs line up, and a song's page is simpler
 
 - **Every My Practice tab is the same width.** Today, Songs and History were narrower than the tabs above them, and only Exercises lined up. All four now fill the width of the tabs. On a phone, those three no longer poke past the edge of the screen.

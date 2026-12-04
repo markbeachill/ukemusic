@@ -4,6 +4,8 @@
 //   npm run ui-review -- desktop L S           only those sections of the desktop app (letters from catalog.json)
 //   npm run ui-review -- --out "D:\Review"     somewhere else than "UI review" in the project folder
 //   npm run ui-review -- --page                just rebuild the page from the last pictures
+// With the iPad or iPhone pictures (all sections, or F), it also measures the My Practice screens for
+// jumps and spilling over (tools/practice-steady.js): the page's Steadiness view.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -83,6 +85,11 @@ function serve(root) {
         if (c) say(`!! The ${device} pictures stopped early (exit ${c}).\n`);
       }
       server.close();
+      // 5.9.0: Steadiness: does any My Practice screen jump or spill over (the review page's Steadiness view)
+      if (!sections.length || sections.includes('F')) {
+        say('Measuring the My Practice screens for jumps and spilling over (practice-steady.js, about 12 minutes)…\n');
+        await run(path.join('..', 'practice-steady.js'), ['--json', path.join(WORK, 'steadiness.json')]);
+      }
     }
   }
   if (logStream) await new Promise((resolve) => logStream.end(resolve));

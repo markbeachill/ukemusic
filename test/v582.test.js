@@ -29,6 +29,6 @@ test('the desktop About keeps hold of Check for new versions (it was thrown away
 });
 
 test('the version is 5.8.2', () => {
-  assert.match(require('../package.json').version, /^5\.8\./);
+  assert.match(require('../package.json').version, /^5\.(8|9|\d\d)\./);   // 5.8.2 or later
   assert.match(read('CHANGELOG.md'), /^## v5\.8\.2 · /m);
 });
