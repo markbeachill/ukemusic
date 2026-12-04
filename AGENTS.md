@@ -68,7 +68,7 @@ The **UI review** (`tools/ui-review/`) takes a picture of every screen of the de
 
 `tools/ui-review/README.md` says how.
 
-After changing a My Practice screen, also run `npm run practice-steady` (after `node web/make.js`): it lists anything on the practice screens that jumps or spills over. Don't add to that list.
+After changing a My Practice screen, also run `npm run practice-steady` (after `node web/make.js`): it lists anything on the practice screens that jumps or spills over. Don't add to that list. Since 5.10 an exercise's screen is five areas (aim, microphone, picture, panel, tips: see the comment in `web/pr_markup.html`): put a new part in one of them, and keep its room from the moment the exercise opens rather than showing it on Start.
 
 ## The website's style
 

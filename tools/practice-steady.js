@@ -75,7 +75,7 @@ function placesIn(parts) {
       if (!el || el.offsetParent === null) continue;
       const r = el.getBoundingClientRect();
       if (!r.width && !r.height) continue;
-      out[key] = [Math.round(r.left), Math.round(r.top)];
+      out[key] = [Math.round(r.left), Math.round(r.top), Math.round(r.right)];
       break;
     }
   }
@@ -120,7 +120,11 @@ function moves(a, b, keys) {
   const out = {};
   for (const k of keys) {
     if (!a[k] || !b[k]) continue;
-    const d = Math.max(Math.abs(a[k][0] - b[k][0]), Math.abs(a[k][1] - b[k][1]));
+    // across: a part that grows or shrinks about its middle (centred words) hasn't moved; one whose
+    // left and right edges both go the same way has
+    const dl = b[k][0] - a[k][0]; const dr = (b[k][2] ?? b[k][0]) - (a[k][2] ?? a[k][0]);
+    const across = Math.sign(dl) === Math.sign(dr) ? Math.min(Math.abs(dl), Math.abs(dr)) : 0;
+    const d = Math.max(across, Math.abs(a[k][1] - b[k][1]));
     if (d > 2) out[k] = d;
   }
   return out;
