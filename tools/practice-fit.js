@@ -36,6 +36,13 @@ const NEEDED = ['prClean', 'prMobileClean', 'prBeats', 'prWhere', 'prGrid', 'prB
   const problems = [];
   for (const [label, options] of SIZES) {
     const page = await (await browser.newContext(options)).newPage();
+    // 5.11: a device that has done the microphone's one-off timing check (it opens over the stage,
+    // before playing starts, so it isn't what's on the screen while playing), with a microphone
+    // that hears nothing, as npm run practice-steady has
+    await page.addInitScript(() => {
+      if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia = async () => new AudioContext().createMediaStreamDestination().stream;
+      try { localStorage.setItem('ukemusic.micDelay', JSON.stringify({ ms: 80 })); } catch (_e) { /* asked again */ }
+    });
     await page.goto(url);
     await page.waitForFunction(() => document.querySelector('#libPractice'));
     await page.evaluate(() => document.querySelector('#libPractice').click());

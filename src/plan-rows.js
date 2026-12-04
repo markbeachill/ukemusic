@@ -1,14 +1,16 @@
 // 4.99.22: a song's practice plan as rows to change (the Practice tab, desktop and web player):
 // each step a row with its minutes, tempo and note, Move up, Move down and Remove. The plan stays
 // text (learn/practice-plan.txt): a row's change rewrites its line, so plans written by hand,
-// sharing and the learn sheet are as they were. "Edit as text" is still there for the whole plan.
+// sharing and the learn sheet are as they were. "Edit as text" (5.11: the Text switch) is still there for the whole plan.
 //
 //   rowLine({ minutes, what, tempo, note }) -> "3 min  Section Chorus at 85%  ; hold the F"
 //   editLine(text, line, fields) / moveLine(text, line, dir, stepLines) / removeLine(text, line)
-//   render(holder, { text, parsed, plan, onText }): the rows, in a page
+//   render(holder, { text, parsed, plan, onText, fresh }): the rows, in a page (5.11: fresh, the line
+//   just added: its row is lit and scrolled to)
 //
 // Pure apart from render(); a page script (root.UkePlanRows) and a Node module. Unit tested.
 (function (root) {
+const CHANGE_KINDS = ['trouble', 'hard', 'change'];   // steps that are One-minute changes unless to a beat
 const lines = (text) => String(text || '').replace(/\r\n?/g, '\n').split('\n');
 
 /** A tempo as written: 60, or 70% of the song's; '' for the step's usual */
@@ -58,7 +60,7 @@ function removeLine(text, line) {
  *   parsed: the plan's text, read (song-practice parsePlan); plan: it made into steps (songPlan),
  *   for what each row comes to for this song; onText(newText): a row changed the plan
  */
-function render(holder, { text, parsed, plan, onText }) {
+function render(holder, { text, parsed, plan, onText, fresh = 0 }) {
   const doc = holder.ownerDocument;
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(doc.createElement(tag), props); e.append(...kids); return e; };
   const stepLines = parsed.steps.map((s) => s.line);
@@ -75,8 +77,8 @@ function render(holder, { text, parsed, plan, onText }) {
     const minutes = el('input', { type: 'number', min: 1, max: 30, step: 1, value: String(s.minutes), title: 'Minutes for this step' });
     minutes.setAttribute('aria-label', `Step ${i + 1}: minutes`);
     minutes.addEventListener('change', () => change('minutes', minutes.value));
-    const tempo = el('input', { type: 'text', value: fields.tempo, placeholder: 'usual', inputMode: 'numeric', title: 'Tempo: 60 (bpm), or 70% of the song\'s. Empty: the step\'s usual' });
-    tempo.setAttribute('aria-label', `Step ${i + 1}: tempo`);
+    const tempo = el('input', { type: 'text', value: fields.tempo, placeholder: 'usual', inputMode: 'numeric', title: 'Speed: 60 (bpm), or 70% of the song\'s. Empty: the step\'s usual' });
+    tempo.setAttribute('aria-label', `Step ${i + 1}: speed`);
     tempo.size = 4;
     tempo.addEventListener('change', () => change('tempo', tempo.value));
     const note = el('input', { type: 'text', value: s.note || '', placeholder: 'A note to show while practising it', title: 'Shown above the exercise while you practise this step' });
@@ -94,11 +96,15 @@ function render(holder, { text, parsed, plan, onText }) {
       button('✕', 'Remove', () => onText(removeLine(text, s.line))));
     const edit = el('div', { className: 'plan-row-edit' },
       el('label', { className: 'plan-row-min' }, minutes, ' min'),
-      el('label', { className: 'plan-row-tempo' }, 'at ', tempo),
+      el('label', { className: 'plan-row-tempo' }, 'Speed ', tempo, el('span', { className: 'plan-row-unit', textContent: ' bpm or %' })),
+      // 5.11: a speed on a change makes it Changes on the beat (src/song-practice.js parsePlan)
+      ...(CHANGE_KINDS.includes(s.kind) && !s.beat ? [el('span', { className: 'plan-row-beat', textContent: '(with a speed: changes to a beat)' })] : []),
       el('label', { className: 'plan-row-note' }, note));
-    return el('li', { className: `plan-row${warn ? ' warn' : ''}` }, el('div', { className: 'plan-row-head' }, title, tools), edit);
+    return el('li', { className: `plan-row${warn ? ' warn' : ''}${fresh && s.line === fresh ? ' plan-row-new' : ''}` }, el('div', { className: 'plan-row-head' }, title, tools), edit);
   });
   holder.replaceChildren(rows.length ? el('ol', { className: 'plan-rows' }, ...rows) : el('p', { className: 'plan-row-empty', textContent: 'No steps yet: + Add step puts one in.' }));
+  const lit = holder.querySelector('.plan-row-new');
+  if (lit && lit.scrollIntoView) lit.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 const api = { tempoText, rowLine, editLine, moveLine, removeLine, render };

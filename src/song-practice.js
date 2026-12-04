@@ -313,22 +313,56 @@ function checkPlan(text, context) {
   return [...parsed.problems, ...r.warnings].sort((a, b) => a.line - b.line);
 }
 
+/** 5.11: the song's sections, a section with the same chords as an earlier one with it: [{ name, same: [names] }] */
+function sectionGroups(ir) {
+  const sections = [];
+  let now = null;
+  for (const n of ir || []) {
+    if (n.type === 'structure') {
+      const name = String(n.content || '').replace(/[:：]\s*$/, '').trim();
+      now = name ? { name, chords: [] } : null;
+      if (now && !sections.some((x) => x.name === name)) sections.push(now);
+      else now = null;
+    } else if (now && n.type === 'chord' && !n.noChord && !n.hidden && n.content) now.chords.push(n.content);
+  }
+  const out = [];
+  for (const sec of sections) {
+    const key = sec.chords.join(' ');
+    const first = key ? out.find((o) => o.key === key) : null;
+    if (first) first.same.push(sec.name);
+    else out.push({ name: sec.name, key, same: [] });
+  }
+  return out.map(({ name, same }) => ({ name, same }));
+}
+
 /**
  * 4.99.18: the lines + Add step offers, filled from the song (in its own key): its chords, its
  * hardest changes one by one, its strum, its sections; then every My Practice exercise.
+ * 5.11: planText, the plan as it is: a change it already practises isn't offered again, a
+ * second Hard changes says it's the next ones, and sections with the same chords are one choice.
  *   -> [{ group, label, line }]
  */
-function stepChoices({ ir = [], changes = [], strum = '' } = {}) {
+function stepChoices({ ir = [], changes = [], strum = '', planText = '' } = {}) {
   const out = [];
   const add = (group, label, line) => out.push({ group, label, line });
   const chords = chordSet(ir);
+  let inPlan = { steps: [] };
+  let hardInPlan = false;
+  if (String(planText || '').trim()) {
+    try {
+      const parsed = parsePlan(planText);
+      hardInPlan = parsed.steps.some((st) => st.kind === 'hard');
+      inPlan = resolvePlan(parsed, { ir, changes });
+    } catch (_e) { inPlan = { steps: [] }; }
+  }
+  const used = new Set(inPlan.steps.filter((st) => st.from && st.to).map((st) => `${st.from}>${st.to}`));
   const G = 'From the song';
   add(G, 'Shapes (all the song\'s)', '2 min  Shapes');
   if (chords.length > 2) add(G, `Shapes: ${chords.slice(0, 3).join(' ')}`, `2 min  Shapes ${chords.slice(0, 3).join(' ')}`);
   add(G, 'Your trouble spots (one minute each)', '1 min  Trouble spots');
-  add(G, 'Hard changes (the two hardest, one minute each)', '1 min  Hard changes 2');
-  add(G, 'Hard changes to a beat', '2 min  Hard changes 2 to a beat');
-  for (const c of (changes || []).filter((x) => x && x.from && x.to && !x.missing && x.from !== x.to).slice(0, 4)) {
+  add(G, hardInPlan ? 'Hard changes (the next two hardest, one minute each)' : 'Hard changes (the two hardest, one minute each)', '1 min  Hard changes 2');
+  add(G, hardInPlan ? 'Hard changes to a beat (the next two hardest)' : 'Hard changes to a beat', '2 min  Hard changes 2 to a beat');
+  for (const c of (changes || []).filter((x) => x && x.from && x.to && !x.missing && x.from !== x.to && !used.has(`${x.from}>${x.to}`)).slice(0, 4)) {
     add(G, `Change ${c.from} to ${c.to} (one minute)`, `1 min  Change ${c.from} to ${c.to}`);
     add(G, `Change ${c.from} to ${c.to} to a beat`, `2 min  Change ${c.from} to ${c.to} to a beat at 60`);
   }
@@ -336,13 +370,8 @@ function stepChoices({ ir = [], changes = [], strum = '' } = {}) {
   const own = songStrum(ir) || strum;
   if (own) add(G, `Strum ${own}`, `3 min  Strum ${own} at 70%`);
   add(G, 'The chords in order', '3 min  Chords in order at 85%');
-  const sections = [];
-  for (const n of ir || []) {
-    if (n.type !== 'structure') continue;
-    const name = String(n.content || '').replace(/[:：]\s*$/, '').trim();
-    if (name && !sections.includes(name)) sections.push(name);
-  }
-  for (const name of sections.slice(0, 8)) add(G, `Section: ${name}`, `3 min  Section ${name} at 85%`);
+  const also = (same) => (same.length ? ` (same chords as ${same.length > 2 ? `${same.slice(0, 2).join(', ')} and ${same.length - 2} more` : same.join(' and ')})` : '');
+  for (const sec of sectionGroups(ir).slice(0, 8)) add(G, `Section: ${sec.name}${also(sec.same)}`, `3 min  Section ${sec.name} at 85%`);
   add('Words', 'Words at the start', 'Before you start: …');
   add('Words', 'The ending (Then:)', 'Then: the song from memory');
   const catalog = require('./practice-catalog');
@@ -359,4 +388,4 @@ function songPlan({ title = 'this song', ir = [], changes = [], strum = '', temp
   return plan;
 }
 
-module.exports = { songPlan, stepChoices, passageLines, parsePlan, resolvePlan, checkPlan, findExercise, sectionSequence, AUTO_TEXT, chordSequence, chordSet, songStrum, troubleChanges, MAX_SHAPES, MAX_BARS };
+module.exports = { songPlan, stepChoices, sectionGroups, passageLines, parsePlan, resolvePlan, checkPlan, findExercise, sectionSequence, AUTO_TEXT, chordSequence, chordSet, songStrum, troubleChanges, MAX_SHAPES, MAX_BARS };
