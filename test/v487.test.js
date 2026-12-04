@@ -114,7 +114,7 @@ test('slides: every exercise has its own, with a picture on each; the tour for t
   const tour = help.slides(null);
   assert.strictEqual(tour.length, 6);
   assert.match(tour.map((s) => s.text).join(' '), /Nothing is locked/);
-  assert.match(tour.map((s) => s.text).join(' '), /The app can’t hear you/);
+  assert.match(tour.map((s) => s.text).join(' '), /press That was clean/);
   assert.match(help.slides('chord-change', 'guitar')[0].picture, /From the chord G to the chord C/);
 });
 

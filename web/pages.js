@@ -904,7 +904,7 @@ const PRACTICE_GUIDE_PAGE = {
 <section><div class="wrap">
   <h2>A few things worth knowing</h2>
   <ul>
-    <li><strong>The app can’t hear you.</strong> You decide when a round was clean; “That was clean” records it with the speed, and the app remembers your best.</li>
+    <li><strong>Some exercises listen.</strong> With 🎤 Use the microphone ticked, One-minute changes, Changes on the beat and the strumming exercises hear what you play. In the others you decide when a round was clean; “That was clean” records it with the speed, and the app remembers your best.</li>
     <li><strong>Slow is good.</strong> Start below the speed you can manage, and add 5 bpm when several rounds feel easy.</li>
     <li><strong>Settings are optional.</strong> Each exercise starts ready to play. The settings (chords, key, pattern, sound) are behind the cog, and it remembers your changes.</li>
     <li><strong>A little, most days.</strong> Keep My routine short, eight or ten minutes; History shows your week.</li>

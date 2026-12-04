@@ -3294,7 +3294,8 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
       freed = [];
       for (let el = nav; el && el !== document.body; el = el.parentElement) {
         if (el.inert) { el.inert = false; freed.push(el); }
-        for (const sib of el.parentElement ? el.parentElement.children : []) if (sib !== el && sib !== practiceEl && !sib.inert && !['SCRIPT', 'STYLE'].includes(sib.tagName) && !sib.contains(practiceEl)) { sib.inert = true; freed.push(sib); }
+        // 5.8.1: not the dialogs (How it works, Ask): an inert dialog shows but can't be clicked
+        for (const sib of el.parentElement ? el.parentElement.children : []) if (sib !== el && sib !== practiceEl && !sib.inert && !['SCRIPT', 'STYLE', 'DIALOG'].includes(sib.tagName) && !sib.contains(practiceEl)) { sib.inert = true; freed.push(sib); }
       }
       practiceEl.style.setProperty('--home-bar-h', `${document.querySelector('#libraryView .bar').getBoundingClientRect().bottom}px`);
       practiceEl.classList.add('pr-under-home');

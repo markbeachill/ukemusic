@@ -1,5 +1,10 @@
 # Changelog
 
+## v5.8.1 · Minor updates: How it works can be clicked again in the web player
+
+- **How it works works on the web again.** In the web player, opening My Practice from its tab left the How it works slides on screen but not clickable (Next, Back and Close did nothing, so the first-visit slides could only be closed by reloading). The slides, and the Ask dialog, now stay clickable. The desktop app wasn't affected.
+- **The slides say what My Practice does now.** The tour no longer says the app can't hear you: with the microphone ticked, One-minute changes, Changes on the beat and the strumming exercises listen, and That was clean is for the rest. It mentions the Songs tab, and that your practice goes with Dropbox. The website's My Practice guide says the same.
+
 ## v5.8.0 · A page for each song in My Practice: skip a step, play just one, edit in place
 
 - **Songs is a list, and each song has its own page.** Tap a song in My Practice → **Songs** to open its page: its steps, one under another, with **▶ Practise all** at the top. A song's **Practise** (beside it in the song list, **Learn → Practise this song**, or its **Practice** tab) goes straight to this page.
