@@ -76,7 +76,7 @@ module.exports = async function practiceShots(p, shot, log, { phone = false } = 
     await shot('F15', phone ? 'An exercise\'s settings (on a phone they take the screen)' : 'An exercise\'s settings (a panel beside the exercise)');
     await back();
   });
-  await safe('routine', async () => { await jsClick('prTabSongs'); await p.waitForTimeout(500); await shot('F16', 'Songs: the songs you\'re working on, each with its steps'); });   // 5.6
+  await safe('routine', async () => { await jsClick('prTabSongs'); await p.waitForTimeout(500); await p.evaluate(() => document.querySelector('#prSongPlanCards .pr-song-row')?.click()); await p.waitForTimeout(500); await shot('F16', 'A song\'s page in Songs: its steps, each with a switch and ▶, Practise all and Edit'); });   // 5.6, 5.8
   await safe('safe', async () => {
     await jsClick('prTabHistory'); await p.waitForTimeout(300);   // 5.6: Keep your practice safe is in History
     const s = p.locator('#prHome summary', { hasText: 'Keep your practice safe' }).first();

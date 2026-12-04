@@ -572,8 +572,6 @@
 .pr-song-plans .pr-song-plan { display: flex; gap: 6px; align-items: stretch; min-width: 0; }
 .pr-song-plans .pr-song-plan .pr-shortcut { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 8px 12px; }
 .pr-song-plans .pr-song-plan .pr-shortcut span { font-size: 12px; opacity: 0.8; }
-.pr-song-plans #prSongPlanCards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
-.pr-song-plans .pr-song-plan-remove { font-size: 12px; padding: 4px 8px; }
 .pr-song-plans #prSongPlansNote { margin: 0 0 8px; }
 /* 4.99.9: a song's plan ends at the song */
 .pr-well-done p { margin: 0; }
@@ -610,7 +608,6 @@
 .pr-passage-actions .primary { background: var(--accent); color: #fff; border-color: var(--accent); }
 .pr-passage-say { align-self: center; font-size: 14px; font-weight: 600; }
 .pr-well-done-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-weight: 400; }
-.pr-well-done-actions button.primary { background: #15803d; border-color: #15803d; color: #fff; font-weight: 700; }
 /* ── 5.3: My Practice: your routine on the left; the songs you're working on and your history on the right. On a phone, tabs ── */
 .pr-mine { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
 /* 5.6: four tabs on every screen, kept in sight as the tab's list scrolls */
@@ -652,13 +649,6 @@
 .pr-song-empty { display: grid; gap: 8px; justify-items: start; }
 .pr-song-empty p { margin: 0; }
 .pr-history .pr-safe { margin-top: 8px; }
-/* 5.6: a song's steps, changed in My Practice */
-.pr-plan-dialog { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 32px); padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--panel-bg); color: var(--text); }
-.pr-plan-dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
-.pr-plan-dialog-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--panel-bg); }
-.pr-plan-dialog-head h2 { margin: 0; font-size: 18px; }
-.pr-plan-dialog-head .primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; padding: 6px 16px; }
-.pr-plan-host { padding: 12px 16px 16px; }
 .pr-plan-host #planPractise, .pr-plan-host #planNoSong { display: none; }
 .pr-plan-host > * { position: static; inset: auto; overflow: visible; padding: 0; }
 .pr-mine-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -694,17 +684,6 @@
 .pr-suggestion-actions { display: flex; gap: 6px; }
 .pr-suggestion-actions .primary { background: var(--accent); color: #fff; border-color: var(--accent); }
 .pr-run-done:empty { display: none; }
-.pr-song-cards { display: grid; gap: 8px; }
-.pr-song-card { border: 1px solid var(--border); border-left: 4px solid #be185d; border-radius: 10px; padding: 8px 10px; display: grid; gap: 6px; }
-.pr-song-card.open { border-color: color-mix(in srgb, #be185d 55%, var(--border)); box-shadow: 0 0 0 2px color-mix(in srgb, #be185d 25%, transparent); }
-.pr-song-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.pr-song-top span { font-size: 12.5px; }
-.pr-song-steps summary { cursor: pointer; font-size: 13px; color: var(--muted); }
-.pr-song-steps ol { margin: 4px 0 0; padding-left: 0; list-style: none; display: grid; gap: 2px; font-size: 13.5px; }
-.pr-song-steps label { display: flex; gap: 6px; align-items: baseline; }
-.pr-song-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.pr-song-actions .primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
-.pr-song-actions button { font-size: 13px; padding: 5px 10px; }
 .pr-history .pr-week-card { border: 0; padding: 0; background: none; }
 .pr-trend { display: grid; gap: 2px; }
 .pr-trend-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; }
@@ -773,3 +752,60 @@
 .practice .pr-rhythm-bar i.weak { background: color-mix(in srgb, #d97706 22%, transparent); }
 @media (max-width: 420px) { .practice .pr-rhythm-bar i { width: 28px; height: 30px; line-height: 26px; font-size: 16px; } }
 @media (prefers-color-scheme: dark) { .practice .pr-rhythm-bar i.hit { color: #bbf7d0; } }
+
+/* ── 5.8: a song's own page (Songs → the song), and buttons that match across My Practice's home ── */
+.pr-song-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.practice .pr-song-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 8px 12px; border: 1px solid var(--border); border-left: 4px solid #be185d; border-radius: 10px; background: var(--panel-bg); color: inherit; font: inherit; cursor: pointer; min-height: 52px; }
+.pr-song-row:hover strong, .pr-song-row:focus-visible strong { text-decoration: underline; }
+.pr-song-row-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.pr-song-row-text strong { font-size: 15.5px; }
+.pr-song-row-text .muted { font-size: 12.5px; }
+.pr-song-chev { color: var(--muted); font-size: 22px; line-height: 1; }
+.pr-song-page { display: grid; gap: 10px; }
+.pr-song-page[hidden], .pr-song-list-view[hidden] { display: none; }
+.pr-song-nav, .pr-song-actions, .pr-song-foot, .pr-song-edit-head, .pr-song-edit-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pr-song-nav { justify-content: space-between; }
+.pr-song-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.pr-home .pr-song-head h2 { margin: 0; font-size: 21px; }
+.pr-song-head .muted { font-size: 13.5px; }
+.practice .pr-song-actions #prSongPlayAll { flex: 1 1 220px; }
+.pr-song-hint { margin: 0; font-size: 13px; }
+.pr-song-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pr-song-step { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-bg); }
+.pr-song-step.off { background: var(--toolbar-bg); }
+.pr-song-step.off .pr-song-step-text { opacity: 0.55; }
+.pr-song-step.off .pr-song-step-text strong { text-decoration: line-through; }
+.pr-song-step-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.pr-song-step-text strong { font-size: 15px; line-height: 1.25; }
+.pr-song-step-text .muted { font-size: 12.5px; }
+/* a switch: on (teal) plays in Practise all; off is skipped */
+.practice input.pr-switch { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 40px; height: 24px; margin: 0; border-radius: 999px; background: var(--border); cursor: pointer; transition: background 0.15s; }
+.practice input.pr-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); transition: left 0.15s; }
+.practice input.pr-switch:checked { background: var(--accent); }
+.practice input.pr-switch:checked::after { left: 19px; }
+.practice input.pr-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pr-song-edit { display: grid; gap: 10px; border: 1.5px dashed var(--border); border-radius: 12px; padding: 12px; }
+.pr-song-edit[hidden] { display: none; }
+.pr-song-edit-head { justify-content: space-between; }
+.pr-song-edit-head strong { font-size: 17px; }
+.pr-song-edit-foot { border-top: 1px solid var(--border); padding-top: 10px; }
+.pr-song-edit-foot .muted { font-size: 12.5px; }
+.pr-plan-host:empty { display: none; }
+.practice .pr-home .pr-song-edit-foot .pr-danger { color: #b91c1c; }
+[data-theme="dark"] .practice .pr-home .pr-song-edit-foot .pr-danger { color: #f87171; }
+/* one button style and one height: outlined, with one filled button for the main action */
+.practice .pr-home { --pr-btn-h: 34px; }
+.practice .pr-home :where(.pr-mine-head, .pr-song-page, .pr-song-empty, .pr-suggestion-actions, .pr-well-done-actions, .pr-mine-add, .pr-card-foot, .pr-item-tools, .pr-safe) button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--pr-btn-h); padding: 0 14px; border: 1.5px solid var(--border); border-radius: 8px;
+  background: var(--panel-bg); color: var(--text); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; cursor: pointer;
+}
+.practice .pr-home :where(.pr-mine-head, .pr-song-page, .pr-song-empty, .pr-suggestion-actions, .pr-well-done-actions, .pr-mine-add, .pr-card-foot, .pr-item-tools, .pr-safe) button:hover:not(:disabled) { border-color: var(--accent); }
+.practice .pr-home :where(.pr-mine-head, .pr-song-page, .pr-song-empty, .pr-suggestion-actions, .pr-well-done-actions, .pr-mine-add, .pr-card-foot, .pr-safe) button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.practice .pr-home .pr-play-routine:disabled { background: var(--panel-bg); color: var(--muted); border-color: var(--border); }
+.practice .pr-home :where(.pr-song-page, .pr-item-tools) button.pr-icon-square, .practice .pr-home .pr-item-tools button { width: var(--pr-btn-h); min-width: var(--pr-btn-h); padding: 0; flex: none; }
+.practice .pr-home .pr-card-foot .pr-card-add { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 760px) {
+  .practice .pr-home { --pr-btn-h: 44px; }
+  .practice .pr-home :where(.pr-song-page, .pr-mine-head) button { font-size: 15px; }
+  .pr-song-nav button { flex: 1 1 auto; }
+}

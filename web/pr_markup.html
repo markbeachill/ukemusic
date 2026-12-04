@@ -58,9 +58,26 @@
               </div>
             </section>
             <section id="prSongPlans" class="pr-mine-panel pr-song-plans" data-panel="songs" role="tabpanel" aria-labelledby="prSongsHeading">
-              <div class="pr-mine-head"><h2 id="prSongsHeading">Songs I'm working on</h2></div>
-              <div id="prSongPlansNote" class="pr-song-empty"><p class="muted">No songs yet. In your songs, press <b>Practise</b> beside a song, or open one and press <b>Learn → Practise this song</b>. It comes here, with its steps: its shapes, its hardest changes, its strum, then the song.</p><button type="button" id="prGoSongs">Go to my songs</button></div>
-              <div id="prSongPlanCards" class="pr-song-cards"></div>
+              <!-- 5.8: the songs, a row each; a song's own page has its steps (a switch and ▶ on each), Practise all and Edit -->
+              <div id="prSongList" class="pr-song-list-view">
+                <div class="pr-mine-head"><h2 id="prSongsHeading">Songs I'm working on</h2></div>
+                <div id="prSongPlansNote" class="pr-song-empty"><p class="muted">No songs yet. In your songs, press <b>Practise</b> beside a song, or open one and press <b>Learn → Practise this song</b>. It comes here, with its steps: its shapes, its hardest changes, its strum, then the song.</p><button type="button" id="prGoSongs">Go to my songs</button></div>
+                <ul id="prSongPlanCards" class="pr-song-list"></ul>
+              </div>
+              <div id="prSongPage" class="pr-song-page" hidden>
+                <div class="pr-song-nav"><button type="button" id="prSongBackList">← Song practice</button><button type="button" id="prSongBackSong">Back to the song</button></div>
+                <div class="pr-song-head"><h2 id="prSongTitle"></h2><span id="prSongMeta" class="muted"></span></div>
+                <div class="pr-song-actions"><button type="button" id="prSongPlayAll" class="primary">▶ Practise all</button><button type="button" id="prSongEdit">Edit</button></div>
+                <p id="prSongHint" class="muted pr-song-hint">Switch a step off to skip it. ▶ plays just that one.</p>
+                <ol id="prSongSteps" class="pr-song-steps"></ol>
+                <div id="prSongFoot" class="pr-song-foot"><button type="button" id="prSongRoutine">+ Add to my routine</button></div>
+                <div id="prSongEditBox" class="pr-song-edit" hidden>
+                  <div class="pr-song-edit-head"><strong id="prSongEditTitle">Editing</strong><button type="button" id="prSongEditDone" class="primary">Done</button></div>
+                  <div id="prPlanHost" class="pr-plan-host"></div>
+                  <p id="prSongEditSimple" class="muted" hidden>Changing a song's steps is in the full view (all features).</p>
+                  <div class="pr-song-edit-foot"><button type="button" id="prSongRemove" class="pr-danger">Remove this song</button><span class="muted">Takes it off this list and out of your routine. The song itself stays.</span></div>
+                </div>
+              </div>
             </section>
             <section id="prHistory" class="pr-mine-panel pr-history" data-panel="history" role="tabpanel" aria-labelledby="prHistoryHeading">
               <div class="pr-mine-head"><h2 id="prHistoryHeading">History</h2><button type="button" id="prHistoryAll" aria-expanded="false" aria-controls="prHistoryDays">All history</button></div>
@@ -357,11 +374,6 @@
       </div>
 <div id="prMobileGo" class="pr-mobile-go" hidden><span class="pr-mobile-tempo"><button id="prMobileSlower" type="button" aria-label="5 bpm slower">−</button><span id="prMobileTempo"></span><button id="prMobileFaster" type="button" aria-label="5 bpm faster">+</button></span><button id="prMobileClean" type="button" class="pr-clean" hidden disabled title="Record a clean round at this speed">✓ That was clean</button><button id="prMobileStart" type="button" class="primary">▶ Start</button><button id="prMobileStop" type="button">■ Stop</button></div>
     </div>
-    <!-- 5.6: a song's steps, changed here in My Practice (each app puts its own plan editor in prPlanHost) -->
-    <dialog id="prPlanDialog" class="pr-plan-dialog" aria-labelledby="prPlanDialogTitle">
-      <div class="pr-plan-dialog-head"><h2 id="prPlanDialogTitle">Its steps</h2><button type="button" id="prPlanDialogDone" class="primary">Done</button></div>
-      <div id="prPlanHost" class="pr-plan-host"></div>
-    </dialog>
     <dialog id="prHelpDialog" class="pr-help" aria-labelledby="prHelpTitle">
       <form method="dialog"><div class="pr-help-head"><h2 id="prHelpTitle">How it works</h2><button type="submit" id="prHelpClose">Close</button></div>
         <div id="prHelpContent" class="pr-slide" aria-live="polite"></div>

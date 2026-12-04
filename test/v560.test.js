@@ -38,12 +38,11 @@ test('+ Add: every time a new item in the routine (each its own settings), and t
   assert.match(js, /\$p\('prAddSong'\)\.addEventListener\('click', \(\) => \{ prMineTab\('songs'\);/);
 });
 
-test('a song\'s steps: Change steps opens the app\'s plan editor in My Practice; Done saves and takes it back', () => {
-  assert.match(markup, /<dialog id="prPlanDialog" class="pr-plan-dialog"/);
-  assert.match(js, /ok = await window\.ukemusicEditSongPlan\(p\.routine\.song, \$p\('prPlanHost'\)\);/);
+test('a song\'s steps: changed in My Practice with the app\'s plan editor; Done saves and takes it back', () => {
+  // 5.8: in place on the song's page (Edit), not in a dialog: see v580
+  assert.match(markup, /id="prPlanHost" class="pr-plan-host"/);
+  assert.match(js, /window\.ukemusicEditSongPlan\(p\.routine\.song, \$p\('prPlanHost'\)\)/);
   assert.match(js, /plan = window\.ukemusicSongPlanDone \? await window\.ukemusicSongPlanDone\(\) : null;/);
-  assert.match(js, /el !== \$p\('prPlanDialog'\)/, 'not made inert with the page behind');
-  assert.doesNotMatch(js, /'Edit plan'/);
   for (const [f, s, pane] of [['index.html', desk, 'planPane'], ['web/app.html', web, 'editPlanPanel']]) {
     assert.match(s, /window\.ukemusicEditSongPlan = async \(song, host\) => \{/, f);
     assert.match(s, /window\.ukemusicSongPlanDone = async \(\) => \{/, f);

@@ -317,19 +317,19 @@ async function launch() {
     fs.copyFileSync(madeSheet("It's a Long Way to Tipperary", /\(learn\)\.html$/), path.join(WORK, 'learn-sheet.html'));
   });
   // 4.99.17: a song's own plan, with a note and a change written in (5.6: the song's Practice tab opens
-  // My Practice on the song; Change steps there opens the plan)
+  // My Practice on the song; 5.8: Edit on the song's page opens the plan, in place)
   await safe('R14', async () => {
     await page.evaluate(() => document.getElementById('tabPractice').click()); await page.waitForTimeout(1500);
     await page.evaluate(() => { const d = document.getElementById('prHelpDialog'); if (d && d.open) d.close(); });
-    await page.evaluate(() => [...document.querySelectorAll('.pr-song-card.open button, .pr-song-card button')].find((b) => b.textContent === 'Change steps').click()); await page.waitForTimeout(1500);
+    await page.evaluate(() => document.getElementById('prSongEdit').click()); await page.waitForTimeout(1500);
     await page.evaluate(() => { document.getElementById('planTextBox').open = true; });   // 4.99.22: the text is behind Edit as text
     await page.fill('#planText', 'Keep the beat steady, and sing as you play.\n2 min  Shapes\n2 min  Trouble spots\n2 min  Change G7 to C at 60   ; the one we always rush\n3 min  Strum at 70%\n3 min  Chords in order at 85%\nThen: the song from memory');
     await page.waitForTimeout(1500);
     await page.evaluate(() => { document.getElementById('planTextBox').open = false; document.querySelector('#planPane .plan-head').scrollIntoView(); });
-    await shot('R14', 'Change steps: the song\'s own plan, as steps and as text, in My Practice');
+    await shot('R14', 'Edit on a song\'s page: its own plan, as steps and as text, in My Practice');
     await page.evaluate(() => document.getElementById('planReset').click()); await page.waitForTimeout(400);
     await page.click('#askOk').catch(() => {}); await page.waitForTimeout(600);
-    await page.evaluate(() => document.getElementById('prPlanDialogDone').click()); await page.waitForTimeout(800);
+    await page.evaluate(() => document.getElementById('prSongEditDone').click()); await page.waitForTimeout(800);
     await page.evaluate(() => document.getElementById('practiceClose').click()); await page.waitForTimeout(600);
   });
   await safe('R12', async () => { await tab('Learn'); await page.click('#learnDrillButton'); await page.waitForTimeout(1500); await shot('R12', 'Shapes: drill this song\'s chord shapes in My Practice'); await page.click('#practiceClose').catch(() => page.keyboard.press('Escape')); await page.waitForTimeout(600); });

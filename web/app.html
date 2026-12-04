@@ -666,7 +666,7 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
         <button id="editTabWords" type="button" role="tab" aria-selected="true">Words &amp; chords</button>
         <button id="editTabInfo" type="button" role="tab" aria-selected="false">Details</button>
         <button id="editTabNotes" type="button" role="tab" aria-selected="false">Notes</button>
-        <button id="editTabPlan" data-feature="songPracticePlan" type="button" role="tab" aria-selected="false" title="Practise this song in My Practice: its steps (shapes, hard changes, strum, then the song). Change steps there makes the plan your own">Practice</button>
+        <button id="editTabPlan" data-feature="songPracticePlan" type="button" role="tab" aria-selected="false" title="Practise this song in My Practice: its steps (shapes, hard changes, strum, then the song). Edit there makes the plan your own">Practice</button>
       </div>
     </header>
     <main class="panel gutter edit-main"><p id="autosaveNote" class="note">Changes save automatically on this device. Dropbox-linked songs also sync to the shared folder.</p><div id="saveRecovery" role="alert" hidden><p>Your changes have not been saved. Keep this editor open, retry, or save a local copy.</p><button id="retrySave" class="btn" type="button">Retry save</button> <button id="saveLocalCopy" class="btn" type="button">Save a local copy</button></div>
@@ -3484,7 +3484,7 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
     stop();
     window.ukemusicPractiseSong(plan, { preview });   // 4.99.20: a preview first
   }
-  // 5.6: Change steps (a song's card in My Practice): the plan editor, with the song open, in My
+  // 5.6, 5.8: Edit on a song's page in My Practice: the plan editor, with the song open, in My
   // Practice's own dialog (it was ✎ Edit → Practice); Done puts it back
   window.ukemusicCanEditSongPlan = () => !document.documentElement.hasAttribute('data-simple');
   const planPanel = $('editPlanPanel');
@@ -3507,6 +3507,13 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
   };
   // 5.6: Go to my songs (My Practice, no songs yet): the song list
   window.ukemusicShowSongs = () => { if (view.song) $('backBtn').click(); };
+  // 5.8: Back to the song (a song's page in My Practice)
+  window.ukemusicOpenSong = (song) => {
+    if (!song || !song.id) return;
+    if (view.song?.id === song.id) return;
+    if (!songs.has(song.id)) { toast('That song isn\'t on this device any more.'); return; }
+    openSong(song.id);
+  };
   $('learnPracticeBtn').addEventListener('click', () => practiseSongPlan());
   // 4.99.17: Edit → Practice: the plan as steps, and as text to change; yours once you change it
   // (kept with the song), ukemusic's own until then

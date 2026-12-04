@@ -86,7 +86,7 @@
     // ── Desktop: song tabs ──
     { id: 'detailsMore', app: 'desktop', where: 'the song: Details tab', name: 'Album, source, difficulty, licence', level: 'simple' },
     { id: 'songLinks', app: 'desktop', where: 'the song: Links tab', name: 'Links', level: 'simple' },
-    { id: 'songPracticePlan', app: 'both', where: 'My Practice → Songs → Change steps (the song\'s Practice tab opens it)', name: 'A song\'s own practice plan, to change', level: 'all' }, // 4.99.17
+    { id: 'songPracticePlan', app: 'both', where: 'My Practice → Songs → a song → Edit (the song\'s Practice tab opens its page)', name: 'A song\'s own practice plan, to change', level: 'all' }, // 4.99.17
     { id: 'songExports', app: 'desktop', where: 'the song: Exports tab', name: 'Exports', level: 'simple' },
     { id: 'songChordPro', app: 'desktop', where: 'the song: ChordPro tab', name: 'ChordPro fields', level: 'simple' },
     { id: 'aiHelper', app: 'both', where: 'the song: AI Helper tab; web: Edit → Help from an AI chat', name: 'AI Helper: what the song is missing (strum, tempo, time, chord lengths), filled in with an AI chat', level: 'all' }, // 5.7
