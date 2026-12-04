@@ -3512,7 +3512,7 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
   window.ukemusicOpenSong = (song) => {
     if (!song || !song.id) return;
     if (view.song?.id === song.id) return;
-    if (!songs.has(song.id)) { toast('That song isn\'t on this device any more.'); return; }
+    if (!getSong(song.id)) { toast('That song isn\'t on this device any more.'); return; }   // 5.8.3: a starter song too (it said the song had gone)
     openSong(song.id);
   };
   $('learnPracticeBtn').addEventListener('click', () => practiseSongPlan());
@@ -3607,7 +3607,7 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
     const close = document.getElementById('practiceClose');
     if (close) close.click();
     if (song && song.id && view.song?.id !== song.id) {
-      if (!songs.has(song.id)) { toast('That song isn\'t on this device any more.'); return; }
+      if (!getSong(song.id)) { toast('That song isn\'t on this device any more.'); return; }   // 5.8.3: a starter song too (it said the song had gone)
       openSong(song.id);
     }
     setTimeout(() => { const L = learnSong(); window.__playSong(chords ? { karaoke: true } : { karaoke: true, learn: { stage: 'repeats', key: L.key } }); }, 400);   // 4.99.20: or with the chords

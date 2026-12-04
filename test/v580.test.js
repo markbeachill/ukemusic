@@ -18,9 +18,8 @@ const web = read('web/app.html');
 
 test('Songs: a list of songs, and a page for each song', () => {
   const songs = markup.slice(markup.indexOf('id="prSongPlans"'), markup.indexOf('id="prHistory"'));
-  for (const id of ['prSongList', 'prSongPlanCards', 'prSongPage', 'prSongBackList', 'prSongBackSong', 'prSongTitle', 'prSongPlayAll', 'prSongEdit', 'prSongSteps', 'prSongRoutine', 'prSongEditBox', 'prPlanHost', 'prSongEditDone', 'prSongRemove']) assert.ok(songs.includes(`id="${id}"`), id);
-  assert.match(songs, /id="prSongBackList">← Song practice</);
-  assert.match(songs, /id="prSongBackSong">Back to the song</);
+  for (const id of ['prSongList', 'prSongPlanCards', 'prSongPage', 'prSongBackSong', 'prSongTitle', 'prSongPlayAll', 'prSongEdit', 'prSongSteps', 'prSongRoutine', 'prSongEditBox', 'prPlanHost', 'prSongEditDone', 'prSongRemove']) assert.ok(songs.includes(`id="${id}"`), id);
+  assert.match(songs, /id="prSongBackSong">/);   // 5.8.3: no ← Song practice; the label depends on where you came from (v583)
   assert.match(songs, /id="prSongPlayAll" class="primary">/);
   assert.match(js, /row\.className = 'pr-song-row';/);
   assert.match(js, /row\.addEventListener\('click', \(\) => prShowSong\(p\.title\)\);/);
@@ -75,8 +74,8 @@ test('5.8.0: version, release notes, handover and the guides', () => {
   assert.match(log, /^## v5\.8\.0 · /m);
   assert.ok(log.indexOf('## v5.8.0 ·') < log.indexOf('## v5.7.0 ·'));
   assert.match(read('HANDOVER.md'), /^\| 5\.8\.0 \|/m);
-  assert.match(read('docs/user-guide.md'), /\*\*← Song practice\*\*/);
-  assert.match(read('docs/user-guide-phone.md'), /\*\*← Song practice\*\*/);
+  assert.match(read('docs/user-guide.md'), /\*\*Back to the song\*\*/);
+  assert.match(read('docs/user-guide-phone.md'), /\*\*Back to the song\*\*/);
 });
 
 console.log('v5.8.0 tests passed');
