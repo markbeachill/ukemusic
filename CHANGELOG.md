@@ -1,5 +1,10 @@
 # Changelog
 
+## v5.8.2 · Minor updates: windows over My Practice can be clicked again
+
+- **About, Settings and the rest work over My Practice.** With My Practice open, a window opened on top of it (Help → About from the menu, Settings, Learn, the strum builder, a chord's help and so on) showed but took no clicks and no keys, so the app looked frozen and had to be closed. Every such window now works, in the desktop app and the web player.
+- **About opens more than once.** In the desktop app, About (Help → About, or Settings → About ukemusic) opened the first time only; after you'd closed it once it didn't open again until you restarted the app.
+
 ## v5.8.1 · Minor updates: How it works can be clicked again, and My Practice tidied
 
 - **How it works works on the web again.** In the web player, opening My Practice from its tab left the How it works slides on screen but not clickable (Next, Back and Close did nothing, so the first-visit slides could only be closed by reloading). The slides, and the Ask dialog, now stay clickable. The desktop app wasn't affected.

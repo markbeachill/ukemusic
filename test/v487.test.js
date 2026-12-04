@@ -184,7 +184,7 @@ test('slides in the app: the first visit, the first time for each kind, and from
   assert.deepStrictEqual(progress.normalise(JSON.parse(JSON.stringify(data))).seen, { tour: true, strum: true });
   assert.match(JS, /await window\.ukemusicAskConfirm\(question, \{ ok: 'Replace', danger: true \}\)/, 'restoring a backup asks in the app\'s own dialog');
   for (const f of ['index.html', 'web/app.html']) assert.match(read(f), /window\.ukemusicAskConfirm = \(message, options\) => askConfirm\(message, options\);/, f);
-  assert.match(JS, /el\.id !== 'askDialog' && /, 'which must stay usable while My Practice is open');
+  assert.match(JS, /el\.tagName !== 'DIALOG' && /, 'the Ask dialog (every dialog, 5.8.2) must stay usable while My Practice is open');
 });
 
 test('both apps have the new pieces, and the desktop copy matches the web one', () => {

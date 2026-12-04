@@ -3117,7 +3117,9 @@
           // stays as it is (taking it again would keep it inert after Close)
           const already = !practiceEl.hidden;
           if (!already) pr.returnFocus = document.activeElement;
-          if (!already) pr.inertElements = [...document.body.children].filter((el) => el !== practiceEl && el !== $p('prHelpDialog') && el.id !== 'askDialog' && !['SCRIPT','STYLE'].includes(el.tagName) && !el.contains(practiceEl)).map((el) => ({ el, inert: el.inert }));
+          // 5.8.2: never a dialog (About, Settings, Learn, How it works…): one opened from here, or from
+          // the menu, would show over My Practice but take no clicks or keys, and the app would look stuck
+          if (!already) pr.inertElements = [...document.body.children].filter((el) => el !== practiceEl && el.tagName !== 'DIALOG' && !['SCRIPT','STYLE'].includes(el.tagName) && !el.contains(practiceEl)).map((el) => ({ el, inert: el.inert }));
           if (!already) for (const item of pr.inertElements) item.el.inert = true;
           practiceEl.hidden = false;
           practiceEl.focus();
