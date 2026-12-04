@@ -265,6 +265,8 @@ Then: the song from memory
 
 **Trouble spots**, **Hard changes** and **Change** steps are **One-minute changes**: a minute of changes for each pair, counted by listening, with tips after the minute and your score kept. Add **to a beat**, or a tempo (**at 60**), and the step is **Changes on the beat** instead: one strum on beat 1, change, one strum of the next chord on the next beat 1, in time with the click, for the minutes written.
 
+**How Hard changes picks its pairs.** It scores every change in the song by how your fingers move (a finger going to a new string counts most, then a slide, a new finger, a lift and a barre; a finger that stays put helps) and takes the highest, the one played more often on a tie. Each pair is its own step of a minute, so the row shows them all: **Hard change: Am → F · Hard change: Am → D**. To practise a pair of your own choosing, use **Change Am to F**. More: [Which changes are hardest](explanation/learning-a-song.md#7-which-changes-are-hardest).
+
 **Shapes**, **Hard changes**, **Strum** and **Chords in order** on their own follow the song: change its chords and they change too. Chords you write stay as written, in the song's own key; play the song in another key or with a capo and they move with it. A chord the song no longer has, or a line ukemusic can't read, is marked under the text. **+ Add step** puts in a ready-made line, filled from the song: its own chords, each of its hardest changes, its strum and its sections, as well as every My Practice exercise.
 
 The **learn sheet** prints your plan, with its notes and how long it takes, in place of the usual steps for learning a song: a handout for the group.

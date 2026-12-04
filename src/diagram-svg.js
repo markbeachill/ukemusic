@@ -44,7 +44,9 @@ function renderDiagramSvg(chordDefinition, options = {}) {
   const top = 34;
   const fretGap = 24;
   const nutY = top;
-  const fretRows = Math.max(3, ...definition.frets
+  // 5.10.1: min_rows: at least this many frets drawn, so diagrams that change in place (My
+  // Practice) are all one height whatever the chord (B on a uke needs 4, C needs 3)
+  const fretRows = Math.max(Math.max(3, Number(options.min_rows) || 0), ...definition.frets
     .filter((fret) => typeof fret === 'number' && fret > 0)
     .map((fret) => fret - definition.base_fret + 1));
   const bottomGridY = top + fretGap * fretRows;

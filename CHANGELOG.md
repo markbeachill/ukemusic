@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.10.1 · Chord diagrams keep still, and how Hard changes picks its pairs
+
+- **Chord diagrams are all one size.** In My Practice a chord that needs four frets (B on a ukulele, say) drew a taller diagram than one that needs three (C), so the tips and everything under the diagram moved down and back as the chords changed, in the shape drill and wherever a diagram changes while you play. Every diagram on the practice screens is now four frets high. When there's no next chord, or the chord is N.C., the diagram's room is kept, empty, so nothing moves.
+- **The check plays awkward chords.** `npm run practice-steady` now plays C, B, E7 and Bb in the shape drill, quickly enough to see all four, and counts a chord diagram that changes size as a jump.
+- **How a song's plan picks its hard changes.** The user guide and *How ukemusic helps you learn a song* now say how **Hard changes 2** chooses its pairs (the finger-movement score, ties to the change played more often), why one line shows two names, and how to pick a pair yourself (**Change Am to F**). The gaps found so far are listed there too: the rule's reasons aren't shown, the Songs tab's copy of a plan goes stale after a capo or chord change, and a Hard changes line's minutes do nothing.
+
 ## v5.10.0 · My Practice keeps still: one layout for every exercise
 
 - **Nothing jumps when you press Start.** Every exercise now has the same five parts, in the same order: the aim, the microphone, the picture (the chords, the fretboard, the 12 bars or the count), the beat with where you are, and the tips. Each part keeps its size from the moment the exercise opens, so pressing Start, playing and Stop change what's shown, not where it is. Before, the aim shrank, the key to the dots vanished and what the microphone heard pushed everything down.

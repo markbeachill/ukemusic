@@ -87,7 +87,12 @@
           const library = prLibrary();
           const definition = frets ? T.definitionFromFrets(frets, name, fingers) : window.ukemusic.chordDefinition(library, name);
           if (!definition) return `<div class="pr-note">No diagram for ${escapeHtmlText(name)} on this instrument.</div>`;
-          return window.ukemusic.diagramSvg({ ...definition, name }, { left_handed: $p('prLeftHanded')?.checked, show_fingers: true, hide_name: !named }); // 5.1: on the stage the name is big above it
+          return window.ukemusic.diagramSvg({ ...definition, name }, { left_handed: $p('prLeftHanded')?.checked, show_fingers: true, hide_name: !named, min_rows: 4 }); // 5.1: on the stage the name is big above it; 5.10.1: every chord four frets high, so the stage doesn't jump
+        }
+        // 5.10.1: no chord to show (none next, N.C.): an empty diagram's room, kept, so nothing moves
+        function prBlankDiagram() {
+          const strings = (window.ukemusic.instrument(prInstrument()).strings || [0, 0, 0, 0]).length;
+          return window.ukemusic.diagramSvg({ name: '', frets: Array(strings).fill(0) }, { show_fingers: false, hide_name: true, min_rows: 4 }).replace('<div class="chord-diagram', '<div aria-hidden="true" class="pr-diagram-blank chord-diagram');
         }
         const chordList = (text) => String(text || '').split(/[\s,|]+/).filter((c) => c && window.ukemusic.parseSong(`[${c}]`, { useDelimiters: false }).some((n) => n.type === 'chord'));
         const strumBeats = (pattern) => (window.ukemusic.strums.find((s) => s.pattern === pattern)?.beats) || 4;
@@ -1786,13 +1791,13 @@
               pr.shown.now = `?${nowName}`;
               $p('prNowCaption').textContent = cap;
               $p('prNowName').textContent = numeral(nowName) || '–';
-              $p('prNowDiagram').innerHTML = nowName ? '<div class="pr-memory-q" aria-label="Find this chord">?</div>' : '';
+              $p('prNowDiagram').innerHTML = nowName ? `${prBlankDiagram()}<div class="pr-memory-q" aria-label="Find this chord">?</div>` : prBlankDiagram();   // 5.10.1: in a diagram's room
               $p('prNowNote').textContent = '';
             }
             if (pr.shown.next !== `?${nextName}`) {
               pr.shown.next = `?${nextName}`;
               $p('prNextName').textContent = numeral(nextName) || '–';
-              $p('prNextDiagram').innerHTML = '';
+              $p('prNextDiagram').innerHTML = prBlankDiagram();
             }
             return;
           }
@@ -1810,14 +1815,14 @@
               const fingerName = { 1: 'first', 2: 'second', 3: 'third', 4: 'little' }[shape.finger] || 'another';
               $p('prNowNote').textContent = `Beats 2 and 4: add your ${fingerName} finger on the ${names[shape.string] || ''} string, fret ${shape.to} (finger ${shape.finger} on the second diagram).`;
             } else {
-              $p('prNowDiagram').innerHTML = now && now !== 'N.C.' ? prDiagram(now) : '';
+              $p('prNowDiagram').innerHTML = now && now !== 'N.C.' ? prDiagram(now) : prBlankDiagram();
               $p('prNowNote').textContent = ex.shapes && pr.mode === 'blues' && $p('prShuffle').checked ? 'No shuffle shape for this chord: play it as it is.' : '';
             }
           }
           if (pr.shown.next !== next) {
             pr.shown.next = next;
             $p('prNextName').textContent = next || '–';
-            $p('prNextDiagram').innerHTML = next && next !== 'N.C.' ? prDiagram(next) : '';
+            $p('prNextDiagram').innerHTML = next && next !== 'N.C.' ? prDiagram(next) : prBlankDiagram();
           }
         }
         function prDrawSteps(pattern, beats, share, lit) {
