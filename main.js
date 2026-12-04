@@ -849,6 +849,8 @@ function registerIpc() {
   // Render a complete HTML document to a PDF (Buffer) in a hidden window
   let lastStageFit = null;
   let lastTwoPager = null;
+  // 5.12: the Stage PDF on 1 or 2 pages may grow its text past the Stage size, up to this, to fill the page
+  const STAGE_GROW_PX = 40;
   async function renderPdf(html, pageSize = 'A4', printStyle = 'standard') {
     // 4.54: the two-page Stage copy prints like a Stage copy, laid out by src/two-pager.js first;
     // 5.7: so does the one-page copy ('stage1')
@@ -899,7 +901,7 @@ function registerIpc() {
         await printWindow.webContents.executeJavaScript(`${source}\n;0`);
         const maxPx = await printWindow.webContents.executeJavaScript("parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stage-size')) || 18");
         const minPx = await printWindow.webContents.executeJavaScript("Number(document.documentElement.dataset.tpMin) || 16");
-        lastTwoPager = await printWindow.webContents.executeJavaScript(`UkeTwoPager.fit({ W: Math.min(document.documentElement.clientWidth, ${contentWidth}), H: ${contentHeight - 8}, minPx: ${minPx}, maxPx: ${maxPx}, pages: ${pageLimit} })`);
+        lastTwoPager = await printWindow.webContents.executeJavaScript(`UkeTwoPager.fit({ W: Math.min(document.documentElement.clientWidth, ${contentWidth}), H: ${contentHeight - 8}, minPx: ${minPx}, maxPx: ${maxPx}, growPx: ${Math.max(maxPx, STAGE_GROW_PX)}, pages: ${pageLimit} })`);
         log.info('main', `Stage PDF, ${pageLimit} page${pageLimit === 1 ? '' : 's'}: ${JSON.stringify(lastTwoPager)}`);
         return await print();
       }

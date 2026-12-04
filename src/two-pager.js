@@ -20,7 +20,11 @@
 // one page whenever it could at the smallest size, which could make the text smaller than needed.
 // At each step the text is the biggest size, in half-pixel steps, that fits. A part (verse,
 // chorus…) is never split across columns or pages unless it's taller than a whole column.
-//   -> { cols, once, spacing, px, pages, fits, limit, chordsIn, diagrams, headings, small }
+// 5.12: the page filled. The text may now grow past the Stage size (up to growPx) as long as no
+// line breaks that didn't already (a long line wrapping, a row of chords too wide for the
+// column); then whatever room is left on the page goes between the lines and the parts, so the
+// copy reaches the bottom margin rather than stopping part-way down.
+//   -> { cols, once, spacing, px, pages, fits, limit, chordsIn, diagrams, headings, small, spread }
 (function (root) {
   const GUTTER = 22; // between the two columns (px)
 
@@ -124,6 +128,24 @@
     d.tpSpacing = step.spacing;
     d.tpDiagrams = step.diagrams || 'normal';
     d.tpHeadings = step.headings || 'normal';
+    document.documentElement.style.setProperty('--tp-spread', '0');
+  }
+
+  // 5.12: how many lines break, laid out at the size set now: each line of words that runs onto a
+  // second row, and each row of chords (a table, a tab block) wider than its column
+  function breaksIn(variant, colW, probe) {
+    probe.style.width = `${colW}px`;
+    probe.replaceChildren(...blocksOf(variant).parts.map((n) => n.cloneNode(true)));
+    let n = 0;
+    for (const el of probe.querySelectorAll('.inline-line, .lyric-line, .lyrics')) {
+      const h = el.getBoundingClientRect().height;
+      if (!h) continue;
+      const cs = getComputedStyle(el);
+      const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.3;
+      n += Math.max(0, Math.round(h / lh) - 1);
+    }
+    for (const el of probe.querySelectorAll('table, pre, .tab-block')) if (el.getBoundingClientRect().width > colW + 1) n += 1;
+    return n;
   }
 
   /**
@@ -153,7 +175,7 @@
    *   pages 1 (5.7: "Stage PDF, 1 page"): always one page; past every lever the text goes below
    *           minPx (down to floorPx), and small says so
    */
-  function fit({ W, H, minPx = 16, maxPx = 20, pages: limit = 2, floorPx = 8 } = {}) {
+  function fit({ W, H, minPx = 16, maxPx = 20, pages: limit = 2, floorPx = 8, growPx = maxPx, spreadEm = 0.6 } = {}) {
     ownFormat = undefined;
     const variants = [...document.querySelectorAll('.tp-variant')];
     const probe = document.createElement('div');
@@ -177,13 +199,41 @@
       }
       return lo;
     };
+    // 5.12: the biggest text from px up to growPx that still goes on n pages with no more lines
+    // broken than at px
+    const colWOf = (step) => (step.cols === 2 ? Math.floor((W - GUTTER) / 2) : W);
+    // the top of the page (title, chord shapes, strum): what's taller for its size than at the
+    // start has broken onto another line
+    const headShape = (step, size) => {
+      setSize(size, step);
+      const { head } = blocksOf(find(step));
+      return head.length ? heights(head, W, probe).map((h) => h / size) : [];
+    };
+    const grow = (step, px, n) => {
+      const head0 = headShape(step, px);
+      setSize(px, step);
+      const base = breaksIn(find(step), colWOf(step), probe);
+      const headOk = (size) => headShape(step, size).every((r, i) => r <= head0[i] * 1.06 + 0.5 / size);
+      const ok = (size) => headOk(size) && pagesAt(step, size) <= n && breaksIn(find(step), colWOf(step), probe) <= base;
+      let lo = px;
+      let hi = growPx;
+      if (ok(hi)) return hi;
+      while (hi - lo > 0.5) {
+        const mid = Math.round(((lo + hi) / 2) * 2) / 2;
+        if (ok(mid)) lo = mid; else hi = mid;
+      }
+      return lo;
+    };
     // The first layout (in the order above) that fits on `n` pages at the smallest size, with
     // the biggest text that still fits
     const fitIn = (n) => {
       for (const step of steps) {
         if (!find(step)) continue;
         if (pagesAt(step, minPx) > n) continue;
-        return { ...step, px: biggest(step, minPx, maxPx, n) };
+        let px = biggest(step, minPx, maxPx, n);
+        // 5.12: room to spare at the Stage size: bigger still, while no line breaks that didn't
+        if (px >= maxPx && growPx > maxPx) px = grow(step, px, n);
+        return { ...step, px };
       }
       return null;
     };
@@ -212,6 +262,28 @@
       small = limit === 1;
     }
     setSize(chosen.px, chosen);
+    // 5.12: the room left at the foot of the page shared out between the lines (--tp-spread: a
+    // gap under each line, as a share of the text size), as much as keeps the same number of
+    // pages: on two pages, parts move over to the second page as the first one opens out
+    let spread = 0;
+    if (spreadEm > 0) {
+      const layoutOf = (em) => {
+        document.documentElement.style.setProperty('--tp-spread', String(em));
+        const { pages: ps } = pack(find(chosen), { W, H, cols: chosen.cols, probe });
+        // one column: the same number of pages; two: the same number of columns used, too
+        return ps.length * 10 + ps[ps.length - 1].cols.length;
+      };
+      const want = layoutOf(0);
+      let lo = 0;
+      let hi = spreadEm;
+      if (layoutOf(hi) === want) lo = hi;
+      else while (hi - lo > 0.02) {
+        const mid = (lo + hi) / 2;
+        if (layoutOf(mid) === want) lo = mid; else hi = mid;
+      }
+      spread = Math.floor(lo * 100) / 100;
+      document.documentElement.style.setProperty('--tp-spread', String(spread));
+    }
     const { pages, colW } = pack(find(chosen), { W, H, cols: chosen.cols, probe });
     probe.remove();
     // the pages themselves, in place of the versions
@@ -243,19 +315,21 @@
     for (const v of variants) v.remove();
     document.body.append(book);
     // anything wider than its column (a strum box, a long tab line) is scaled down to fit it
-    for (const col of book.querySelectorAll('.tp-col')) {
+    // (5.12: and a strum box at the top of the page wider than the page, now the text can grow)
+    for (const col of book.querySelectorAll('.tp-col, .tp-head')) {
+      const room = col.matches('.tp-head') ? W : colW;
       for (const el of col.querySelectorAll('.strum-box, pre, table, .tab-block')) {
         const w = el.getBoundingClientRect().width;
-        if (w > colW + 1) el.style.zoom = String(Math.max(0.5, colW / w));
+        if (w > room + 1) el.style.zoom = String(Math.max(0.5, room / w));
       }
     }
     return {
       cols: chosen.cols, once: chosen.once === '1', spacing: chosen.spacing, px: chosen.px, pages: pages.length, fits: pages.length <= limit,
-      limit, chordsIn: chosen.chords === 'in', diagrams: chosen.diagrams || 'normal', headings: chosen.headings || 'normal', small
+      limit, chordsIn: chosen.chords === 'in', diagrams: chosen.diagrams || 'normal', headings: chosen.headings || 'normal', small, spread
     };
   }
 
-  const api = { fit, pack, stepsFor, GUTTER };
+  const api = { fit, pack, stepsFor, breaksIn, GUTTER };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.UkeTwoPager = api;
 })(typeof window !== 'undefined' ? window : globalThis);

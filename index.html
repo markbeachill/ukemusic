@@ -7060,9 +7060,16 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
       .tp-cols-2 { background: linear-gradient(#b9b9b9, #b9b9b9) center / 1px 100% no-repeat; min-height: 40%; }
       .tp-col > :first-child, .tp-head > :first-child { margin-top: 0 !important; }
       .song-section.tp-piece + .song-section.tp-piece { margin-top: 0 !important; }
-      /* bold words: easier to read at a smaller size on a music stand */
-      html[data-two-pager] .inline-line, html[data-two-pager] .lyrics, html[data-two-pager] .lyric-line,
-      html[data-two-pager] .chord-table td.lyric, html[data-two-pager] .chord-table .lyric-row td { font-weight: 600 !important; }
+      /* 5.12: the words in plain type and only the chords in bold, so the chords stand out (all bold
+         was hard to read once the text was small); the Heavy format keeps its all-bold look */
+      html[data-two-pager]:not([data-stage-format="heavy"]) .inline-line, html[data-two-pager]:not([data-stage-format="heavy"]) .lyrics, html[data-two-pager]:not([data-stage-format="heavy"]) .lyric-line,
+      html[data-two-pager]:not([data-stage-format="heavy"]) .chord-table td.lyric, html[data-two-pager]:not([data-stage-format="heavy"]) .chord-table .lyric-row td { font-weight: 400 !important; }
+      html[data-two-pager] .inline-line .ichord, html[data-two-pager] .chord-table td.chord, html[data-two-pager] .chord-table .chord-row td, html[data-two-pager] .chords { font-weight: 800 !important; }
+      /* 5.12: the room left at the foot of the page, shared out under the lines (src/two-pager.js sets --tp-spread) */
+      html[data-two-pager] .tp-page .line-group { margin-bottom: calc(var(--stage-size) * var(--tp-spread, 0)); }
+      html[data-two-pager] .tp-probe .line-group { margin-bottom: calc(var(--stage-size) * var(--tp-spread, 0)); }
+      /* 5.12: a strum box stays on one line; one wider than the page is made smaller to fit it */
+      html[data-two-pager] .strum-box, html[data-two-pager] .strum-box * { white-space: nowrap; }
       /* the gaps closed up */
       html[data-tp-spacing="tight"] .song-section { margin-top: 0.45em !important; }
       html[data-tp-spacing="tight"] .line-group:has(> .lyrics:empty:only-child) { display: none; }
@@ -7116,7 +7123,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           const title = semitones ? `${state.song.title} — ${keyLabel(semitones)}` : state.song.title;
           return buildPreviewDocument(markup, docCss(true, `${EXPORT_CSS}\n${TWO_PAGER_CSS}`), 'light', title, `${docAttrs(cfg, { stage: true })} data-two-pager data-tp-min="${minPx}"`);
         }
-        window.ukemusicTwoPagerHtml = () => twoPagerDocument(state.transpose, effectiveConfig()); // for tests
+        window.ukemusicTwoPagerHtml = (opts = {}) => twoPagerDocument(state.transpose, effectiveConfig(), opts); // for tests
         // the smallest text for the two-pager: Settings → Stage copies → Two pages (in points; 12pt = 16px)
         function twoPagerMinPx(config = effectiveConfig()) {
           const pt = Number(config?.export?.stage_two_min) || 12;
