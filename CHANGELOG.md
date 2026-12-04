@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.8.0 · A page for each song in My Practice: skip a step, play just one, edit in place
+
+- **Songs is a list, and each song has its own page.** Tap a song in My Practice → **Songs** to open its page: its steps, one under another, with **▶ Practise all** at the top. A song's **Practise** (beside it in the song list, **Learn → Practise this song**, or its **Practice** tab) goes straight to this page.
+- **Skip a step, or play just one.** Each step has a switch: switch it off and **Practise all** leaves it out, this time and next time. **▶** on a step plays just that step, then comes back to the page.
+- **Two ways back.** **← Song practice** goes back to the list of songs; **Back to the song** closes My Practice on that song, in the key you practise it in. A run, a single step or **End plan** all come back to the song's page.
+- **Edit on the same page.** **Edit** turns the page into the plan editor (minutes, tempos, notes, move, remove, **+ Add step**, **Edit as text**, **Start again from the song**); **Done** saves and shows the new steps. The separate editor box is gone. **Remove this song** is at the foot of Edit, away from the play buttons.
+- **Buttons that match.** My Practice's home uses one button style and one height (taller on a phone), with one filled button for the main thing to do (**Practise all**, **Play my routine**, **Done**).
+
 ## v5.7.0 · AI Helper fills in what a song is missing, and the Stage PDF on 1 page or 2
 
 - **AI Helper, a new tab beside the song** (desktop; in the web player, Edit → Help from an AI chat). It shows what the song is missing for playing along: a strum, a tempo, the time, or chord lengths (when every chord just plays one bar). Choose what the AI chat should do: **Fill in what's missing** (and nothing else), a **Full review**, or **Pick checks**. **Copy the prompt with the song** puts it all on the clipboard to paste into Claude, ChatGPT or Gemini; then **Bring back the answer** shows what would change before anything does.

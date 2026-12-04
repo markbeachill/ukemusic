@@ -333,7 +333,7 @@
         }
         // an item: open it with its settings (Save to my routine keeps a change); a song: its plan
         function prOpenItem(item) {
-          if (item.song) { pr.openSong = item.song; prMineTab('songs'); prRenderSongPlans(); prFocusSong(item.song); return; }
+          if (item.song) { prShowSong(item.song); return; }   // 5.8: its page
           prOpen(item.id, { settings: item.settings || {}, item: item.key });
         }
         // in an exercise, outside a run: save its settings to the routine item, or add it (trying it out)
@@ -795,26 +795,23 @@
           return parts.filter(Boolean).join(' · ') || e.aim;
         }
         // ── 4.99.6: Practise a song (src/song-practice.js): a song's plan runs as a routine, and is kept ──
-        // 5.3: a song's Practise opens My Practice on Songs, with this song's plan open: tick the steps
-        // for today, Edit plan, ▶ Practise; at the end, Back to the song. { preview: false } (the
-        // Practice tab's own Practise this plan) starts it at once.
+        // 5.8: a song's Practise opens My Practice on that song's own page (Songs → the song): its
+        // steps, each with a switch (off = skipped) and ▶ (just that one), Practise all, and Edit (the
+        // app's plan editor, in place). { preview: false } starts it at once.
         function prSongPractice(plan, { preview = true, step = 0 } = {}) {
           if (!plan || !plan.steps || !plan.steps.length) return;
           pr.songPlanOpening = true;   // the first-time tour waits for another time
           try { openPractice(); } finally { pr.songPlanOpening = false; }
           if (!pr.progress) prLoadProgress();
           prKeepSongPlan(plan);
-          pr.fromSong = plan.title;   // Back to the song, at the end
+          pr.fromSong = plan.title;   // Back to the song
           if (preview) {
-            pr.openSong = plan.title;
-            prMineTab('songs');
-            prRenderSongPlans();
-            prFocusSong(plan.title);
+            prShowSong(plan.title);
             return;
           }
           prRunSongPlan(plan.title, step);
         }
-        // into Songs I'm working on (the newest first), keeping the steps you've unticked
+        // into Songs I'm working on (the newest first), keeping the steps you've switched off
         function prKeepSongPlan(plan) {
           const was = prSongEntry(plan.title);
           const others = (pr.progress.songPlans || []).filter((p) => p.title !== plan.title);
@@ -830,115 +827,161 @@
           pr.routine = { routine: plan, step: Math.max(0, Math.min(plan.steps.length - 1, step)), songTitle: title };
           prRoutineStep();
         }
+        // 5.8: ▶ on a step: just that step (switched off or not), then back to the song's page
+        function prRunSongStep(title, i) {
+          const plan = PLN.songPlanOf(pr.progress, title, { all: true });
+          if (!plan || !plan.steps[i]) return;
+          $p('prRunDone').hidden = true;
+          pr.routine = { routine: plan, step: i, only: true, back: true, songTitle: title };
+          prRoutineStep();
+        }
+        // 5.8: the song's page, on the Songs tab (null: the list of songs)
+        function prShowSong(title) {
+          if (pr.planEditing && pr.planEditing !== title) prSongEditDone();
+          pr.openSong = title && prSongEntry(title) ? title : null;
+          prMineTab('songs');
+          prRenderSongPlans();
+          if (pr.openSong) $p('prSongPlayAll').focus();
+          else if (title) prFocusSong(title);
+          const home = $p('prHome');
+          if (home && home.scrollTop > $p('prMine').offsetTop) home.scrollTop = $p('prMine').offsetTop;
+        }
         function prFocusSong(title) {
-          const card = [...$p('prSongPlanCards').querySelectorAll('.pr-song-card')].find((c) => c.dataset.title === title);
-          if (!card) return;
-          card.scrollIntoView?.({ block: 'nearest' });
-          card.querySelector('.pr-song-go')?.focus();
+          const row = [...$p('prSongPlanCards').querySelectorAll('.pr-song-row')].find((c) => c.dataset.title === title);
+          if (!row) return;
+          row.scrollIntoView?.({ block: 'nearest' });
+          row.focus();
         }
         const prShortDate = (key) => key.slice(5).split('-').reverse().join('/');
+        const prSongMeta = (p) => {
+          const ticked = PLN.songPlanOf(pr.progress, p.title);
+          const n = p.routine.steps.length;
+          return `${ticked.steps.length === n ? `${n} steps` : `${ticked.steps.length} of ${n} steps`} · about ${PLN.planMinutes(ticked)} min`;
+        };
         function prRenderSongPlans() {
           const plans = (pr.progress && pr.progress.songPlans) || [];
           const items = prMyItems();
+          if (pr.openSong && !prSongEntry(pr.openSong)) pr.openSong = null;
           $p('prSongPlansNote').hidden = plans.length > 0;
           $p('prTabSongs').textContent = plans.length ? `Songs ${plans.length}` : 'Songs';
+          $p('prSongList').hidden = Boolean(pr.openSong);
+          $p('prSongPage').hidden = !pr.openSong;
+          // the list: a row for each song; tap it for its page
           $p('prSongPlanCards').replaceChildren(...plans.map((p) => {
-            const card = document.createElement('article');
-            card.className = `pr-song-card${pr.openSong === p.title ? ' open' : ''}`;
-            card.dataset.title = p.title;
-            const off = p.off || [];
-            const ticked = PLN.songPlanOf(pr.progress, p.title);
+            const li = document.createElement('li');
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'pr-song-row';
+            row.dataset.title = p.title;
             const inRoutine = items.find((it) => it.song === p.title);
-            const top = document.createElement('div');
-            top.className = 'pr-song-top';
-            top.innerHTML = `<strong>${escapeHtmlText(p.title)}</strong><span class="muted">${ticked.steps.length === p.routine.steps.length ? `${p.routine.steps.length} steps` : `${ticked.steps.length} of ${p.routine.steps.length} steps`} · about ${PLN.planMinutes(ticked)} min${p.date ? ` · last ${prShortDate(p.date)}` : ''}${inRoutine?.on ? ' · in my routine' : ''}</span>`;
-            // its steps, each with a tick: the ticked ones play
-            const steps = document.createElement('details');
-            steps.className = 'pr-song-steps';
-            steps.open = pr.openSong === p.title;
-            steps.append(Object.assign(document.createElement('summary'), { textContent: 'Its steps' }));
-            const ol = document.createElement('ol');
-            p.routine.steps.forEach((st, i) => {
-              const key = PLN.stepKey(st, i);
-              const li = document.createElement('li');
-              const label = document.createElement('label');
-              const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: !off.includes(key) });
-              box.addEventListener('change', () => {
-                const now = new Set(p.off || []);
-                if (box.checked) now.delete(key); else now.add(key);
-                p.off = [...now];
-                if (!p.off.length) delete p.off;
-                prSaveProgress();
-                pr.openSong = p.title;
-                prRenderSongPlans();
-                prRenderRoutine();
-                prFocusSong(p.title);
-              });
-              label.append(box, ` ${st.label || prExTitle(st.id)}`, Object.assign(document.createElement('span'), { className: 'muted', textContent: ` · ${st.minutes || 2} min` }));
-              li.appendChild(label);
-              ol.appendChild(li);
-            });
-            steps.appendChild(ol);
-            const actions = document.createElement('div');
-            actions.className = 'pr-song-actions';
-            const go = Object.assign(document.createElement('button'), { type: 'button', className: 'primary pr-song-go', textContent: `▶ Practise · ${PLN.planMinutes(ticked)} min`, disabled: !ticked.steps.length });
-            go.title = `Play ${p.title}'s ticked steps, one after another`;
-            go.addEventListener('click', () => prRunSongPlan(p.title));
-            actions.appendChild(go);
-            if (p.routine.song && window.ukemusicEditSongPlan && (!window.ukemusicCanEditSongPlan || window.ukemusicCanEditSongPlan())) {
-              const edit = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Change steps' });
-              edit.title = 'Change the plan itself: its steps, their minutes and tempos (kept with the song)';
-              edit.addEventListener('click', () => prEditSongSteps(p));   // 5.6: here, not in the song's screen
-              actions.appendChild(edit);
-            }
-            const add = Object.assign(document.createElement('button'), { type: 'button', textContent: inRoutine ? (inRoutine.on ? '✓ In my routine' : 'Tick it in my routine') : '+ Add to my routine' });
-            add.disabled = Boolean(inRoutine?.on);
-            add.addEventListener('click', () => {
-              if (inRoutine) inRoutine.on = true;
-              else items.push({ key: `song:${p.title}`, song: p.title, on: true });
-              prSaveProgress();
-              prRenderRoutine();
-              prRenderSongPlans();
-            });
-            actions.appendChild(add);
-            if (pr.fromSong === p.title) {
-              const back = Object.assign(document.createElement('button'), { type: 'button', textContent: `Back to ${p.title}` });
-              back.addEventListener('click', closePractice);
-              actions.appendChild(back);
-            }
-            const remove = Object.assign(document.createElement('button'), { type: 'button', className: 'pr-song-plan-remove', textContent: 'Remove', title: `Take ${p.title} off this list (and out of your routine)` });
-            remove.addEventListener('click', () => {
-              pr.progress.songPlans = plans.filter((x) => x !== p);
-              pr.progress.myRoutine = items.filter((it) => it.song !== p.title);
-              prSaveProgress();
-              prRenderHome();
-            });
-            actions.appendChild(remove);
-            card.append(top, steps, actions);
-            return card;
+            row.innerHTML = `<span class="pr-song-row-text"><strong>${escapeHtmlText(p.title)}</strong><span class="muted">${prSongMeta(p)}${p.date ? ` · last ${prShortDate(p.date)}` : ''}${inRoutine?.on ? ' · in my routine' : ''}</span></span><span class="pr-song-chev" aria-hidden="true">›</span>`;
+            row.addEventListener('click', () => prShowSong(p.title));
+            li.appendChild(row);
+            return li;
           }));
+          if (pr.openSong) prRenderSongPage(prSongEntry(pr.openSong), items);
         }
-        // 5.6: a song's steps, changed in My Practice: the app puts its plan editor (with the song
-        // loaded) in prPlanHost; Done takes it back and the card shows the new steps
-        async function prEditSongSteps(p) {
+        function prRenderSongPage(p, items) {
+          const editing = pr.planEditing === p.title;
+          const off = p.off || [];
+          const ticked = PLN.songPlanOf(pr.progress, p.title);
+          const inRoutine = items.find((it) => it.song === p.title);
+          $p('prSongTitle').textContent = p.title;
+          $p('prSongMeta').textContent = prSongMeta(p);
+          $p('prSongBackSong').hidden = !(p.routine.song && window.ukemusicOpenSong);
+          $p('prSongPlayAll').textContent = `▶ Practise all · ${PLN.planMinutes(ticked)} min`;
+          $p('prSongPlayAll').disabled = !ticked.steps.length;
+          $p('prSongPlayAll').hidden = editing;
+          $p('prSongEdit').hidden = editing;
+          $p('prSongHint').hidden = editing;
+          $p('prSongSteps').hidden = editing;
+          $p('prSongFoot').hidden = editing;
+          $p('prSongEditBox').hidden = !editing;
+          const add = $p('prSongRoutine');
+          add.textContent = inRoutine ? (inRoutine.on ? '✓ In my routine' : 'Tick it in my routine') : '+ Add to my routine';
+          add.disabled = Boolean(inRoutine?.on);
+          // its steps: a switch (off: skipped by Practise all, and next time) and ▶ (just this one)
+          $p('prSongSteps').replaceChildren(...p.routine.steps.map((st, i) => {
+            const key = PLN.stepKey(st, i);
+            const on = !off.includes(key);
+            const name = st.label || prExTitle(st.id);
+            const li = document.createElement('li');
+            li.className = `pr-song-step${on ? '' : ' off'}`;
+            const sw = Object.assign(document.createElement('input'), { type: 'checkbox', checked: on, className: 'pr-switch' });
+            sw.setAttribute('role', 'switch');
+            sw.setAttribute('aria-label', `Play ${name} in Practise all`);
+            sw.addEventListener('change', () => {
+              const now = new Set(p.off || []);
+              if (sw.checked) now.delete(key); else now.add(key);
+              p.off = [...now];
+              if (!p.off.length) delete p.off;
+              prSaveProgress();
+              prRenderSongPlans();
+              prRenderRoutine();
+              $p('prSongSteps').children[i]?.querySelector('.pr-switch')?.focus();
+            });
+            const text = document.createElement('span');
+            text.className = 'pr-song-step-text';
+            const tempo = st.settings?.prTempo;
+            text.innerHTML = `<strong>${escapeHtmlText(name)}</strong><span class="muted">${st.minutes || 2} min${tempo ? ` · ${escapeHtmlText(String(tempo))} bpm` : ''}${on ? '' : ' · skipped'}${st.note ? ` · ${escapeHtmlText(st.note)}` : ''}</span>`;
+            const play = Object.assign(document.createElement('button'), { type: 'button', className: 'pr-icon-square', textContent: '▶', title: `Play just this step: ${name}` });
+            play.setAttribute('aria-label', `Play just ${name}`);
+            play.addEventListener('click', () => prRunSongStep(p.title, i));
+            li.append(sw, text, play);
+            return li;
+          }));
+          // Edit: the app's own plan editor, in place (simple view: no plan editing, Remove only)
+          const canEdit = Boolean(p.routine.song && window.ukemusicEditSongPlan && (!window.ukemusicCanEditSongPlan || window.ukemusicCanEditSongPlan()));
+          $p('prSongEditSimple').hidden = canEdit;
+          $p('prSongEditTitle').textContent = 'Editing its steps';
+        }
+        // 5.8: Edit, on the song's page: the app puts its plan editor (with the song loaded) in prPlanHost
+        async function prSongEdit() {
+          const p = prSongEntry(pr.openSong);
+          if (!p) return;
+          const canEdit = Boolean(p.routine.song && window.ukemusicEditSongPlan && (!window.ukemusicCanEditSongPlan || window.ukemusicCanEditSongPlan()));
           let ok = false;
-          try { ok = await window.ukemusicEditSongPlan(p.routine.song, $p('prPlanHost')); } catch (_e) { ok = false; }
-          if (!ok) return;
-          $p('prPlanDialogTitle').textContent = `${p.title}: its steps`;
+          if (canEdit) { try { ok = await window.ukemusicEditSongPlan(p.routine.song, $p('prPlanHost')); } catch (_e) { ok = false; } }
+          if (!ok) $p('prPlanHost').replaceChildren();
           pr.planEditing = p.title;
-          $p('prPlanDialog').showModal();
+          pr.planEditor = ok;
+          prRenderSongPlans();
+          $p('prSongEditDone').focus();
         }
-        async function prSongStepsDone() {
+        // Done: the app saves, takes its editor back and gives the fresh plan
+        async function prSongEditDone() {
           if (!pr.planEditing) return;
           const title = pr.planEditing;
+          const editor = pr.planEditor;
           pr.planEditing = null;
+          pr.planEditor = false;
           let plan = null;
-          try { plan = window.ukemusicSongPlanDone ? await window.ukemusicSongPlanDone() : null; } catch (_e) { plan = null; }
+          if (editor) { try { plan = window.ukemusicSongPlanDone ? await window.ukemusicSongPlanDone() : null; } catch (_e) { plan = null; } }
           if (plan && plan.steps && plan.steps.length) prKeepSongPlan(plan);
-          pr.openSong = plan?.title || title;
+          if (practiceEl.hidden) return;
+          if (pr.openSong === title || !pr.openSong) pr.openSong = plan?.title || title;
           prRenderSongPlans();
           prRenderRoutine();
-          prFocusSong(pr.openSong);
+          if (!$p('prSongPage').hidden) $p('prSongEdit').focus();
+        }
+        function prSongRemove() {
+          const title = pr.openSong;
+          if (!title) return;
+          if (pr.planEditing) prSongEditDone();
+          pr.progress.songPlans = (pr.progress.songPlans || []).filter((x) => x.title !== title);
+          pr.progress.myRoutine = prMyItems().filter((it) => it.song !== title);
+          prSaveProgress();
+          pr.openSong = null;
+          prRenderHome();
+          $p('prTabSongs').focus();
+        }
+        // 5.8: Back to the song: My Practice closes on that song, in its key
+        function prSongBack() {
+          const p = prSongEntry(pr.openSong);
+          if (!p || !window.ukemusicOpenSong) { closePractice(); return; }
+          const song = p.routine.song;
+          closePractice();
+          window.ukemusicOpenSong(song);
         }
         // 5.6: Go to my songs (no songs yet): the song list, to press Practise beside one
         function prGoSongs() {
@@ -990,6 +1033,10 @@
           if (r.step > 0) $p('prWhere').textContent = `Next: ${step.label || prExerciseFor(PL.EXERCISES.find((x) => x.id === step.id)).title}. It starts in a moment.`;
           $p('prRoutineBar').hidden = false;
           $p('prRoutineBack').disabled = r.step === 0;   // 4.99.9
+          // 5.8: one step on its own (▶ on a song's step, or Do one step again): Done, and back
+          $p('prRoutineBack').hidden = Boolean(r.only);
+          $p('prRoutineEnd').hidden = Boolean(r.only);
+          $p('prRoutineSkip').textContent = r.only ? 'Done' : 'Next step ▶';
           prRoutineTick();
           const stepIndex = r.step;
           const go = () => {
@@ -1045,7 +1092,7 @@
           // 4.99.20: its own line: the plan, the step (its name is the heading), the time left
           const when = r.finishRound ? 'last round' : `${fmtClock(left)} left`;
           $p('prRoutineText').textContent = r.only
-            ? `Step ${r.step + 1} again${step.kind ? ` · ${step.kind}` : ''} · ${when}`
+            ? `${r.back ? `${r.songTitle}, just step ${r.step + 1}` : `Step ${r.step + 1} again`}${step.kind ? ` · ${step.kind}` : ''} · ${when}`
             : r.mine   // 5.3: My routine: where you are in it, and the song a step belongs to
               ? `My routine · ${r.step + 1} of ${r.routine.steps.length}: ${step.songTitle ? `${step.songTitle}, ${step.heading || step.label || prExTitle(step.id)}` : prExTitle(step.id)} · ${when}`
             : step.label
@@ -1067,7 +1114,7 @@
           if (prSessionSeconds() >= 20) prStepDone(r, r.routine.steps[r.step]);   // 5.3: played, not just passed by
           prCancelAttempt();
           prSessionEnd();
-          if (r.only) { prRoutineEnd(true); return; }   // 4.99.20: one step again, then back to the end
+          if (r.only) { prRoutineEnd(!r.back); return; }   // 4.99.20: one step again, then back to the end (5.8: ▶ on a step: back to its page)
           r.step += 1;
           prRoutineStep();
         }
@@ -1088,6 +1135,7 @@
           if (player && player.playing) prStop();
           pr.songPlanOpening = Boolean(r);   // 4.99.20: the end of a plan isn't the moment for My Practice's tour
           try { prShowHome(); } finally { pr.songPlanOpening = false; }
+          if (r && r.songTitle && !r.mine && prSongEntry(r.songTitle)) prShowSong(r.songTitle);   // 5.8: a song's run ends on its page
           if (finished && r) {
             const done = document.createElement('div'); done.className = 'pr-well-done'; done.setAttribute('role', 'status');
             const say = document.createElement('p');
@@ -1110,9 +1158,9 @@
               done.append(row);
             }
             // 5.3: back to the song it came from (My Practice closes; the song is where you left it)
-            if (pr.fromSong && r.songTitle === pr.fromSong) {
-              const back = Object.assign(document.createElement('button'), { type: 'button', className: 'primary', textContent: `Back to ${pr.fromSong}` });
-              back.addEventListener('click', closePractice);
+            if (r.songTitle && (pr.fromSong === r.songTitle || (r.routine.song && window.ukemusicOpenSong))) {
+              const back = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Back to the song' });   // 5.8: one filled button (Play from memory)
+              back.addEventListener('click', () => { const song = r.routine.song; closePractice(); if (song && window.ukemusicOpenSong) window.ukemusicOpenSong(song); });
               const row = done.querySelector('.pr-well-done-actions') || Object.assign(document.createElement('div'), { className: 'pr-well-done-actions' });
               row.prepend(back);
               done.append(row);
@@ -1246,11 +1294,27 @@
           $p('prAddExercise').addEventListener('click', () => { prMineTab('exercises'); $p('prTabExercises').focus(); });
           $p('prAddSong').addEventListener('click', () => { prMineTab('songs'); $p('prTabSongs').focus(); });
           $p('prGoSongs').addEventListener('click', prGoSongs);
-          $p('prPlanDialogDone').addEventListener('click', () => $p('prPlanDialog').close());
-          $p('prPlanDialog').addEventListener('close', prSongStepsDone);
+          // 5.8: a song's page: back to the list or the song, Practise all, Edit (in place), Done, Remove
+          $p('prSongBackList').addEventListener('click', () => { const was = pr.openSong; prShowSong(null); if (was) prFocusSong(was); });
+          $p('prSongBackSong').addEventListener('click', prSongBack);
+          $p('prSongPlayAll').addEventListener('click', () => { if (pr.openSong) prRunSongPlan(pr.openSong); });
+          $p('prSongEdit').addEventListener('click', prSongEdit);
+          $p('prSongEditDone').addEventListener('click', prSongEditDone);
+          $p('prSongRemove').addEventListener('click', prSongRemove);
+          $p('prSongRoutine').addEventListener('click', () => {
+            const title = pr.openSong;
+            if (!title) return;
+            const items = prMyItems();
+            const there = items.find((it) => it.song === title);
+            if (there) there.on = true;
+            else items.push({ key: `song:${title}`, song: title, on: true });
+            prSaveProgress();
+            prRenderRoutine();
+            prRenderSongPlans();
+          });
           const tabs = [...$p('prMine').querySelectorAll('[role="tab"]')];
           for (const b of tabs) {
-            b.addEventListener('click', () => prMineTab(b.dataset.tab));
+            b.addEventListener('click', () => { if (b.dataset.tab === 'songs' && pr.mineTab === 'songs' && pr.openSong) { prShowSong(null); return; } prMineTab(b.dataset.tab); });   // 5.8: Songs again: the list
             b.addEventListener('keydown', (event) => {   // the arrow keys move along the tabs
               const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
               if (!step) return;
@@ -3041,7 +3105,7 @@
           // stays as it is (taking it again would keep it inert after Close)
           const already = !practiceEl.hidden;
           if (!already) pr.returnFocus = document.activeElement;
-          if (!already) pr.inertElements = [...document.body.children].filter((el) => el !== practiceEl && el !== $p('prHelpDialog') && el !== $p('prPlanDialog') && el.id !== 'askDialog' && !['SCRIPT','STYLE'].includes(el.tagName) && !el.contains(practiceEl)).map((el) => ({ el, inert: el.inert }));
+          if (!already) pr.inertElements = [...document.body.children].filter((el) => el !== practiceEl && el !== $p('prHelpDialog') && el.id !== 'askDialog' && !['SCRIPT','STYLE'].includes(el.tagName) && !el.contains(practiceEl)).map((el) => ({ el, inert: el.inert }));
           if (!already) for (const item of pr.inertElements) item.el.inert = true;
           practiceEl.hidden = false;
           practiceEl.focus();
@@ -3056,6 +3120,7 @@
           prCancelAttempt();
           if (player && player.playing) prStop();
           prSessionEnd();
+          if (pr.planEditing) prSongEditDone();   // 5.8: an edit in progress is saved
           pr.routine = null;
           pr.fromSong = null;   // 5.3
           pr.openSong = null;

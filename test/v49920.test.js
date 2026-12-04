@@ -36,7 +36,7 @@ t('My Practice: the plan first (5.3: in Songs I\'m working on, not a dialog), th
   assert.match(markup, />Next step ▶<\/button>/);
   assert.match(markup, />End plan<\/button>/);
   assert.match(js, /function prSongPractice\(plan, \{ preview = true, step = 0 \} = \{\}\)/);
-  assert.match(js, /if \(preview\) \{\n\s*pr\.openSong = plan\.title;\n\s*prMineTab\('songs'\);/);
+  assert.match(js, /if \(preview\) \{\n\s*(pr\.openSong = plan\.title;\n\s*prMineTab\('songs'\);|prShowSong\(plan\.title\);)/);   // 5.8: the song's page
   assert.match(js, /if \(step\.label\) \$p\('prTitle'\)\.textContent = step\.heading \|\| step\.label;/);
   assert.match(js, /`Step \$\{r\.step \+ 1\} of \$\{r\.routine\.steps\.length\}\$\{step\.kind/);
   assert.match(read('web/pr_css.css'), /\.practice-bar \.pr-routine-bar \{ order: 10; flex: 1 0 100%;/);
@@ -46,7 +46,7 @@ t('no help slides in the middle of a plan; one step again comes back to the end;
   const js = read('web/pr_js.js');
   assert.match(js, /if \(pr\.routine \|\| pr\.songPlanOpening\) return;/);
   assert.match(js, /New to this exercise\? The \? button explains it\./);
-  assert.match(js, /if \(r\.only\) \{ prRoutineEnd\(true\); return; \}/);
+  assert.match(js, /if \(r\.only\) \{ prRoutineEnd\((true|!r\.back)\); return; \}/);   // 5.8: ▶ on a song's step goes back to its page
   assert.match(js, /step: Number\(again\.value\), only: true/);
   assert.match(js, /window\.ukemusicPlayFromMemory\(r\.routine\.song, \{ chords: true \}\)/);
   assert.match(read('index.html'), /if \(chords\) \{ playSong\(\{ karaoke: true \}\); return; \}/);

@@ -142,7 +142,7 @@ test('the screens: My Practice in both apps; the old preview dialog and Routines
   assert.match(js, /PLN\.COLOURS|prColour/);
   assert.match(js, /\.filter\(\(c\) => c\.id !== 'routine'\)/);
   assert.match(js, /T\.dropDownbeatClicks\(schedule\)/);
-  assert.match(js, /back\.addEventListener\('click', closePractice\);/);
+  assert.match(js, /back\.addEventListener\('click', (closePractice|\(\) => \{ const song = r\.routine\.song; closePractice\(\);)/);   // 5.8: the song, by the app
   assert.match(read('web/pr_css.css'), /\.pr-mine\[data-tab="routine"\] \.pr-mine-panel:not\(\[data-panel="routine"\]\)/);
   require('../tools/sync-practice').sync();   // the desktop copy matches
   assert.match(read('src/preload.js'), /dropDownbeatClicks: \(schedule\) => training\.dropDownbeatClicks\(schedule\)/);

@@ -259,8 +259,8 @@ async function desktop() {
     await scene('song-practice', async () => {
       await open('The Wild Rover'); await tab('Learn'); await page.click('#songPracticeButton'); await page.waitForTimeout(2500);
       await page.evaluate(() => { const d = document.getElementById('prHelpDialog'); if (d && d.open) d.close(); }); await page.waitForTimeout(800);
-      // 5.3: Practise opens the song's plan in My Practice (Songs I'm working on): run it, to its first step
-      await page.evaluate(() => [...document.querySelectorAll('#prSongPlanCards button')].find((b) => /Practise/.test(b.textContent))?.click()); await page.waitForTimeout(3500);
+      // 5.8: Practise opens the song's page in My Practice: Practise all, to its first step
+      await page.evaluate(() => document.getElementById('prSongPlayAll')?.click()); await page.waitForTimeout(3500);
       await page.evaluate(() => { const d = document.getElementById('prHelpDialog'); if (d && d.open) d.close(); }); await page.waitForTimeout(500);
       await shot('song-practice'); await page.evaluate(() => document.getElementById('prRoutineEnd').click()); await page.click('#practiceClose').catch(() => {}); await page.waitForTimeout(500);
     });
