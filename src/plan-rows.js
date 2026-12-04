@@ -1,7 +1,7 @@
 // 4.99.22: a song's practice plan as rows to change (the Practice tab, desktop and web player):
 // each step a row with its minutes, tempo and note, Move up, Move down and Remove. The plan stays
 // text (learn/practice-plan.txt): a row's change rewrites its line, so plans written by hand,
-// sharing and the learn sheet are as they were. "Edit as text" is still there for the whole plan.
+// sharing and the learn sheet are as they were. "Edit as text" (5.11: the Text switch) is still there for the whole plan.
 //
 //   rowLine({ minutes, what, tempo, note }) -> "3 min  Section Chorus at 85%  ; hold the F"
 //   editLine(text, line, fields) / moveLine(text, line, dir, stepLines) / removeLine(text, line)
