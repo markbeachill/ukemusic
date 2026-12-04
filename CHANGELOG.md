@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.8.3 · Minor updates: My Practice's tabs line up, and a song's page is simpler
+
+- **Every My Practice tab is the same width.** Today, Songs and History were narrower than the tabs above them, and only Exercises lined up. All four now fill the width of the tabs. On a phone, those three no longer poke past the edge of the screen.
+- **A song's page has one button for the song.** **← Song practice** has gone: press **Songs** at the top to go back to the list. The song's button now sits beside its title. It says **Back to the song** when you came from that song, and **Open the song** when you came from the list.
+- **Open the song works for the songs that come with the web player.** On a song's page in My Practice, the song button for one of the web player's own songs (Amazing Grace, say) said the song wasn't on this device any more. It now opens the song.
+
 ## v5.8.2 · Minor updates: windows over My Practice can be clicked again
 
 - **About, Settings and the rest work over My Practice.** With My Practice open, a window opened on top of it (Help → About from the menu, Settings, Learn, the strum builder, a chord's help and so on) showed but took no clicks and no keys, so the app looked frozen and had to be closed. Every such window now works, in the desktop app and the web player.

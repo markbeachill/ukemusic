@@ -2286,7 +2286,8 @@
 .pr-mine[data-tab="songs"] .pr-mine-panel:not([data-panel="songs"]),
 .pr-mine[data-tab="history"] .pr-mine-panel:not([data-panel="history"]) { display: none; }
 .pr-mine-panel { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; min-width: 0; display: grid; gap: 8px; align-content: start; }
-.pr-routine-panel, .pr-song-plans, .pr-history { max-width: 860px; width: 100%; justify-self: center; }
+/* 5.8.3: every tab as wide as the tabs (Today, Songs and History were 860px, and their padding went on top, past a phone's edge) */
+.pr-mine-panel { box-sizing: border-box; }
 .pr-routine-panel { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 .pr-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pr-exercises { gap: 12px; }
@@ -2429,9 +2430,9 @@
 .pr-song-chev { color: var(--muted); font-size: 22px; line-height: 1; }
 .pr-song-page { display: grid; gap: 10px; }
 .pr-song-page[hidden], .pr-song-list-view[hidden] { display: none; }
-.pr-song-nav, .pr-song-actions, .pr-song-foot, .pr-song-edit-head, .pr-song-edit-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.pr-song-nav { justify-content: space-between; }
+.pr-song-actions, .pr-song-foot, .pr-song-edit-head, .pr-song-edit-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pr-song-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.practice .pr-home .pr-song-head #prSongBackSong { margin-left: auto; align-self: center; }
 .pr-home .pr-song-head h2 { margin: 0; font-size: 21px; }
 .pr-song-head .muted { font-size: 13.5px; }
 .practice .pr-song-actions #prSongPlayAll { flex: 1 1 220px; }
@@ -2473,7 +2474,6 @@
 @media (max-width: 760px) {
   .practice .pr-home { --pr-btn-h: 44px; }
   .practice .pr-home :where(.pr-song-page, .pr-mine-head) button { font-size: 15px; }
-  .pr-song-nav button { flex: 1 1 auto; }
 }
 /* 5.8.1: the kinds of exercise as a grid of equal buttons (they were pills of seven widths) */
 @media (min-width: 761px) {
@@ -4905,8 +4905,8 @@
                 <ul id="prSongPlanCards" class="pr-song-list"></ul>
               </div>
               <div id="prSongPage" class="pr-song-page" hidden>
-                <div class="pr-song-nav"><button type="button" id="prSongBackList">← Song practice</button><button type="button" id="prSongBackSong">Back to the song</button></div>
-                <div class="pr-song-head"><h2 id="prSongTitle"></h2><span id="prSongMeta" class="muted"></span></div>
+                <!-- 5.8.3: the Songs tab goes back to the list (it had its own back button); the song's button sits by its title -->
+                <div class="pr-song-head"><h2 id="prSongTitle"></h2><span id="prSongMeta" class="muted"></span><button type="button" id="prSongBackSong">Open the song</button></div>
                 <div class="pr-song-actions"><button type="button" id="prSongPlayAll" class="primary">▶ Practise all</button><button type="button" id="prSongEdit">Edit</button></div>
                 <p id="prSongHint" class="muted pr-song-hint">Switch a step off to skip it. ▶ plays just that one.</p>
                 <ol id="prSongSteps" class="pr-song-steps"></ol>
@@ -5220,6 +5220,8 @@
         <div class="pr-slide-nav"><button type="button" id="prSlideBack">← Back</button><span id="prSlideDots" class="pr-slide-dots" aria-hidden="true"></span><button type="button" id="prSlideNext" class="primary" autofocus>Next →</button></div>
       </form>
     </dialog>
+
+
 
 
 
@@ -10918,6 +10920,8 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           $p('prSongTitle').textContent = p.title;
           $p('prSongMeta').textContent = prSongMeta(p);
           $p('prSongBackSong').hidden = !(p.routine.song && window.ukemusicOpenSong);
+          // 5.8.3: Back to the song when you came here from it; Open the song when you came from the list
+          $p('prSongBackSong').textContent = pr.fromSong === p.title ? 'Back to the song' : 'Open the song';
           $p('prSongPlayAll').textContent = `▶ Practise all · ${PLN.planMinutes(ticked)} min`;
           $p('prSongPlayAll').disabled = !ticked.steps.length;
           $p('prSongPlayAll').hidden = editing;
@@ -11324,7 +11328,6 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           $p('prAddSong').addEventListener('click', () => { prMineTab('songs'); $p('prTabSongs').focus(); });
           $p('prGoSongs').addEventListener('click', prGoSongs);
           // 5.8: a song's page: back to the list or the song, Practise all, Edit (in place), Done, Remove
-          $p('prSongBackList').addEventListener('click', () => { const was = pr.openSong; prShowSong(null); if (was) prFocusSong(was); });
           $p('prSongBackSong').addEventListener('click', prSongBack);
           $p('prSongPlayAll').addEventListener('click', () => { if (pr.openSong) prRunSongPlan(pr.openSong); });
           $p('prSongEdit').addEventListener('click', prSongEdit);

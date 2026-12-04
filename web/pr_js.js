@@ -901,6 +901,8 @@
           $p('prSongTitle').textContent = p.title;
           $p('prSongMeta').textContent = prSongMeta(p);
           $p('prSongBackSong').hidden = !(p.routine.song && window.ukemusicOpenSong);
+          // 5.8.3: Back to the song when you came here from it; Open the song when you came from the list
+          $p('prSongBackSong').textContent = pr.fromSong === p.title ? 'Back to the song' : 'Open the song';
           $p('prSongPlayAll').textContent = `▶ Practise all · ${PLN.planMinutes(ticked)} min`;
           $p('prSongPlayAll').disabled = !ticked.steps.length;
           $p('prSongPlayAll').hidden = editing;
@@ -1307,7 +1309,6 @@
           $p('prAddSong').addEventListener('click', () => { prMineTab('songs'); $p('prTabSongs').focus(); });
           $p('prGoSongs').addEventListener('click', prGoSongs);
           // 5.8: a song's page: back to the list or the song, Practise all, Edit (in place), Done, Remove
-          $p('prSongBackList').addEventListener('click', () => { const was = pr.openSong; prShowSong(null); if (was) prFocusSong(was); });
           $p('prSongBackSong').addEventListener('click', prSongBack);
           $p('prSongPlayAll').addEventListener('click', () => { if (pr.openSong) prRunSongPlan(pr.openSong); });
           $p('prSongEdit').addEventListener('click', prSongEdit);
