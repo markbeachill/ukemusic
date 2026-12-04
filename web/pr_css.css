@@ -876,3 +876,32 @@
 .practice .pr-diagram-blank { visibility: hidden; }
 .practice .pr-diagram:has(.pr-memory-q) { position: relative; }
 .practice .pr-diagram .pr-memory-q { position: absolute; inset: 0; margin: auto; max-height: 100%; }
+
+/* ── 5.11: the microphone's timing check over the stage, not in it ──
+   It came in the panel's flow (240 px on a PC, 280 on a phone), pushed where you are, the routine
+   note and the tips down, and on a phone scrolled the aim off the top. It now sits over the panel,
+   from the heard area down, so opening and closing it moves nothing (npm run practice-steady
+   presses Start once with no timing known to check). */
+.practice .pr-area-panel { position: relative; }
+.practice .pr-area-heard > .pr-delay { position: absolute; z-index: 6; left: 0; right: 0; margin: 0; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18); }   /* no top: where it would have been */
+/* on a phone the panel is below the fold: the check is a sheet at the foot of the screen, so the
+   page doesn't scroll to it */
+@media (max-width: 760px) {
+  /* 5.11: where you are straight under the beat, above what the microphone heard, so it's on a
+     phone's screen while playing (with the microphone on it was below the bottom: npm run
+     practice-fit now has a working microphone) */
+  .practice .pr-area-panel > .pr-area-beat { order: 1; }
+  .practice .pr-area-panel > #prWhere { order: 2; }
+  .practice .pr-area-panel > .pr-area-heard { order: 3; }
+  .practice .pr-area-panel > #prTab { order: 4; }
+  .practice .pr-area-panel > #prPlanNote { order: 5; }
+  /* the 12 bars take the room on a phone: the blues' chord diagrams smaller (four frets high since
+     5.10.1), so where you are stays on the screen */
+  .practice.practice[data-mode="blues"] .pr-now .pr-diagram .chord-diagram { --diagram-size: 80px; }
+  .practice.practice[data-mode="blues"] .pr-next .pr-diagram .chord-diagram { --diagram-size: 60px; }
+  .practice.practice[data-mode="blues"] .pr-where { min-height: 1.4em; }   /* "Round 1 of 2 · bar 1 of 12": one line */
+  .practice .pr-area-heard > .pr-delay { position: fixed; left: 8px; right: 8px; bottom: 8px; max-height: 70vh; overflow-y: auto; }
+}
+/* 5.11: a song's page and its editor never wider than the screen (a long + Add step choice made
+   the select, and so the page, wider than a phone) */
+.practice .pr-song-page, .practice .pr-song-edit, .practice .pr-plan-host { min-width: 0; }

@@ -40,6 +40,8 @@ const SIZED = ['prNowDiagram', 'prNextDiagram'];
 // 5.10.1: the shape drill plays these, in turn and quickly, so a run sees short and tall diagrams
 // (C three frets, B four, E7 and Bb) and not just the first chord
 const DRILL_CHORDS = 'C B E7 Bb';
+// 5.11: parts that are there from the start and must stay while playing (the aim's box went on Start)
+const STAYS = ['prGoal', 'prListen'];
 // the home screen's parts; a pair is one place (Edit becomes Done; the steps become the editor)
 const HOME = {
   prTabRoutine: 'the Today tab', prTabHistory: 'the History tab', prRoutineHeading: 'My routine heading',
@@ -170,6 +172,8 @@ async function measureExercise(page, id, title) {
     for (const [k, d] of Object.entries(moves(samples[i - 1], samples[i], keys, SIZED))) worst[k] = Math.max(worst[k] || 0, d);
   }
   if (Object.keys(worst).length) r.jumps.push(`Start and playing moved ${say(PARTS, worst).join(', ')}`);
+  const gone = STAYS.filter((k) => samples[0][k] && samples.some((x) => !x[k]));
+  if (gone.length) r.jumps.push(`Start and playing took away ${gone.map((k) => PARTS[k]).join(', ')}`);
   for (const s of await page.evaluate(spillsIn)) if (!r.spills.includes(s)) r.spills.push(`${s} (while playing)`);
   await page.evaluate(() => document.querySelector('#prStop')?.click());
   await page.waitForTimeout(300);
@@ -182,6 +186,30 @@ async function measureExercise(page, id, title) {
     await page.waitForTimeout(300);
     const moved = moves(a, await page.evaluate(placesIn, keys), keys, SIZED);
     if (Object.keys(moved).length) r.jumps.push(`${label} moved ${say(PARTS, moved).join(', ')}`);
+  }
+  // 5.11: the microphone's timing check, the first time on a device: with the microphone ticked and
+  // no timing kept, Start opens it. It mustn't move anything (it came in the panel and pushed the
+  // rest down; on a phone it scrolled the aim away). The usual run keeps a timing, so never saw it.
+  const listens = await page.evaluate(() => { const l = document.getElementById('prListen'); return Boolean(l && l.offsetParent !== null && l.checked); });
+  if (listens) {
+    await page.evaluate((x) => { localStorage.removeItem('ukemusic.micDelay'); window.ukemusicPractice(x); }, id);
+    await page.waitForTimeout(500);
+    await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
+    const t = await page.evaluate(async ({ keys, placesSrc }) => {
+      const places = new Function(`return (${placesSrc})`)();
+      const out = [places(keys)];
+      const b = document.querySelector('#prStart');
+      if (b && !b.disabled) b.click();
+      for (let i = 0; i < 15; i += 1) { await new Promise((res) => setTimeout(res, 100)); out.push(places(keys)); }
+      const c = document.getElementById('prDelayCheck');
+      return { out, opened: Boolean(c && !c.hidden) };
+    }, { keys, placesSrc: placesIn.toString() });
+    await page.evaluate(() => localStorage.setItem('ukemusic.micDelay', JSON.stringify({ ms: 80 })));
+    const tw = {};
+    for (let i = 1; i < t.out.length; i += 1) for (const [k, d] of Object.entries(moves(t.out[i - 1], t.out[i], keys, SIZED))) tw[k] = Math.max(tw[k] || 0, d);
+    if (t.opened && Object.keys(tw).length) r.jumps.push(`The microphone's first timing check moved ${say(PARTS, tw).join(', ')}`);
+    await page.evaluate((x) => window.ukemusicPractice(x), id);   // shut, as it was
+    await page.waitForTimeout(300);
   }
   // out of the routine again, so the next exercise starts as "Trying it out"
   await page.evaluate((x) => { const s = window.ukemusicPracticeState; if (Array.isArray(s.progress.myRoutine)) s.progress.myRoutine = s.progress.myRoutine.filter((it) => it.id !== x); s.save(); }, id);
@@ -274,5 +302,5 @@ async function main(argv = process.argv.slice(2)) {
   return bad.length ? 1 : 0;
 }
 
-module.exports = { PARTS, HOME, SIZED, DRILL_CHORDS, parseArgs, moves };
+module.exports = { PARTS, HOME, SIZED, STAYS, DRILL_CHORDS, parseArgs, moves };
 if (require.main === module) main().then((code) => process.exit(code), (e) => { console.error(e); process.exit(2); });

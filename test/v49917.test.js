@@ -91,7 +91,7 @@ t('both apps: a Practice tab (all features), Practise this song runs the song\'s
   assert.match(desk, /<button id="tabPractice" data-feature="songPracticePlan"/);
   assert.match(desk, /const PLAN_FILE = 'practice-plan\.txt';/);
   assert.match(desk, /planText: planText === undefined \? await loadPlanText\(\) : planText,/);
-  assert.match(desk, /askConfirm\('Start again from the song\?/);
+  assert.match(desk, /askConfirm\('Start again (from the song|with automatic choices)\?/);   // 5.11: with automatic choices
   const web = read('web/app.html');
   assert.match(web, /<button id="editTabPlan" data-feature="songPracticePlan"/);
   assert.match(web, /planText: planText === undefined \? \(view\.song\?\.practicePlan \|\| ''\) : planText,/);

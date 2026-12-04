@@ -1,5 +1,16 @@
 # Changelog
 
+## v5.11.0 · A clearer song plan editor, and the microphone's timing check keeps still
+
+- **Start again is at the top.** On a song's plan (**Edit** on its page in My Practice, or the song's Practice tab), **↺ Start again with automatic choices** now sits beside **Practise this plan**, instead of at the foot of the page.
+- **Steps or Text.** Two buttons at the top switch between the steps as rows and the plan as text. How to write a plan as text (each step word, the speed, notes, **Then:**) shows only with the text, under its own heading, and the text stands out in a box of its own.
+- **Speed, not "at".** Each step's speed box is labelled **Speed**, with "bpm or %" beside it. On a change step it says that a speed makes it changes to a beat.
+- **+ Add step offers what's useful.** A change the plan already practises isn't offered again. When the plan already has **Hard changes**, another says it's the next two hardest (which is what it gives). Sections with the same chords are one choice ("Verse 1, same chords as Verse 2, Verse 3 and 2 more"). The step you add lights up for a moment, so you can see where it went.
+- **The microphone's timing check doesn't move anything.** The first time you press Start in a strum exercise with the microphone ticked, the 20-second timing check came up in the middle of the screen and pushed the rest down; on a phone the page also scrolled, so the aim at the top went out of sight. It now opens over the stage (on a phone, at the foot of the screen), and closing it moves nothing.
+- **On a phone, where you are stays on the screen.** With the microphone on, a strum exercise's "where you are" line sat below the bottom of a phone's screen. It now comes straight under the beat, above what the microphone heard. In the 12-bar blues the chord diagrams are smaller on a phone for the same reason.
+- **A song's plan editor fits a phone.** A long **+ Add step** choice made the whole page wider than the screen.
+- **The check finds it.** `npm run practice-steady` now also presses Start once with no timing kept, so it sees the timing check, and reports the aim or the microphone switch going away while playing. `npm run practice-fit` now has a working microphone, which is how it found the phone problem above.
+
 ## v5.10.1 · Chord diagrams keep still, and how Hard changes picks its pairs
 
 - **Chord diagrams are all one size.** In My Practice a chord that needs four frets (B on a ukulele, say) drew a taller diagram than one that needs three (C), so the tips and everything under the diagram moved down and back as the chords changed, in the shape drill and wherever a diagram changes while you play. Every diagram on the practice screens is now four frets high. When there's no next chord, or the chord is N.C., the diagram's room is kept, empty, so nothing moves.

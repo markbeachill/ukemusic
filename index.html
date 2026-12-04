@@ -836,6 +836,27 @@
       .plan-row-note { flex: 1 1 200px; display: flex; }
       .plan-row-note input { flex: 1; min-width: 0; }
       .plan-row-tools { flex: none; display: flex; gap: 4px; }
+      /* 5.11: the plan editor: Start again at the top, Steps | Text, the help only with the text, Speed, the step just added lit */
+      .plan-reset, .practice .plan-reset { border: 1px solid var(--accent); color: var(--accent); background: transparent; font-weight: 600; }
+      .plan-reset:disabled { opacity: 0.45; }
+      .plan-mode { display: inline-flex; margin: 6px 0 4px; border: 1px solid var(--accent); border-radius: 8px; overflow: hidden; }
+      .plan-mode button, .practice .plan-mode button { border: 0; border-radius: 0; margin: 0; padding: 6px 18px; min-height: 34px; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+      .plan-mode button + button { border-left: 1px solid var(--accent); }
+      .plan-mode button[aria-pressed="true"], .practice .plan-mode button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+      #planStepsView[hidden] { display: none; }
+      .plan-text-box > summary { display: none; }
+      .plan-text-box[open] { border: 2px solid var(--accent); border-radius: 10px; padding: 10px 12px; }
+      .plan-help h4 { margin: 0 0 4px; font-size: 15px; }
+      .plan-help p, .plan-help li { font-size: 13px; line-height: 1.45; }
+      .plan-help p { margin: 4px 0; }
+      .plan-help-list { margin: 4px 0; padding-left: 18px; }
+      .plan-help-eg { margin: 4px 0; padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
+      .plan-text-box .plan-text { border: 1px solid var(--accent); }
+      .plan-row-unit { font-size: 12px; }
+      .plan-row-beat { font-size: 12px; font-style: italic; }
+      .plan-row-new { animation: plan-row-new 2.5s ease-out; }
+      #planAdd { max-width: 100%; min-width: 0; }   /* a select is as wide as its longest choice: not past a phone's edge */
+      @keyframes plan-row-new { from { background: var(--accent-soft); border-color: var(--accent); } to { background: transparent; } }
       .plan-row-tools button { padding: 2px 8px; min-width: 30px; }
       .plan-row-empty { color: var(--muted); }
       .plan-text-box { max-width: 760px; margin-top: 10px; }
@@ -2542,6 +2563,35 @@
 .practice .pr-diagram-blank { visibility: hidden; }
 .practice .pr-diagram:has(.pr-memory-q) { position: relative; }
 .practice .pr-diagram .pr-memory-q { position: absolute; inset: 0; margin: auto; max-height: 100%; }
+
+/* ── 5.11: the microphone's timing check over the stage, not in it ──
+   It came in the panel's flow (240 px on a PC, 280 on a phone), pushed where you are, the routine
+   note and the tips down, and on a phone scrolled the aim off the top. It now sits over the panel,
+   from the heard area down, so opening and closing it moves nothing (npm run practice-steady
+   presses Start once with no timing known to check). */
+.practice .pr-area-panel { position: relative; }
+.practice .pr-area-heard > .pr-delay { position: absolute; z-index: 6; left: 0; right: 0; margin: 0; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18); }   /* no top: where it would have been */
+/* on a phone the panel is below the fold: the check is a sheet at the foot of the screen, so the
+   page doesn't scroll to it */
+@media (max-width: 760px) {
+  /* 5.11: where you are straight under the beat, above what the microphone heard, so it's on a
+     phone's screen while playing (with the microphone on it was below the bottom: npm run
+     practice-fit now has a working microphone) */
+  .practice .pr-area-panel > .pr-area-beat { order: 1; }
+  .practice .pr-area-panel > #prWhere { order: 2; }
+  .practice .pr-area-panel > .pr-area-heard { order: 3; }
+  .practice .pr-area-panel > #prTab { order: 4; }
+  .practice .pr-area-panel > #prPlanNote { order: 5; }
+  /* the 12 bars take the room on a phone: the blues' chord diagrams smaller (four frets high since
+     5.10.1), so where you are stays on the screen */
+  .practice.practice[data-mode="blues"] .pr-now .pr-diagram .chord-diagram { --diagram-size: 80px; }
+  .practice.practice[data-mode="blues"] .pr-next .pr-diagram .chord-diagram { --diagram-size: 60px; }
+  .practice.practice[data-mode="blues"] .pr-where { min-height: 1.4em; }   /* "Round 1 of 2 · bar 1 of 12": one line */
+  .practice .pr-area-heard > .pr-delay { position: fixed; left: 8px; right: 8px; bottom: 8px; max-height: 70vh; overflow-y: auto; }
+}
+/* 5.11: a song's page and its editor never wider than the screen (a long + Add step choice made
+   the select, and so the page, wider than a phone) */
+.practice .pr-song-page, .practice .pr-song-edit, .practice .pr-plan-host { min-width: 0; }
       /* ── Karaoke view ─────────────────────────────────── */
       .karaoke {
         position: fixed;
@@ -3506,29 +3556,46 @@
             <!-- 4.99.17: the song's practice plan (src/song-practice.js), kept in learn/practice-plan.txt -->
             <div id="planPane" class="details-pane plan-pane" hidden>
               <p id="planNoSong" class="details-hint" hidden>Save the song first: its practice plan is kept with it.</p>
+              <!-- 5.11: Start again at the top; Steps | Text, the help only with the text -->
               <div class="plan-head">
                 <h3>Practice plan</h3>
                 <span id="planWhose" class="plan-whose"></span>
                 <span class="appbar-spacer"></span>
+                <button id="planReset" type="button" class="plan-reset" title="Put back the plan ukemusic makes from the song">↺ Start again with automatic choices</button>
                 <button id="planPractise" type="button" class="primary" title="Run this plan in My Practice, step by step">Practise this plan</button>
               </div>
               <p id="planHint" class="details-hint"></p>
-              <p id="planIntro" class="plan-intro" hidden></p>
-              <div id="planRows" class="plan-rows-holder"></div>
+              <div class="plan-mode" role="group" aria-label="Change the plan as"><button id="planModeSteps" type="button" aria-pressed="true">Steps</button><button id="planModeText" type="button" aria-pressed="false">Text</button></div>
+              <div id="planStepsView">
+                <p id="planIntro" class="plan-intro" hidden></p>
+                <div id="planRows" class="plan-rows-holder"></div>
+              </div>
+              <details id="planTextBox" class="plan-text-box">
+                <summary>Edit as text</summary>
+                <div class="plan-help">
+          <h4>Writing the plan as text</h4>
+          <p>One line per step: the minutes, what to do, then a speed and a note if you want them.</p>
+          <pre class="plan-help-eg">2 min  Change G7 to C at 60   ; the one we always rush</pre>
+          <ul class="plan-help-list">
+            <li><b>Shapes</b>: the song's chord shapes; <b>Shapes C F G7</b>: just those</li>
+            <li><b>Trouble spots</b>: the changes into your trouble spots</li>
+            <li><b>Hard changes 2</b>: the song's two hardest changes (up to 6), a minute each</li>
+            <li><b>Change G7 to C</b>: that change</li>
+            <li><b>Strum</b>: the song's strum, in steps; <b>Strum D-DU-UDU</b>: that one</li>
+            <li><b>Chords in order</b>: the song from its first chord, as it plays</li>
+            <li><b>Section Chorus</b>: that section</li>
+            <li><b>Exercise:</b> <i>name</i>: any My Practice exercise (+ Add step lists them)</li>
+          </ul>
+          <p><b>Speed:</b> <b>at 60</b> (bpm) or <b>at 70%</b> (of the song's). On a change, a speed or <b>to a beat</b> makes it changes to a beat. <b>;</b> starts a note shown while you practise it. Words before the first step show when the plan starts; <b>Then:</b> is what it says at the end; <b>#</b> starts a line ukemusic ignores. <b>Shapes</b>, <b>Hard changes</b>, <b>Strum</b> and <b>Chords in order</b> on their own follow the song; with chords or a strum they stay as you write them. Kept in learn/practice-plan.txt in the song&#39;s folder.</p>
+        </div>
+                <textarea id="planText" class="plan-text" spellcheck="false" aria-label="The plan as text"></textarea>
+              </details>
               <div class="plan-edit-head">
                 <select id="planAdd" aria-label="Add a step" title="Put a step in (at the end, or after the line the cursor's on in the text)"><option value="">+ Add step</option></select>
+                <span id="planSaved" class="muted"></span>
               </div>
               <p id="planAfter" class="plan-after"></p>
               <ul id="planProblems" class="plan-problems"></ul>
-              <details id="planTextBox" class="plan-text-box">
-                <summary>Edit as text</summary>
-                <textarea id="planText" class="plan-text" spellcheck="false" aria-label="The plan as text"></textarea>
-              </details>
-              <div class="plan-actions">
-                <button id="planReset" type="button" title="Put back the plan ukemusic makes from the song">Start again from the song</button>
-                <span id="planSaved" class="muted"></span>
-              </div>
-              <p class="details-hint">One line per step: minutes, what to do, <b>at</b> a tempo (60, or 70% of the song's), and <b>;</b> a note shown while you practise it. Words before the steps are shown when the plan starts; <b>Then:</b> at the end. <b>Shapes</b>, <b>Hard changes</b>, <b>Strum</b> and <b>Chords in order</b> on their own follow the song; with chords or a strum they stay as you write them. Kept in learn/practice-plan.txt in the song's folder.</p>
             </div>
             <div id="aiHelperPane" class="details-pane ai-helper-pane" hidden>
               <h3>AI Helper</h3>
@@ -5292,6 +5359,14 @@
         <div class="pr-slide-nav"><button type="button" id="prSlideBack">← Back</button><span id="prSlideDots" class="pr-slide-dots" aria-hidden="true"></span><button type="button" id="prSlideNext" class="primary" autofocus>Next →</button></div>
       </form>
     </dialog>
+
+
+
+
+
+
+
+
 
 
 
@@ -14126,10 +14201,27 @@ function showTab(tab) {
 
         // 4.99.17: the Practice tab: the plan as steps, and as text to change. ukemusic's own plan
         // until you change it; then yours, kept in learn/practice-plan.txt
-        // and never rewritten unless you choose Start again from the song.
+        // and never rewritten unless you choose Start again with automatic choices.
         const planText = document.getElementById('planText');
         let planTimer = 0;
         let planSaveTimer = 0;
+        let planFresh = 0;   // 5.11: the line + Add step just put in, lit in the rows
+        // 5.11: Steps | Text: the rows, or the plan as text with how to write it
+        const planTextBox = document.getElementById('planTextBox');
+        function syncPlanMode() {
+          const text = planTextBox.open;
+          document.getElementById('planStepsView').hidden = text;
+          document.getElementById('planModeSteps').setAttribute('aria-pressed', String(!text));
+          document.getElementById('planModeText').setAttribute('aria-pressed', String(text));
+        }
+        function setPlanMode(text) {
+          if (planTextBox.open !== text) planTextBox.open = text;
+          syncPlanMode();
+          if (text) planText.focus(); else drawPlan();
+        }
+        planTextBox.addEventListener('toggle', syncPlanMode);
+        document.getElementById('planModeSteps').addEventListener('click', () => setPlanMode(false));
+        document.getElementById('planModeText').addEventListener('click', () => setPlanMode(true));
         async function renderPlanTab() {
           const saved = await loadPlanText();
           const own = Boolean(saved.trim());
@@ -14149,9 +14241,11 @@ function showTab(tab) {
             ? 'This song\'s own plan: changes are saved with the song as you type. Learn → Practise this song runs it.'
             : 'ukemusic makes this from the song each time: its shapes, your trouble spots, its hardest changes and its strum. Change any line below and it\'s saved as this song\'s own plan.';
           const plan = await songPlanFor(text);
+          syncPlanMode();
+          fillPlanAdd(document.getElementById('planAdd').dataset.all === '1');   // 5.11: what's offered depends on the plan
           // 4.99.22: a row for each step (src/plan-rows.js): its minutes, tempo and note, up, down, remove
           window.UkePlanRows.render(document.getElementById('planRows'), {
-            text, parsed: window.ukemusic.songPlanParse(text), plan,
+            text, parsed: window.ukemusic.songPlanParse(text), plan, fresh: planFresh,
             onText: (next) => { if (planText.readOnly) return; planText.value = next; planText.dispatchEvent(new Event('input')); drawPlan(); }
           });
           document.getElementById('planIntro').hidden = !plan.intro;
@@ -14183,7 +14277,7 @@ function showTab(tab) {
           planSaveTimer = setTimeout(() => savePlan(planText.value), 800);
         });
         document.getElementById('planReset').addEventListener('click', async () => {
-          if (!(await askConfirm('Start again from the song? Your plan for this song is replaced by the one ukemusic makes from it.', { ok: 'Start again' }))) return;
+          if (!(await askConfirm('Start again with automatic choices? Your plan for this song is replaced by the one ukemusic makes from the song.', { ok: 'Start again' }))) return;
           clearTimeout(planSaveTimer);
           await savePlan('');
           planText.value = window.ukemusic.songPlanAutoText;
@@ -14197,11 +14291,12 @@ function showTab(tab) {
           let choices = [];
           try {
             const L = learnSong(songCapo(effectiveConfig()));   // the song as written (no shift): the plan's chords are in its own key
-            choices = window.ukemusic.songPlanStepChoices({ ir: L.ir, changes: window.ukemusic.learn.songChanges(L.ir, L.library, { tuningName: L.instrument.tuningName }) });
+            choices = window.ukemusic.songPlanStepChoices({ ir: L.ir, changes: window.ukemusic.learn.songChanges(L.ir, L.library, { tuningName: L.instrument.tuningName }), planText: planText.value });
           } catch (_e) { choices = window.ukemusic.songPlanStepChoices({}); }
           // 4.99.20: the song's own steps first; My Practice's exercises behind More exercises…
           const exercises = choices.filter((c) => c.group.startsWith('My Practice'));
           const shown = all ? exercises : choices.filter((c) => !c.group.startsWith('My Practice'));
+          add.dataset.all = all ? '1' : '';
           add.replaceChildren(new Option('+ Add step', ''));
           if (all) add.appendChild(new Option('◀ The song\'s own steps', '__song'));
           const groups = new Map();
@@ -14230,7 +14325,9 @@ function showTab(tab) {
             const atLineStart = insertAt === 0 || planText.value[insertAt - 1] === '\n';
             const text = atLineStart ? `${line}\n` : `\n${line}`;
             planText.setRangeText(text, insertAt, insertAt, 'end');
-            planText.focus();
+            planFresh = planText.value.slice(0, insertAt).split('\n').length + (atLineStart ? 0 : 1);   // 5.11: lit in the rows
+            setTimeout(() => { planFresh = 0; }, 3000);
+            if (planTextBox.open) planText.focus();
             planText.dispatchEvent(new Event('input'));
           });
         })();
