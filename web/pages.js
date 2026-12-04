@@ -163,9 +163,9 @@ const PAGES = [
 <tr><th scope="row">For</th><td>You, reading on your own stand</td><td>The whole room: a club night, a jam</td><td>You, with no screen at all</td></tr>
 <tr><th scope="row">On</th><td>An iPad or a laptop</td><td>A TV or projector (or the laptop itself)</td><td>Paper: printed, or a PDF</td></tr>
 <tr><th scope="row">Text</th><td>One steady size for every song; a long song turns a page</td><td>Each song as big as it will go, to read across the room</td><td>Big and bold, the chords where you like them</td></tr>
-<tr><th scope="row">Turning</th><td>A tap on the right half, or a pedal</td><td>The laptop's arrow keys, a clicker, or a tap</td><td>Two-page Stage: one page or two, so there's no turn mid-song</td></tr>
+<tr><th scope="row">Turning</th><td>A tap on the right half, or a pedal</td><td>The laptop's arrow keys, a clicker, or a tap</td><td>Stage PDF on 1 page or 2, so there's no turn mid-song</td></tr>
 <tr><th scope="row">A setlist</th><td>Song after song, in its keys</td><td>Song after song, with what's next on the laptop</td><td>A songbook PDF of the whole set</td></tr>
-<tr><th scope="row">In</th><td>The web player and the desktop app</td><td>The web player and the desktop app</td><td>Both (Two-page Stage and songbooks: the desktop app)</td></tr>
+<tr><th scope="row">In</th><td>The web player and the desktop app</td><td>The web player and the desktop app</td><td>Both (Stage on 1 or 2 pages and songbooks: the desktop app)</td></tr>
 </tbody></table></div>
 `,
     lede: 'Three ways to read a song at a gig: a Stage copy on paper, the Music stand on your own tablet, and the Session screen on the TV for the whole room. Setlists go song by song on any of them.',
@@ -297,7 +297,7 @@ const SONGS_PAGE = {
   <h3 id="ai-prompts" style="margin-top:32px">The prompts, to copy</h3>
   <p><b>Which one?</b> To fill in the timing, so the song is right for playing along, practising and learning, use <b>ready to practise</b>. To get a messy sheet into ukemusic's format and nothing more, use <b>tidy a sheet</b>. Both keep to the words you give them.</p>
   <h3 style="margin-top:24px">The prompt: ready to practise</h3>
-  <p>Fills in what the sheet leaves out, for a song you want to practise, play along with and learn, from a website or already in ukemusic. Fill in the first few lines about you and the song, and paste the sheet at the end. <b>The AI then shows a menu and waits</b>: answer with the numbers you want (for example <code>1 2 5</code>), or <code>A</code> for all of them, so you can do a little at a time.</p>
+  <p>Fills in what the sheet leaves out, for a song you want to practise, play along with and learn, from a website or already in ukemusic. Fill in the first few lines about you and the song, and paste the sheet at the end. <b>The AI then shows a menu and waits</b>: answer <code>F</code> to fill in only what the song is missing (its strum, tempo, time and chord lengths), <code>A</code> for a full review (a table of changes for you to approve first), or the numbers you want (for example <code>1 2 5</code>), so you can do a little at a time. In the desktop app the song's <b>AI Helper</b> tab answers the menu for you.</p>
   <ul class="facts" style="margin:14px 0 18px">
     <li><strong>1. Format</strong>the song in ukemusic's format, your words kept exactly (always done)</li>
     <li><strong>2. Timing</strong>every chord's length, so playback follows the recording</li>
@@ -522,7 +522,7 @@ const DROPBOX_PAGE = {
 const GALLERY_KINDS = [
   { file: 'sheet.pdf', name: 'Chord sheet', what: 'The song to print: the chord shapes and the strum at the top, the chords over the words.' },
   { file: 'stage.pdf', name: 'Stage copy', what: 'For a gig or a club night: big plain words with the chords in them, the fewest pages.' },
-  { file: 'stage2.pdf', name: 'Two-page Stage', what: 'Printed, for a music stand: the Stage copy fitted to one page if it goes, or two, so there\'s no page to turn. (On a tablet, the app\'s Music stand does this on screen.)' },
+  { file: 'stage2.pdf', name: 'Stage PDF, 2 pages', what: 'Printed, for a music stand: the Stage copy as big as fits on two pages, so there\'s no page to turn. Stage PDF, 1 page always fits one. (On a tablet, the app\'s Music stand does this on screen.)' },
   { file: 'learn.pdf', name: 'Learn sheet', what: 'The chords and what each one does, the parts of the song, the chord map with its patterns, the changes to practise and the circle of fifths.' },
   { file: 'pick.pdf', name: 'Pick sheet', what: 'The song set out for fingerpicking: the pattern counted out, then the song as tab with the chords over it and the words under it.' },
   { file: 'lyrics.pdf', name: 'Words only', what: 'The words, for singers, with the section names.' }
@@ -569,7 +569,7 @@ ${songs}
 ${bookHtml}
 <section><div class="wrap">
   <h2>Making them</h2>
-  <p class="intro">In the desktop app: <strong>Export → Export now</strong> for a song (tick the kinds you want: the chord sheet, the Stage PDF and the Two-page Stage PDF are at the top), <strong>Learn → Learn sheet</strong>, <strong>Picking → Pick sheet</strong>, and <strong>Songbook PDF…</strong> on a setlist. Where a Stage copy puts the chords (Auto, Chords above, Chords above in [ ], Chords in the words, or Heavy) is on the <strong>Export</strong> tab, with the Two-page Stage's choices beside it. The web player prints and saves PDFs from <strong>Download</strong>.</p>
+  <p class="intro">In the desktop app: <strong>Export → Export now</strong> for a song (tick the kinds you want: the chord sheet, the Stage PDF and the Stage PDF on 1 page or 2 are at the top), <strong>Learn → Learn sheet</strong>, <strong>Picking → Pick sheet</strong>, and <strong>Songbook PDF…</strong> on a setlist. Where a Stage copy puts the chords (Auto, Chords above, Chords above in [ ], Chords in the words, or Heavy) is on the <strong>Export</strong> tab, with the choices for the Stage on 1 or 2 pages beside it. The web player prints and saves PDFs from <strong>Download</strong>.</p>
   <div class="next-pages" style="margin-top:20px"><a class="btn" href="chord-sheets.html">Chord sheets</a><a class="btn" href="learn.html">Learn a song</a><a class="btn" href="perform.html">Perform</a></div>
 </div></section>`;
   }

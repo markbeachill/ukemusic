@@ -64,7 +64,7 @@ test('the in-app table: desktop Settings, web Features dialog', () => {
   // 4.81: rows grouped under where they are; the tick box alone, named for a screen reader
   assert.match(html, /<tr class="feature-where"><th colspan="2" scope="colgroup">the player<\/th><\/tr>/);
   assert.match(html, /<tr class="feature-changed"><td>Session screen[^<]*<span class="feature-note">changed<\/span><\/td><td><label class="feature-check"><input type="checkbox" data-feature-level="session" aria-label="[^"]*: in the simple view" checked>/);
-  assert.ok(!/Two-page Stage/.test(html), 'only this app\'s features');
+  assert.ok(!/Stage PDF, 1 page and 2 pages/.test(html), 'only this app\'s features'); // 5.7: renamed from Two-page Stage
   assert.match(F.tableHtml('desktop'), /<th colspan="2" scope="colgroup">Display<\/th>/);
   assert.match(DESKTOP, /<section class="settings-group" id="set-features">/);
   assert.match(DESKTOP, /<input id="general-all_features" type="checkbox" data-config-path="general\.all_features" \/> Show all features/);

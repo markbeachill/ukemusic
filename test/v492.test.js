@@ -35,5 +35,5 @@ test('Perform: which one? compares the Music stand, the Session screen and the S
 test('the home page and the writing guide point from each to the others', () => {
   assert.ok(INDEX.includes('<a href="perform.html">Music stand, Session screen or Stage copy: which one?</a>')); // 4.95
   assert.ok(WRITING.includes('### Which to use at a gig'));
-  assert.ok(WRITING.includes('### Printed for a music stand: the Stage copy on two pages'));
+  assert.ok(WRITING.includes('### Printed for a music stand: the Stage copy on one page or two')); // 5.7
 });

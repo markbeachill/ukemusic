@@ -12,5 +12,8 @@ Plain text, so any editor will do (Notepad is fine). Keep these lines in `ai-pra
 - `- Song and artist:`
 - `- Instrument: ukulele (GCEA)` (the start of that line)
 - `[paste the chord sheet, or the song from ukemusic, here]`
+- `What I've chosen:` (5.7: the AI Helper fills in the menu's answer here)
+
+5.7: `ai-practice.txt` took in the owner's SongFix review (its "uploaded files" mode): the menu's **F** (fill in what's missing) and **A** (the full review, with a table of changes to approve first). The AI chat zip holds the song's files only; the prompt for it is copied separately (`zipPrompt` in `src/ai-bundle.js`).
 
 After changing a prompt, run `npm test`, then `npm run build:web` to see it in the web player and on the website. `docs/song-prep-prompt.md` explains the practice prompt and what to do with the answer. The code that reads these files is `src/ai-prompt.js`.

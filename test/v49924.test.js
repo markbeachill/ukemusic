@@ -39,8 +39,9 @@ const SONG = {
     const zip = B.zip(SONG, new Date(2026, 10, 22, 10, 30));
     assert.ok(zip instanceof Uint8Array);
     const entries = await SF.readZip(zip);
-    assert.deepStrictEqual(entries.map((e) => e.name), [...B.files(SONG).map((f) => f.name), 'ai-prompt.txt']);
-    const prompt = new TextDecoder().decode(entries.find((e) => e.name === 'ai-prompt.txt').data);
+    // 5.7: the song's files only; the prompt for the zip is copied, not put in it
+    assert.deepStrictEqual(entries.map((e) => e.name), B.files(SONG).map((f) => f.name));
+    const prompt = B.zipPrompt(SONG);
     assert.ok(prompt.includes('The song is in the zip file attached') && prompt.includes('Evening Walk/song.ini'));
     const r = await SF.songsFromFiles([{ name: 'Evening Walk for an AI chat.zip', bytes: zip }]);
     assert.strictEqual(r.songs.length, 1, 'ai-prompt.txt is not a song');

@@ -14,7 +14,7 @@ It goes further than **Copy AI prompt** in File → Paste from website, which on
 2. Paste the chord sheet at the end:
    - from a website, paste it as it is, with chords above the words or in them;
    - for a song already in ukemusic, paste its text (the editor, Ctrl+A, Ctrl+C) and, if you have them, its key, tempo and time from the Info tab.
-3. The AI shows its menu: answer with the numbers you want (`1 2 5`) or `A` for all.
+3. The AI shows its menu: answer `F` to fill in only what's missing, `A` for the full review, or the numbers you want (`1 2 5`). (The AI Helper tab answers it for you.)
 4. Read the AI's answer:
    - **The song:** for a new song, paste it into **File → Paste from website**. For a song you already have, select all in the editor and paste over it; the old version is kept in the song's history.
    - **The details:** type these into the **Info** tab (key, time, tempo, first note) and **This song** (capo, strum).
@@ -36,7 +36,8 @@ The prompt is kept in one place, **`src/ai-prompts/ai-practice.txt`**, a plain t
 | 5. Strums | Patterns for your level, named when they switch |
 | 6. Check by ear | What it changed, guessed or wasn't sure of, with where, how sure and what it rests on (the sheet, what it knows of the song, or a guess) |
 | 7. Practice notes | The hardest changes, easier shapes, a tempo to start at, which part first |
-| A. All of them | Everything above |
+| F. Fill in what's missing | Only the strum, tempo, time and chord lengths the song doesn't have; the rest left as it is (5.7; the AI Helper tab's usual choice) |
+| A. All of them | The full review (5.7, from the owner's SongFix): everything above, plus the holds between parts, the same fix in every verse, each chord's cue, the tempo, the details and typos. It gives a lettered table of changes first, each marked VERIFIED, INFERRED, PROPOSED or UNRESOLVED, and makes only the ones you say yes to |
 
 ## Why each part is there
 

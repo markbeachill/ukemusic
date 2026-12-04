@@ -4,10 +4,12 @@
 //   text(song)  one piece of text to paste into a chat: the prompt, the sheet, then each file
 //               under its own heading (=== song.ini ===)
 //   zip(song)   a zip of the song's folder (Title/Title-song.txt, song.ini, notes.txt,
-//               learn/practice-plan.txt) and ai-prompt.txt, to attach to a chat or keep. It opens
-//               in the web player (Add songs from files), which leaves ai-prompt.txt out.
+//               learn/practice-plan.txt), to attach to a chat or keep. It opens in the web player
+//               (Add songs from files). 5.7: the song's files only: the prompt for it (zipPrompt)
+//               is copied to paste into the chat, not put in the zip (it was ai-prompt.txt)
 //
-//   song: { title, folder, fileName, text, settings, notes, plan, artist, instrument }
+//   song: { title, folder, fileName, text, settings, notes, plan, artist, instrument, choice, missing }
+//     choice, missing (5.7, the AI Helper): the menu answered for you (src/ai-prompt.js practicePrompt)
 //     settings: the song's own song.ini, as read ({ song: { tempo, key… }, playback: {…} })
 //
 // Pure (no fs, no Buffer): the desktop app and the web player (both through src/preload.js), and the
@@ -41,7 +43,7 @@ song's details and the practice notes. Keep them as they are: if you
 would change something in them, say what and why, after the details.`;
 
 function promptFor(song, sheet) {
-  return prompts.practicePrompt({ title: song.title || '', artist: song.artist || '', instrument: song.instrument || '', text: sheet });
+  return prompts.practicePrompt({ title: song.title || '', artist: song.artist || '', instrument: song.instrument || '', text: sheet, choice: song.choice || null, missing: song.missing || [] });
 }
 
 /** One piece of text for a chat: the prompt with the sheet, then the other files */
@@ -118,9 +120,9 @@ function writeStoredZip(entries, date = new Date()) {
   return out;
 }
 
-/** The zip: the song's folder and ai-prompt.txt */
+/** The zip: the song's folder (5.7: and nothing else; zipPrompt is copied to the chat) */
 function zip(song = {}, date) {
-  return writeStoredZip([...files(song), { name: PROMPT_FILE, text: zipPrompt(song) }], date);
+  return writeStoredZip(files(song), date);
 }
 
 /** The zip's file name: "Amazing Grace for an AI chat.zip" */
