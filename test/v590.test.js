@@ -57,7 +57,7 @@ test('the guide and AGENTS.md say when to run it', () => {
 });
 
 test('the moves it counts', () => {
-  const m = src.match(/function moves\(a, b, keys\) \{[\s\S]*?\n\}/)[0];
+  const m = src.match(/function moves\(a, b, keys(?:, sized = \[\])?\) \{[\s\S]*?\n\}/)[0];
   const moves = new Function(`${m}; return moves;`)();
   assert.deepStrictEqual(moves({ x: [0, 0], y: [5, 5], z: null }, { x: [2, 1], y: [5, 40], z: [0, 0] }, ['x', 'y', 'z']), { y: 35 });
 });

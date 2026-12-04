@@ -868,3 +868,11 @@
 @media (max-width: 760px) {
   .practice .pr-finger-now:not([hidden]) { min-height: 76px; box-sizing: border-box; }
 }
+
+/* ── 5.10.1: chord diagrams one size whatever the chord ──
+   Every diagram is drawn four frets high (prDiagram's min_rows), and no chord (none next, N.C.,
+   from memory's ?) keeps an empty diagram's room (prBlankDiagram), so a change of chord moves
+   nothing (npm run practice-steady plays C B E7 Bb in the shape drill to check). */
+.practice .pr-diagram-blank { visibility: hidden; }
+.practice .pr-diagram:has(.pr-memory-q) { position: relative; }
+.practice .pr-diagram .pr-memory-q { position: absolute; inset: 0; margin: auto; max-height: 100%; }

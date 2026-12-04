@@ -34,6 +34,12 @@ const PARTS = {
   prRhythm: 'the strum heard', prDelayCheck: 'the timing check', prPlanNote: 'the routine note', prWhere: 'where you are',
   prTab: 'the tab', prGrid: 'the 12 bars', prTips: 'the tips', prClean: 'That was clean', prStart: 'Start', prStop: 'Stop'
 };
+// 5.10.1: parts that must keep their size too, not just their place (a chord diagram that grows
+// for a chord needing more frets makes the stage jump, even with nothing under it)
+const SIZED = ['prNowDiagram', 'prNextDiagram'];
+// 5.10.1: the shape drill plays these, in turn and quickly, so a run sees short and tall diagrams
+// (C three frets, B four, E7 and Bb) and not just the first chord
+const DRILL_CHORDS = 'C B E7 Bb';
 // the home screen's parts; a pair is one place (Edit becomes Done; the steps become the editor)
 const HOME = {
   prTabRoutine: 'the Today tab', prTabHistory: 'the History tab', prRoutineHeading: 'My routine heading',
@@ -75,7 +81,7 @@ function placesIn(parts) {
       if (!el || el.offsetParent === null) continue;
       const r = el.getBoundingClientRect();
       if (!r.width && !r.height) continue;
-      out[key] = [Math.round(r.left), Math.round(r.top), Math.round(r.right)];
+      out[key] = [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)];
       break;
     }
   }
@@ -115,8 +121,8 @@ function spillsIn() {
   return [...bad];
 }
 
-// what moved between two samples: { key: largest move }
-function moves(a, b, keys) {
+// what moved between two samples: { key: largest move }; sized: parts whose bottom must stay too
+function moves(a, b, keys, sized = []) {
   const out = {};
   for (const k of keys) {
     if (!a[k] || !b[k]) continue;
@@ -124,7 +130,8 @@ function moves(a, b, keys) {
     // left and right edges both go the same way has
     const dl = b[k][0] - a[k][0]; const dr = (b[k][2] ?? b[k][0]) - (a[k][2] ?? a[k][0]);
     const across = Math.sign(dl) === Math.sign(dr) ? Math.min(Math.abs(dl), Math.abs(dr)) : 0;
-    const d = Math.max(across, Math.abs(a[k][1] - b[k][1]));
+    let d = Math.max(across, Math.abs(a[k][1] - b[k][1]));
+    if (sized.includes(k) && a[k][3] != null && b[k][3] != null) d = Math.max(d, Math.abs(a[k][3] - b[k][3]));
     if (d > 2) out[k] = d;
   }
   return out;
@@ -139,6 +146,16 @@ async function measureExercise(page, id, title) {
   await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
   await page.waitForTimeout(100);
   r.spills.push(...await page.evaluate(spillsIn));
+  // 5.10.1: the shape drill: chords of different heights, in turn, fast enough to see them all
+  await page.evaluate((chords) => {
+    const set = document.getElementById('prDrillSet');
+    if (!set || set.offsetParent === null) return;
+    const put = (el, v) => { if (!el) return; el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+    put(set, chords);
+    const order = document.getElementById('prDrillOrder');
+    put(order, order && order.options[0].value);
+    put(document.getElementById('prTempo'), 200);
+  }, DRILL_CHORDS);
   // Start, then six seconds of playing, sampled in the page ten times a second
   const samples = await page.evaluate(async ({ keys, placesSrc }) => {
     const places = new Function(`return (${placesSrc})`)();
@@ -150,7 +167,7 @@ async function measureExercise(page, id, title) {
   }, { keys, placesSrc: placesIn.toString() });
   const worst = {};
   for (let i = 1; i < samples.length; i += 1) {
-    for (const [k, d] of Object.entries(moves(samples[i - 1], samples[i], keys))) worst[k] = Math.max(worst[k] || 0, d);
+    for (const [k, d] of Object.entries(moves(samples[i - 1], samples[i], keys, SIZED))) worst[k] = Math.max(worst[k] || 0, d);
   }
   if (Object.keys(worst).length) r.jumps.push(`Start and playing moved ${say(PARTS, worst).join(', ')}`);
   for (const s of await page.evaluate(spillsIn)) if (!r.spills.includes(s)) r.spills.push(`${s} (while playing)`);
@@ -163,7 +180,7 @@ async function measureExercise(page, id, title) {
     const a = await page.evaluate(placesIn, keys);
     await page.evaluate(() => document.querySelector('#prPlanNote button').click());
     await page.waitForTimeout(300);
-    const moved = moves(a, await page.evaluate(placesIn, keys), keys);
+    const moved = moves(a, await page.evaluate(placesIn, keys), keys, SIZED);
     if (Object.keys(moved).length) r.jumps.push(`${label} moved ${say(PARTS, moved).join(', ')}`);
   }
   // out of the routine again, so the next exercise starts as "Trying it out"
@@ -257,5 +274,5 @@ async function main(argv = process.argv.slice(2)) {
   return bad.length ? 1 : 0;
 }
 
-module.exports = { PARTS, HOME, parseArgs, moves };
+module.exports = { PARTS, HOME, SIZED, DRILL_CHORDS, parseArgs, moves };
 if (require.main === module) main().then((code) => process.exit(code), (e) => { console.error(e); process.exit(2); });

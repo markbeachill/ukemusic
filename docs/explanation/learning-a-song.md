@@ -95,6 +95,8 @@ The changes are ranked, and the hardest five are printed with plain instructions
 
 **Where it comes from.** Practising a hard change on its own is standard teaching advice: drill the difficult transitions separately, then put them back in context. The scoring weights, though, are our own judgement and have not been measured against what players find hard.
 
+**How a song's practice plan picks them.** A plan line such as `1 min  Hard changes 2` is a rule, not a list of chords. Each time the plan is needed (opening **Edit**, each change in the editor, **Practise**, the learn sheet), ukemusic lists the song's changes in the order it plays them, in the key, capo and instrument you play it in, and scores each one with the shapes for that instrument. Every finger that moves to a new string adds 3, a slide along its string 1.5, a new finger 1 and a lift 0.5, and a barre in the new chord adds 2. A finger that stays put takes off 0.5. The highest scores win, and on a tie the change played more often wins. It skips a change whose shape it doesn't know, a chord to itself, and a change an earlier Trouble spots line already used. Each change it picks is its own One-minute changes step, called **Hard change: Am → F**, so `Hard changes 2` is two steps of a minute each, whatever minutes the line says. To practise one change whatever the scores say, name it: `1 min  Change Am to F`. My Practice keeps what was practised (the steps, with their chords) on its **Songs** tab, so a song's page there shows the pairs as they were when you last pressed **Practise** or **Done**.
+
 ## 8. Tab: shapes and picking patterns
 
 Since 4.43, ukemusic also reads tab. Each bar is split off at its `|` and read two ways:
@@ -167,6 +169,12 @@ The research this paper rests on is about **remembering** a song: recalling it, 
 | Practise the hard part, in context | Learn tests which chord comes next | Nothing tests the rhythm: the strum, or where a change falls in the bar |
 | Mental practice: imagining playing changes the motor cortex much as playing does | Play from memory fades the chords while you play | No "play it in your head" step, such as hearing a line with the chords hidden before playing it |
 | Spaced, short sessions; sleep consolidates | Advice on the learn sheet; Today's practice rotates exercises | A song is never brought back on a set day ("this song again on Friday") |
+
+**Gaps found in use** (December 2026, not from the book):
+
+- **Hard changes is chosen by a rule you can't see.** The plan shows which pairs it picked but not why (the scores in section 7), and the weights are unmeasured. Something may be needed to show the reasons, or to keep the pairs once chosen: today you can only pin a pair by writing it as a `Change Am to F` line.
+- **The Songs tab's copy goes stale.** It keeps the steps as they were last practised. Change the capo, the instrument or the song's chords elsewhere and the song's page shows the old pairs until **Practise** or **Edit** then **Done** makes them again.
+- **A Hard changes line's minutes do nothing.** Each pair is a one-minute step, so `3 min  Hard changes 2` still takes two minutes.
 
 The first three share a cause: the app can't hear **how** you played, only (since 5.1) **which chord**. So the most useful single direction is rhythm feedback.
 
