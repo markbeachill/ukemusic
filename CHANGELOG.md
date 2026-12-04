@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.7.0 · AI Helper fills in what a song is missing, and the Stage PDF on 1 page or 2
+
+- **AI Helper, a new tab beside the song** (desktop; in the web player, Edit → Help from an AI chat). It shows what the song is missing for playing along: a strum, a tempo, the time, or chord lengths (when every chord just plays one bar). Choose what the AI chat should do: **Fill in what's missing** (and nothing else), a **Full review**, or **Pick checks**. **Copy the prompt with the song** puts it all on the clipboard to paste into Claude, ChatGPT or Gemini; then **Bring back the answer** shows what would change before anything does.
+- **One prompt for getting a song right.** The ready-to-practise prompt now takes in the owner's SongFix review: its menu starts with **F. Fill in what's missing** and **A. All of them**, a full review that first gives a lettered table of changes, each marked VERIFIED, INFERRED, PROPOSED or UNRESOLVED, and changes only what you say yes to. The full review also checks the holds between parts, the same fix in every verse, the tempo and the first note sung. The chat can answer with the whole song or an edit list, and Bring back reads both. **Tidy a sheet** is unchanged.
+- **The AI chat zip is the song's files only.** The prompt isn't inside it any more: saving the zip copies the prompt for it, to paste into the chat with the zip attached (web player: **Copy the prompt for the zip**).
+- **Stage PDF, 1 page and Stage PDF, 2 pages** (Export; they replace the Two-page Stage PDF). **2 pages** is the biggest text that fits on two pages or fewer; it no longer squeezes a song onto one page with smaller text. **1 page** always fits the song on one page. In turn it closes the gaps, goes to two columns, prints a repeated chorus once, puts the chords in the words, makes the chord diagrams smaller, and puts the part names in the margin. If that still isn't enough, it makes the text smaller and the export says so ("the text is small, 8.5 pt"). The ribbon group is now **Export → Stage on 1 or 2 pages**.
+
 ## v5.6.0 · My Practice in four tabs, exercises you add from a catalogue, songs from where songs are
 
 - **Four tabs, the same on a computer and a phone:** **Today** (your routine), **Exercises**, **Songs** and **History**. Each tab shows one thing; nothing hangs underneath it, and the tabs stay at the top as you scroll. It opens on Today.

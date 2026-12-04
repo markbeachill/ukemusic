@@ -1,20 +1,26 @@
-// The Stage copy on two pages (4.54): the song laid out to fit one page or two, for a music stand
-// with no page to turn. Runs in the page that prints it (main.js renderPdf, printStyle 'stage2'):
-// main.js runs this file there, then calls UkeTwoPager.fit(...).
+// The Stage copy fitted to pages (4.54), for a music stand with no page to turn. Runs in the page
+// that prints it (main.js renderPdf, printStyle 'stage2' or 5.7 'stage1'): main.js runs this file
+// there, then calls UkeTwoPager.fit(...).
 //
 // The document holds the song more than once (renderer: twoPagerDocument): each version is a
-// <div class="tp-variant" data-cols="1|2" data-once="0|1">, the same song laid out for one column
-// or two, and with every chorus, or repeated choruses as "as before". fit() looks for ONE page first
-// (4.55: the whole song in view, if it goes without the text going below the smallest size), then
-// two. For each, it tries these in order and keeps the first that fits:
+// <div class="tp-variant" data-cols="1|2" data-once="0|1" data-chords="own|in">, the same song
+// laid out for one column or two, with every chorus or repeated choruses as "as before", and
+// (5.7, one page only) with the chords in the words. fit() tries these in order and keeps the
+// first that fits (stepsFor):
 //   1. one column, the usual spacing, the text as big as it will go (down to the smallest size);
 //   2. one column, the gaps closed up (blank lines gone, less space between parts);
 //   3. two columns a page, gaps closed;
-//   4. the same with repeated choruses printed once (if the song has any), one column then two.
+//   4. the same with repeated choruses printed once (if the song has any), one column then two;
+//   one page only (5.7):
+//   5. the chords in the words, rather than above them;
+//   6. smaller chord shapes;
+//   7. the part names as small labels in the margin, rather than a line of their own;
+//   8. still too long: the text below the smallest size (down to floorPx), and small: true.
+// "2 pages" (5.7) is the biggest text on two pages or fewer; before 5.7 the two-page copy went on
+// one page whenever it could at the smallest size, which could make the text smaller than needed.
 // At each step the text is the biggest size, in half-pixel steps, that fits. A part (verse,
 // chorus…) is never split across columns or pages unless it's taller than a whole column.
-// If nothing fits even at the smallest size, it takes the fewest pages it can.
-//   -> { cols, once, spacing, px, pages, fits }   and the page is left laid out that way.
+//   -> { cols, once, spacing, px, pages, fits, limit, chordsIn, diagrams, headings, small }
 (function (root) {
   const GUTTER = 22; // between the two columns (px)
 
@@ -105,59 +111,108 @@
     return { pages, colW };
   }
 
-  function setSize(px, spacing) {
+  // 5.7: the levers a step pulls: spacing ('normal' | 'tight'), the chord shapes ('normal' |
+  // 'small') and the part names ('normal' | 'labels': small, sideways in the margin)
+  // (the chords in the words: the Stage format's CSS goes by <html data-stage-format>, so that
+  // changes to 'compact' with them, and back)
+  let ownFormat;
+  function setSize(px, step) {
+    const d = document.documentElement.dataset;
+    if (ownFormat === undefined) ownFormat = d.stageFormat || '';
+    if (ownFormat) d.stageFormat = step.chords === 'in' ? 'compact' : ownFormat;
     document.documentElement.style.setProperty('--stage-size', `${px}px`);
-    document.documentElement.dataset.tpSpacing = spacing;
+    d.tpSpacing = step.spacing;
+    d.tpDiagrams = step.diagrams || 'normal';
+    d.tpHeadings = step.headings || 'normal';
   }
 
-  function fit({ W, H, minPx = 16, maxPx = 20 } = {}) {
-    const variants = [...document.querySelectorAll('.tp-variant')];
-    const probe = document.createElement('div');
-    probe.className = 'tp-probe';
-    document.body.append(probe);
-    const find = (cols, once) => variants.find((v) => Number(v.dataset.cols) === cols && v.dataset.once === once) || null;
-    const hasOnce = variants.some((v) => v.dataset.once === '1');
+  /**
+   * The steps to try, in order, for a page limit. Two pages (and before 5.7, both): the usual
+   * spacing, gaps closed, two columns, repeated choruses once. 5.7, one page: then the chords in
+   * the words, then smaller chord shapes, then the part names as small labels in the margin.
+   */
+  function stepsFor(limit, { hasOnce, hasIn }) {
     const steps = [
       { cols: 1, once: '0', spacing: 'normal' },
       { cols: 1, once: '0', spacing: 'tight' },
       { cols: 2, once: '0', spacing: 'tight' }
     ];
     if (hasOnce) steps.push({ cols: 1, once: '1', spacing: 'tight' }, { cols: 2, once: '1', spacing: 'tight' });
+    if (limit !== 1) return steps.map((s) => ({ chords: 'own', ...s }));
+    const once = hasOnce ? '1' : '0';
+    const chords = hasIn ? 'in' : 'own';
+    if (hasIn) steps.push({ cols: 1, once, spacing: 'tight', chords }, { cols: 2, once, spacing: 'tight', chords });
+    for (const cols of [1, 2]) steps.push({ cols, once, spacing: 'tight', chords, diagrams: 'small' });
+    for (const cols of [1, 2]) steps.push({ cols, once, spacing: 'tight', chords, diagrams: 'small', headings: 'labels' });
+    return steps.map((s) => ({ chords: 'own', ...s }));
+  }
+
+  /**
+   * fit({ W, H, minPx, maxPx, pages, floorPx })
+   *   pages 2 (5.7: "Stage PDF, 2 pages"): the biggest text that goes on two pages or fewer
+   *   pages 1 (5.7: "Stage PDF, 1 page"): always one page; past every lever the text goes below
+   *           minPx (down to floorPx), and small says so
+   */
+  function fit({ W, H, minPx = 16, maxPx = 20, pages: limit = 2, floorPx = 8 } = {}) {
+    ownFormat = undefined;
+    const variants = [...document.querySelectorAll('.tp-variant')];
+    const probe = document.createElement('div');
+    probe.className = 'tp-probe';
+    document.body.append(probe);
+    const chordsOf = (v) => v.dataset.chords || 'own';
+    const find = (step) => variants.find((v) => Number(v.dataset.cols) === step.cols && v.dataset.once === step.once && chordsOf(v) === step.chords) || null;
+    const hasOnce = variants.some((v) => v.dataset.once === '1');
+    const hasIn = variants.some((v) => chordsOf(v) === 'in');
+    const steps = stepsFor(limit, { hasOnce, hasIn });
     const pagesAt = (step, px) => {
-      setSize(px, step.spacing);
-      return pack(find(step.cols, step.once), { W, H, cols: step.cols, probe }).pages.length;
+      setSize(px, step);
+      return pack(find(step), { W, H, cols: step.cols, probe }).pages.length;
     };
-    // The first layout (in the order above) that fits on `limit` pages at the smallest size, with
-    // the biggest text that still fits (half-pixel steps)
-    const fitIn = (limit) => {
+    // the biggest text (half-pixel steps) from lo to hi at which a step goes on `limit` pages
+    const biggest = (step, lo, hi, n) => {
+      if (pagesAt(step, hi) <= n) return hi;
+      while (hi - lo > 0.5) {
+        const mid = Math.round(((lo + hi) / 2) * 2) / 2;
+        if (pagesAt(step, mid) <= n) lo = mid; else hi = mid;
+      }
+      return lo;
+    };
+    // The first layout (in the order above) that fits on `n` pages at the smallest size, with
+    // the biggest text that still fits
+    const fitIn = (n) => {
       for (const step of steps) {
-        if (!find(step.cols, step.once)) continue;
-        if (pagesAt(step, minPx) > limit) continue;
-        let lo = minPx;
-        let hi = maxPx;
-        if (pagesAt(step, hi) <= limit) lo = hi;
-        while (hi - lo > 0.5) {
-          const mid = Math.round(((lo + hi) / 2) * 2) / 2;
-          if (pagesAt(step, mid) <= limit) lo = mid; else hi = mid;
-        }
-        return { ...step, px: lo };
+        if (!find(step)) continue;
+        if (pagesAt(step, minPx) > n) continue;
+        return { ...step, px: biggest(step, minPx, maxPx, n) };
       }
       return null;
     };
-    // One page if it will go (no smaller than the smallest size), otherwise two
-    let chosen = fitIn(1) || fitIn(2);
-    if (!chosen) {
-      // too long for two pages even at the smallest size: the fewest pages
+    let chosen = fitIn(limit);
+    let small = false;
+    if (!chosen && limit === 1) {
+      // 5.7: one page whatever it takes: every lever, then text below the smallest size
       let best = null;
+      for (const step of steps.slice(-2)) {
+        if (!find(step) || pagesAt(step, floorPx) > 1) continue;
+        const px = biggest(step, floorPx, minPx, 1);
+        if (!best || px > best.px) best = { ...step, px };
+      }
+      if (best) { chosen = best; small = true; }
+    }
+    if (!chosen) {
+      // too long even at the smallest size: the fewest pages
+      let best = null;
+      const px = limit === 1 ? floorPx : minPx;
       for (const step of steps) {
-        if (!find(step.cols, step.once)) continue;
-        const n = pagesAt(step, minPx);
-        if (!best || n < best.n) best = { ...step, px: minPx, n };
+        if (!find(step)) continue;
+        const n = pagesAt(step, px);
+        if (!best || n < best.n) best = { ...step, px, n };
       }
       chosen = best;
+      small = limit === 1;
     }
-    setSize(chosen.px, chosen.spacing);
-    const { pages, colW } = pack(find(chosen.cols, chosen.once), { W, H, cols: chosen.cols, probe });
+    setSize(chosen.px, chosen);
+    const { pages, colW } = pack(find(chosen), { W, H, cols: chosen.cols, probe });
     probe.remove();
     // the pages themselves, in place of the versions
     const book = document.createElement('div');
@@ -194,10 +249,13 @@
         if (w > colW + 1) el.style.zoom = String(Math.max(0.5, colW / w));
       }
     }
-    return { cols: chosen.cols, once: chosen.once === '1', spacing: chosen.spacing, px: chosen.px, pages: pages.length, fits: pages.length <= 2 };
+    return {
+      cols: chosen.cols, once: chosen.once === '1', spacing: chosen.spacing, px: chosen.px, pages: pages.length, fits: pages.length <= limit,
+      limit, chordsIn: chosen.chords === 'in', diagrams: chosen.diagrams || 'normal', headings: chosen.headings || 'normal', small
+    };
   }
 
-  const api = { fit, pack, GUTTER };
+  const api = { fit, pack, stepsFor, GUTTER };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.UkeTwoPager = api;
 })(typeof window !== 'undefined' ? window : globalThis);

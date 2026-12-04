@@ -4,6 +4,8 @@
 //   AI_PRACTICE_PROMPT  (4.56) gets a song ready to practise, play along with and learn: the
 //                       timing, the parts, strums, what to check by ear (docs/song-prep-prompt.md);
 //                       4.64: it starts with a menu, so you choose which of those the AI does
+//                       5.7: SongFix's full review merged in (A: a table to approve first), and
+//                       F, fill in what's missing; choice fills in "What I've chosen" (AI Helper)
 //   AI_CHAT_URL         where "Open an AI chat" goes
 // 4.64: the prompts themselves are plain text files in src/ai-prompts/ (one copy each, easy to
 // edit); the web player gets them from web/entry.js, which puts them in its small file system
@@ -15,9 +17,27 @@ const AI_PRACTICE_PROMPT = read('ai-practice.txt');
 
 const AI_CHAT_URL = 'https://claude.ai/new';
 
-/** The practice prompt with what's known filled in: { title, artist, instrument, text } */
-function practicePrompt({ title = '', artist = '', instrument = '', text = '' } = {}) {
+/**
+ * 5.7: "What I've chosen", from the AI Helper: 'F' (fill in what's missing), 'A' (the full review)
+ * or the numbers ([1, 2, 5]); missing: what the song lacks, in words (['a strum', 'a tempo'])
+ */
+function choiceLine(choice, missing = []) {
+  if (!choice || (Array.isArray(choice) && !choice.length)) return '';
+  const nums = Array.isArray(choice) ? [...new Set([1, ...choice.map(Number).filter((n) => n >= 1 && n <= 7)])].sort((a, b) => a - b) : null;
+  let line = nums ? nums.join(' ') : String(choice).toUpperCase();
+  if (line === 'F') line += missing.length ? `. This song has no ${listWords(missing)} yet.` : '. The song looks complete: check what it has and fill any gap you find.';
+  else if (line === 'A') line += '. The full review, with the table first.';
+  return line;
+}
+function listWords(items) {
+  return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} or ${items[items.length - 1]}`;
+}
+
+/** The practice prompt with what's known filled in: { title, artist, instrument, text, choice, missing } */
+function practicePrompt({ title = '', artist = '', instrument = '', text = '', choice = null, missing = [] } = {}) {
   let out = AI_PRACTICE_PROMPT;
+  const chosen = choiceLine(choice, missing);
+  if (chosen) out = out.replace("What I've chosen:", `What I've chosen: ${chosen}`);
   const who = [title, artist].filter(Boolean).join(', ');
   if (who) out = out.replace('- Song and artist:', `- Song and artist: ${who}`);
   if (instrument) out = out.replace(/- Instrument: ukulele \(GCEA\)[^\n]*/, `- Instrument: ${instrument}`);
@@ -25,4 +45,4 @@ function practicePrompt({ title = '', artist = '', instrument = '', text = '' } 
   return out;
 }
 
-module.exports = { AI_PROMPT, AI_PRACTICE_PROMPT, AI_CHAT_URL, practicePrompt };
+module.exports = { AI_PROMPT, AI_PRACTICE_PROMPT, AI_CHAT_URL, practicePrompt, choiceLine };

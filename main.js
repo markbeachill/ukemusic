@@ -850,8 +850,10 @@ function registerIpc() {
   let lastStageFit = null;
   let lastTwoPager = null;
   async function renderPdf(html, pageSize = 'A4', printStyle = 'standard') {
-    // 4.54: the two-page Stage copy prints like a Stage copy, laid out by src/two-pager.js first
-    const twoPager = printStyle === 'stage2';
+    // 4.54: the two-page Stage copy prints like a Stage copy, laid out by src/two-pager.js first;
+    // 5.7: so does the one-page copy ('stage1')
+    const pageLimit = printStyle === 'stage1' ? 1 : 2;
+    const twoPager = printStyle === 'stage2' || printStyle === 'stage1';
     if (twoPager) printStyle = 'stage';
     const fitSetting = printStyle === 'stage' ? await readConfigObject().then((r) => r?.config?.export?.stage_fit).catch(() => true) : false;
     const fitStage = !twoPager && printStyle === 'stage' && fitSetting !== false && String(fitSetting) !== 'false';
@@ -897,8 +899,8 @@ function registerIpc() {
         await printWindow.webContents.executeJavaScript(`${source}\n;0`);
         const maxPx = await printWindow.webContents.executeJavaScript("parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stage-size')) || 18");
         const minPx = await printWindow.webContents.executeJavaScript("Number(document.documentElement.dataset.tpMin) || 16");
-        lastTwoPager = await printWindow.webContents.executeJavaScript(`UkeTwoPager.fit({ W: Math.min(document.documentElement.clientWidth, ${contentWidth}), H: ${contentHeight - 8}, minPx: ${minPx}, maxPx: ${maxPx} })`);
-        log.info('main', `Two-page Stage PDF: ${JSON.stringify(lastTwoPager)}`);
+        lastTwoPager = await printWindow.webContents.executeJavaScript(`UkeTwoPager.fit({ W: Math.min(document.documentElement.clientWidth, ${contentWidth}), H: ${contentHeight - 8}, minPx: ${minPx}, maxPx: ${maxPx}, pages: ${pageLimit} })`);
+        log.info('main', `Stage PDF, ${pageLimit} page${pageLimit === 1 ? '' : 's'}: ${JSON.stringify(lastTwoPager)}`);
         return await print();
       }
       await keepTogether();
@@ -954,7 +956,7 @@ function registerIpc() {
     return target;
   });
 
-  // 4.54: how the last two-page Stage copy came out: { cols, once, spacing, px, pages, fits }
+  // 4.54: how the last two-page (5.7: or one-page) Stage copy came out: { cols, once, spacing, px, pages, fits, limit, small… }
   handle('song:twoPagerResult', async () => lastTwoPager);
   handle('song:exportPdf', async (_event, { folder, subfolder, fileName, html, pageSize = 'A4', printStyle = 'standard' } = {}) => {
     const pdf = await renderPdf(html, pageSize, printStyle);

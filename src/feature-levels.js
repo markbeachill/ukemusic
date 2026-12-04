@@ -55,7 +55,7 @@
     { id: 'exportKeys', app: 'desktop', where: 'Export', name: 'Keys to export in', level: 'all' },
     { id: 'sectionNames', app: 'desktop', where: 'Export', name: 'Section names', level: 'all' },
     { id: 'stage', app: 'both', where: 'Export; web: Settings', name: 'Stage copies', level: 'all' },
-    { id: 'twoPage', app: 'desktop', where: 'Export', name: 'Two-page Stage', level: 'all' },
+    { id: 'twoPage', app: 'desktop', where: 'Export', name: 'Stage PDF, 1 page and 2 pages', level: 'all' },
     { id: 'exportMore', app: 'desktop', where: 'Export', name: 'More formats: web page, text, ChordPro, words only, learn and pick sheets', level: 'all' },
     { id: 'aiChat', app: 'both', where: 'Export; web: Edit → Help from an AI chat', name: 'The song for an AI chat: copy it with its settings, notes and plan, or save a zip; bring back what the chat returned, checked', level: 'all' }, // 4.99.24, 4.99.25
     // ── Desktop: Play ──
@@ -89,6 +89,7 @@
     { id: 'songPracticePlan', app: 'both', where: 'My Practice → Songs → Change steps (the song\'s Practice tab opens it)', name: 'A song\'s own practice plan, to change', level: 'all' }, // 4.99.17
     { id: 'songExports', app: 'desktop', where: 'the song: Exports tab', name: 'Exports', level: 'simple' },
     { id: 'songChordPro', app: 'desktop', where: 'the song: ChordPro tab', name: 'ChordPro fields', level: 'simple' },
+    { id: 'aiHelper', app: 'both', where: 'the song: AI Helper tab; web: Edit → Help from an AI chat', name: 'AI Helper: what the song is missing (strum, tempo, time, chord lengths), filled in with an AI chat', level: 'all' }, // 5.7
     // ── Settings (greyed in the simple view, not hidden) ──
     { id: 'setSongCustom', app: 'desktop', where: 'Settings', name: 'Settings: custom for this song', level: 'all', grey: true },
     { id: 'setSongFonts', app: 'desktop', where: 'Settings', name: 'Settings: font for this song', level: 'all', grey: true },

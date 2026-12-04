@@ -793,6 +793,17 @@
       .ex-frame[hidden], .ex-text[hidden] { display: none; }
       .ex-text { margin: 0; padding: 10px 12px; overflow: auto; font: 13px/1.45 Consolas, "Courier New", monospace; white-space: pre-wrap; }
       .links-pane h3 { margin: 0 0 10px; font-size: 16px; color: var(--edit-green); }
+      /* 5.7: the AI Helper tab */
+      .ai-helper-pane h3 { margin: 0 0 10px; font-size: 16px; color: var(--edit-green); }
+      .ai-helper-pane h4 { margin: 16px 0 6px; font-size: 14px; }
+      .ai-helper-missing { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+      .ai-helper-missing li::before { content: "✓"; display: inline-block; width: 1.4em; color: var(--edit-green); font-weight: 700; }
+      .ai-helper-missing li.missing::before { content: "✗"; color: #c0392b; }
+      .ai-helper-choice { display: grid; gap: 6px; }
+      .ai-helper-picks { display: flex; flex-wrap: wrap; gap: 4px 14px; padding-left: 24px; }
+      .ai-helper-picks:has(input:disabled) { opacity: 0.55; }
+      .ai-helper-steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+      .ai-helper-steps button { margin: 2px 4px 2px 0; }
       /* 4.99.17: the song's practice plan */
       .plan-head, .plan-edit-head, .plan-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: 760px; }
       .plan-pane h3 { margin: 0; font-size: 16px; color: var(--edit-green); }
@@ -3026,7 +3037,7 @@
           <div class="ribbon-panel" data-ribbon-panel="export" role="tabpanel" hidden>
             <div class="rib-group" data-feature="export">
               <div class="rib-items">
-                <button id="exportNowButton" class="rib-button" type="button" data-icon="export" title="Export this song: chord sheet PDF, Stage PDF, two-page Stage PDF and more">Export now</button>
+                <button id="exportNowButton" class="rib-button" type="button" data-icon="export" title="Export this song: chord sheet PDF, Stage PDF, Stage PDF on 1 or 2 pages and more">Export now</button>
                 <button id="openExportsButton" class="rib-button" type="button" data-icon="folder" title="Open this song's exports folder">Exports folder</button>
               </div>
               <span class="rib-label">Export</span>
@@ -3034,7 +3045,7 @@
             <div class="rib-group" data-feature="aiChat">
               <div class="rib-items">
                 <button id="aiCopyButton" class="rib-button" type="button" data-icon="paste" title="Copy the song, its settings, notes and plan, with the prompt, for an AI chat">Copy for AI chat</button>
-                <button id="aiZipButton" class="rib-button" type="button" data-icon="export" title="Save the song's folder as a zip with the prompt, for an AI chat or web player">AI chat zip</button>
+                <button id="aiZipButton" class="rib-button" type="button" data-icon="export" title="Save the song's files as a zip, and copy the prompt to paste with it">AI chat zip</button>
                 <button id="aiBackButton" class="rib-button" type="button" data-icon="import" title="Bring back what an AI chat returned: see what would change, use what you tick">Bring back</button>
               </div>
               <span class="rib-label">AI chat</span>
@@ -3097,7 +3108,7 @@
             <div class="rib-group" data-feature="twoPage">
               <div class="rib-items">
                 <div class="rib-col">
-                  <div class="rib-field" title="Where the chords go on the two-page Stage PDF">
+                  <div class="rib-field" title="Where the chords go on the Stage PDF, 1 page and 2 pages">
                     <label for="ribTwoChords">Chords</label>
                     <select id="ribTwoChords" data-config-path="export.stage_two_chords">
                       <option value="above">Above the words</option>
@@ -3105,7 +3116,7 @@
                       <option value="format">As Stage format</option>
                     </select>
                   </div>
-                  <div class="rib-field" title="As big as fits on one page (or two), but no smaller than this">
+                  <div class="rib-field" title="As big as fits, but no smaller (1 page goes smaller if it must)">
                     <label for="ribTwoMin">Smallest</label>
                     <select id="ribTwoMin" data-config-path="export.stage_two_min">
                       <option value="11">11 pt</option>
@@ -3116,7 +3127,7 @@
                   </div>
                 </div>
               </div>
-              <span class="rib-label" data-scope-label="all">Two-page Stage</span>
+              <span class="rib-label" data-scope-label="all">Stage on 1 or 2 pages</span>
             </div>
           </div>
 
@@ -3368,6 +3379,7 @@
             <button id="tabExports" data-feature="songExports" type="button" role="tab" title="Everything exported for this song: look at it, see what's out of date, delete it"><span data-icon="export"></span><span class="rail-label">Exports</span></button>
             <button id="tabNotes" type="button" role="tab" title="Your notes on the song, and its history"><span data-icon="note"></span><span class="rail-label">Notes</span></button>
             <button id="tabPractice" data-feature="songPracticePlan" type="button" role="tab" title="Practise this song in My Practice: its steps (shapes, hard changes, strum, then the song). Change steps there makes the plan your own (a club leader's plan for the group, say)"><span data-icon="plan"></span><span class="rail-label">Practice</span></button>
+            <button id="tabAiHelper" data-feature="aiHelper" type="button" role="tab" title="AI Helper: see what the song is missing (strum, tempo, time, chord lengths) and fill it in with an AI chat: copy the prompt with the song, paste it in the chat, bring back the answer"><span data-icon="convert"></span><span class="rail-label">AI Helper</span></button>
             <button id="tabChordPro" data-feature="songChordPro" type="button" role="tab" title="The song's ChordPro fields: everything from an imported ChordPro file is kept here, and written out again in ChordPro exports"><span data-icon="cho"></span><span class="rail-label">ChordPro</span></button>
             <span id="notesStatus" class="notes-status"></span>
             <button id="panelToggle" class="rail-toggle" type="button" data-read-only title="Hide this column, so the song has the width"><span data-icon="chevronLeft"></span><span class="rail-label">Hide</span></button>
@@ -3414,6 +3426,34 @@
                 <span id="planSaved" class="muted"></span>
               </div>
               <p class="details-hint">One line per step: minutes, what to do, <b>at</b> a tempo (60, or 70% of the song's), and <b>;</b> a note shown while you practise it. Words before the steps are shown when the plan starts; <b>Then:</b> at the end. <b>Shapes</b>, <b>Hard changes</b>, <b>Strum</b> and <b>Chords in order</b> on their own follow the song; with chords or a strum they stay as you write them. Kept in learn/practice-plan.txt in the song's folder.</p>
+            </div>
+            <div id="aiHelperPane" class="details-pane ai-helper-pane" hidden>
+              <h3>AI Helper</h3>
+              <p class="details-hint">An AI chat (Claude, ChatGPT, Gemini…) can fill in what a chord sheet leaves out. ukemusic writes the prompt for you, with the song in it.</p>
+              <h4>What this song is missing</h4>
+              <ul id="aiHelperMissing" class="ai-helper-missing"></ul>
+              <h4>What the AI should do</h4>
+              <div class="ai-helper-choice" role="radiogroup" aria-label="What the AI should do">
+                <label><input type="radio" name="aiHelperChoice" value="F" checked> <b>Fill in what's missing</b>, and nothing else</label>
+                <label><input type="radio" name="aiHelperChoice" value="A"> <b>Full review</b>: timing, parts, chords, strums, holds, tempo and details, with a table of changes to approve first</label>
+                <label><input type="radio" name="aiHelperChoice" value="pick"> <b>Pick checks</b>:</label>
+                <div id="aiHelperPicks" class="ai-helper-picks">
+                  <label><input type="checkbox" value="2"> Timing</label>
+                  <label><input type="checkbox" value="3"> Parts</label>
+                  <label><input type="checkbox" value="4"> Chords</label>
+                  <label><input type="checkbox" value="5"> Strums</label>
+                  <label><input type="checkbox" value="6" checked> Check by ear</label>
+                  <label><input type="checkbox" value="7"> Practice notes</label>
+                </div>
+              </div>
+              <h4>Then</h4>
+              <ol class="ai-helper-steps">
+                <li><button id="aiHelperCopy" type="button" class="primary">Copy the prompt with the song</button> to paste it all in. Or, for a chat that takes files: <button id="aiHelperZip" type="button">Save the song as a zip</button> (its files only) and <button id="aiHelperZipPrompt" type="button">Copy the prompt for the zip</button></li>
+                <li><a id="aiHelperOpen" href="https://claude.ai/new" target="_blank" rel="noopener">Open an AI chat</a>, paste the prompt (and attach the zip, if you saved one), and send it.</li>
+                <li>Copy the chat's answer (or save the files it gives back).</li>
+                <li><button id="aiHelperBack" type="button">Bring back the answer…</button> It shows what would change before anything does.</li>
+              </ol>
+              <p id="aiHelperStatus" class="details-hint" role="status"></p>
             </div>
             <div id="linksPane" class="details-pane links-pane" hidden>
               <p id="linksNoSong" class="details-hint" hidden>Save the song first: its links are kept with it.</p>
@@ -3825,7 +3865,7 @@
                         <p class="help">Only parts the song marks with a heading ([[Chorus]], [[Refrain]]…) and only when the words and chords are exactly the same: a chorus that changes is printed in full. A song with no headings is always printed in full (Write → Patterns → "Write the part names into the song" adds them).</p>
                       </div>
                       <div class="field">
-                        <span class="field-label">Two-page Stage PDF (also on the ribbon: Export → Two-page Stage)</span>
+                        <span class="field-label">Stage PDF, 1 page and 2 pages (also on the ribbon: Export → Stage on 1 or 2 pages)</span>
                         <div class="gig-row">
                           <label for="export-stage_two_chords">Chords</label>
                           <select id="export-stage_two_chords" data-config-path="export.stage_two_chords">
@@ -3841,7 +3881,7 @@
                             <option value="14">14 pt</option>
                           </select>
                         </div>
-                        <p class="help">The song is fitted to <strong>one page</strong> if it will go without the text getting smaller than the smallest size here, otherwise to two. Each time it tries, in this order, stopping as soon as it fits: the text as big as will go (down to the smallest size here); then the gaps closed up (no blank lines, less space between parts); then two columns a page; then a repeated chorus printed once ("as before"). A part is never split across columns or pages unless it's taller than a whole column. The words are bold, so the smaller sizes stay easy to read. A song too long even then takes a third page.</p>
+                        <p class="help"><strong>2 pages</strong> fits the song on two pages or fewer, with the text as big as will go (but no smaller than the smallest size here). <strong>1 page</strong> always fits it on one page. Each tries, in this order, stopping as soon as it fits: the text as big as will go; then the gaps closed up (no blank lines, less space between parts); then two columns a page; then a repeated chorus printed once ("as before"). 1 page then goes on: the chords in the words (unless you chose Above the words), smaller chord diagrams, the part names as small labels in the margin, and last of all smaller text than the smallest size, and the export says so. A part is never split across columns or pages unless it's taller than a whole column. The words are bold, so the smaller sizes stay easy to read.</p>
                       </div>
                       <div class="field">
                         <label class="check-line"><input id="export-stage_fit" type="checkbox" data-config-path="export.stage_fit" /> Shrink to fit fewer pages</label>
@@ -4270,7 +4310,8 @@
         <p id="exportWhere" class="dialog-note"></p>
         <label class="export-main"><input type="checkbox" name="format" value="sheet_pdf" /> <strong>Chord sheet PDF</strong> — for printing, in your style set (in the <em>Song</em> folder, or the key's own folder)</label>
         <label class="export-main" data-feature="stage"><input type="checkbox" name="format" value="sheet_stage" /> <strong>Stage PDF</strong> — big and bold, for playing from (in the <em>Stage</em> folder)</label>
-        <label class="export-main" data-feature="twoPage" title="Chords above or in the words, and the smallest text: ribbon → Export → Two-page Stage"><input type="checkbox" name="format" value="sheet_stage2" /> <strong>Two-page Stage PDF</strong> — on one page if it fits, otherwise two, for a music stand with no page to turn (in the <em>Stage</em> folder)</label>
+        <label class="export-main" data-feature="twoPage" title="Chords above or in the words, and the smallest text: ribbon → Export → Stage on 1 or 2 pages"><input type="checkbox" name="format" value="sheet_stage2" /> <strong>Stage PDF, 2 pages</strong> — as big as fits on two pages (or one), for a music stand with no page to turn (in the <em>Stage</em> folder)</label>
+        <label class="export-main" data-feature="twoPage" title="Always one page: gaps closed, columns, chorus once, chords in the words, smaller chord diagrams, part names in the margin, then smaller text. Settings: ribbon → Export → Stage on 1 or 2 pages"><input type="checkbox" name="format" value="sheet_stage1" /> <strong>Stage PDF, 1 page</strong> — the whole song on one page, however small it has to get; it says when the text is small (in the <em>Stage</em> folder)</label>
         <details id="exportMore" class="export-more" data-feature="exportMore">
           <summary>More formats</summary>
           <div class="export-grid">
@@ -6803,10 +6844,20 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
       html[data-tp-spacing="tight"] .chord-table td.chord, html[data-tp-spacing="tight"] .chord-table .chord-row td { padding-top: 0.15em !important; }
       html[data-tp-spacing="tight"] .chord-table td.lyric, html[data-tp-spacing="tight"] .chord-table .lyric-row td { padding-bottom: 0.05em !important; }
       html[data-tp-spacing="tight"] .section { margin-bottom: 0.15em !important; }
-      html[data-tp-spacing="tight"] .chord-diagrams { margin-bottom: 0.3em !important; }`;
-        function twoPagerDocument(semitones, config) {
+      html[data-tp-spacing="tight"] .chord-diagrams { margin-bottom: 0.3em !important; }
+      /* 5.7, one page: smaller chord diagrams; the part names small and sideways in the margin */
+      html[data-tp-diagrams="small"] .chord-diagram svg { width: calc(var(--diagram-size, 60px) * 0.62) !important; }
+      html[data-tp-diagrams="small"] .chord-diagrams { gap: 4px !important; }
+      html[data-tp-headings="labels"] .song-section { position: relative; padding-left: 1.35em; }
+      html[data-tp-headings="labels"] .song-section h2.section { position: absolute; left: 0; top: 0; margin: 0 !important; font-size: 0.62em !important; line-height: 1 !important; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; max-height: 100%; overflow: hidden; }`;
+        // 5.7: onePage adds a version with the chords in the words (unless Above the words was chosen),
+        // for "Stage PDF, 1 page" to fall back on
+        function twoPagerDocument(semitones, config, { onePage = false } = {}) {
           const fmt = twoPagerFormat(config);
-          const cfg = mergeConfig(config, { export: { stage_format: fmt } });
+          const formats = [['own', fmt]];
+          if (onePage && fmt !== 'compact' && config?.export?.stage_two_chords !== 'above') formats.push(['in', 'compact']);
+          const cfgOwn = mergeConfig(config, { export: { stage_format: fmt } });
+          const cfg = cfgOwn;
           const minPx = twoPagerMinPx(config);
           const pageW = ((state.config?.export?.pdf_page_size === 'Letter' ? 8.5 : 8.27) - 1.2) * 96;
           const colW = (pageW - 22) / 2;
@@ -6820,7 +6871,8 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           for (const [onceFlag, text] of texts) {
             let ir = window.ukemusic.transposeIR(window.ukemusic.parseSong(text, getParserOptions()), semitones - songCapo(config), transposeOptions());
             if (!tabInPrint) ir = withoutTab(ir);
-            for (const cols of [1, 2]) {
+            for (const [chordsFlag, chordFmt] of formats) for (const cols of [1, 2]) {
+              const cfg = chordFmt === fmt ? cfgOwn : mergeConfig(cfgOwn, { export: { stage_format: chordFmt } });
               let options = renderOptions(cfg);
               options.tune = { ...(options.tune || {}), shift: semitones, key: keyAfter(semitones)?.name || '', keyGuessed: songKey()?.guessed === true };
               if (options.layout === 'lines') options.maxLineChars = maxLineChars('stage');
@@ -6829,9 +6881,9 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
                 // narrower columns, but the text may be smaller: as many letters as fit at the smallest size
                 options.maxLineChars = options.layout === 'lines'
                   ? Math.max(18, Math.floor(maxLineChars('stage') * (colW / pageW) * (stageSettings().size / minPx)))
-                  : window.ukemusic.stageFormats.charsAcross(fmt, { pageWidthPx: colW, sizePx: minPx, monospaceChars: maxLineChars('stage') });
+                  : window.ukemusic.stageFormats.charsAcross(chordFmt, { pageWidthPx: colW, sizePx: minPx, monospaceChars: maxLineChars('stage') });
               }
-              markup += `<div class="tp-variant" data-cols="${cols}" data-once="${onceFlag}">${exportHeader(semitones, cfg)}${window.ukemusic.renderHTML(ir, options)}${window.ukemusic.shorthandKeyHtml(ir)}${sheetUpdated(cfg)}</div>`;
+              markup += `<div class="tp-variant" data-cols="${cols}" data-once="${onceFlag}" data-chords="${chordsFlag}">${exportHeader(semitones, cfg)}${window.ukemusic.renderHTML(ir, options)}${window.ukemusic.shorthandKeyHtml(ir)}${sheetUpdated(cfg)}</div>`;
             }
           }
           const title = semitones ? `${state.song.title} — ${keyLabel(semitones)}` : state.song.title;
@@ -6895,7 +6947,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           if (exportRecording) exportRecording.entries.push({ rel: `${subfolder}/${fileName}`, details: { ...exportRecording.details, page: pageSize } });
           // 4.22: every Stage PDF also goes in the gig folder, if there is one
           const gig = state.config?.export?.gig_folder;
-          if ((printStyle === 'stage' || printStyle === 'stage2') && gig && state.config?.export?.gig_copy !== false && target) {
+          if ((printStyle === 'stage' || printStyle === 'stage2' || printStyle === 'stage1') && gig && state.config?.export?.gig_copy !== false && target) {
             try { await window.ukemusic.exportsCopyTo({ from: target, folder: gig, name: fileName }); if (exportRecording) exportRecording.gig += 1; } catch (error) { window.ukemusicLogError('Could not copy to the gig folder', error); }
           }
         }
@@ -6931,6 +6983,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         }
 
         // formats: sheet_pdf (song copy), sheet_stage (Stage copy), sheet_stage2 (Stage on two pages),
+        // sheet_stage1 (5.7: Stage on one page),
         // sheet_html (both copies), sheet_md, sheet_cho, lyrics_pdf, lyrics_txt, lyrics_html
         const PRINT_STYLES = ['standard', 'stage'];
         const STAGE_FOLDER = 'Stage';
@@ -6961,7 +7014,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
 
         // 4.54: the Stage PDF is its own choice (it used to come with the chord sheet PDF). A usual
         // list saved before then that has the chord sheet PDF gets the Stage PDF too, as it did.
-        const MAIN_FORMATS = ['sheet_pdf', 'sheet_stage', 'sheet_stage2'];
+        const MAIN_FORMATS = ['sheet_pdf', 'sheet_stage', 'sheet_stage2', 'sheet_stage1'];
         function usualFormats(config) {
           const usual = String(config?.export?.usual_formats || '').split(',').map((x) => x.trim()).filter(Boolean);
           if (!usual.length) return ['sheet_pdf', 'sheet_stage'];
@@ -6993,6 +7046,12 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
                 exportRecording.details = { ...exportDetails('stage', semitones, config), kind: 'stage2' };
                 await writePdf(STAGE_FOLDER, name('pdf').replace(/\.pdf$/i, ' (stage, two pages).pdf'), twoPagerDocument(semitones, config), written, 'stage2');
                 try { state.lastTwoPager = await window.ukemusic.twoPagerResult(); } catch (_e) { state.lastTwoPager = null; }
+              }
+              // 5.7: the Stage copy on one page, whatever it takes
+              if (formats.includes('sheet_stage1')) {
+                exportRecording.details = { ...exportDetails('stage', semitones, config), kind: 'stage1' };
+                await writePdf(STAGE_FOLDER, name('pdf').replace(/\.pdf$/i, ' (stage, one page).pdf'), twoPagerDocument(semitones, config, { onePage: true }), written, 'stage1');
+                try { state.lastOnePager = await window.ukemusic.twoPagerResult(); } catch (_e) { state.lastOnePager = null; }
               }
               { const d = exportDetails('standard', semitones, config); exportRecording.details = { app: d.app, kind: d.kind, look: d.look, key: d.key }; }
               if (formats.includes('sheet_md')) {
@@ -7146,10 +7205,12 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           showToast('Exporting…', { busy: true });
           try {
             state.lastTwoPager = null;
+            state.lastOnePager = null;
             const written = await runExport(choice);
             // 4.54: say when the two-page Stage copy couldn't get onto two pages
             const two = state.lastTwoPager;
-            const twoNote = two && !two.fits ? ` The Two-page Stage PDF needed ${two.pages} pages even at the smallest text: choose chords in the words, or a smaller smallest text (ribbon → Export → Two-page Stage).` : '';
+            let twoNote = two && !two.fits ? ` The Stage PDF, 2 pages needed ${two.pages} pages even at the smallest text: choose chords in the words, a smaller smallest text (ribbon → Export → Stage on 1 or 2 pages), or Stage PDF, 1 page.` : '';
+            twoNote += onePagerNote(state.lastOnePager);
             showToast(
               `Export complete — ${written.length} file${written.length === 1 ? '' : 's'} saved`,
               { detail: (written.length === 1 ? `exports\\${written[0]}` : `in this song's exports folder${(choice.formats.includes('learn_sheet') || choice.formats.includes('pick_sheet')) ? ' (learn and pick sheets in its learn folder)' : ''}`) + twoNote, action: 'Open folder', onAction: openExports }
@@ -7571,12 +7632,20 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           });
         });
 
+        // 5.7: what to say about the Stage PDF, 1 page: small text, or a song that still needed more
+        function onePagerNote(one) {
+          if (!one) return '';
+          const pt = Math.round(one.px * 0.75 * 2) / 2;
+          if (!one.fits) return ` The Stage PDF, 1 page still needed ${one.pages} pages, even with the text at ${pt} pt: this song is too long for one page.`;
+          if (one.small) return ` The Stage PDF, 1 page fitted on one page, but the text is small (${pt} pt).`;
+          return '';
+        }
         // Gig folder and usual formats (4.22)
         function refreshExportPlaces() {
           const gig = state.config?.export?.gig_folder || '';
           document.getElementById('gigFolderPath').textContent = gig || 'Not chosen';
           document.getElementById('gigFolderClear').disabled = !gig;
-          const names = { sheet_stage: 'Stage PDF', sheet_stage2: 'two-page Stage PDF', sheet_pdf: 'sheet PDF', sheet_html: 'sheet web page', sheet_md: 'Markdown', sheet_cho: 'ChordPro', lyrics_pdf: 'lyrics PDF', lyrics_txt: 'lyrics text', lyrics_html: 'lyrics web page' };
+          const names = { sheet_stage: 'Stage PDF', sheet_stage2: 'Stage PDF, 2 pages', sheet_stage1: 'Stage PDF, 1 page', sheet_pdf: 'sheet PDF', sheet_html: 'sheet web page', sheet_md: 'Markdown', sheet_cho: 'ChordPro', lyrics_pdf: 'lyrics PDF', lyrics_txt: 'lyrics text', lyrics_html: 'lyrics web page' };
           const usual = String(state.config?.export?.usual_formats || '').trim() ? usualFormats(state.config) : [];
           document.getElementById('usualFormatsText').textContent = usual.length ? `Ticked: ${usual.map((u) => names[u] || u).join(', ')}` : 'The chord sheet PDF and the Stage PDF';
         }
@@ -12998,9 +13067,13 @@ function showTab(tab) {
           const links = tab === 'links';
           const exportsTab = tab === 'exports';
           const chordProTab = tab === 'chordpro';
+          const aiHelperTab = tab === 'aihelper';
           // 5.6: the song's Practice tab opens My Practice on this song (its steps are changed there)
           if (tab === 'plan') { practiseSongPlan(); return; }
-          const song = !notes && !details && !links && !exportsTab && !chordProTab;
+          const song = !notes && !details && !links && !exportsTab && !chordProTab && !aiHelperTab;
+          document.getElementById('tabAiHelper').classList.toggle('active', aiHelperTab);
+          document.getElementById('aiHelperPane').hidden = !aiHelperTab;
+          if (aiHelperTab) renderAiHelper();
           document.getElementById('tabChordPro').classList.toggle('active', chordProTab);
           document.getElementById('chordProPane').hidden = !chordProTab;
           if (chordProTab) renderChordProTab();
@@ -13030,12 +13103,13 @@ function showTab(tab) {
         document.getElementById('tabSong').addEventListener('click', () => showTab('song'));
         document.getElementById('tabNotes').addEventListener('click', () => showTab('notes'));
         // 4.95.1: the tab you read while not editing is the one you come back to
-        for (const [id, tab] of [['tabNotes', 'notes'], ['tabDetails', 'details'], ['tabLinks', 'links'], ['tabExports', 'exports'], ['tabChordPro', 'chordpro']]) document.getElementById(id).addEventListener('click', () => { if (!isEditing()) state.readingTab = tab; });
+        for (const [id, tab] of [['tabNotes', 'notes'], ['tabDetails', 'details'], ['tabLinks', 'links'], ['tabExports', 'exports'], ['tabChordPro', 'chordpro'], ['tabAiHelper', 'aihelper']]) document.getElementById(id).addEventListener('click', () => { if (!isEditing()) state.readingTab = tab; });
         document.getElementById('tabDetails').addEventListener('click', () => showTab('details'));
         document.getElementById('tabLinks').addEventListener('click', () => showTab('links'));
         document.getElementById('tabExports').addEventListener('click', () => showTab('exports'));
         document.getElementById('tabChordPro').addEventListener('click', () => showTab('chordpro'));
         document.getElementById('tabPractice').addEventListener('click', () => showTab('plan'));
+        document.getElementById('tabAiHelper').addEventListener('click', () => showTab('aihelper'));
 
         // 4.98: reading, the song's column can be hidden so the sheet has the width. Click the open
         // tab (or Hide) to hide it; any tab shows it again. Kept between songs; until you choose, it
@@ -17199,11 +17273,78 @@ ${entries.some((e) => e.missing) ? `<p class="missing">Not found (renamed or del
           try {
             const song = await aiBundleSong();
             const file = await window.ukemusic.saveAiZip({ folder: state.song.folder, fileName: window.ukemusic.aiBundle.zipName(song), bytes: window.ukemusic.aiBundle.zip(song) });
-            setStatusMessage(`Saved ${String(file).split(/[\\/]/).pop()} in the song's exports folder: attach it to an AI chat.`);
+            // 5.7: the zip is the song's files only; its prompt goes on the clipboard
+            const copied = await copyAiText(window.ukemusic.aiBundle.zipPrompt(song));
+            setStatusMessage(`Saved ${String(file).split(/[\\/]/).pop()} in the song's exports folder.${copied ? ' The prompt is copied: paste it into an AI chat and attach the zip.' : ''}`);
           } catch (error) {
             setStatusMessage(`Couldn't save the zip: ${error.message}`);
           }
         });
+
+        // 5.7: the AI Helper tab: what the song is missing (src/ai-helper.js), and the prompt with the
+        // menu answered (F: fill in what's missing; A: the full review; or the checks picked)
+        function aiHelperChoice() {
+          const picked = document.querySelector('input[name="aiHelperChoice"]:checked')?.value || 'F';
+          if (picked !== 'pick') return picked;
+          return [...document.querySelectorAll('#aiHelperPicks input:checked')].map((i) => Number(i.value));
+        }
+        function renderAiHelper() {
+          const list = document.getElementById('aiHelperMissing');
+          const gaps = window.ukemusic.aiHelper.missing(getEditorValue());
+          const rows = [
+            ['strum', 'The strum', ''],
+            ['tempo', 'The tempo', ''],
+            ['time', 'The time', ' (3/4, 4/4…)'],
+            ['lengths', 'Chord lengths', ' (every chord plays one bar)']
+          ];
+          list.replaceChildren(...rows.map(([key, name, why]) => Object.assign(document.createElement('li'), {
+            className: gaps[key] ? 'missing' : '',
+            textContent: gaps[key] ? `${name}: missing${why}` : `${name}: there`
+          })));
+          const picks = document.querySelector('input[name="aiHelperChoice"][value="pick"]').checked;
+          for (const box of document.querySelectorAll('#aiHelperPicks input')) box.disabled = !picks;
+          document.getElementById('aiHelperStatus').textContent = gaps.items.length
+            ? 'Fill in what\'s missing asks the chat for these and leaves the rest of the song as it is.'
+            : 'Nothing looks missing. A full review checks the timing, chords and parts against the song.';
+        }
+        for (const radio of document.querySelectorAll('input[name="aiHelperChoice"]')) radio.addEventListener('change', renderAiHelper);
+        async function aiHelperSong() {
+          const song = await aiBundleSong();
+          return { ...song, choice: aiHelperChoice(), missing: window.ukemusic.aiHelper.missing(song.text).words };
+        }
+        document.getElementById('aiHelperCopy').addEventListener('click', async (event) => {
+          const button = event.currentTarget;
+          if (!state.song) { setStatusMessage('Open a song first.'); return; }
+          const text = window.ukemusic.aiBundle.text(await aiHelperSong());
+          let done = window.ukemusic.copyText(text);
+          if (!done) { try { await navigator.clipboard.writeText(text); done = true; } catch (_e) { /* no clipboard */ } }
+          button.textContent = done ? 'Copied ✓' : 'Couldn\'t copy';
+          document.getElementById('aiHelperStatus').textContent = done ? 'Copied: now open an AI chat and paste it in.' : 'Couldn\'t copy to the clipboard.';
+          setTimeout(() => { button.textContent = 'Copy the prompt with the song'; }, 2200);
+        });
+        document.getElementById('aiHelperZip').addEventListener('click', async () => {
+          if (!state.song) { setStatusMessage('Open a song first.'); return; }
+          try {
+            const song = await aiHelperSong();
+            const file = await window.ukemusic.saveAiZip({ folder: state.song.folder, fileName: window.ukemusic.aiBundle.zipName(song), bytes: window.ukemusic.aiBundle.zip(song) });
+            document.getElementById('aiHelperStatus').textContent = `Saved ${String(file).split(/[\\/]/).pop()} in the song's exports folder (the song's files only). Now copy the prompt for the zip, paste it into the chat and attach the zip.`;
+          } catch (error) {
+            document.getElementById('aiHelperStatus').textContent = `Couldn't save the zip: ${error.message}`;
+          }
+        });
+        document.getElementById('aiHelperZipPrompt').addEventListener('click', async (event) => {
+          const button = event.currentTarget;
+          if (!state.song) { setStatusMessage('Open a song first.'); return; }
+          const done = await copyAiText(window.ukemusic.aiBundle.zipPrompt(await aiHelperSong()));
+          button.textContent = done ? 'Copied ✓' : 'Couldn\'t copy';
+          setTimeout(() => { button.textContent = 'Copy the prompt for the zip'; }, 2200);
+        });
+        async function copyAiText(text) {
+          let done = window.ukemusic.copyText(text);
+          if (!done) { try { await navigator.clipboard.writeText(text); done = true; } catch (_e) { /* no clipboard */ } }
+          return done;
+        }
+        document.getElementById('aiHelperBack').addEventListener('click', () => document.getElementById('aiBackButton').click());
 
         // ── View tab: how the song looks ──
         // 4.33: the ribbon always changes *this song* (Settings → All songs sets the defaults).

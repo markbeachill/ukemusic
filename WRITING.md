@@ -480,7 +480,7 @@ The same choice is in **Settings → How the chord sheet looks**, and it applies
 
 ### Which to use at a gig
 
-- **On paper:** a **Stage copy** (Export), or the **Two-page Stage** so there's no page turn mid-song. For you, with no screen.
+- **On paper:** a **Stage copy** (Export), or the **Stage PDF, 1 page** or **2 pages** so there's no page turn mid-song. For you, with no screen.
 - **On your own tablet or laptop:** the **Music stand**. For you, reading from a screen on your stand: one size, a tap turns the page.
 - **On the room's TV or projector:** the **Session screen**. For everyone: each song as big as it fits.
 
@@ -495,9 +495,9 @@ The same choice is in **Settings → How the chord sheet looks**, and it applies
 - A **setlist** goes through its songs in its order and its keys. In the web player, **+ Setlist** on a song puts it in one (or starts one), and **Setlists** in the songs list has them all, each with **Music stand** and **Edit**. With Dropbox, the setlists are shared with the desktop app.
 - A Bluetooth page-turner pedal, or the arrow keys, turn the pages too. Esc closes it.
 
-### Printed for a music stand: the Stage copy on two pages
+### Printed for a music stand: the Stage copy on one page or two
 
-**Export → Two-page Stage** fits the song onto one page if it will go, or two, so you never turn a page mid-song. It makes the text as big as will fit (but no smaller than the smallest size you choose), then closes up the gaps, then uses two columns a page, then prints a repeated chorus once. On the ribbon's Export tab (Two-page Stage) you choose the chords above or in the words, and the smallest text it may use (12 pt to start with). The same habits help: a blank line or a heading between parts, since parts are kept together.
+**Stage PDF, 2 pages** (Export) fits the song on two pages or fewer, so you never turn a page mid-song, with the text as big as will fit (but no smaller than the smallest size you choose). To get there it closes up the gaps, then uses two columns a page, then prints a repeated chorus once. **Stage PDF, 1 page** always fits the song on one page. After those steps it puts the chords in the words, makes the chord diagrams smaller and puts the part names small in the margin. Last of all it makes the text smaller than the smallest size, and says so. On the ribbon's Export tab (**Stage on 1 or 2 pages**) you choose the chords above or in the words, and the smallest text (12 pt to start with). The same habits help: a blank line or a heading between parts, since parts are kept together.
 
 
 ---

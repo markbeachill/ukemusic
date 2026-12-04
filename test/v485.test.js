@@ -29,7 +29,7 @@ test('L6: a group of settings says what it applies to, and holds one scope', () 
   const every = view.split(/(?=<div class="rib-group")/).find((g) => g.includes('<span class="rib-label">For every song</span>'));
   for (const id of ['viewLeftHanded', 'viewSkipCommon', 'viewEasyRead']) assert.ok(every.includes(`id="${id}"`), id);
   const exp = panel('export');
-  for (const [name, scope] of [['PDFs', 'all'], ['Keys', 'all'], ['Section names', 'song'], ['Stage copy', 'song'], ['Two-page Stage', 'all']]) assert.ok(exp.includes(`<span class="rib-label" data-scope-label="${scope}">${name}</span>`), name);
+  for (const [name, scope] of [['PDFs', 'all'], ['Keys', 'all'], ['Section names', 'song'], ['Stage copy', 'song'], ['Stage on 1 or 2 pages', 'all']]) assert.ok(exp.includes(`<span class="rib-label" data-scope-label="${scope}">${name}</span>`), name);
   assert.match(DESKTOP, /\.rib-label\[data-scope-label="song"\]::after \{ content: " · this song";/);
   assert.match(DESKTOP, /\.rib-label\[data-scope-label="all"\]::after \{ content: " · all songs";/);
 });

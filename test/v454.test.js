@@ -12,7 +12,7 @@ const html = read('index.html');
 const main = read('main.js');
 
 test('an export format, with its settings', () => {
-  assert.match(html, /<input type="checkbox" name="format" value="sheet_stage2" \/> <strong>Two-page Stage PDF<\/strong>/);
+  assert.match(html, /<input type="checkbox" name="format" value="sheet_stage2" \/> <strong>Stage PDF, 2 pages<\/strong>/); // 5.7: renamed from Two-page Stage PDF
   assert.match(html, /id="export-stage_two_chords" data-config-path="export\.stage_two_chords"/);
   assert.match(html, /id="export-stage_two_min" data-config-path="export\.stage_two_min"/);
   assert.match(main, /stage_two_chords: 'format'/);
@@ -21,7 +21,7 @@ test('an export format, with its settings', () => {
 });
 
 test('printed as a Stage copy, fitted by src/two-pager.js', () => {
-  assert.match(main, /const twoPager = printStyle === 'stage2';/);
+  assert.match(main, /const twoPager = printStyle === 'stage2' \|\| printStyle === 'stage1';/); // 5.7: and the one-page copy
   assert.match(main, /path\.join\(__dirname, 'src', 'two-pager\.js'\)/);
   assert.match(main, /UkeTwoPager\.fit\(/);
   const tp = require('../src/two-pager');
@@ -51,7 +51,7 @@ test('Chord sheet, Stage and two-page Stage are three separate choices, with the
   assert.match(html, /id="ribTwoChords" data-config-path="export\.stage_two_chords"/);
   assert.match(html, /id="ribTwoMin" data-config-path="export\.stage_two_min"/);
   assert.match(html, /<option value="above">Above the words<\/option>/);
-  assert.match(html, /<span class="rib-label"[^>]*>Two-page Stage<\/span>/);
+  assert.match(html, /<span class="rib-label"[^>]*>Stage on 1 or 2 pages<\/span>/); // 5.7
   // the Stage PDF only when it's ticked
   assert.match(html, /formats\.includes\(printStyle === 'stage' \? 'sheet_stage' : 'sheet_pdf'\)/);
 });
@@ -65,8 +65,8 @@ test('a usual list from before 4.54 with the chord sheet PDF still gets the Stag
   assert.deepStrictEqual(usualFormats({ export: { usual_formats: 'sheet_stage2', usual_stage_split: true } }), ['sheet_stage2']);
 });
 
-test('it tries one page before two (4.55)', () => {
+test('5.7: 2 pages is the biggest text on two pages or fewer; 1 page is its own choice (it tried one page first from 4.55)', () => {
   const src = read('src/two-pager.js');
-  assert.match(src, /let chosen = fitIn\(1\) \|\| fitIn\(2\);/);
-  assert.match(html, /on one page if it fits, otherwise two/);
+  assert.match(src, /let chosen = fitIn\(limit\);/);
+  assert.match(html, /<strong>Stage PDF, 1 page<\/strong>/);
 });
