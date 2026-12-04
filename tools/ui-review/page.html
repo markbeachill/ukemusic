@@ -90,6 +90,16 @@ h2.sec-title .k { font-size: 14px; color: #fff; background: var(--accent); borde
 .focus-head h2 { margin: 0; font-size: 22px; }
 .focus-head .id { font: 700 14px ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
 .notes { margin-top: 14px; }
+/* 5.9.0: Steadiness, from npm run practice-steady */
+.steady { border-collapse: collapse; width: 100%; max-width: 1200px; font-size: 14px; }
+.steady th, .steady td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.steady th { font-size: 13px; color: var(--muted); font-weight: 600; }
+.steady td.name { width: 260px; font-weight: 600; }
+.steady td.name small { display: block; font-weight: 400; color: var(--muted); }
+.steady .ok { color: #15803d; }
+.steady .bad { color: #b91c1c; }
+.steady ul { margin: 0; padding-left: 18px; }
+.steady-sum { display: flex; gap: 18px; flex-wrap: wrap; margin: 0 0 12px; font-size: 15px; }
 .notes textarea { width: 100%; min-height: 70px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; background: var(--panel); color: var(--ink); }
 .notes label { font-weight: 700; font-size: 13px; }
 /* lightbox */
@@ -122,6 +132,7 @@ h2.sec-title .k { font-size: 14px; color: #fff; background: var(--accent); borde
     <button id="modeApp" aria-pressed="true">By app</button>
     <button id="modeCompare" aria-pressed="false">Compare apps</button>
     <button id="modeNotes" aria-pressed="false">Review notes</button>
+    <button id="modeSteady" aria-pressed="false" title="My Practice: does anything jump or spill over (npm run practice-steady)">Steadiness</button>
   </div>
   <div class="seg" id="appSeg" role="group" aria-label="App">
     <button data-app="desktop" aria-pressed="true">Desktop<span class="n"></span></button>
@@ -244,6 +255,29 @@ function renderFocus(id) {
   <div class="notes"><label for="noteBox">Review notes for ${it.id} ${esc(it.name)} (kept in this browser; all notes are under Review notes)</label><textarea id="noteBox" placeholder="What works, what doesn't, what to change…">${esc(notes[it.id] || '')}</textarea></div>`;
   $('noteBox').addEventListener('input', (e) => { const v = e.target.value; if (v.trim()) notes[it.id] = v; else delete notes[it.id]; saveNotes(); });
 }
+// 5.9.0: Steadiness: every My Practice screen at a PC size and an iPhone's, from practice-steady.js
+function renderSteady() {
+  const st = DATA.steady;
+  const main = $('main');
+  if (!st) { main.innerHTML = '<h2 style="margin-top:6px">Steadiness</h2><p class="intro">Not measured in this run. It is measured with the iPad and iPhone pictures (My Practice, section F), or on its own: <code>npm run practice-steady</code>.</p>'; return; }
+  const sizes = [...new Set(st.results.map((r) => r.size))];
+  const rows = [];
+  for (const r of st.results) {
+    const key = `${r.id}|${r.title}`;
+    let row = rows.find((x) => x.key === key);
+    if (!row) { row = { key, id: r.id, title: r.title, by: {} }; rows.push(row); }
+    row.by[r.size] = r;
+  }
+  rows.sort((a, b) => Number(Object.values(a.by).every((r) => r.ok)) - Number(Object.values(b.by).every((r) => r.ok)));
+  const cell = (r) => {
+    if (!r) return '<td class="intro">not measured</td>';
+    if (r.ok) return '<td class="ok">✓ keeps still and fits</td>';
+    const items = [...r.jumps.map((j) => `<li><b>Jumps:</b> ${esc(j)}</li>`), ...r.spills.map((x) => `<li><b>Spills over:</b> ${esc(x)}</li>`), ...(r.error ? [`<li><b>Not measured:</b> ${esc(r.error)}</li>`] : [])];
+    return `<td class="bad"><ul>${items.join('')}</ul></td>`;
+  };
+  const sum = sizes.map((z) => { const all = st.results.filter((r) => r.size === z); const ok = all.filter((r) => r.ok).length; return `<span><b>${esc(z)}</b>: ${ok} of ${all.length} keep still and fit</span>`; }).join('');
+  main.innerHTML = `<h2 style="margin-top:6px">Steadiness</h2><p class="intro">Each My Practice exercise opened in the web player (${esc(st.sizes.join(' and '))}), Start pressed and watched for six seconds; then + Add to my routine and Save these settings; then the home screen's tabs and a song's page with Edit and Done. A jump is a part that moves more than 2 px while it stays on the screen. Measured ${esc(new Date(st.when).toLocaleString('en-GB'))}. To measure again: <code>node web/make.js</code> then <code>npm run practice-steady</code>.</p><div class="steady-sum">${sum}</div><table class="steady"><thead><tr><th>Screen</th>${sizes.map((z) => `<th>${esc(z)}</th>`).join('')}</tr></thead><tbody>${rows.map((x) => `<tr><td class="name">${esc(x.title)}${x.id !== 'home' ? `<small>${esc(x.id)}</small>` : ''}</td>${sizes.map((z) => cell(x.by[z])).join('')}</tr>`).join('')}</tbody></table>`;
+}
 function renderNotes() {
   const list = allItems().filter((i) => notes[i.id]);
   const text = list.map((i) => `${i.id} ${i.name}\n${notes[i.id].trim()}\n`).join('\n');
@@ -294,7 +328,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// routing: #desktop, #ipad-S4, #compare, #compare-R3, #compare-L, #notes
+// routing: #desktop, #ipad-S4, #compare, #compare-R3, #compare-L, #notes, #steady
 function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'desktop';
@@ -302,13 +336,15 @@ function route() {
   const isItem = (x) => allItems().some((i) => i.id === x);
   const isSec = (x) => DATA.sections.some((s) => s.key === x);
   if (m === 'notes') { state.mode = 'notes'; state.item = null; }
+  else if (m === 'steady') { state.mode = 'steady'; state.item = null; }
   else if (m === 'compare') { state.mode = 'compare'; state.item = isItem(rest) ? rest : null; state.section = isSec(rest) ? rest : null; }
   else { state.mode = 'app'; state.app = APPS.some((a) => a.id === m) ? m : 'desktop'; state.item = isItem(rest) ? rest : null; state.section = isSec(rest) ? rest : null; }
-  $('modeApp').setAttribute('aria-pressed', state.mode === 'app'); $('modeCompare').setAttribute('aria-pressed', state.mode === 'compare'); $('modeNotes').setAttribute('aria-pressed', state.mode === 'notes');
+  $('modeApp').setAttribute('aria-pressed', state.mode === 'app'); $('modeCompare').setAttribute('aria-pressed', state.mode === 'compare'); $('modeNotes').setAttribute('aria-pressed', state.mode === 'notes'); $('modeSteady').setAttribute('aria-pressed', state.mode === 'steady');
   $('appSeg').style.visibility = state.mode === 'app' ? 'visible' : 'hidden';
   for (const b of document.querySelectorAll('#appSeg button')) b.setAttribute('aria-pressed', b.dataset.app === state.app);
   side();
   if (state.mode === 'notes') { renderNotes(); window.scrollTo(0, 0); return; }
+  if (state.mode === 'steady') { renderSteady(); window.scrollTo(0, 0); return; }
   if (state.mode === 'compare' && state.item) { renderFocus(state.item); window.scrollTo(0, 0); return; }
   if (state.mode === 'compare') renderCompare(); else renderApp();
   const target = state.item ? $(`card-${state.item}`) : state.section ? $(`sec-${state.section}`) : null;
@@ -319,6 +355,7 @@ function route() {
 $('modeApp').onclick = () => go(state.app);
 $('modeCompare').onclick = () => go('compare');
 $('modeNotes').onclick = () => go('notes');
+$('modeSteady').onclick = () => go('steady');
 for (const b of document.querySelectorAll('#appSeg button')) b.onclick = () => go(b.dataset.app);
 $('theme').onclick = () => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; };
 window.addEventListener('hashchange', route);

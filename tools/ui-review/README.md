@@ -56,6 +56,10 @@ If the log says Playwright's browser **"Executable doesn't exist"** (it happens 
 
 If a step fails every time, the app has probably changed (a button renamed or moved): fix that step in `desktop.js`, `web.js` or `practice.js`, as in "Adding a screen" below.
 
+## Steadiness (5.9.0)
+
+With the iPad and iPhone pictures (the whole review, or section F), the review also runs `tools/practice-steady.js`: it opens every My Practice exercise at a PC window's size and an iPhone's, presses Start, and notes anything that moves or spills over; then the routine buttons, the home tabs and a song's Edit and Done. The page's **Steadiness** view shows each screen in green, or in red with what moved. To measure on its own (after `node web/make.js`): `npm run practice-steady`, or `npm run practice-steady -- chucking home` for some of it.
+
 ## How it works
 
 | File | What it does |
