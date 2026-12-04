@@ -5312,6 +5312,8 @@
 
 
 
+
+
     <div id="karaoke" class="karaoke" hidden role="dialog" aria-label="Karaoke view">
       <div class="karaoke-bar">
         <div class="k-heading-block">
@@ -7433,12 +7435,17 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
 
         // The stylesheet in a simple text editor (a dialog); "Open in another editor" still uses the system's
         // Help → About: version and acknowledgements (src/about.js)
+        // 5.8.2: the Check for new versions row is kept hold of first: it sits inside aboutBody after the
+        // first time, so filling aboutBody again threw it away and About wouldn't open a second time
+        const aboutCheckRow = document.getElementById('aboutCheckRow');
         function openAbout() {
-          document.getElementById('aboutBody').innerHTML = window.ukemusic.aboutHtml({ version: window.ukemusic.appVersion, edition: 'desktop' });
+          const body = document.getElementById('aboutBody');
+          body.innerHTML = window.ukemusic.aboutHtml({ version: window.ukemusic.appVersion, edition: 'desktop' });
           const dialog = document.getElementById('aboutDialog');
-          document.getElementById('aboutVersionCheck').hidden = true;
+          aboutCheckRow.querySelector('#aboutVersionCheck').hidden = true;
           // 5.2: Check for new versions just under the version, where it's seen without scrolling
-          document.querySelector('#aboutBody .about-head')?.after(document.getElementById('aboutCheckRow'));
+          (body.querySelector('.about-head') || body.firstElementChild)?.after(aboutCheckRow);
+          if (!aboutCheckRow.isConnected) body.prepend(aboutCheckRow);
           if (!dialog.open) dialog.showModal();
         }
         window.ukemusicAbout = openAbout;
@@ -13127,7 +13134,9 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           // stays as it is (taking it again would keep it inert after Close)
           const already = !practiceEl.hidden;
           if (!already) pr.returnFocus = document.activeElement;
-          if (!already) pr.inertElements = [...document.body.children].filter((el) => el !== practiceEl && el !== $p('prHelpDialog') && el.id !== 'askDialog' && !['SCRIPT','STYLE'].includes(el.tagName) && !el.contains(practiceEl)).map((el) => ({ el, inert: el.inert }));
+          // 5.8.2: never a dialog (About, Settings, Learn, How it works…): one opened from here, or from
+          // the menu, would show over My Practice but take no clicks or keys, and the app would look stuck
+          if (!already) pr.inertElements = [...document.body.children].filter((el) => el !== practiceEl && el.tagName !== 'DIALOG' && !['SCRIPT','STYLE'].includes(el.tagName) && !el.contains(practiceEl)).map((el) => ({ el, inert: el.inert }));
           if (!already) for (const item of pr.inertElements) item.el.inert = true;
           practiceEl.hidden = false;
           practiceEl.focus();
