@@ -58,3 +58,6 @@ UI review/
 # --- Made by web/pages.js on each website build ---
 site/practice/
 site/sitemap.xml
+
+# git bundles used to move commits to a local clone; never commit them
+*.bundle
