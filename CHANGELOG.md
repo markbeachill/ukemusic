@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.13.0 · AI Helper: clearer choices, and the AI chat buttons leave the Export tab
+
+- **The AI chat buttons are only on the AI Helper tab now.** The Export tab's **AI chat** group (Copy for AI chat, AI chat zip, Bring back) did the same as the song's **AI Helper** tab, which also says what the song is missing and answers the AI's questions for you. Helping with the song is writing, not exporting, so it's all on the AI Helper tab: copy the prompt with the song, save the song as a zip, and **Bring back the answer**.
+- **Choose the jobs** (it was **Pick checks**): tick Timing, Parts, Chords, Strums or Practice notes. "Pick" sounded like fingerpicking, and not all of them are checks.
+- **"Check by ear" is gone.** It sounded as if the AI listens to the song; it can't. Every answer now ends with a list of **what the AI changed or guessed**, so you can play along and check those spots yourself. It's no longer something you can untick, and the AI prompt's menu calls it "6. What you changed or guessed".
+- **Choose the jobs with nothing ticked** no longer makes the chat ask again: it puts the song in ukemusic's format and lists what it changed or guessed.
+- **Web player:** Edit → Help from an AI chat is shorter: **Copy: fill in what's missing**, **Copy: full review** and **Copy: let the chat ask** (in place of two buttons that did the same), the zip, Bring back, and **Copy prompt: tidy a sheet** at the end.
+
 ## v5.12.0 · Stage PDFs on 1 or 2 pages fill the page, with plain words and bold chords
 
 - **Bigger text when there's room.** **Stage PDF, 2 pages** and **Stage PDF, 1 page** used to stop at your Stage text size, even with half a page left over. They now make the text bigger (up to 30 pt) while every line still fits on one line, so a short song reads from further away.

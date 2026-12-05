@@ -291,20 +291,20 @@ const SONGS_PAGE = {
     <li><span><strong>Get the song into ukemusic</strong> first, usually with <b>Paste from a website</b>, or have the sheet ready to paste into the chat.</span></li>
     <li><span><strong>Copy the ready-to-practise prompt below</strong> (it's in the apps too: in the desktop app <b>File → Paste from a website</b>, in the web player <b>Edit → Help from an AI chat</b>, both of which fill in the song for you) and <strong><a href="${AI_CHAT_URL}" target="_blank" rel="noopener">open an AI chat</a></strong>.</span></li>
     <li><span><strong>Paste the prompt</strong> with the sheet, choose what you want from its menu, and copy its answer back into ukemusic.</span></li>
-    <li><span><strong>Press Play and check it</strong> against the recording. The bars and the strum are guesses from what the AI knows of the song: its <b>Check by ear</b> list says where to listen.</span></li>
+    <li><span><strong>Press Play and check it</strong> against the recording. The bars and the strum are guesses from what the AI knows of the song: its list of <b>what it changed or guessed</b> says where to listen.</span></li>
   </ol>
   <p><b>A sheet that won't paste cleanly?</b> A PDF where the chords have lost their places, a sheet that says "two bars of Dm" in words, or chords at the top and words somewhere else: the <b>tidy a sheet</b> prompt puts it into ukemusic's format first.</p>
   <h3 id="ai-prompts" style="margin-top:32px">The prompts, to copy</h3>
   <p><b>Which one?</b> To fill in the timing, so the song is right for playing along, practising and learning, use <b>ready to practise</b>. To get a messy sheet into ukemusic's format and nothing more, use <b>tidy a sheet</b>. Both keep to the words you give them.</p>
   <h3 style="margin-top:24px">The prompt: ready to practise</h3>
-  <p>Fills in what the sheet leaves out, for a song you want to practise, play along with and learn, from a website or already in ukemusic. Fill in the first few lines about you and the song, and paste the sheet at the end. <b>The AI then shows a menu and waits</b>: answer <code>F</code> to fill in only what the song is missing (its strum, tempo, time and chord lengths), <code>A</code> for a full review (a table of changes for you to approve first), or the numbers you want (for example <code>1 2 5</code>), so you can do a little at a time. In the desktop app the song's <b>AI Helper</b> tab answers the menu for you.</p>
+  <p>Fills in what the sheet leaves out, for a song you want to practise, play along with and learn, from a website or already in ukemusic. Fill in the first few lines about you and the song, and paste the sheet at the end. <b>The AI then shows a menu and waits</b>: answer <code>F</code> to fill in only what the song is missing (its strum, tempo, time and chord lengths), <code>A</code> for a full review (a table of changes for you to approve first), or the numbers you want (for example <code>2 5</code>; 1 and 6 always come with them), so you can do a little at a time. In the desktop app the song's <b>AI Helper</b> tab answers the menu for you.</p>
   <ul class="facts" style="margin:14px 0 18px">
     <li><strong>1. Format</strong>the song in ukemusic's format, your words kept exactly (always done)</li>
     <li><strong>2. Timing</strong>every chord's length, so playback follows the recording</li>
     <li><strong>3. Parts</strong>the same name for the same part, so repeats are recognised</li>
     <li><strong>4. Chords</strong>checked against the song, with any change explained</li>
     <li><strong>5. Strums</strong>patterns for your level</li>
-    <li><strong>6. Check by ear</strong>what it changed, guessed or wasn't sure of</li>
+    <li><strong>6. What it changed or guessed</strong>so you can play along and check it (always done)</li>
     <li><strong>7. Practice notes</strong>the hard changes, easier shapes, a tempo to start at</li>
   </ul>
   <p>The answer: the song in a box to copy into ukemusic, the song's key, time, tempo and strums for its Info tab, then the checks and practice notes, which are worth keeping on the song's Notes tab.</p>

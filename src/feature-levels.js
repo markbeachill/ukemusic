@@ -57,7 +57,7 @@
     { id: 'stage', app: 'both', where: 'Export; web: Settings', name: 'Stage copies', level: 'all' },
     { id: 'twoPage', app: 'desktop', where: 'Export', name: 'Stage PDF, 1 page and 2 pages', level: 'all' },
     { id: 'exportMore', app: 'desktop', where: 'Export', name: 'More formats: web page, text, ChordPro, words only, learn and pick sheets', level: 'all' },
-    { id: 'aiChat', app: 'both', where: 'Export; web: Edit → Help from an AI chat', name: 'The song for an AI chat: copy it with its settings, notes and plan, or save a zip; bring back what the chat returned, checked', level: 'all' }, // 4.99.24, 4.99.25
+    { id: 'aiChat', app: 'web', where: 'Edit → Help from an AI chat', name: 'The song for an AI chat: let the chat ask what to do, or save a zip; bring back what the chat returned, checked', level: 'all' }, // 4.99.24, 4.99.25; 5.13: on the desktop it's all in the AI Helper tab
     // ── Desktop: Play ──
     { id: 'play', app: 'both', where: 'Play; web: the player', name: 'Play, Stop', level: 'simple' },
     { id: 'karaoke', app: 'both', where: 'Play; web: the player', name: 'Karaoke', level: 'simple' },

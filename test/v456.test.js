@@ -32,7 +32,7 @@ test('the desktop app: both prompts and a link in Paste from website', () => {
 
 test('the web player and the website: both prompts and the link', () => {
   const app = read('web/app.html');
-  for (const t of ['id="aiPromptBtn"', 'id="aiPracticeBtn"', 'U.aiPracticePrompt(', 'href="https://claude.ai/new"']) assert.ok(app.includes(t), t);
+  for (const t of ['id="aiPromptBtn"', 'id="aiPracticeBtn"', 'href="https://claude.ai/new"']) assert.ok(app.includes(t), t);
   const pages = require('../web/pages');
   const body = pages.SONGS_PAGE.body();
   assert.ok(body.includes('id="aiPracticePrompt"') && body.includes('data-copy="aiPracticePrompt"'));

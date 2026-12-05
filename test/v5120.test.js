@@ -48,5 +48,6 @@ test('hidden lines take no room; long parts break at the foot of a column', () =
 
 test('the changelog says so', () => {
   assert.match(read('CHANGELOG.md'), /^## v5\.12\.0 · Stage PDFs on 1 or 2 pages fill the page/m);
-  assert.strictEqual(require('../package.json').version, '5.12.0');
+  const [maj, min] = require('../package.json').version.split('.').map(Number);
+  assert.ok(maj > 5 || (maj === 5 && min >= 12), 'at least 5.12.0');
 });

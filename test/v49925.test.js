@@ -85,14 +85,14 @@ const look = (f) => f.checks.filter((c) => c.level === 'look').map((c) => c.text
     assert.ok(r.files.every((f) => !f.changed), JSON.stringify(r.files.map((f) => [f.id, f.changed])));
   });
 
-  await t('the desktop app (Export → AI chat → Bring back) and the web player (Edit → Help from an AI chat) have it', () => {
+  await t('the desktop app (5.13: AI Helper → Bring back the answer) and the web player (Edit → Help from an AI chat) have it', () => {
     const html = read('index.html');
-    assert.match(html, /id="aiBackButton"[^>]*>Bring back<\/button>/);
+    assert.match(html, /id="aiHelperBack"[^>]*>Bring back the answer…<\/button>/);
     assert.ok(html.includes('<dialog id="aiReviewDialog"') && html.includes('window.ukemusic.aiReview'));
     assert.match(read('src/preload.js'), /aiReview: require\('\.\/ai-review'\)/);
     const web = read('web/app.html');
     assert.ok(web.includes('<label class="btn" for="aiBackFiles">Bring back from an AI chat</label>') && web.includes('<dialog id="aiReviewDialog"') && web.includes('U.aiReview'));
-    assert.ok(read('docs/user-guide.md').includes('**Bring back**'));
+    assert.ok(read('docs/user-guide.md').includes('**Bring back the answer**'));
   });
 
   console.log(`v4.99.25: ${n} checks passed`);
