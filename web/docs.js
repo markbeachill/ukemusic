@@ -43,9 +43,12 @@ const FOLD_FROM = 5;
 
 function page(p, html, sections, siteCss) {
   // the menu and footer every page shares (web/pages.js)
-  const { siteHeader, siteFooter } = require('./pages');
-  // the changelog's contents list is its versions; the others, their sections
-  const toc = p.toc !== false && sections.length > 2 ? `<nav class="toc${p.fold === false ? ' always' : ''}" aria-label="On this page"><p>On this page</p>${sections.map((s) => `<a href="#guide-${s.id}">${esc(s.title)}</a>`).join('')}</nav>` : '';
+  const { siteHeader, siteFooter, onThisPage } = require('./pages');
+  const contents = p.toc === false ? '' : onThisPage(sections.map((s) => ({ id: `guide-${s.id}`, title: s.title })));
+  const heading = /^<h1[^>]*>.*?<\/h1>/;
+  let article = p.ownIntro ? html : html.replace(heading, (h) => `${h}\n<p class="lede">${esc(p.blurb)}</p>`);
+  if (contents) article = article.replace(/^<h1[^>]*>.*?<\/h1>(?:\s*<p[^>]*>[\s\S]*?<\/p>)?/, (intro) => `${intro}\n${contents}`);
+  article = article.replace(/(<details class="fold")/, (d) => `<p class="fold-all"><button type="button" id="foldAll">Open every section</button></p>\n${d}`);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -58,14 +61,7 @@ function page(p, html, sections, siteCss) {
 <style>
 ${siteCss}
 /* documents (4.95: in the website's style, AGENTS.md) */
-.doc-wrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; padding: 32px 0 64px; }
-.doc-wrap.no-toc { grid-template-columns: minmax(0, 1fr); max-width: 860px; }   /* 4.99.7: What's new: the list is its own contents */
-.toc { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow-y: auto; display: grid; gap: 2px; font-size: 14px; }
-.toc p { margin: 0 0 6px; font-weight: 700; color: var(--muted); }
-.toc a { color: var(--muted); text-decoration: none; padding: 2px 0; line-height: 1.35; }
-.toc a:hover { color: var(--teal-ink); text-decoration: underline; }
-/* a phone: no contents beside the page; the user guide (read straight through) has them at the top */
-@media (max-width: 900px) { .doc-wrap { grid-template-columns: 1fr; gap: 0; padding-top: 24px; } .toc { display: none; } .toc.always { display: grid; position: static; max-height: none; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); } }
+.doc-wrap { max-width: 760px; padding: 32px 0 64px; }
 .doc { min-width: 0; max-width: 760px; }
 .doc .lede { color: var(--muted); margin: 0 0 24px; }
 .doc h1 { margin: 0 0 8px; }
@@ -103,10 +99,9 @@ ${siteCss}
 </head>
 <body>
 ${siteHeader(p.html)}
-<main class="wrap doc-wrap${p.toc === false ? ' no-toc' : ''}">
-  ${toc || (p.toc === false ? '' : '<div></div>')}
+<main class="wrap doc-wrap">
   <article class="doc">
-${(p.ownIntro ? html : html.replace(/^<h1[^>]*>.*?<\/h1>/, (h) => `${h}\n<p class="lede">${esc(p.blurb)}</p>`)).replace(/(<details class="fold")/, (d) => `<p class="fold-all"><button type="button" id="foldAll">Open every section</button></p>\n${d}`)}
+${article}
     <p class="source">This page is made from <a href="${REPO}/blob/main/${p.md}">${p.md}</a> in the ukemusic repository.</p>
   </article>
 </main>

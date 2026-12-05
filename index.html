@@ -1616,6 +1616,12 @@
       [data-ribbon-panel="view"] select { max-width: 150px; }
       .rib-fields .rib-button-inline { min-width: 60px; padding: 4px 6px; }
       .about-dialog { width: min(640px, 94vw); max-height: 86vh; }
+      .info-dialog[open] { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+      .info-dialog-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+      .info-dialog-frame { display: flex; flex-direction: column; min-height: 0; }
+      .info-dialog-head h2 { margin: 0; }
+      .info-dialog-head button { flex: none; }
+      .info-dialog-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 12px 16px 16px; overscroll-behavior: contain; }
       .about-check-row { margin: 10px 0 4px; }
       .about-version-check { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft, #e6f4f1); font-weight: 600; }
       .about-version-check a { color: var(--accent-dark, #0f766e); margin-left: 6px; }
@@ -4311,16 +4317,16 @@
       </form>
     </dialog>
 
-    <dialog id="aboutDialog" class="about-dialog">
-      <form method="dialog">
+    <dialog id="aboutDialog" class="about-dialog info-dialog" aria-labelledby="aboutTitle">
+      <form method="dialog" class="info-dialog-head"><h2 id="aboutTitle">About ukemusic</h2><button type="submit" class="primary">Close</button></form>
+      <div class="info-dialog-body">
         <div id="aboutBody" class="about-body"></div>
         <!-- 5.2: Check for new versions (also Help → Check for New Versions…) -->
         <div id="aboutCheckRow" class="about-check-row">
           <button id="aboutCheckButton" type="button" title="Ask GitHub, where ukemusic is published, for the newest version">Check for new versions</button>
           <p id="aboutVersionCheck" class="about-version-check" aria-live="polite" hidden><span id="aboutVersionText"></span> <a id="aboutVersionLink" href="https://markbeachill.github.io/ukemusic/#download" target="_blank" rel="noopener" hidden>Download it from the website</a></p>
         </div>
-        <div class="dialog-actions"><span></span><div class="right"><button type="submit" class="primary">Close</button></div></div>
-      </form>
+      </div>
     </dialog>
 
     <!-- 5.2: Library (beside Settings on the home screen): this library, its folder, and with all
@@ -4388,9 +4394,10 @@
       </form>
     </dialog>
 
-    <dialog id="phoneDialog" class="wide phone-dialog">
-      <form method="dialog">
-        <h2>Phone and tablet</h2>
+    <dialog id="phoneDialog" class="wide phone-dialog info-dialog" aria-labelledby="phoneTitle">
+      <form method="dialog" class="info-dialog-frame">
+        <div class="info-dialog-head"><h2 id="phoneTitle">Phone and tablet</h2><button id="phoneClose" type="button">Close</button></div>
+      <div class="info-dialog-body">
         <p class="dialog-note">The web player (ukemusic in the browser on a phone, a tablet or another computer) keeps its own copy of your songs, and you can write and change songs there too. Songs go back and forth in a file: put it somewhere both can reach, like iCloud Drive, OneDrive or Google Drive, or email it to yourself.</p>
         <div class="phone-ways">
           <section>
@@ -4409,20 +4416,21 @@
           <div id="phonePlanList" class="phone-plan-list"></div>
           <div class="dialog-actions"><button id="phoneApply" type="button" class="primary">Bring them in</button></div>
         </div>
-        <div class="dialog-actions"><div class="right"><button id="phoneClose" type="button">Close</button></div></div>
+      </div>
       </form>
     </dialog>
 
-    <dialog id="patternsDialog" class="wide patterns-dialog">
-      <form method="dialog">
-        <h2>Chord patterns</h2>
+    <dialog id="patternsDialog" class="wide patterns-dialog info-dialog" aria-labelledby="patternsTitle">
+      <form method="dialog" class="info-dialog-frame">
+        <div class="info-dialog-head"><h2 id="patternsTitle">Chord patterns</h2><button id="patternsClose" type="button" class="primary">Close</button></div>
+      <div class="info-dialog-body">
         <p id="patternsKey" class="dialog-note"></p>
         <div id="patternsBody"></div>
         <div class="dialog-actions">
           <button id="patternsToNotes" type="button" title="Add these patterns to the song's notes, to look at while you learn it">Add to notes</button>
           <button id="patternsLabels" type="button" title="Put the part names (Verse, Chorus…) into the song as headings, where it has none. Change any that are wrong: your headings always win.">Write part names into the song</button>
-          <div class="right"><button id="patternsClose" type="button" class="primary">Close</button></div>
         </div>
+      </div>
       </form>
     </dialog>
 
@@ -4437,8 +4445,9 @@
       </div>
     </dialog>
 
-    <dialog id="shortcutsDialog" class="shortcuts-dialog">
-      <h2>Keyboard shortcuts</h2>
+    <dialog id="shortcutsDialog" class="shortcuts-dialog info-dialog" aria-labelledby="shortcutsTitle">
+      <div class="info-dialog-head"><h2 id="shortcutsTitle">Keyboard shortcuts</h2><button id="shortcutsClose" type="button">Close</button></div>
+      <div class="info-dialog-body">
       <table class="shortcuts">
         <tbody>
           <tr><th colspan="2">Songs</th></tr>
@@ -4468,7 +4477,7 @@
         </tbody>
       </table>
       <p class="dialog-note">On a Mac, Cmd is used where this says Ctrl.</p>
-      <div class="dialog-actions"><span></span><div class="right"><button id="shortcutsClose" type="button">Close</button></div></div>
+      </div>
     </dialog>
 
     <dialog id="exportDialog">
@@ -4617,10 +4626,10 @@
         </menu>
       </form>
     </dialog>
-    <dialog id="guideDialog" class="guide-dialog">
+    <dialog id="guideDialog" class="guide-dialog" aria-labelledby="guideTitle">
       <form method="dialog">
         <div class="guide-head">
-          <h2>How to write a song</h2>
+          <h2 id="guideTitle">How to write songs</h2>
           <button id="guideClose" type="button">Close</button>
         </div>
         <div class="guide-layout">
@@ -4788,14 +4797,13 @@
       </form>
     </dialog>
 
-    <dialog id="instrumentHelpDialog" class="pick-help-dialog" aria-labelledby="instrumentHelpTitle">
-      <h2 id="instrumentHelpTitle">Playing a song on another instrument</h2>
-      <div id="instrumentHelpBody" class="pick-help"></div>
-      <div class="dialog-actions"><span></span><div class="right"><button id="instrumentHelpClose" class="primary" type="button">Close</button></div></div>
-    </dialog>
-    <dialog id="pickHelpDialog" class="pick-help-dialog">
-      <h2>How picking works</h2>
-      <div class="pick-help">
+    <dialog id="instrumentHelpDialog" class="pick-help-dialog info-dialog" aria-labelledby="instrumentHelpTitle">
+      <div class="info-dialog-head"><h2 id="instrumentHelpTitle">Playing a song on another instrument</h2><button id="instrumentHelpClose" class="primary" type="button">Close</button></div>
+      <div id="instrumentHelpBody" class="pick-help info-dialog-body"></div>
+          </dialog>
+    <dialog id="pickHelpDialog" class="pick-help-dialog info-dialog" aria-labelledby="pickHelpTitle">
+      <div class="info-dialog-head"><h2 id="pickHelpTitle">How picking works</h2><button id="pickHelpClose" class="primary" type="button">Close</button></div>
+      <div class="pick-help info-dialog-body">
         <p><b>Picking to sing along to.</b> Your left hand holds the chords just as it does to strum. Your right hand picks the strings one (or two) at a time, in a pattern, instead of brushing across them all. Choose a pattern here and the song plays picked; the strip at the top of karaoke shows each string as it comes.</p>
         <p>This is <b>accompaniment</b>: the tune is your voice's job, just as when you strum. Published picking for songs like House of the Rising Sun or Scarborough Fair is just this. A picked <b>solo</b> (a "chord melody", where the tune itself is on the top strings) is different, and needs the tune written out: the Chord melody pattern makes one when the song has its tune written in (below).</p>
         <p><b>Singing over it.</b> Get the pattern going on its own first, until you can play it while thinking about something else; then add the words. The easier patterns leave more of you free to sing. Picking is quieter than strumming, so find your first note before you start: set it in <b>Info → First note</b> and it's sounded with the first click of the count-in (or press <b>First note</b> here).</p>
@@ -4828,8 +4836,7 @@
         <p>With a tune, <b>Play the tune</b> plays it quietly over the chords while you learn the song, and the <b>Chord melody</b> pattern turns it into a picked solo: the tune on the top strings, picked from the chord you're holding, with a chord note under it on beat 1. Tune notes higher than about the 7th fret are a stretch: try the song in another key.</p>
         <p><b>Learning it.</b> Hold one chord and play the pattern until your picking hand does it on its own. Then change chords on beat 1. Then the song, slowly (Play → Practice speed), a little faster each day. Then sing over it.</p>
       </div>
-      <div class="dialog-actions"><span></span><div class="right"><button id="pickHelpClose" class="primary" type="button">Close</button></div></div>
-    </dialog>
+          </dialog>
 
     <dialog id="learnCircleDialog" class="learn-circle-dialog">
       <h2>The circle of fifths</h2>

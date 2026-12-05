@@ -363,6 +363,11 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
 .choice-list button strong { font-size: 15px; }
 .choice-list button span { font-size: 13px; color: var(--muted); }
 .guide-dialog { width: min(820px, 94vw); max-height: 86vh; }
+.info-dialog[open] { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.info-dialog-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.info-dialog-head h2 { margin: 0; }
+.info-dialog-head button { flex: none; }
+.info-dialog-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 12px 16px 16px; overscroll-behavior: contain; }
 .guide-body { line-height: 1.55; font-size: 15px; }
 .guide-body code { font-family: var(--font-sheet); background: var(--bg); padding: 1px 4px; border-radius: 4px; }
 .guide-body pre { background: var(--bg); padding: 10px; border-radius: 8px; overflow-x: auto; }
@@ -370,7 +375,8 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
 .guide-body td, .guide-body th { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
 /* 4.69: the guide as an accordion, with a search */
 .guide-tools { display: flex; gap: 8px; align-items: center; margin: 0 0 10px; position: sticky; top: -1px; background: var(--surface); padding: 6px 0; z-index: 1; }
-.guide-tools .search { flex: 1; min-height: 40px; }
+.guide-tools .search { flex: 1; min-width: 0; min-height: 40px; }
+#guideDialog .guide-body h1 { display: none; }
 .guide-body h1 { font-size: 22px; margin: 0 0 6px; }
 .guide-body details.fold { border-top: 1px solid var(--line); }
 .guide-body details.fold:last-of-type { border-bottom: 1px solid var(--line); }
@@ -911,10 +917,9 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
   <label for="pickStrumming">Strum or pick</label><select id="pickStrumming"></select><p class="note">Choose a strum or a picking pattern. Selection changes this song on this device. Hear example stays here; Play in Karaoke opens the follow-along screen.</p><div class="dialog-actions"><button id="pickPlay" class="btn primary" type="button">Play in Karaoke</button><button id="pickHear" class="btn" type="button">Hear example</button><button id="pickClose" class="btn" type="button">Close</button></div>
 </dialog>
 
-<dialog id="instrumentHelpDialog" class="guide-dialog" aria-labelledby="instrumentHelpTitle">
-  <h2 id="instrumentHelpTitle">Playing a song on another instrument</h2>
-  <div id="instrumentHelpBody" class="guide-body"></div>
-  <div class="dialog-actions"><button id="instrumentHelpClose" class="btn primary" type="button">Close</button></div>
+<dialog id="instrumentHelpDialog" class="guide-dialog info-dialog" aria-labelledby="instrumentHelpTitle">
+  <div class="info-dialog-head"><h2 id="instrumentHelpTitle">Playing a song on another instrument</h2><button id="instrumentHelpClose" class="btn primary" type="button">Close</button></div>
+  <div id="instrumentHelpBody" class="guide-body info-dialog-body"></div>
 </dialog>
 <!-- 4.99.4: the strum builder (src/strum-builder.js) -->
 <dialog id="strumBuilderDialog" class="guide-dialog" aria-labelledby="strumBuilderTitle">
@@ -923,9 +928,9 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
   <div id="strumBuilderBody"></div>
   <div class="dialog-actions"><button id="strumBuilderClose" class="btn primary" type="button">Close</button></div>
 </dialog>
-<dialog id="pickHelpDialog" class="guide-dialog">
-  <h2>How picking works</h2>
-  <div class="guide-body pick-help">
+<dialog id="pickHelpDialog" class="guide-dialog info-dialog" aria-labelledby="pickHelpTitle">
+  <div class="info-dialog-head"><h2 id="pickHelpTitle">How picking works</h2><button id="pickHelpClose" class="btn primary" type="button">Close</button></div>
+  <div class="guide-body info-dialog-body pick-help">
     <p><b>Picking to sing along to.</b> Your left hand holds the chords just as it does to strum. Your right hand picks the strings one (or two) at a time, in a pattern, instead of brushing across them all. The strip at the top of karaoke shows each string as it comes.</p>
     <p>This is <b>accompaniment</b>: the tune is your voice's job, just as when you strum. A picked <b>solo</b> (a "chord melody", with the tune on the top strings) is different, and needs the tune written out: the Chord melody pattern makes one when the song has its tune written in.</p>
     <p><b>Singing over it.</b> Get the pattern going on its own first, then add the words; the easier patterns leave more of you free to sing. Picking is quieter than strumming, so find your first note before you start: when a song has one, it's sounded with the first click of the count-in.</p>
@@ -937,7 +942,6 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
     <p><b>Changing the pattern part-way.</b> A song can change pattern with a line like <code>{pick: travis}</code> or its own pattern, <code>{pick: g C E A E C}</code> (by string) or <code>{pick: p i m a}</code> (by finger); <code>{pick: strum}</code> goes back to strumming. Write them in the desktop app (Picking → Choose picking).</p>
     <p><b>Learning it.</b> Hold one chord and play the pattern until your picking hand does it on its own. Then change chords on beat 1. Then the song, slowly, a little faster each day.</p>
   </div>
-  <div class="dialog-actions"><button id="pickHelpClose" class="btn primary" type="button">Close</button></div>
 </dialog>
 
 <dialog id="quizDialog">
@@ -957,21 +961,22 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
   <div class="dialog-actions"><button id="learnSheetPrint" class="btn" type="button" title="Print it, or choose Save as PDF">Print / PDF</button><button id="learnSheetSave" class="btn" type="button">Download</button><span class="spacer"></span><button id="learnSheetClose" class="btn primary" type="button">Close</button></div>
 </dialog>
 
-<dialog id="learnInfoDialog" class="guide-dialog">
-  <h2 id="learnInfoTitle"></h2>
-  <div id="learnInfoBody" class="guide-body learn-info"></div>
-  <div class="dialog-actions"><button id="learnInfoClose" class="btn primary" type="button">Close</button></div>
+<dialog id="learnInfoDialog" class="guide-dialog info-dialog" aria-labelledby="learnInfoTitle">
+  <div class="info-dialog-head"><h2 id="learnInfoTitle"></h2><button id="learnInfoClose" class="btn primary" type="button">Close</button></div>
+  <div id="learnInfoBody" class="guide-body info-dialog-body learn-info"></div>
 </dialog>
 
-<dialog id="aboutDialog" class="guide-dialog">
-  <div id="aboutBody" class="guide-body about-body"></div>
-  <div class="dialog-actions"><button id="aboutClose" class="btn" type="button">Close</button></div>
+<dialog id="aboutDialog" class="guide-dialog info-dialog" aria-labelledby="aboutTitle">
+  <div class="info-dialog-head"><h2 id="aboutTitle">About ukemusic</h2><button id="aboutClose" class="btn" type="button">Close</button></div>
+  <div id="aboutBody" class="guide-body about-body info-dialog-body"></div>
 </dialog>
 
-<dialog id="guideDialog" class="guide-dialog">
-  <div class="guide-tools"><input id="guideFind" class="search" type="search" placeholder="Find in the guide: strum, capo, tab…" autocomplete="off" aria-label="Find in the guide"><button id="guideAll" class="btn" type="button">Open all</button></div>
-  <div id="guideBody" class="guide-body"></div>
-  <div class="dialog-actions"><button id="guideClose" class="btn" type="button">Close</button></div>
+<dialog id="guideDialog" class="guide-dialog info-dialog" aria-labelledby="guideTitle">
+  <div class="info-dialog-head"><h2 id="guideTitle">How to write songs</h2><button id="guideClose" class="btn" type="button">Close</button></div>
+  <div class="info-dialog-body">
+    <div class="guide-tools"><input id="guideFind" class="search" type="search" placeholder="Find in the guide: strum, capo, tab…" autocomplete="off" aria-label="Find in the guide"><button id="guideAll" class="btn" type="button">Open all</button></div>
+    <div id="guideBody" class="guide-body"></div>
+  </div>
 </dialog>
 
 <div id="toast" class="toast" hidden role="status"></div>

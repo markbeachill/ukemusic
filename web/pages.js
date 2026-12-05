@@ -22,15 +22,51 @@ const NAV = [
   { href: 'songs.html', label: 'Add songs' },   // 4.66: getting songs in from the web, mostly (was "Your songs")
   { href: 'user-guide.html', label: 'User guide' }   // 4.95
 ];
-function siteHeader(current = '') {
-  const links = NAV.map((n) => `<a class="opt" href="${n.href}"${n.href === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('');
+function siteHeader(current = '', base = '') {
+  const links = NAV.map((n) => `<a class="opt" href="${base}${n.href}"${n.href === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('');
+  const get = `<a href="${base || './'}#get">Get it</a>`;
   return `<header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="img/icon-64.png" alt="">ukemusic</a>
-    <nav class="links">${links}<a href="./#get">Get it</a></nav>
+    <a class="brand" href="${base || './'}"><img src="${base}img/icon-64.png" alt="">ukemusic</a>
+    <nav class="links" aria-label="Site navigation">${links}${get}</nav>
+    <div class="mobile-nav">
+      <details class="site-menu"><summary>Menu</summary><nav aria-label="Site navigation">${links}</nav></details>
+      ${get}
+    </div>
   </div>
 </header>`;
 }
+
+function onThisPage(links) {
+  if (links.length < 2) return '';
+  const items = `<ul>${links.map(({ id, title }) => `<li><a href="#${esc(id)}">${esc(title)}</a></li>`).join('')}</ul>`;
+  return links.length > 8
+    ? `<nav class="page-links" aria-label="On this page"><details><summary>On this page</summary>${items}</details></nav>`
+    : `<nav class="page-links" aria-label="On this page"><strong>On this page</strong>${items}</nav>`;
+}
+
+function withPageContents(body) {
+  const links = [];
+  const used = new Set([...body.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const headings = body.replace(/<h([23])([^>]*)>([^\n]*?)<\/h\1>/g, (all, level, attrs, inner) => {
+    if (level !== '2' && !attrs.includes('data-page-topic')) return all;
+    const title = inner.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim();
+    if (!title) return all;
+    let id = attrs.match(/\bid="([^"]+)"/)?.[1];
+    if (!id) {
+      const base = 'topic-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      id = base;
+      for (let n = 2; used.has(id); n += 1) id = `${base}-${n}`;
+      used.add(id);
+      attrs += ` id="${id}"`;
+    }
+    links.push({ id, title });
+    return `<h${level}${attrs}>${inner}</h${level}>`;
+  });
+  return headings.replace(/(<div class="page-hero"><div class="wrap">[\s\S]*?)(\n<\/div><\/div>)/,
+    (_all, hero, end) => `${hero}\n  ${onThisPage(links)}${end}`);
+}
+
 /** The footer: the reference pages, and the light/dark switch */
 function siteFooter() {
   return `<footer>
@@ -107,7 +143,7 @@ function featureRow(f, flip) {
   const list = f.list ? `<ul>${f.list.map((x) => `<li>${x}</li>`).join('')}</ul>` : '';
   // 4.95: the picture under the words, with a one-line caption (the picture's description)
   const shot = f.img ? `<figure><img class="shot" src="img/${f.img}" loading="lazy" width="1360" height="${f.h || 860}" alt="${esc(f.alt || '')}"><figcaption>${esc(f.cap || f.alt || '')}</figcaption></figure>` : (f.html || '');
-  return `<div class="feature${shot ? '' : ' text-only'}"${f.id ? ` id="${f.id}"` : ''}><div class="text"><h3>${f.h3}</h3>${(f.p || []).map((x) => `<p>${x}</p>`).join('')}${list}</div>${shot}</div>`;
+  return `<div class="feature${shot ? '' : ' text-only'}"${f.id ? ` id="${f.id}"` : ''}><div class="text"><h3 data-page-topic>${f.h3}</h3>${(f.p || []).map((x) => `<p>${x}</p>`).join('')}${list}</div>${shot}</div>`;
 }
 
 // ── The pages ──
@@ -653,7 +689,9 @@ const FEATURES_PAGE = {
   <div class="cta"><a class="btn primary" href="app/">Try it in your browser</a><a class="btn" href="./#get">Download the desktop app</a></div>
 </div></div>
 <section><div class="wrap">
+  <h2>Feature comparison</h2>
   ${FEATURES.tableHtml()}
+  <h2>Songs, cost and accounts</h2>
   <p class="intro">${esc(FEATURES.WHAT_IT_ISNT)}</p>
 </div></section>`
 };
@@ -943,7 +981,7 @@ ${PAGE_CSS}
 <body>
 ${siteHeader(p.file)}
 <main>
-${body}
+${withPageContents(body)}
 </main>
 ${siteFooter()}
 ${THEME_SCRIPT}
@@ -956,7 +994,9 @@ ${THEME_SCRIPT}
 
 function build() {
   // 4.66: the features table into the home page and the README first (both are in git: commit them)
-  writeIfChanged(path.join(SITE, 'index.html'), withFeatures(fs.readFileSync(path.join(SITE, 'index.html'), 'utf8'), 'home'));
+  const home = path.join(SITE, 'index.html');
+  const homeHtml = fs.readFileSync(home, 'utf8').replace(/<header class="top">[\s\S]*?<\/header>/, () => siteHeader());
+  writeIfChanged(home, withFeatures(homeHtml, 'home'));
   writeIfChanged(path.join(APP, 'README.md'), withFeatures(fs.readFileSync(path.join(APP, 'README.md'), 'utf8'), 'readme'));
   const index = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
   const siteCss = index.slice(index.indexOf('<style>') + 7, index.indexOf('</style>'));
@@ -971,6 +1011,10 @@ function build() {
   const practiceBody = PRACTICE_PAGE.body();   // (sets its description and structured data)
   fs.mkdirSync(path.join(SITE, PRACTICE_PAGE.dir), { recursive: true });
   fs.writeFileSync(path.join(SITE, PRACTICE_PAGE.file), wrapPage(PRACTICE_PAGE, practiceBody, siteCss));
+  for (const file of gallerySheets()) {
+    const sheet = path.join(SITE, file);
+    writeIfChanged(sheet, galleryNavigation(fs.readFileSync(sheet, 'utf8'), siteCss));
+  }
   fs.writeFileSync(path.join(SITE, 'sitemap.xml'), sitemap());
   return [...PAGES.map((p) => p.file), SONGS_PAGE.file, PHONE_PAGE.file, INSTRUMENTS_PAGE.file, FEATURES_PAGE.file, DROPBOX_PAGE.file, GALLERY_PAGE.file, PRACTICE_GUIDE_PAGE.file, PRACTICE_PAGE.file, 'sitemap.xml'];
 }
@@ -986,13 +1030,42 @@ function galleryPageHead(html, title, slug) {
   return html.replace(/<title>[^<]*<\/title>/, () => head);
 }
 
+/** Give the gallery's exported chord sheets the same way back to the site. */
+function galleryNavigation(html, siteCss) {
+  const nav = siteCss.slice(siteCss.indexOf('/* The top of every page */'), siteCss.indexOf('/* Buttons */'));
+  const head = `<!-- site-navigation:style -->
+<style>
+${nav}
+header.top { --bg: var(--bg-color, #fff); --ink: var(--text-color, #111); --teal-ink: #0f766e; --line: #becaca; font: 16px/1.6 system-ui, sans-serif; }
+.top .wrap { width: min(1000px, 100% - 32px); margin-inline: auto; }
+@media print { .sheet-summary { display: none; } }
+</style>
+<!-- /site-navigation:style -->`;
+  const header = `<!-- site-navigation:header -->
+${siteHeader('', '../../')}
+<!-- /site-navigation:header -->`;
+  const summary = '<p class="sheet-summary">An example chord sheet from ukemusic, with chord shapes and strumming. <a href="../../gallery.html">See more examples</a>.</p>';
+  if (!/<meta name="viewport"/i.test(html)) html = html.replace(/<\/head>/i, '<meta name="viewport" content="width=device-width, initial-scale=1">\n</head>');
+  html = html.includes('<!-- site-navigation:style -->')
+    ? html.replace(/<!-- site-navigation:style -->[\s\S]*?<!-- \/site-navigation:style -->/, () => head)
+    : html.replace(/<\/head>/i, () => head + '\n</head>');
+  html = html.includes('<!-- site-navigation:header -->')
+    ? html.replace(/<!-- site-navigation:header -->[\s\S]*?<!-- \/site-navigation:header -->/, () => header)
+    : html.replace(/<body[^>]*>/i, (body) => body + '\n' + header + '\n');
+  return html.includes('class="sheet-summary"') ? html : html.replace(/<\/h1>/i, (end) => end + summary);
+}
+
 /** sitemap.xml: every page of the website, for search engines (submit it in Google Search Console and
  *  Bing Webmaster Tools; the host's robots.txt isn't ours, so it can't point to it) */
+function gallerySheets() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(SITE, 'gallery', 'gallery.json'), 'utf8'))
+      .map((g) => `gallery/${g.slug}/sheet.html`).filter((f) => fs.existsSync(path.join(SITE, f)));
+  } catch (_e) { return []; }
+}
 function sitemap() {
   const docs = ['guide.html', 'chordpro.html', 'changes.html', 'how-learn-works.html', 'user-guide.html', 'user-guide-phone.html'];
-  // the gallery's song sheets are web pages too (4.58)
-  let sheets = [];
-  try { sheets = JSON.parse(fs.readFileSync(path.join(SITE, 'gallery', 'gallery.json'), 'utf8')).map((g) => `gallery/${g.slug}/sheet.html`).filter((f) => fs.existsSync(path.join(SITE, f))); } catch (_e) { sheets = []; }
+  const sheets = gallerySheets();
   const paths = ['', PRACTICE_PAGE.path, 'app/', ...PAGES.map((p) => p.file), SONGS_PAGE.file, PHONE_PAGE.file, INSTRUMENTS_PAGE.file, FEATURES_PAGE.file, DROPBOX_PAGE.file, GALLERY_PAGE.file, PRACTICE_GUIDE_PAGE.file, ...docs, ...sheets];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -1001,5 +1074,5 @@ ${paths.map((x) => `  <url><loc>${SITE_URL}${x}</loc></url>`).join('\n')}
 `;
 }
 
-module.exports = { BEGINNER_COURSE, build, wrapPage, withFeatures, galleryPageHead, PRACTICE_PAGE, PRACTICE_GUIDE_PAGE, sitemap, SITE_URL, PAGES, SONGS_PAGE, PHONE_PAGE, INSTRUMENTS_PAGE, FEATURES_PAGE, DROPBOX_PAGE, GALLERY_PAGE, NAV, siteHeader, siteFooter, PAGE_CSS };
+module.exports = { BEGINNER_COURSE, build, wrapPage, withFeatures, galleryPageHead, PRACTICE_PAGE, PRACTICE_GUIDE_PAGE, sitemap, SITE_URL, PAGES, SONGS_PAGE, PHONE_PAGE, INSTRUMENTS_PAGE, FEATURES_PAGE, DROPBOX_PAGE, GALLERY_PAGE, NAV, siteHeader, siteFooter, onThisPage, PAGE_CSS };
 if (require.main === module) console.log('pages:', build().join(', '));

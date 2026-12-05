@@ -1,5 +1,10 @@
 # Changelog
 
+## v5.13.4 · Minor updates: easier to close help and find your place on the website
+
+- **Close** stays at the top of About and the long help windows while you read.
+- The website menu stays visible while you scroll. On a phone it fits behind **Menu**. Pages start with a short introduction, with **On this page** links where there are several sections to find.
+
 ## v5.13.3 · Minor updates: bring back Notes from an AI chat
 
 - **Bring back the answer** now picks up **Notes** and **Practice notes** from a pasted reply. The AI Helper prompt asks for a separate notes.txt block when you request an update. You can check the Notes before keeping them with the song.
