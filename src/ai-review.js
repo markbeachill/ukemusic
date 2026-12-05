@@ -315,22 +315,67 @@ function reportHtml(res) {
   return parts.join('');
 }
 
-/**
- * Text pasted from the chat: the song (the code block with --START MUSIC--), an edit list (@@ lines)
- * or song.ini ([song]) -> files, as gather() takes them
- */
+
+const notesLabel = /^(?:(?:updated|revised|new|suggested)\s+)?(?:notes\.txt|(?:practice\s+|song\s+)?notes(?:\s+to\s+(?:add|save))?(?:\s*\(\d+\))?)/i;
+function pasteLabel(line) {
+  return line.trim().replace(/^#{1,6}\s+/, '').replace(/^===\s*|\s*===$/g, '')
+    .replace(/[*_`]/g, '').replace(/^\d+\s*[.)]\s*/, '').replace(/:\s*$/, '').trim();
+}
+function isNotesLabel(line) {
+  const label = pasteLabel(line);
+  return label.match(notesLabel)?.[0].length === label.length && !!label;
+}
+
+function pastedNotes(t, blocks) {
+  const file = blocks.find((block) => /(?:^|[\s/])notes\.txt\s*$/i.test(pasteLabel(block.info))
+    || isNotesLabel(t.slice(0, block.index).trimEnd().split('\n').at(-1)));
+  if (file?.text.trim()) return file.text;
+  // Mask code blocks before looking for headings in the chat's prose.
+  let prose = t;
+  for (const block of blocks.slice().reverse()) {
+    prose = prose.slice(0, block.index) + block.raw.replace(/[^\n]/g, ' ') + prose.slice(block.index + block.raw.length);
+  }
+  const lines = prose.split('\n');
+  const notes = lines.findIndex(isNotesLabel);
+  if (notes < 0) return undefined;
+  const level = lines[notes].trim().match(/^(#{1,6})\s/)?.[1].length || 6;
+  const next = lines.findIndex((line, i) => {
+    if (i <= notes) return false;
+    const depth = line.trim().match(/^(#{1,6})\s/)?.[1].length;
+    return (depth && depth <= level) || /^\s*(?:---\s*$|===)/.test(line)
+      || /^(?:the song|song details|settings|what (?:you|i|it) changed or guessed|practice plan|review)(?:\s*\(\d+\))?$/i.test(pasteLabel(line));
+  });
+  const start = lines.slice(0, notes + 1).join('\n').length;
+  const stop = next < 0 ? t.length : lines.slice(0, next).join('\n').length;
+  const section = t.slice(start, stop).trim();
+  for (const block of blocks) {
+    if (block.index < start || block.index >= stop) continue;
+    if (section === block.raw.trim()) return block.text.trim() ? block.text : undefined;
+  }
+  // A fence in this range may be another returned file. Keep the labelled prose only.
+  const text = prose.slice(start, stop).trim();
+  return text ? text + '\n' : undefined;
+}
+
+/** Text pasted from the chat, as the files gather() takes them. */
 function fromPaste(text) {
   const t = clean(text);
-  if (/^\s*@@\s+[A-Z]\s/m.test(t)) {
-    const fenced = [...t.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map((m) => m[1]).find((b) => /^@@/m.test(b));
-    return [{ name: 'EDITS.txt', text: fenced || t }];
-  }
-  const blocks = [...t.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map((m) => m[1]);
-  const song = blocks.find((b) => /--START MUSIC--/.test(b)) || (/--START MUSIC--/.test(t) ? t.slice(t.indexOf('--START MUSIC--'), t.includes('--END MUSIC--') ? t.indexOf('--END MUSIC--') + 13 : undefined) : null);
+  const blocks = [...t.matchAll(/^ {0,3}(`{3,}|~{3,})([^\n]*)\n([\s\S]*?)^ {0,3}\1[ \t]*(?:\n|$)/gm)]
+    .map((m) => ({ raw: m[0], info: m[2], text: m[3], index: m.index }));
   const out = [];
-  if (song) out.push({ name: 'pasted-song.txt', text: `${song.replace(/^\s*\n/, '').replace(/\n+$/, '')}\n` });
-  const ini = blocks.find((b) => /^\s*\[song\]/m.test(b) && !/--START MUSIC--/.test(b));
-  if (ini) out.push({ name: 'song.ini', text: ini });
+  const notes = pastedNotes(t, blocks);
+  if (/^\s*@@\s+[A-Z]\s/m.test(t)) {
+    const edits = blocks.find((b) => /^@@/m.test(b.text))?.text || t;
+    out.push({ name: 'EDITS.txt', text: edits });
+    if (notes !== undefined && !parseEdits(edits).edits.some((edit) => edit.file === 'notes')) out.push({ name: 'notes.txt', text: notes });
+    return out;
+  }
+  const song = blocks.find((b) => b.text !== notes && /--START MUSIC--/.test(b.text))?.text
+    || (/--START MUSIC--/.test(t) ? t.slice(t.indexOf('--START MUSIC--'), t.includes('--END MUSIC--') ? t.indexOf('--END MUSIC--') + 13 : undefined) : null);
+  if (song) out.push({ name: 'pasted-song.txt', text: song.replace(/^\s*\n/, '').replace(/\n+$/, '') + '\n' });
+  const ini = blocks.find((b) => b.text !== notes && /^\s*\[song\]/m.test(b.text) && !/--START MUSIC--/.test(b.text));
+  if (ini) out.push({ name: 'song.ini', text: ini.text });
+  if (notes !== undefined) out.push({ name: 'notes.txt', text: notes });
   return out;
 }
 

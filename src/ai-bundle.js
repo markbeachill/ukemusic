@@ -39,8 +39,10 @@ These come with the sheet. The song's tempo, time and strum are the
 {tempo}, {time} and first {pattern} lines at the top of the sheet;
 song.ini is its other settings (key, capo, credits); notes.txt is my
 notes; learn/practice-plan.txt is how I practise it. Use them for the
-song's details and the practice notes. Keep them as they are: if you
-would change something in them, say what and why, after the details.`;
+song's details and the practice notes. Keep these files as they are
+unless I ask for a change. If I ask for Notes or choose Practice
+notes (7), keep my existing notes and return the updated notes.txt
+as the answer instructions describe.`;
 
 function promptFor(song, sheet) {
   return prompts.practicePrompt({ title: song.title || '', artist: song.artist || '', instrument: song.instrument || '', text: sheet, choice: song.choice || null, missing: song.missing || [] });

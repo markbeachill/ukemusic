@@ -172,6 +172,11 @@ THE ANSWER, for what I chose
   note sung (e.g. E), and the strum(s) with a one-line description.
 - Then What you changed or guessed (6), always, then Practice notes (7)
   if I chose them.
+- If I ask for Notes to be updated, or choose Practice notes (7),
+  return the Notes under a heading named notes.txt in their own
+  plain-text code block. Include my existing notes if I sent them,
+  and add the requested changes. If returning a zip, include the
+  updated notes.txt even if the song itself has no changes.
 - Whatever I chose, list any change you made to the sheet's chords or
   timing, so I can check it, and anything you took out of the song,
   with its text for my notes.

@@ -1,5 +1,9 @@
 # Changelog
 
+## v5.13.3 · Minor updates: bring back Notes from an AI chat
+
+- **Bring back the answer** now picks up **Notes** and **Practice notes** from a pasted reply. The AI Helper prompt asks for a separate notes.txt block when you request an update. You can check the Notes before keeping them with the song.
+
 ## v5.13.2 · Minor updates: safer saves and imports, fixes for playback and practice
 
 - Songs keep separate Earlier versions even when you save twice in one minute. A failed desktop save leaves the original file in place. Closing the app waits for Notes to save.

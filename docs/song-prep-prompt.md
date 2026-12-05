@@ -18,7 +18,7 @@ It goes further than **Copy AI prompt** in File → Paste from website, which on
 4. Read the AI's answer:
    - **The song:** for a new song, paste it into **File → Paste from website**. For a song you already have, select all in the editor and paste over it; the old version is kept in the song's history.
    - **The details:** type these into the **Info** tab (key, time, tempo, first note) and **This song** (capo, strum).
-   - **What it changed or guessed, and the practice notes (6 and 7):** paste them into the **Notes** tab, so they're there when you practise.
+   - **What it changed or guessed, and the practice notes (6 and 7):** paste the whole reply into **Bring back the answer** and tick **Notes** to keep the practice notes with the song. You can also paste the review comments into **Notes** yourself.
 5. Press **Play** and listen with the recording. Fix anything from **what it changed or guessed** that sounds wrong.
 
 ## The prompt

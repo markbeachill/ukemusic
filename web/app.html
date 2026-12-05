@@ -788,7 +788,7 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
 <dialog id="aiReviewDialog" class="ai-review-dialog">
   <h2>Bring back from an AI chat</h2>
   <p class="note">Nothing changes until you press Use. Untick a file to leave it as it is.</p>
-  <div id="aiReviewPasteBox" hidden><p class="note">Paste the chat's answer, or just its song (the code block from --START MUSIC-- to --END MUSIC--) or its edit list.</p><textarea id="aiReviewPaste" rows="7" spellcheck="false" style="width:100%;font-family:monospace" aria-label="What the chat wrote"></textarea><button id="aiReviewPasteCheck" class="btn" type="button">Check what’s pasted</button></div>
+  <div id="aiReviewPasteBox" hidden><p class="note">Paste the whole reply to include its Notes. You can also paste just the song or an edit list.</p><textarea id="aiReviewPaste" rows="7" spellcheck="false" style="width:100%;font-family:monospace" aria-label="What the chat wrote"></textarea><button id="aiReviewPasteCheck" class="btn" type="button">Check what’s pasted</button></div>
   <div id="aiReviewBody" style="max-height:62vh;overflow:auto"></div>
   <div class="dialog-actions"><button id="aiReviewCancel" class="btn" type="button">Cancel</button><button id="aiReviewUse" class="btn primary" type="button">Use the ticked files</button></div>
 </dialog>
@@ -2102,7 +2102,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
   });
   $('aiReviewPasteCheck').addEventListener('click', () => showAiReview(async () => U.aiReview.fromPaste($('aiReviewPaste').value)));
   $('aiReviewCancel').addEventListener('click', () => $('aiReviewDialog').close());
-  $('aiReviewUse').addEventListener('click', () => {
+  $('aiReviewUse').addEventListener('click', async () => {
     if (!aiReviewView || !view.song) return;
     const { changes } = aiReviewView.chosen();
     const done = [];
@@ -2112,6 +2112,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     if (changes.plan !== undefined) { $('planText').value = changes.plan; setPlan(changes.plan); done.push('the practice plan'); }
     $('aiReviewDialog').close();
     renderEditPreview();
+    if (changes.notes !== undefined && !await flushEdit()) { toast('The Notes are in the editor. Use Retry save to keep them.'); return; }
     toast(done.length ? `Used ${done.join(', ')}.` : 'Nothing used.');
   });
   function editorText() {

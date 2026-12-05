@@ -4868,7 +4868,7 @@
       <p id="aiReviewNote" class="dialog-note">Choose what the chat gave you (a zip, the song's files: the song, song.ini, notes.txt, practice-plan.txt, REVIEW.md, or an edit list, EDITS.txt), or paste what it wrote. Nothing changes until you press Use.</p>
       <input id="aiReviewFiles" type="file" multiple accept=".zip,.txt,.ini,.md" hidden />
       <details id="aiReviewPasteBox" class="ai-review-paste"><summary>Or paste what the chat wrote</summary>
-        <p class="dialog-note">Paste the chat's answer, or just its song (the code block from --START MUSIC-- to --END MUSIC--) or its edit list.</p>
+        <p class="dialog-note">Paste the whole reply to include its Notes. You can also paste just the song or an edit list.</p>
         <textarea id="aiReviewPaste" rows="6" spellcheck="false" style="width:100%;font-family:monospace" aria-label="What the chat wrote"></textarea>
         <button id="aiReviewPasteCheck" type="button">Check what's pasted</button>
       </details>
@@ -17610,7 +17610,7 @@ ${entries.some((e) => e.missing) ? `<p class="missing">Not found (renamed or del
               document.getElementById('aiReviewUse').disabled = true;
               return;
             }
-            const current = { chart: getEditorValue(), notes: state.notes || '', ini: R.iniText(state.songSettings), plan: await loadPlanText() };
+            const current = { chart: getEditorValue(), notes: notesEditor.value, ini: R.iniText(state.songSettings), plan: await loadPlanText() };
             aiReviewView = R.show(body, { got, current, beatsPerBar: Number(effectiveConfig()?.song?.beats_per_bar) || 4 });
             if (aiReviewView.ignored.length) body.appendChild(Object.assign(document.createElement('p'), { className: 'dialog-note', textContent: `Left out: ${aiReviewView.ignored.join(', ')}` }));
             document.getElementById('aiReviewUse').disabled = false;
@@ -17633,14 +17633,22 @@ ${entries.some((e) => e.missing) ? `<p class="missing">Not found (renamed or del
           const done = [];
           if (changes.text !== undefined) { setEditorProgrammatically(changes.text); done.push('the song'); }
           if (changes.settings) { state.songSettings = takeTextSettings(changes.settings); await persistSongSettings(); populateSettingsForm(); done.push('its settings'); }
-          if (changes.notes !== undefined) { notesEditor.value = changes.notes; state.notes = changes.notes; notesPending = true; await flushNotes(); done.push('the notes'); }
+          let notesSaved = true;
+          if (changes.notes !== undefined) {
+            notesEditor.value = changes.notes;
+            notesPending = true;
+            window.ukemusic.setNotesPending(true);
+            notesSaved = await flushNotes();
+            if (notesSaved) done.push('the notes');
+          }
           if (changes.plan !== undefined) { planText.value = changes.plan; await savePlan(changes.plan); await renderPlanTab(); done.push('the practice plan'); }
           aiReviewDialog.close();
           updateDirtyState();
           renderPreviewNow();
-          setNotice(done.length
-            ? `Used ${done.join(', ')}.${use.some((x) => x === 'chart' || x === 'ini') ? ' Save to keep the song and its settings (the version before stays in its history).' : ''}${use.some((x) => x === 'notes' || x === 'plan') ? ' The notes and plan are saved already.' : ''}`
-            : 'Nothing used.');
+          const notice = done.length ? `Used ${done.join(', ')}.` : '';
+          const saveSong = use.some((x) => x === 'chart' || x === 'ini') ? ' Save to keep the song and its settings.' : '';
+          const retryNotes = notesSaved ? '' : ' The Notes are in the editor. They could not be saved yet.';
+          setNotice((notice + saveSong + retryNotes).trim() || 'Nothing used.');
         });
         // 5.7: the AI Helper tab: what the song is missing (src/ai-helper.js), and the prompt with the
         // menu answered (F: fill in what's missing; A: the full review; or the checks picked)
