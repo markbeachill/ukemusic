@@ -9,7 +9,7 @@ const SHARP_NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#',
 const FLAT_NOTES  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
 
 // Map any note name to a semitone index (0 = C)
-const NOTE_TO_INDEX = {};
+const NOTE_TO_INDEX = { Cb: 11, Fb: 4, 'E#': 5, 'B#': 0 };
 SHARP_NOTES.forEach((n, i) => { NOTE_TO_INDEX[n] = i; });
 FLAT_NOTES.forEach((n, i) => { NOTE_TO_INDEX[n] = i; });
 

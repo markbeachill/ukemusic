@@ -15,7 +15,7 @@ const CHORD_RE = new RegExp(`^${CHORD_CORE}$`);
 const LOOSE_CHORD_RE = new RegExp(`^${CHORD_CORE.replace('[A-G]', '[A-Ga-g]')}$`); // "c" from a bad scan
 const NEUTRAL_RE = /^(\|+|\/+|-+|%|\(?x\d+\)?|\(?\d+x\)?|N\.?C\.?|\(|\))$/i; // bar lines, repeats, "no chord"
 const JUNK_RE = /^[^A-Za-z0-9]+$/; // only punctuation: ".", "~", ",", "___)"
-const SECTION_RE = /^\s*\[?\s*((?:pre[- ]?)?(?:intro|verse|chorus|bridge|outro|refrain|interlude|instrumental|solo|coda|tag|ending|hook|break)\b[^\]:]*?)\s*\]?\s*:?\s*$/i;
+const SECTION_RE = /^\s*\[?\s*((?:pre[- ]?)?(?:intro|verse|chorus|bridge|outro|refrain|interlude|instrumental|solo|coda|tag|ending|hook|break)\b(?:\s+(?:\d+[a-z]?|[A-Z]|x\s*\d+))?(?:\s*\([^)]*\))?)\s*\]?\s*:?\s*$/i;
 
 function tokens(line) {
   const out = [];

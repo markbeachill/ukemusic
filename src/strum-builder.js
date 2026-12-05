@@ -256,8 +256,11 @@ function createStrumBuilder(root, host = {}) {
     const strum = current();
     if (!cleanName(name.value)) { saved.textContent = 'Give it a name first.'; name.focus(); return; }
     if (!strum.pattern.replace(/[->]/g, '')) { saved.textContent = 'Place a stroke or two first.'; return; }
-    state.mine = saveStrum(state.mine, strum);
-    await host.setMine?.(state.mine);
+    const next = saveStrum(state.mine, strum);
+    if (!next) { saved.textContent = 'My strums is full. Remove a strum or use an existing name to replace it.'; return; }
+    try { await host.setMine?.(next); }
+    catch (_error) { saved.textContent = 'Could not save this strum.'; return; }
+    state.mine = next;
     saved.textContent = `Saved "${strum.name}" to My strums.`;
     render();
   }

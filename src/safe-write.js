@@ -30,19 +30,9 @@ function retryBusy(fn, { tries = 6, wait = 120 } = {}) {
 function writeFileSafe(file, data, encoding = 'utf8') {
   const dir = path.dirname(file);
   const temp = path.join(dir, `.${path.basename(file)}.${process.pid}.${Date.now()}.tmp`);
-  fs.writeFileSync(temp, data, Buffer.isBuffer(data) ? undefined : encoding);
-  try {
-    retryBusy(() => fs.renameSync(temp, file));
-  } catch (error) {
-    // Some sync tools hold a file open so it can't be replaced: write it in place instead
-    // (the data is complete on disk already, in the temporary file, if that fails too)
-    try {
-      fs.writeFileSync(file, data, Buffer.isBuffer(data) ? undefined : encoding);
-      fs.rmSync(temp, { force: true });
-    } catch (_e) {
-      throw error;
-    }
-  }
+  fs.writeFileSync(temp, data, { encoding: Buffer.isBuffer(data) ? undefined : encoding, flag: 'wx' });
+  // Keep the original and the complete temporary copy if replacement fails.
+  retryBusy(() => fs.renameSync(temp, file));
   return file;
 }
 

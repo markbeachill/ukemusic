@@ -503,20 +503,35 @@ function stamp(date = new Date()) {
   const p = (n) => String(n).padStart(2, '0');
   return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())} ${p(date.getHours())}${p(date.getMinutes())}`;
 }
+const historyKey = (name) => {
+  const match = name.match(/(\d{4}-\d\d-\d\d \d{4})(?:-(\d+))?\.txt$/);
+  return match ? `${match[1]} ${(match[2] || '').padStart(10, '0')} ${name}` : name;
+};
 function keepHistory(songFile, previous) {
   const dir = path.join(path.dirname(songFile), HISTORY_DIR);
   fs.mkdirSync(dir, { recursive: true });
   const title = path.basename(songFile).slice(0, -SONG_SUFFIX.length);
-  fs.writeFileSync(path.join(dir, `${title} ${stamp()}.txt`), previous, 'utf8');
-  const old = fs.readdirSync(dir).filter((f) => f.endsWith('.txt')).sort();
+  const base = `${title} ${stamp()}`;
+  const latest = fs.readdirSync(dir).reduce((max, name) => {
+    if (name === `${base}.txt`) return Math.max(max, 0);
+    if (!name.startsWith(`${base}-`)) return max;
+    const match = name.slice(base.length).match(/^-(\d+)\.txt$/);
+    return match ? Math.max(max, Number(match[1])) : max;
+  }, -1);
+  for (let n = latest + 1; ; n += 1) {
+    const suffix = n ? `-${String(n).padStart(4, '0')}` : '';
+    try { fs.writeFileSync(path.join(dir, `${base}${suffix}.txt`), previous, { encoding: 'utf8', flag: 'wx' }); break; }
+    catch (error) { if (error.code !== 'EEXIST') throw error; }
+  }
+  const old = fs.readdirSync(dir).filter((f) => f.endsWith('.txt')).sort((a, b) => historyKey(a).localeCompare(historyKey(b)));
   for (const f of old.slice(0, Math.max(0, old.length - HISTORY_KEEP))) fs.rmSync(path.join(dir, f), { force: true });
 }
 /** Earlier versions of a song: [{ file, name, when }], newest first */
 function songHistory(folder) {
   const dir = path.join(folder || '', HISTORY_DIR);
   try {
-    return fs.readdirSync(dir).filter((f) => f.endsWith('.txt')).sort().reverse()
-      .map((f) => ({ file: path.join(dir, f), name: f, when: (f.match(/(\d{4}-\d\d-\d\d \d{4})\.txt$/) || [])[1] || '' }));
+    return fs.readdirSync(dir).filter((f) => f.endsWith('.txt')).sort((a, b) => historyKey(a).localeCompare(historyKey(b))).reverse()
+      .map((f) => ({ file: path.join(dir, f), name: f, when: (f.match(/(\d{4}-\d\d-\d\d \d{4})(?:-\d+)?\.txt$/) || [])[1] || '' }));
   } catch (_e) {
     return [];
   }

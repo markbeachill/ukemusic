@@ -62,7 +62,7 @@ function recordExports(folder, entries, at = Date.now()) {
  *  "Rainbow (lyrics).txt", "Rainbow (capo 2)…" — but not "Rainbow (Live)_uke.pdf" */
 function namedFor(name, title) {
   const t = String(title).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`^${t}(_|\\.| \\((lyrics|learn|[+-]\\d+|capo|stage)\\b)`, 'i').test(name);
+  return new RegExp(`^${t}(_|\\.| \\((lyrics|learn|pick|[+-]\\d+|capo|stage)\\b)`, 'i').test(name);
 }
 /** The song's title, from its song file (else its folder's name) */
 function songTitle(folder) {

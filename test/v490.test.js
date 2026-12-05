@@ -80,8 +80,8 @@ test('web player: setlists in the library, an editor, Music stand and Session sc
   assert.match(WEB, /<button class="btn primary" type="button" data-stand="\$\{i\}"/);
   assert.match(WEB, /data-feature="session" data-session="\$\{i\}"/);
   assert.match(WEB, /if \(list\.length\) openSession\(\{ stand, list \}\);/);
-  assert.match(WEB, /const get = \(\) => \(made = made \|\| sessionSong\(song, shifts\[k\]\)\);/, 'in the setlist\'s key');
-  assert.match(WEB, /semitones: shift \|\| p\.transpose,/);
+  assert.match(WEB, /const get = \(\) => \(made = made \|\| sessionSong\(song, shift\)\);/, 'in the setlist\'s key');
+  assert.match(WEB, /semitones: shift \?\? p\.transpose,/);
   assert.match(WEB, /session\.show\(\{ songs: lazy, start: list \? 0 : /, 'from its first song');
   const { FEATURES } = require('../src/feature-levels');
   assert.strictEqual(FEATURES.find((f) => f.id === 'setlists').app, 'both');

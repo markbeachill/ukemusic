@@ -67,7 +67,10 @@ function parseTabBlock(lines, startIndex, nodes) {
 
   const tabNode = createNode('tab', contentLines.join('\n'), startLine, null, warnings);
   const fence = lines[startIndex].content.match(TAB_START_RE);
-  if (fence && fence[1]) tabNode.barBeats = Number(fence[1]);   // ```tab 4/4: timed by its bars
+  if (fence && fence[1]) {
+    tabNode.barBeats = Number(fence[1]);   // ```tab 4/4: timed by its bars
+    tabNode.barDenominator = Number(fence[2]);
+  }
   nodes.push(tabNode);
 
   if (i >= lines.length) {

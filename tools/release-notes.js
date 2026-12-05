@@ -10,7 +10,7 @@ const SITE = 'https://markbeachill.github.io/ukemusic';
 function notesFor(changelog, tag) {
   const version = String(tag || '').trim().replace(/^v/i, '');
   const lines = String(changelog).replace(/\r\n?/g, '\n').split('\n');
-  const start = lines.findIndex((l) => new RegExp(`^##\\s+v?${version.replace(/\./g, '\\.')}\\b`).test(l));
+  const start = lines.findIndex((line) => line.match(/^##\s+v?(\S+)/i)?.[1] === version);
   if (start < 0) return null;
   let end = lines.findIndex((l, i) => i > start && /^##\s/.test(l));
   if (end < 0) end = lines.length;

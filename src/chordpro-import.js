@@ -14,6 +14,7 @@ const { chordProToUkemusic } = require('./chordpro');
 const songs = require('./song-library');
 const links = require('./links');
 const setlists = require('./setlists');
+const { cleanName: cleanSetlistName } = require('./setlist-text');
 const shapes = require('./shapes');
 const { instrument } = require('./instruments');
 const keys = require('./keys');
@@ -123,7 +124,10 @@ function importFolder(source, songsFolder, options = {}) {
     }
     if (makeSetlists && inGroup.length) {
       try {
-        const name = group.name.replace(/[<>:"/\\|?*]+/g, '').trim() || 'Imported';
+        const base = cleanSetlistName(group.name.replace(/[<>:"/\\|?*]+/g, '')) || 'Imported';
+        const existing = new Set(setlists.listSetlists(songsFolder).map((item) => item.name.toLowerCase()));
+        let name = base;
+        for (let n = 2; existing.has(name.toLowerCase()); n += 1) name = `${base} (${n})`;
         setlists.writeSetlist(songsFolder, name, inGroup);
         report.setlists.push({ name, songs: inGroup.length });
       } catch (error) {

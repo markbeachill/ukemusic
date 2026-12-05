@@ -137,7 +137,7 @@
   const LONG_PART = 0.35;
 
   // 5.12: a part split so its first piece fits in `room`: { first, rest }, or null when fewer
-  // than two lines (besides its heading) would fit, or none would be left over
+  // than two lines (besides its heading) would fit on either side
   function splitAt(part, width, room, probe) {
     const lines = [...part.children];
     const piece = (nodes, i) => {
@@ -152,6 +152,7 @@
     const fits = (k) => heights([piece(lines.slice(0, k), 0)], width, probe)[0] <= room;
     let lo = 0;
     let hi = lines.length - 1;
+    while (hi > 1 && visible(lines.slice(hi)) < 2) hi -= 1;
     while (lo < hi) {
       const mid = Math.ceil((lo + hi) / 2);
       if (fits(mid)) lo = mid; else hi = mid - 1;

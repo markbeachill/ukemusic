@@ -1395,7 +1395,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     $('updateGo').hidden = false;
     $('updateGo').textContent = 'Bring them in';
     // songs changed here that the file now has the same: brought in, they're no longer "changed here"
-    const clears = plan.same.filter((x) => x.from === 'backup' && !x.edited && [...songs.values()].some((c) => c.edited && U.webSongs.id(c.title) === U.webSongs.id(x.title))).length;
+    const clears = plan.same.filter((x) => x.from === 'backup' && !x.edited && [...songs.values()].some((c) => c.edited && U.songFiles.titleKey(c.title) === U.songFiles.titleKey(x.title))).length;
     pendingUpdate.clears = clears;
     $('updateGo').disabled = !plan.add.length && !plan.update.length && !gone && !clears;
     $('updatePanel').hidden = false;
@@ -1436,7 +1436,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     }
     // the same as the desktop app's copy now (it took your changes): no longer "changed here"
     for (const x of plan.same) {
-      const cur = [...songs.values()].find((c) => U.webSongs.id(c.title) === U.webSongs.id(x.title));
+      const cur = [...songs.values()].find((c) => U.songFiles.titleKey(c.title) === U.songFiles.titleKey(x.title));
       if (cur && cur.edited && x.from === 'backup' && !x.edited) await store.save(cur, { edited: false });
     }
     let removed = 0;
@@ -1609,7 +1609,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     const fields = CS.filesToSong(info, texts);
     const song = existing ? { ...existing, ...fields } : { id: uniqueId(fields.title), ...fields };
     linkSong(song, info.folder, revs);
-    await store.save(song, { edited: false, cloud: false });
+    if (!await store.save(song, { edited: false, cloud: false })) throw new Error('Could not save the Dropbox song on this device');
     return song;
   }
   async function pushSong(song, info) {
@@ -1655,7 +1655,12 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
       if (typeof flushEdit === 'function') await flushEdit();
       const listing = await dbxList(cloudConf.root);
       const remote = CS.songFolders(listing, cloudConf.root);
-      const plan = CS.planSync({ local: [...songs.values()], remote, deleted: cloudConf.deleted || [] });
+      const deletions = [...(cloudConf.deleted || [])];
+      const plan = CS.planSync({ local: [...songs.values()], remote, deleted: deletions });
+      const removedFromDrive = new Set(deletions.filter((item) => !remote.has(item.folder.toLowerCase())));
+      const finishDeletion = (folder) => {
+        for (const item of deletions) if (item.folder.toLowerCase() === folder.toLowerCase()) removedFromDrive.add(item);
+      };
       const editing = () => (edit.open && view.song ? view.song.id : '');
       const attempt = async (title, fn) => { try { await fn(); } catch (error) { if (error.signIn) throw error; done.failed.push(`${title} (${error.message})`); } };
       // songs only here: the first time, ask; after that, new songs go to Dropbox as they're made
@@ -1667,7 +1672,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
       }
       for (const p of plan.pull) {
         if (p.song && p.song.id === editing()) continue;   // being edited here: next time
-        await attempt(p.info.title, async () => { await pullSong(p.info, p.song || null); done.in += 1; });
+        await attempt(p.info.title, async () => { await pullSong(p.info, p.song || null); finishDeletion(p.info.folder); done.in += 1; });
       }
       for (const m of plan.match) {
         await attempt(m.song.title, async () => {
@@ -1696,14 +1701,14 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
       for (const s of [...plan.recreate, ...plan.newLocal]) await attempt(s.title, async () => { delete s.cloud; await pushSong(s, null); done.out += 1; });
       for (const s of plan.removeLocal) { if (s.id === editing()) continue; await store.remove(s.id, { cloud: false }); done.removed += 1; }
       for (const t of plan.archive) {
-        await attempt(CS.baseName(t.folder), async () => { await dbxMove(t.folder, CS.archivePath(cloudConf.root, t.folder)); done.archived += 1; });
+        await attempt(CS.baseName(t.folder), async () => { await dbxMove(t.folder, CS.archivePath(cloudConf.root, t.folder)); finishDeletion(t.folder); done.archived += 1; });
       }
       // 4.90: and the setlists
       await attempt('Setlists', async () => { done.setlists = await syncSetlists(listing); });
       // 5.4: and My Practice (practice.json, beside the songs, as the desktop keeps it)
       await attempt('My Practice', async () => { await syncPractice(listing); });
-      // deleted here: done with (archived, gone, or come back because changed there)
-      cloudConf.deleted = [];
+      // Keep any failed archive and any new deletion queued while this sync was running.
+      cloudConf.deleted = (cloudConf.deleted || []).filter((item) => !removedFromDrive.has(item));
       cloudConf.lastSync = new Date().toISOString();
       saveCloud();
       const bits = [];
@@ -2673,7 +2678,14 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
           if (!view.song) return;
           if (strum.beats !== prefs().beats) { toast(`"${strum.name}" is in ${UkeMyStrums.TIMES[strum.beats]} and this song is in ${UkeMyStrums.TIMES[prefs().beats] || `${prefs().beats}/4`}: change the song's Time first.`); return; }
           let mine = myStrums().find((s) => s.pattern === strum.pattern && s.beats === strum.beats);
-          if (!mine) { look.myStrums = UkeMyStrums.formatMyStrums(UkeMyStrums.saveStrum(myStrums(), strum)); local.set('look', look); mine = myStrums().find((s) => s.name.toLowerCase() === UkeMyStrums.cleanName(strum.name).toLowerCase()); }
+          if (!mine) {
+            const next = UkeMyStrums.saveStrum(myStrums(), strum);
+            if (next) {
+              look.myStrums = UkeMyStrums.formatMyStrums(next);
+              local.set('look', look);
+              mine = next.find((s) => s.name.toLowerCase() === UkeMyStrums.cleanName(strum.name).toLowerCase());
+            } else toast('My strums is full. The song still has its strum.');
+          }
           change(() => { S().pick = ''; S().strum = `mine:${mine.name}`; })();
           $('strumBuilderDialog').close();
         } }]
@@ -2766,13 +2778,13 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
 
   // ── Session screen (4.35): the whole song on one screen for a group (src/session-screen.js) ──
   // 4.75: made by src/session-view.js sessionSongFromText (one copy, with the desktop app)
-  function sessionSong(song, shift = 0) {
+  function sessionSong(song, shift) {
     const saved = view.song;
     view.song = song;   // prefs() and played() go by the song shown
     try {
       const p = prefs();
       return U.sessionSongFromText(played(song.text), {
-        parserOptions, chorusOnce: p.stageChorus === 'once', key: songKey(song), semitones: shift || p.transpose,   // 4.90: a setlist's key for it, if it has one capo: p.capo, instrument: p.instrument,
+        parserOptions, chorusOnce: p.stageChorus === 'once', key: songKey(song), semitones: shift ?? p.transpose, capo: p.capo, instrument: p.instrument,
         title: song.title, credit: [song.settings?.song?.artist, song.settings?.song?.year].filter(Boolean).join(', '), folder: song.id,
         library: library(), common: song.settings?.diagrams?.common_chords, leftHanded: look.leftHanded === true
       });
@@ -2803,9 +2815,9 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
     stop();
     const ids = list ? list.map((x) => x.id) : listedIds();
     if (!list && !ids.includes(view.song.id)) ids.unshift(view.song.id);
-    const shifts = list ? list.map((x) => x.shift || 0) : ids.map(() => 0);
-    // songs are laid out as they're reached (a big library would be slow to do all at once)
-    const songsList = ids.map((id) => getSong(id)).filter(Boolean);
+    // Keep each key choice with its song when a missing song drops out of the list.
+    const entries = ids.map((id, i) => ({ song: getSong(id), shift: list ? list[i].shift : undefined })).filter((entry) => entry.song);
+    const songsList = entries.map(({ song }) => song);
     if (!songsList.length) return;
     const box = $('sessionView');
     box.hidden = false;
@@ -2822,9 +2834,9 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
       if (!view.song || view.song.id !== song.id) { openSong(song.id); $('sessionView').hidden = false; }
       start(0);
     } });
-    const lazy = songsList.map((song, k) => {
+    const lazy = entries.map(({ song, shift }) => {
       let made = null;
-      const get = () => (made = made || sessionSong(song, shifts[k]));
+      const get = () => (made = made || sessionSong(song, shift));
       return { title: song.title, folder: song.id, get sub() { return get().sub; }, get diagrams() { return get().diagrams; }, get html() { return get().html; } };
     });
     session.show({ songs: lazy, start: list ? 0 : Math.max(0, ids.indexOf(view.song.id)), hideCommon: look.hideCommon === true, theme: look.sessionTheme || (isDark() ? 'dark' : 'light'), minPx: Math.round(Math.max(13, Math.min(18, Math.min(innerWidth, innerHeight) / 45))), size: stand ? 'book' : (look.sessionSize || 'fit'), same: look.sessionSame || 4.5, bookPx: look.standPx || 0, showTaps: stand && !look.standSeen });
@@ -3015,7 +3027,11 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
     const file = CS.joinPath(cloudConf.root, 'practice.json');
     const there = listing.find((e) => e.tag === 'file' && e.path.toLowerCase() === file.toLowerCase());
     let mine = null;
-    try { const text = UMW.vfs.__files.get('practice.json'); if (text) mine = PPX.normalise(JSON.parse(text)); } catch (_e) { mine = null; }
+    const localPractice = UMW.vfs.__files.get('practice.json');
+    if (localPractice !== undefined) {
+      try { mine = PPX.normalise(JSON.parse(localPractice)); }
+      catch (_e) { throw new Error('Practice progress on this device could not be read. Its file was kept.'); }
+    }
     let theirs = null, rev = '';
     if (there) {
       const d = await dbxDownload(there.path);
@@ -3850,13 +3866,18 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
   } else {
     store.mode = 'local';
     if (await idb.open()) {
-      try { for (const s of await idb.all()) songs.set(s.id, s); } catch (_e) { /* none yet */ }
-      // songs kept by an older version (in localStorage): moved into IndexedDB once
+      let canMigrate = true;
+      try { for (const s of await idb.all()) songs.set(s.id, s); } catch (_e) { canMigrate = false; }
+      // Keep the legacy copy until all of its songs have durable copies.
       const old = local.get('songs', []);
-      if (!songs.size && old.length) {
-        for (const s of old) { songs.set(s.id, s); try { await idb.put({ id: s.id, ...clean(s) }); } catch (_e) { /* kept below */ } }
+      let savedAll = canMigrate;
+      for (const song of old) {
+        if (songs.has(song.id)) continue;
+        songs.set(song.id, song);
+        if (!canMigrate) continue;
+        try { await idb.put({ id: song.id, ...clean(song) }); } catch (_e) { savedAll = false; }
       }
-      if (old.length) { try { localStorage.removeItem('ukeweb.songs'); } catch (_e) { /* fine */ } }
+      if (old.length && savedAll) { try { localStorage.removeItem('ukeweb.songs'); } catch (_e) { /* retry next time */ } }
     } else {
       for (const s of local.get('songs', [])) songs.set(s.id, s);
     }

@@ -26,11 +26,10 @@ test('every save keeps the version before (the last 20)', () => {
   const song = songs.createSong(tmp, 'Rainbow', '[C]one');
   for (let i = 2; i <= 24; i += 1) songs.saveSong(song.songFile, `[C]version ${i}`);
   const history = songs.songHistory(song.folder);
-  assert.ok(history.length >= 1 && history.length <= 20, String(history.length));
-  assert.ok(/version 23|version \d+|one/.test(fs.readFileSync(history[0].file, 'utf8')));
+  assert.strictEqual(history.length, 20);
+  assert.strictEqual(fs.readFileSync(history[0].file, 'utf8'), '[C]version 23');
   assert.strictEqual(fs.readFileSync(song.songFile, 'utf8'), '[C]version 24');
-  // the same minute: one file, the latest before-version
-  assert.ok(history.every((h) => /^Rainbow \d{4}-\d\d-\d\d \d{4}\.txt$/.test(h.name)));
+  assert.ok(history.every((h) => /^Rainbow \d{4}-\d\d-\d\d \d{4}(?:-\d+)?\.txt$/.test(h.name)));
 });
 
 test('an empty song is never saved over one with words without asking', () => {

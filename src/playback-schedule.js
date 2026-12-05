@@ -253,14 +253,17 @@ function songSlots(irNodes, options = {}) {
       }
     } else if (node.type === 'tab') {
       const barBeats = node.barBeats || 0;   // 4.44: ```tab 4/4: timed by its bars
-      const bars = tabBars(node.content, beats, { barBeats });
+      const tabBeats = barBeats || beats;
+      const bars = tabBars(node.content, tabBeats, { barBeats });
       if (bars) {
         pos = 0;
         const model = parseTab(node.content, { instrument });
         // the tab's first bar is the slot; the rest follow as 'hold' slots so bar counts line up
-        const c = compound ? { compound: true } : {};
-        slots.push({ tab: tabTiming(model, { barBeats }), line: node.line, bars, beats, len: beats, node: index, ...c });
-        for (let b = 1; b < bars; b += 1) slots.push({ tabHold: true, line: node.line, beats, len: beats, node: index, ...c });
+        const tabTime = node.barDenominator ? `${barBeats}/${node.barDenominator}` : '';
+        const c = (barBeats ? isCompound(barBeats, tabTime) : compound) ? { compound: true } : {};
+        const timing = { line: node.line, beats: tabBeats, len: tabBeats, node: index, ...c };
+        slots.push({ tab: tabTiming(model, { barBeats }), bars, ...timing });
+        for (let b = 1; b < bars; b += 1) slots.push({ tabHold: true, ...timing });
       }
     } else if (node.type === 'chord') {
       currentChord = node.noChord ? 'N.C.' : node.content;

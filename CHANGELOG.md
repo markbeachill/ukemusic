@@ -1,5 +1,14 @@
 # Changelog
 
+## v5.13.2 · Minor updates: safer saves and imports, fixes for playback and practice
+
+- Songs keep separate Earlier versions even when you save twice in one minute. A failed desktop save leaves the original file in place. Closing the app waits for Notes to save.
+- The web player keeps older browser songs until they have been copied to the new storage. Imports pick up changes to saved settings and keep different song titles that happen to have similar names. Dropbox retries an archive that failed.
+- A rename that changes only capital letters keeps the setlist. ChordPro folder imports use a fresh name if a setlist already has that name. The web Session screen keeps each song in its chosen key, with its capo and instrument.
+- Stop cancels playback that is still starting, and timed tab uses the Time written on the tab. Changing key also moves chords with uncommon spellings. Paste from a website keeps lines of words that start with a section name, and AI Helper keeps dollar signs in the source text.
+- New Pick sheets stay current, and a Stage PDF keeps a part together when a split would leave a single line or a blank page. My strums tells you when it is full.
+- My Practice keeps unreadable progress files for recovery, includes sessions from both devices in its totals, and shows zero scores in trends.
+
 ## v5.13.1 · Minor updates: song titles have room on the tiles
 
 - **Song titles get the whole width of a tile.** On the Songs screen's tiles, **Practise** and **⋯** sat beside the title, so titles wrapped early, and a title with a **Starter song** badge was cut short ("C…"). Now the title is at the top on its own, the badges and tags sit near the bottom, and **Practise** and **⋯** are at the bottom right of every tile, in line from tile to tile.

@@ -45,7 +45,7 @@ test('player: sample sets by name; the guitar sound uses the guitar set; the uku
   assert.match(player, /chuck: 'chuck\.wav',\n\s*level: 0\.25/);
   assert.match(player, /chuck: null,\n\s*level: 0\.11/);
   assert.match(player, /if \(SOUNDS\[next\]\.sampled\) this\.loadSamples\(SOUNDS\[next\]\.sampled\);/);
-  assert.strictEqual((player.match(/this\.samples = await this\.loadSamples\(soundOf\(this\.sound\)\.sampled\);/g) || []).length, 2);
+  assert.strictEqual((player.match(/(?:this\.samples|const samples) = await this\.loadSamples\(soundOf\(this\.sound\)\.sampled\);/g) || []).length, 2);
 });
 
 test('desktop: soundFor picks the sound; guitar defaults to the recordings; Steel moves to them once', () => {

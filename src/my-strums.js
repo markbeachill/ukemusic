@@ -50,6 +50,7 @@ function formatMyStrums(list) {
 function saveStrum(list, strum) {
   const name = cleanName(strum.name);
   const rest = (list || []).filter((s) => s.name.toLowerCase() !== name.toLowerCase());
+  if (rest.length >= MAX) return null;
   return parseMyStrums(formatMyStrums([...rest, { ...strum, name }]));
 }
 

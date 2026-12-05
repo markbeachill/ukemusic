@@ -3,8 +3,8 @@ const files = new Map();
 // Practice is durable in ordinary browsers too, independently of the optional cloud store.
 try {
   const saved = localStorage.getItem('ukeweb.practice');
-  if (saved) { JSON.parse(saved); files.set('practice.json', saved); }
-} catch (_error) { /* unavailable storage or damaged data: start fresh */ }
+  if (saved) files.set('practice.json', saved);
+} catch (_error) { /* unavailable storage */ }
 const listeners = [];
 const key = (p) => String(p).split(/[\\/]/).pop();
 function missing(p) { const e = new Error(`ENOENT: ${p}`); e.code = 'ENOENT'; return e; }

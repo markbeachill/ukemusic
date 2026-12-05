@@ -58,11 +58,13 @@ function writeSetlist(songsFolder, name, songs, { oldName = '' } = {}) {
   const folder = setlistFolder(songsFolder);
   fs.mkdirSync(folder, { recursive: true });
   const file = path.join(folder, `${check.name}${EXTENSION}`);
-  require('./safe-write').writeFileSafe(file, formatSetlist(songs));
-  if (oldName && oldName !== check.name) {
-    const old = path.join(folder, `${oldName}${EXTENSION}`);
-    if (fs.existsSync(old)) fs.unlinkSync(old);
-  }
+  const { writeFileSafe, retryBusy } = require('./safe-write');
+  const old = oldName && oldName !== check.name ? path.join(folder, `${oldName}${EXTENSION}`) : '';
+  const sameFile = old && old.toLowerCase() === file.toLowerCase() && fs.existsSync(old) && fs.existsSync(file)
+    && fs.realpathSync.native(old) === fs.realpathSync.native(file);
+  writeFileSafe(sameFile ? old : file, formatSetlist(songs));
+  if (sameFile) retryBusy(() => fs.renameSync(old, file));
+  else if (old && fs.existsSync(old)) fs.unlinkSync(old);
   return readSetlist(songsFolder, check.name);
 }
 

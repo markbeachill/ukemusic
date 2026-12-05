@@ -13,7 +13,7 @@
 // that are different, and the same.
 
 const ini = require('ini');
-const { songId, readWebSongs } = require('./web-songs');
+const { readWebSongs } = require('./web-songs');
 const { chordProToUkemusic } = require('./chordpro');
 const { importSettings } = require('./chordpro-import');
 const { convertChordSheet, findChordLines } = require('./chord-sheet');
@@ -182,17 +182,29 @@ async function songsFromFiles(files) {
 
 /** The song facts compared when deciding whether two copies of a song differ */
 const FACTS = ['artist', 'year', 'writer', 'key', 'capo', 'tags', 'instrument', 'transpose'];
+const titleKey = (title) => String(title).trim().normalize('NFC').toLowerCase();
+function sameValue(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+  const keys = Object.keys(b);
+  return keys.length === Object.keys(a).length && keys.every((k) => Object.hasOwn(a, k) && sameValue(a[k], b[k]));
+}
+function settingsDiffer(current, incoming) {
+  if (FACTS.some((k) => String(current?.song?.[k] ?? '') !== String(incoming?.song?.[k] ?? ''))) return true;
+  return Object.entries(incoming || {}).some(([section, value]) => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return !sameValue(current?.[section], value);
+    return Object.entries(value).some(([key, setting]) => {
+      if (section === 'song' && (key === 'settings_format' || FACTS.includes(key))) return false;
+      return !sameValue(current?.[section]?.[key], setting);
+    });
+  });
+}
 function sameSong(a, b) {
   const t = (s) => String(s || '').replace(/\r\n?/g, '\n').replace(/\s+$/, '');
   if (t(a.text) !== t(b.text)) return false;
   if (t(a.notes) !== t(b.notes)) return false;
   if (t(a.practicePlan) !== t(b.practicePlan)) return false;   // 4.99.19
-  for (const k of FACTS) {
-    const x = a.settings?.song?.[k];
-    const y = b.settings?.song?.[k];
-    if (String(x ?? '') !== String(y ?? '')) return false;
-  }
-  return true;
+  return !settingsDiffer(a.settings, b.settings);
 }
 
 /** What differs: ['words and chords', 'notes', 'details'] */
@@ -202,7 +214,7 @@ function differences(a, b) {
   if (t(a.text) !== t(b.text)) out.push('words and chords');
   if (t(a.notes) !== t(b.notes)) out.push('notes');
   if (t(a.practicePlan) !== t(b.practicePlan)) out.push('practice plan');   // 4.99.19
-  if (FACTS.some((k) => String(a.settings?.song?.[k] ?? '') !== String(b.settings?.song?.[k] ?? ''))) out.push('details');
+  if (settingsDiffer(a.settings, b.settings)) out.push('details');
   return out;
 }
 
@@ -212,11 +224,11 @@ function differences(a, b) {
  * -> { add: [song], update: [{ song, current, what, editedHere }], same: [song], missing: [current] }
  */
 function planImport(current, incoming) {
-  const here = new Map((current || []).map((s) => [songId(s.title), s]));
+  const here = new Map((current || []).map((s) => [titleKey(s.title), s]));
   const seen = new Set();
   const plan = { add: [], update: [], same: [], missing: [] };
   for (const song of incoming || []) {
-    const id = songId(song.title);
+    const id = titleKey(song.title);
     if (seen.has(id)) continue;   // the same song twice in what was picked: the first one
     seen.add(id);
     const cur = here.get(id);
@@ -228,4 +240,4 @@ function planImport(current, incoming) {
   return plan;
 }
 
-module.exports = { titleFromFile, looksLikeChordPro, songFromText, readZip, settingsFromIni, songsFromFiles, planImport, sameSong, differences };
+module.exports = { titleFromFile, looksLikeChordPro, songFromText, readZip, settingsFromIni, songsFromFiles, planImport, sameSong, differences, titleKey };

@@ -6376,7 +6376,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         }
 
         async function confirmLoseChanges() {
-          await flushNotes(); // notes typed in the last moment belong to the song being left
+          if (!await flushNotes()) return false; // notes typed in the last moment belong to the song being left
           if (!state.dirty) {
             return true;
           }
@@ -8210,6 +8210,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         // ── Notes (notes.txt, autosaved) ────────────────────────
         let notesTimer = null;
         let notesPending = false;
+        let notesWrite = null;
 
         function loadNotes(text) {
           clearTimeout(notesTimer);
@@ -8228,17 +8229,29 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
 
         async function flushNotes() {
           clearTimeout(notesTimer);
-          if (!notesPending || !state.song) return;
-          notesPending = false;
+          if (notesWrite) return await notesWrite ? flushNotes() : false;
+          if (!notesPending || !state.song) return true;
+          const folder = state.song.folder;
           state.notes = notesEditor.value;
-          try {
-            await window.ukemusic.writeNotes({ folder: state.song.folder, text: state.notes });
-            window.ukemusic.setNotesPending(false);
-            notesStatus.textContent = 'Notes saved';
-          } catch (error) {
-            notesStatus.textContent = 'Notes not saved!';
+          const text = state.notes;
+          notesPending = false;
+          const write = Promise.resolve().then(() => window.ukemusic.writeNotes({ folder, text })).then(() => {
+            if (state.song?.folder === folder && !notesPending) {
+              window.ukemusic.setNotesPending(false);
+              notesStatus.textContent = 'Notes saved';
+            }
+            return true;
+          }, (error) => {
+            if (state.song?.folder === folder) {
+              notesPending = true;
+              window.ukemusic.setNotesPending(true);
+              notesStatus.textContent = 'Notes not saved. Try again.';
+            }
             window.ukemusicLogError('Could not save notes.txt', error);
-          }
+            return false;
+          }).finally(() => { notesWrite = null; });
+          notesWrite = write;
+          return await write ? flushNotes() : false;
         }
 
         // Add a dated line to the song's notes (history of versions, copies, imports)
@@ -15069,14 +15082,13 @@ function showTab(tab) {
               await openStylesheetInEditor();
               break;
             case 'flush-and-close': {
-              await flushNotes();
-              window.ukemusic.setNotesPending(false);
+              if (!await flushNotes()) break;
               state.allowWindowClose = true;
               window.close();
               break;
             }
             case 'file-save-and-close': {
-              await flushNotes();
+              if (!await flushNotes()) break;
               const saved = await saveFile(false);
               if (saved) {
                 state.allowWindowClose = true;

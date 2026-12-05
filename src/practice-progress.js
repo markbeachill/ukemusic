@@ -209,11 +209,23 @@ function mergeProgress(mine, theirs) {
   out.log = [...logs.values()].sort((x, y) => `${x.date} ${x.time || ''}`.localeCompare(`${y.date} ${y.time || ''}`)).slice(-LOG_MAX);
   // time per day: the larger copy, or the sessions both logged, if more
   const logged = {};
-  for (const x of out.log) if (x.seconds) logged[x.date] = (logged[x.date] || 0) + x.seconds;
+  const totals = new Map();
+  for (const x of logs.values()) {
+    if (x.seconds) logged[x.date] = (logged[x.date] || 0) + x.seconds;
+    const total = totals.get(x.id) || { seconds: 0, sessions: 0, clean: 0 };
+    if (x.seconds) { total.seconds += x.seconds; total.sessions += 1; }
+    if (x.clean) total.clean += 1;
+    totals.set(x.id, total);
+  }
   out.days = {};
   for (const d of new Set([...Object.keys(a.days), ...Object.keys(b.days)])) out.days[d] = Math.max(a.days[d] || 0, b.days[d] || 0, logged[d] || 0);
   out.exercises = {};
-  for (const id of new Set([...Object.keys(a.exercises), ...Object.keys(b.exercises)])) out.exercises[id] = mergeExercise(a.exercises[id], b.exercises[id]);
+  for (const id of new Set([...Object.keys(a.exercises), ...Object.keys(b.exercises)])) {
+    const exercise = mergeExercise(a.exercises[id], b.exercises[id]);
+    const total = totals.get(id);
+    if (total) for (const k of ['seconds', 'sessions', 'clean']) exercise[k] = Math.max(exercise[k] || 0, total[k]);
+    out.exercises[id] = exercise;
+  }
   const sa = isObject(a.stamps) ? a.stamps : {}, sb = isObject(b.stamps) ? b.stamps : {};
   out.stamps = {};
   for (const k of CHOSEN) {
@@ -266,9 +278,13 @@ function writeProgress(songsFolder, data) {
   const before = lastSeen.get(songsFolder);
   let out = stampChanges(before, JSON.parse(JSON.stringify(data)));
   let onDisk = null;
-  try { onDisk = readFileProgress(progressFile(songsFolder)); } catch (_e) { /* none yet */ }
+  try { onDisk = readFileProgress(progressFile(songsFolder)); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
   if (onDisk && before && !same(onDisk, before)) out = mergeProgress(out, onDisk);
-  fs.writeFileSync(progressFile(songsFolder), `${JSON.stringify(out, null, 2)}\n`, 'utf8');
+  const file = progressFile(songsFolder);
+  const text = `${JSON.stringify(out, null, 2)}\n`;
+  if (typeof fs.renameSync === 'function') require('./safe-write').writeFileSafe(file, text);
+  else fs.writeFileSync(file, text, 'utf8'); // web storage replaces the whole value
   lastSeen.set(songsFolder, JSON.parse(JSON.stringify(out)));
   return out;
 }

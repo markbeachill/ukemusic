@@ -268,7 +268,7 @@ function trend(progress, id, { label = null, count = 20 } = {}) {
   for (const e of (progress && progress.log) || []) {
     if (e.id !== id || (label !== null && (e.label || '') !== label)) continue;
     const value = typeof e.score === 'number' ? e.score : (e.clean || e.tempo || null);
-    if (!value) continue;
+    if (value === null) continue;
     const kind = typeof e.score === 'number' ? 'score' : 'tempo';
     const was = byDay.get(e.date);
     if (!was || value > was.value) byDay.set(e.date, { date: e.date, value, kind });

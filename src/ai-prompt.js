@@ -38,11 +38,11 @@ function listWords(items) {
 function practicePrompt({ title = '', artist = '', instrument = '', text = '', choice = null, missing = [] } = {}) {
   let out = AI_PRACTICE_PROMPT;
   const chosen = choiceLine(choice, missing);
-  if (chosen) out = out.replace("What I've chosen:", `What I've chosen: ${chosen}`);
+  if (chosen) out = out.replace("What I've chosen:", () => `What I've chosen: ${chosen}`);
   const who = [title, artist].filter(Boolean).join(', ');
-  if (who) out = out.replace('- Song and artist:', `- Song and artist: ${who}`);
-  if (instrument) out = out.replace(/- Instrument: ukulele \(GCEA\)[^\n]*/, `- Instrument: ${instrument}`);
-  if (String(text).trim()) out = out.replace('[paste the chord sheet, or the song from ukemusic, here]', String(text).trim());
+  if (who) out = out.replace('- Song and artist:', () => `- Song and artist: ${who}`);
+  if (instrument) out = out.replace(/- Instrument: ukulele \(GCEA\)[^\n]*/, () => `- Instrument: ${instrument}`);
+  if (String(text).trim()) out = out.replace('[paste the chord sheet, or the song from ukemusic, here]', () => String(text).trim());
   return out;
 }
 

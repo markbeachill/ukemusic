@@ -387,17 +387,23 @@
      */
     async play(schedule, callbacks = {}) {
       this.stop();
+      const request = this.playRequest;
       const ctx = this.ensureContext();
       if (ctx.state !== 'running') {
         // Some browsers (Safari) never resume sound that wasn't started by a tap: don't wait for ever
         await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
+        if (this.playRequest !== request) return;
         if (ctx.state !== 'running') {
           const error = new Error('The sound didn\u2019t start. Tap Play again (and check the phone isn\u2019t on silent).');
           error.code = 'audio-locked';
           throw error;
         }
       }
-      if (soundOf(this.sound).sampled) this.samples = await this.loadSamples(soundOf(this.sound).sampled);
+      if (soundOf(this.sound).sampled) {
+        const samples = await this.loadSamples(soundOf(this.sound).sampled);
+        if (this.playRequest !== request) return;
+        this.samples = samples;
+      }
       // 4.89: the scheduler below plays events in order, so they must be in time order. The sung
       // first note (time 0) came after the count-in's clicks, so it sounded on the last click.
       const events = schedule.events || [];
@@ -467,6 +473,7 @@
     }
 
     stop() {
+      this.playRequest = Symbol('play request');
       const wasPlaying = this.playing;
       this.playing = false;
       const wasPaused = this.paused;
