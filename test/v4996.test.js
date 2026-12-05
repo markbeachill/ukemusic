@@ -50,16 +50,16 @@ test('the last songs\' plans are kept with your practice (six; 5.3: twelve, Song
   assert.ok(read('src/practice-progress.js').includes('songPlans: (Array.isArray(data.songPlans)'));
 });
 
-test('both apps: Learn → Practise this song; My Practice runs it and lists it', () => {
+test('both apps: Practise this song beside Learn; My Practice runs it and lists it', () => {
   const desk = read('index.html');
-  assert.ok(desk.includes('<button id="songPracticeButton" class="rib-button rib-button-wide" type="button" data-icon="metronome"'));
+  assert.match(desk, /id="songPracticeButton"[^>]*data-feature="songPractice"/);
   assert.ok(desk.includes('window.ukemusicPractiseSong(plan, { preview });'));
   const web = read('web/app.html');
-  assert.ok(web.includes('<button type="button" id="learnPracticeBtn" data-feature="songPractice">'));
+  assert.match(web, /id="learnPracticeBtn"[^>]*data-feature="songPractice"/);
   assert.ok(web.includes('window.ukemusicPractiseSong(plan, { preview });'));
   const pr = read('web/pr_js.js');
   assert.ok(pr.includes('window.ukemusicPractiseSong = prSongPractice;'));
-  assert.ok(pr.includes("if (step.from && step.to) {"));
+  assert.ok(pr.includes("if (step.from && step.to) prSetExerciseChange("));
   assert.ok(desk.includes('window.ukemusicPractiseSong = prSongPractice;'), 'synced to the desktop');
   assert.match(read('web/pr_markup.html'), /<section id="prSongPlans"/);
   assert.ok(read('src/preload.js').includes('songPracticePlan: (options) => songPractice.songPlan(options),'));

@@ -33,7 +33,7 @@ test('the web player: Left-handed in Display, for the sheets and My Practice', (
   assert.strictEqual((app.match(/left_handed: look\.leftHanded === true/g) || []).length, 3);
 });
 
-test('the AI prompts are plain text files, read by the apps and the website', () => {
+test('the AI prompts are plain text files, read by the apps', () => {
   const ai = require('../src/ai-prompt');
   const file = (f) => read(`src/ai-prompts/${f}`).replace(/\r\n/g, '\n').replace(/\n+$/, '');
   assert.strictEqual(ai.AI_PROMPT, file('ai-convert.txt'));
@@ -52,11 +52,4 @@ test('the practice prompt starts with a menu of what to do, with All', () => {
   // what the apps fill in is still there
   const filled = ai.practicePrompt({ title: 'Danny Boy', instrument: 'baritone ukulele (DGBE)', text: '[C]x' });
   assert.ok(filled.includes('- Song and artist: Danny Boy') && filled.includes('- Instrument: baritone ukulele (DGBE)') && filled.endsWith('[C]x'));
-});
-
-test('the website shows both prompts to copy, with what they do and the menu', () => {
-  const songs = pages.SONGS_PAGE.body();
-  assert.ok(songs.includes('<h3 id="ai-prompts"'));
-  assert.ok(songs.includes('data-copy="aiPrompt"') && songs.includes('data-copy="aiPracticePrompt"'));
-  assert.ok(songs.includes('<b>The AI then shows a menu and waits</b>'));
 });

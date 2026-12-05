@@ -381,9 +381,21 @@ function stepChoices({ ir = [], changes = [], strum = '', planText = '' } = {}) 
   return out;
 }
 
-function songPlan({ title = 'this song', ir = [], changes = [], strum = '', tempo = 90, trouble = [], song = null, planText = '', shift = 0, text = '', parse = null } = {}) {
+const { getChordDefinition } = require('./chord-library');
+
+function songPlan({ library = null, title = 'this song', ir = [], changes = [], strum = '', tempo = 90, trouble = [], song = null, planText = '', shift = 0, text = '', parse = null } = {}) {
   // 4.99.17: the song's own plan (learn/practice-plan.txt), or the one ukemusic makes (AUTO_TEXT)
   const plan = resolvePlan(parsePlan(planText || AUTO_TEXT), { title, ir, changes, strum, tempo, trouble, song, shift, text, parse });
+  const chords = chordSet(ir);
+  const shapes = Object.fromEntries(chords.flatMap((name) => {
+    const definition = library && getChordDefinition(library, name);
+    return definition ? [[name, { frets: definition.frets, fingers: definition.fingers }]] : [];
+  }));
+  plan.drills = {
+    chords,
+    shapes,
+    changes: changes.map(({ from, to, count, tip, missing }) => ({ from, to, count, tip, missing }))
+  };
   plan.own = Boolean(String(planText || '').trim());
   return plan;
 }

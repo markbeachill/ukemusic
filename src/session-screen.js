@@ -178,17 +178,19 @@
 <div class="ss-progress"></div><div class="ss-blank"></div>`;
     const q = (c) => rootEl.querySelector(c);
     const els = { title: q('.ss-title'), sub: q('.ss-sub'), where: q('.ss-where'), box: q('.ss-box'), lyrics: q('.ss-lyrics'), strip: q('.ss-strip'), dots: q('.ss-dots'), goto: q('.ss-goto'), play: q('.ss-play'), progress: q('.ss-progress') };
-    const s = { songs: [], i: 0, page: 0, pages: 1, minPx: 18, mode: 'auto', hideCommon: false, result: null, size: 'fit', same: SAME.usual, bookPx: 0, theme: 'light', blank: false, now: null, sections: [] };
+    const s = { songs: [], i: 0, page: 0, pages: 1, minPx: 18, mode: 'auto', hideCommon: false, commonOverride: null, result: null, size: 'fit', same: SAME.usual, bookPx: 0, theme: 'light', blank: false, now: null, sections: [] };
     const book = () => s.size === 'book';
     const setBar = (on) => rootEl.classList.toggle('ss-bar-on', Boolean(on) && book());
     const modes = () => (s.mode === 'auto' ? ['over', 'inline'] : [s.mode]);
+
+    const hidesCommon = () => s.commonOverride ?? s.songs[s.i]?.hideCommon ?? s.hideCommon;
 
     function layout() {
       const song = s.songs[s.i];
       if (!song) return null;
       els.title.textContent = song.title;
       els.sub.textContent = song.sub || '';
-      const chords = (song.diagrams || []).filter((d) => d.svg && !(s.hideCommon && d.common));
+      const chords = (song.diagrams || []).filter((d) => d.svg && !(hidesCommon() && d.common));
       // the diagram's own name is hidden (the caption is bigger) and its space below cropped off
       els.strip.innerHTML = chords.map((d) => `<figure><figcaption>${esc(d.name)}</figcaption>${String(d.svg).replace('viewBox="0 0 100 145"', 'viewBox="0 4 100 108"')}</figure>`).join('');
       // 4.73: 'same': one size for every song, from the screen's height (columns or pages if a song is long)
@@ -326,7 +328,7 @@
       else if (k === 'b' || k === 'B' || k === '.') { setBlank(!s.blank); status(); }
       else if (/^[1-9]$/.test(k)) toSection(Number(k) - 1);
       else if (/^#\d+$/.test(k)) toSection(Number(k.slice(1)));
-      else if (k === 'c' || k === 'C') { s.hideCommon = !s.hideCommon; layout(); }
+      else if (k === 'c' || k === 'C') { s.commonOverride = !hidesCommon(); layout(); }
       else if (k === 'Escape') onClose();
       else return false;
       return true;
@@ -384,6 +386,7 @@
       s.i = Math.max(0, Math.min(s.songs.length - 1, data.start || 0));
       s.page = 0;
       if (data.minPx) s.minPx = data.minPx;
+      s.commonOverride = null;
       if (data.hideCommon !== undefined) s.hideCommon = Boolean(data.hideCommon);
       if (data.size) s.size = ['same', 'book'].includes(data.size) ? data.size : 'fit';
       if (Number(data.bookPx)) s.bookPx = Math.max(BOOK.min, Math.min(BOOK.max, Number(data.bookPx)));

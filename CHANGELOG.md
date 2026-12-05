@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.13.5 · Bring in a song and practise its hard changes
+
+- **Practise this song** now sits beside Learn in both apps. Open the practice plan, drill its chord shapes, or pick any change from the hardest-first list.
+- On desktop, **Song → Suggest** under Written key explains the key guess. Learn explains how to try another key, and Picking separates how the song starts from where a pattern changes.
+- Show or hide the common chord diagrams for one song, or follow the all-songs default.
+- The website makes Adding songs easier to find and explains AI Helper in the apps. Both user guides have a section list on the left on wide screens.
+
 ## v5.13.4 · Minor updates: easier to close help and find your place on the website
 
 - **Close** stays at the top of About and the long help windows while you read.

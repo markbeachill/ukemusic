@@ -1,5 +1,5 @@
 // The prompts for an AI chat (Claude, ChatGPT, Gemini…), one copy each, used by the desktop app
-// (Paste from website), the web player (Edit) and the website's "Bring your songs" page:
+// (Paste from website), and the web player (Edit):
 //   AI_PROMPT           turns a difficult chord sheet into ukemusic's format, nothing more
 //   AI_PRACTICE_PROMPT  (4.56) gets a song ready to practise, play along with and learn: the
 //                       timing, the parts, strums, what to check by ear (docs/song-prep-prompt.md);

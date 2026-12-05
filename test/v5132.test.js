@@ -138,18 +138,19 @@ test('the web Session screen keeps each available song with its own key, capo, a
   const sessionSong = between(web, '  function sessionSong(', '  let session =');
   const open = between(web, '  function openSession({ stand', '  const queueDialog');
   const song = { id: 'here', title: 'Here', text: 'Trial' };
-  let options;
+  let options, hidesCommon;
   vm.runInNewContext(sessionSong + open + "\nopenSession({ list: [{ id: 'gone', shift: 5 }, { id: 'here', shift: 0 }] });", {
     stop() {}, closeSession() {}, getSong: (id) => id === 'here' ? song : null, view: {}, look: {},
     prefs: () => ({ transpose: 3, capo: 2, instrument: 'guitar' }), played: (text) => text, parserOptions: {},
-    songKey: () => null, library: () => ({}), U: { sessionSongFromText: (_text, input) => { options = input; return {}; }, sessionCss: () => '' },
-    UkeSessionScreen: { create: () => ({ show: ({ songs }) => { void songs[0].sub; } }) },
+    songKey: () => null, hideCommon: () => true, library: () => ({}), U: { sessionSongFromText: (_text, input) => { options = input; return {}; }, sessionCss: () => '' },
+    UkeSessionScreen: { create: () => ({ show: ({ songs }) => { hidesCommon = songs[0].hideCommon; } }) },
     UkeSongUI: { enterOverlay() {} }, $: () => ({ setAttribute() {} }), document: { addEventListener() {} },
     isDark: () => false, innerWidth: 800, innerHeight: 600, sessionKeys() {}
   });
   assert.equal(options.semitones, 0);
   assert.equal(options.capo, 2);
   assert.equal(options.instrument, 'guitar');
+  assert.equal(hidesCommon, true);
 });
 
 test('an unreadable practice file survives and distinct practice sessions count toward a merged total', (t) => {

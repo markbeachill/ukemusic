@@ -19,8 +19,8 @@ const PAGES = [
   { md: 'CHORDPRO.md', html: 'chordpro.html', seoTitle: "ukemusic and ChordPro: what it reads and writes", title: 'ukemusic and ChordPro', nav: 'ChordPro', blurb: 'What ukemusic does with ChordPro files, what it writes, and what it adds.' },
   { md: 'CHANGELOG.md', html: 'changes.html', seoTitle: "What's new in ukemusic: the changes in every version", title: "What's new", nav: "What's new", blurb: 'What changed in each version of ukemusic, the free ukulele app, newest first: one line each, the details a click away. Minor updates are fixes.', headlines: true, toc: false },
   // 4.95: the user guide, with the website's pictures; read straight through (no folding)
-  { md: 'docs/user-guide.md', html: 'user-guide.html', seoTitle: 'ukemusic user guide: how to use the ukulele app, step by step', title: 'User guide', nav: 'User guide', blurb: 'How to use ukemusic, step by step and with pictures: songs, reading and editing, playing along, learning, My Practice, gigs and printing.', ownIntro: true, fold: false },
-  { md: 'docs/user-guide-phone.md', html: 'user-guide-phone.html', seoTitle: 'ukemusic on a phone or tablet: the user guide for the web player', title: 'User guide: phone and tablet', nav: 'User guide', blurb: 'How to use ukemusic on an iPhone, iPad or Android phone or tablet, step by step and with pictures from a phone.', ownIntro: true, fold: false },
+  { md: 'docs/user-guide.md', html: 'user-guide.html', seoTitle: 'ukemusic user guide: how to use the ukulele app, step by step', title: 'User guide', nav: 'User guide', blurb: 'How to use ukemusic, step by step and with pictures: songs, reading and editing, playing along, learning, My Practice, gigs and printing.', ownIntro: true, fold: false, sidebar: true },
+  { md: 'docs/user-guide-phone.md', html: 'user-guide-phone.html', seoTitle: 'ukemusic on a phone or tablet: the user guide for the web player', title: 'User guide: phone and tablet', nav: 'User guide', blurb: 'How to use ukemusic on an iPhone, iPad or Android phone or tablet, step by step and with pictures from a phone.', ownIntro: true, fold: false, sidebar: true },
   { md: 'docs/explanation/how-learn-works.md', html: 'how-learn-works.html', seoTitle: "How Learn works: learning a ukulele song by heart · ukemusic", title: 'How Learn works', nav: 'How Learn works', blurb: 'What the Learn tab works out from a song, how it helps you practise, and how far to trust it.' }
 ];
 const BY_MD = Object.fromEntries(PAGES.map((p) => [p.md, p.html]));
@@ -44,10 +44,13 @@ const FOLD_FROM = 5;
 function page(p, html, sections, siteCss) {
   // the menu and footer every page shares (web/pages.js)
   const { siteHeader, siteFooter, onThisPage } = require('./pages');
-  const contents = p.toc === false ? '' : onThisPage(sections.map((s) => ({ id: `guide-${s.id}`, title: s.title })));
+  const contents = p.toc === false ? '' : onThisPage(sections.map((s) => ({ id: `guide-${s.id}`, title: s.title })), { fold: !p.sidebar });
   const heading = /^<h1[^>]*>.*?<\/h1>/;
   let article = p.ownIntro ? html : html.replace(heading, (h) => `${h}\n<p class="lede">${esc(p.blurb)}</p>`);
-  if (contents) article = article.replace(/^<h1[^>]*>.*?<\/h1>(?:\s*<p[^>]*>[\s\S]*?<\/p>)?/, (intro) => `${intro}\n${contents}`);
+  const introPattern = /^<h1[^>]*>.*?<\/h1>(?:\s*<p[^>]*>[\s\S]*?<\/p>)?/;
+  const intro = p.sidebar ? article.match(introPattern)?.[0] || '' : '';
+  if (intro) article = article.slice(intro.length);
+  if (contents && !p.sidebar) article = article.replace(introPattern, (lead) => `${lead}\n${contents}`);
   article = article.replace(/(<details class="fold")/, (d) => `<p class="fold-all"><button type="button" id="foldAll">Open every section</button></p>\n${d}`);
   return `<!doctype html>
 <html lang="en">
@@ -63,6 +66,15 @@ ${siteCss}
 /* documents (4.95: in the website's style, AGENTS.md) */
 .doc-wrap { max-width: 760px; padding: 32px 0 64px; }
 .doc { min-width: 0; max-width: 760px; }
+.guide-contents { min-width: 0; }
+@media (min-width: 1100px) {
+  .doc-wrap.with-sidebar { display: grid; grid-template-columns: 220px minmax(0, 760px); gap: 0 32px; max-width: 1012px; }
+  .with-sidebar .doc-intro { grid-column: 2; }
+  .guide-contents { grid-column: 1; grid-row: 1 / span 2; align-self: start; position: sticky; top: 72px; max-height: calc(100dvh - 88px); overflow: auto; padding-right: 16px; border-right: 1px solid var(--line); }
+  .guide-contents .page-links { margin: 0; }
+  .guide-contents .page-links ul { display: block; }
+  .with-sidebar .doc { grid-column: 2; }
+}
 .doc .lede { color: var(--muted); margin: 0 0 24px; }
 .doc h1 { margin: 0 0 8px; }
 .doc h2 { margin: 40px 0 10px; padding-top: 12px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
@@ -99,7 +111,8 @@ ${siteCss}
 </head>
 <body>
 ${siteHeader(p.html)}
-<main class="wrap doc-wrap">
+<main class="wrap doc-wrap${p.sidebar ? ' with-sidebar' : ''}">
+  ${p.sidebar ? `<div class="doc doc-intro">${intro}</div><div class="guide-contents">${contents}</div>` : ''}
   <article class="doc">
 ${article}
     <p class="source">This page is made from <a href="${REPO}/blob/main/${p.md}">${p.md}</a> in the ukemusic repository.</p>

@@ -78,9 +78,9 @@ test('the learn sheet: Picking, each passage once', () => {
   assert.ok(!/<h2>Picking/.test(learn.learnSheetHtml({ title: 'T' })), 'no tab, no section');
 });
 
-test('the app: Picking… and Changes… in the Learn tab', () => {
+test('the app: tab in steps and the song’s practice changes', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  for (const s of ['id="learnPickButton"', 'id="learnPickDialog"', 'id="learnPickSteps"', 'textTransform', 'learn.pickingSummary(', '>Changes<']) assert.ok(html.includes(s), s);
+  for (const s of ['id="learnPickButton"', 'id="learnPickDialog"', 'id="learnPickSteps"', 'textTransform', 'learn.pickingSummary(', 'id="prSongChanges"']) assert.ok(html.includes(s), s);
   assert.ok(!html.includes('The changes…'));
 });
 

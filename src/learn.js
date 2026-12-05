@@ -1054,7 +1054,7 @@ ${patternsHtml && !marked ? `<h2>Patterns in it</h2><ul class="changes">${patter
 ${pickingHtml}
 ${circleHtml}
 ${plan && plan.own && plan.steps && plan.steps.length ? planHtml(plan) : `<h2>Learning it</h2><ol class="steps">
-<li>Practise the hardest changes above until they're smooth (Learn → Changes).</li>
+<li>Practise the hardest changes above until they're smooth (Practise this song).</li>
 <li>Play along with the chords, then <b>from memory</b>: the chords hidden after the first time each part comes, then as numbers only, then none (Learn → Play from memory).</li>
 <li>Play it in another key, thinking in numbers. If you can, you know the song, not just the shapes.</li>
 <li>Come back to it in a day or two, and again in a week.</li>

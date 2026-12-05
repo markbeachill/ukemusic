@@ -25,9 +25,10 @@ test('L5: Details has the title, tempo and time too (and the Song tab still does
 test('L6: a group of settings says what it applies to, and holds one scope', () => {
   const view = panel('view');
   for (const [name, scope] of [['Style', 'all'], ['Chord diagrams', 'song'], ['Text', 'song'], ['The tune', 'song'], ['Strum patterns', 'song'], ['Layout', 'song']]) assert.ok(view.includes(`<span class="rib-label" data-scope-label="${scope}">${name}</span>`), name);
-  // Left-handed, Hide common and Easy to read are for every song: a group of their own
+  // Left-handed and Easy to read are for every song: a group of their own
   const every = view.split(/(?=<div class="rib-group")/).find((g) => g.includes('<span class="rib-label">For every song</span>'));
-  for (const id of ['viewLeftHanded', 'viewSkipCommon', 'viewEasyRead']) assert.ok(every.includes(`id="${id}"`), id);
+  for (const id of ['viewLeftHanded', 'viewEasyRead']) assert.ok(every.includes(`id="${id}"`), id);
+  assert.ok(!every.includes('id="viewSkipCommon"'));
   const exp = panel('export');
   for (const [name, scope] of [['PDFs', 'all'], ['Keys', 'all'], ['Section names', 'song'], ['Stage copy', 'song'], ['Stage on 1 or 2 pages', 'all']]) assert.ok(exp.includes(`<span class="rib-label" data-scope-label="${scope}">${name}</span>`), name);
   assert.match(DESKTOP, /\.rib-label\[data-scope-label="song"\]::after \{ content: " · this song";/);

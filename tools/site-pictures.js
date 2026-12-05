@@ -203,8 +203,8 @@ async function desktop() {
     });
     // the changes, hardest first, with what each finger does
     await scene('changes', async () => {
-      await open("It's a Long Way to Tipperary"); await tab('Learn'); await page.click('#learnChangesButton'); await page.waitForSelector('#learnChangesDialog[open]'); await page.waitForTimeout(700);
-      await shot('changes'); await closeDialogs();
+      await open("It's a Long Way to Tipperary"); await page.click('#songPracticeButton'); await page.click('#prSongDrills summary'); await page.locator('#prSongDrills').scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+      await shot('changes'); await page.click('#practiceClose');
     });
     // picking while it plays, with the tune drawn as notes
     await scene('tune', async () => {
@@ -255,9 +255,9 @@ async function desktop() {
       await page.evaluate(() => document.getElementById('prStart').click()); await page.waitForTimeout(13000);
       await shot('learn-strum'); await page.evaluate(() => document.getElementById('prStop').click()); await page.click('#practiceClose').catch(() => {}); await page.waitForTimeout(500);
     });
-    // 4.99.8: Learn → Practise this song: the plan running in My Practice (its first step, the shapes)
+    // 4.99.8: Practise this song: the plan running in My Practice (its first step, the shapes)
     await scene('song-practice', async () => {
-      await open('The Wild Rover'); await tab('Learn'); await page.click('#songPracticeButton'); await page.waitForTimeout(2500);
+      await open('The Wild Rover'); await page.click('#songPracticeButton'); await page.waitForTimeout(2500);
       await page.evaluate(() => { const d = document.getElementById('prHelpDialog'); if (d && d.open) d.close(); }); await page.waitForTimeout(800);
       // 5.8: Practise opens the song's page in My Practice: Practise all, to its first step
       await page.evaluate(() => document.getElementById('prSongPlayAll')?.click()); await page.waitForTimeout(3500);

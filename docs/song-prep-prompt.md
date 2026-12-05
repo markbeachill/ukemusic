@@ -23,7 +23,7 @@ It goes further than **Copy AI prompt** in File → Paste from website, which on
 
 ## The prompt
 
-The prompt is kept in one place, **`src/ai-prompts/ai-practice.txt`**, a plain text file: open it to read it or change it (see `src/ai-prompts/README.md`). The apps and the website's Bring your songs page all use that file, so a change there reaches everything.
+The prompt is kept in one place, **`src/ai-prompts/ai-practice.txt`**, a plain text file: open it to read it or change it (see `src/ai-prompts/README.md`). Both apps use that file. The Adding songs page explains how to use it in the apps.
 
 **It starts with a menu.** The AI shows it and waits; you answer with the numbers you want (1 and 6 always come with them), or **A** for all of them. You don't have to do everything at once: tidy the format and the timing first, say, then come back for strums and practice notes.
 
@@ -50,7 +50,7 @@ The prompt is kept in one place, **`src/ai-prompts/ai-practice.txt`**, a plain t
 | `{key: A}` | Learn counts the new key as the same pattern moved up |
 | Key, time, tempo, first note (the details) | Playback at the right speed and in the right time; the first note sounds with the count-in |
 | What it changed or guessed (6) | Website sheets are often wrong or simplified. One sheet for Higher Ground had the wrong chords throughout, and the timing was only right once each chord had its beats (`[Dm:2] [F:1] [G:1]`) |
-| Practice notes (7) | On the Notes tab, beside the song; **Learn → Changes…** and **Trouble** then help with the hard changes |
+| Practice notes (7) | On the Notes tab, beside the song; **Practise this song** and **Trouble spots** then help with the hard changes |
 
 ## Good to know
 

@@ -751,7 +751,19 @@
 .pr-song-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .pr-song-step { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-bg); }
 .pr-song-step.off { background: var(--toolbar-bg); }
-.pr-song-step.off .pr-song-step-text { opacity: 0.55; }
+.pr-song-step.off #prSongDrills { margin-block: 12px; border-block: 1px solid var(--border); padding-block: 10px; }
+#prSongDrills summary { cursor: pointer; font-weight: 600; }
+#prSongShapes { margin-top: 8px; }
+#prSongChanges { list-style: none; padding: 0; margin: 0; }
+#prSongChanges li { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding-block: 8px; border-top: 1px solid var(--border); }
+#prSongChanges strong { grid-column: 1 / -1; }
+#prSongChanges p { margin: 4px 0; }
+.pr-song-change-shapes { display: flex; align-self: start; gap: 4px; --diagram-size: 58px; --rhythm-color: var(--muted, var(--text)); --text-color: var(--text); --chord-color: var(--text); --bg-color: var(--panel-bg); }
+.pr-song-change-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 560px) {
+  #prSongChanges li { grid-template-columns: 1fr; }
+}
+.pr-song-step-text { opacity: 0.55; }
 .pr-song-step.off .pr-song-step-text strong { text-decoration: line-through; }
 .pr-song-step-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
 .pr-song-step-text strong { font-size: 15px; line-height: 1.25; }

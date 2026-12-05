@@ -85,6 +85,8 @@ Tap **Play**. ukemusic plays the song on a real ukulele (or guitar) the way it's
 
 **Strum or pick** (on a song, with all features) chooses the strum it plays: the song's own, one from the strum library, or one of **My strums**. **Build a strum…**, at the end of that menu, builds your own: pick a stroke (down, up, chuck, muted, bass, rest, or an accent), tap the slots of the bar to place it, and **Hear it**. Give it a name and **Save to My strums** (kept on this device), or **Use for this song**. More in the main guide: [Strums: the library and the builder](user-guide.md#strums-the-library-and-the-builder).
 
+Under the song’s **Settings**, use **Common diagrams** to show or hide them for this song, or follow the all-songs default.
+
 ## Learning a song by heart
 
 Tap **Learn** in the player.
@@ -93,11 +95,16 @@ Tap **Learn** in the player.
 
 - **Play with fewer chords:** karaoke with the chords fading. Each part shows its chords the first time it comes, then a **?** (tap it to see the chord). Choose **Chord numbers** or **No chords** when you're ready.
 - **Next chord?** A quiz on each change: you're playing C, what comes next? Hear each answer before you choose.
-- **Practise this song:** a plan in My Practice from the song: its shapes, its two hardest changes, its strum in steps, then its chords in order. My Practice keeps it under **Songs**. **Practise** beside a song in the song list does the same. Tap a song under **Songs** for its page: each step has a switch (off: skipped) and **▶** to play just that one, with **▶ Practise all** at the top and the song's button by its title: **Back to the song** when you came from it, **Open the song** from the list. Tap **Songs** at the top to go back to the list. With all features, **Edit** on the song's page shows the plan and lets you change it there: **Steps**, a row per step (its minutes, speed and note; move it up or down, or remove it), **+ Add step**, **Text** for the whole plan, and **Start again with automatic choices** at the top: see [A song's own practice plan](user-guide.md#a-songs-own-practice-plan). The plan is kept with the song: in your backups, and through Dropbox with the desktop app.
 - **Learn sheet:** one page with the chords and how each feels, the parts and the hardest changes. Print it or save it as a PDF.
 - **Chord patterns**, **Pick** (fingerpicking) and the **Circle of fifths**.
 
 ![From memory: the chords shown the first time, then as question marks](../site/img/guide/iphone-R2.jpg)
+
+### Practise this song
+
+Tap **Practise this song** beside Learn. Under **Practise shapes and chord changes**, you can drill the song’s shapes or work on one change, with finger tips and a choice of One-minute changes or To a beat.
+
+The full plan is in My Practice from the song: its shapes, its two hardest changes, its strum in steps, then its chords in order. My Practice keeps it under **Songs**. **Practise** beside a song in the song list does the same. Tap a song under **Songs** for its page: each step has a switch (off: skipped) and **▶** to play just that one, with **▶ Practise all** at the top and the song's button by its title: **Back to the song** when you came from it, **Open the song** from the list. Tap **Songs** at the top to go back to the list. With all features, **Edit** on the song's page shows the plan and lets you change it there: **Steps**, a row per step (its minutes, speed and note; move it up or down, or remove it), **+ Add step**, **Text** for the whole plan, and **Start again with automatic choices** at the top: see [A song's own practice plan](user-guide.md#a-songs-own-practice-plan). The plan is kept with the song: in your backups, and through Dropbox with the desktop app.
 
 ## Writing a song: the basics
 

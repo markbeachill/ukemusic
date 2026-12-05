@@ -41,7 +41,7 @@ test('C6, W3: no "…" on the ribbon\'s buttons; group names that say what they 
   const ribbon = DESKTOP.slice(DESKTOP.indexOf('<div class="ribbon-panel"'), DESKTOP.indexOf('<div id="ribbonHint"'));
   const dotted = [...ribbon.matchAll(/<button[^>]*class="rib-(?:button|small)[^"]*"[^>]*>([^<]*…)<\/button>/g)].map((m) => m[1]);
   assert.deepStrictEqual(dotted, []);
-  for (const label of ['Put in', 'Key and patterns', 'Chord changes', 'Chords as numbers', 'How the song works', 'Setlists']) assert.ok(ribbon.includes(`<span class="rib-label">${label}</span>`), label);
+  for (const label of ['Put in', 'Key and patterns', 'Written key', 'Chords as numbers', 'How the song works', 'Setlists']) assert.ok(ribbon.includes(`<span class="rib-label">${label}</span>`), label);
   for (const old of ['Fingers', 'Understand it', 'Organise', 'Check']) assert.ok(!ribbon.includes(`<span class="rib-label">${old}</span>`), old);
   assert.match(ribbon, /<label for="learnStage">Show<\/label>/);
 });

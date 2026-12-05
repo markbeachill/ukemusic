@@ -147,9 +147,10 @@ test('the screens: My Practice in both apps; the old preview dialog and Routines
   require('../tools/sync-practice').sync();   // the desktop copy matches
   assert.match(read('src/preload.js'), /dropDownbeatClicks: \(schedule\) => training\.dropDownbeatClicks\(schedule\)/);
   assert.match(read('src/preload.js'), /markDone: \(data, key, o\) => practiceProgress\.markDone\(data, key, o\)/);
-  // the desktop's To a beat and right-click open the new exercise
+  // Both song practice and the desktop's right-click open the exercise
   const desktop = read('index.html');
-  assert.match(desktop, /practiseChange\('change-beat', c\.from, c\.to\)/);
+  assert.ok(js.includes("['change-beat', 'To a beat']"));
+  assert.match(desktop, /contextRuns\.set\('practise-beat', \(\) => practiseChange\('change-beat'/);
   assert.match(desktop, /aria-label="My Practice"/);
   assert.ok(!/>Free Practice</.test(desktop + read('web/app.html')), 'no button or heading says Free Practice');
 });

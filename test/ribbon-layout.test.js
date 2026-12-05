@@ -53,7 +53,7 @@ test('every control the ribbon had is still there', () => {
     'viewStyleSet', 'viewLook', 'editStylesheetButton', 'viewDiagrams', 'viewLeftHanded', 'viewSkipCommon', 'viewTextSmaller', 'viewTextBigger', 'viewTextReset', 'viewTune', 'viewStrumStyle', 'viewStrumSize', 'viewLayout', 'tabMenu',
     'exportNowButton', 'openExportsButton', 'exportPageQuick', 'exportTabInPrint', 'exportAllQuick', 'exportSections', 'exportStageFormat',
     'playButton', 'stopButton', 'playFromStartButton', 'karaokeButton', 'sessionButton', 'tempoSlower', 'playTempoInput', 'tempoFaster', 'tapTempoButton', 'loopSection', 'speedUp', 'practiceSpeed', 'resetPracticeChoices', 'playSoundSelect', 'playGuitarSoundSelect', 'playFeel', 'voiceMenu',
-    'learnStage', 'learnPlayButton', 'learnQuizButton', 'learnTroubleButton', 'learnChangesButton', 'learnDrillButton', 'learnNumbers', 'learnKey', 'learnKeyButton', 'learnSheetButton', 'learnCircleButton', 'learnPatternsButton',
+    'learnStage', 'learnPlayButton', 'learnQuizButton', 'learnTroubleButton', 'prSongDrills', 'prSongShapes', 'writtenKeySelect', 'writtenKeySuggest', 'learnNumbers', 'learnKey', 'learnKeyButton', 'learnSheetButton', 'learnCircleButton', 'learnPatternsButton',
     'pickPattern', 'pickPatternText', 'pickPlayButton', 'pickStopButton', 'pickKaraokeButton', 'pickTune', 'pickFirstNoteButton', 'pickSheetButton', 'learnPickButton', 'pickChangeMenu', 'pickWriteMenu', 'pickHelpButton']) {
     assert.strictEqual((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1, id);
   }

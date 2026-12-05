@@ -354,7 +354,7 @@ A song can be picked instead of strummed (the **Pick** tab), and change pattern 
 
 ## The tune
 
-A song can carry its tune, so ukemusic can play it while you learn the song (**Picking → Play the tune**) and make a picked solo from it (**Picking → Picking pattern → Chord melody**). Write it on a line of its own, just above the words it's sung to:
+A song can carry its tune, so ukemusic can play it while you learn the song (**Picking → Play the tune**) and make a picked solo from it (**Picking → Start with → Chord melody**). Write it on a line of its own, just above the words it's sung to:
 
 ```
 {melody: E E F G | G F E D | C C D E | E. D/2 D2}

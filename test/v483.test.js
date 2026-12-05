@@ -31,7 +31,7 @@ test('S7: Settings on the library: all features, and the display for all songs, 
 });
 
 test('C2: tick boxes with fixed labels', () => {
-  assert.match(WEB, /<input id="commonBtn" type="checkbox"> Hide common<\/label>/);
+  assert.match(WEB, /<input id="commonBtn" type="checkbox"> Hide common by default<\/label>/);
   assert.match(WEB, /<input id="leftBtn" type="checkbox"> Left-handed<\/label>/);
   assert.match(WEB, /<input id="easyBtn" type="checkbox"> Easy to read<\/label>/);
   for (const old of ['Common: shown', 'Left-handed: off', 'Easy to read: on']) assert.ok(!WEB.includes(old), old);

@@ -31,6 +31,7 @@
     { id: 'writeHelp', app: 'desktop', where: 'Write', name: 'How to write songs', level: 'simple' },
     // ── Desktop: Song ──
     { id: 'key', app: 'desktop', where: 'Song', name: 'Key: try it higher or lower, other keys', level: 'simple' },
+    { id: 'writtenKey', app: 'desktop', where: 'Song', name: 'Written key: auto, choose or suggest', level: 'simple' },
     { id: 'keyVersions', app: 'desktop', where: 'Song', name: 'Saved keys: keep a key as a version, rewrite the song in a key', level: 'all' },
     { id: 'capo', app: 'desktop', where: 'Song', name: 'Capo', level: 'simple' },
     { id: 'capoSuggest', app: 'desktop', where: 'Song', name: 'Suggest a capo', level: 'simple' },
@@ -38,7 +39,7 @@
     { id: 'shapesAcross', app: 'both', where: 'Song → Instrument, and Settings; web: the song page, and Settings', name: 'The shapes you know on another instrument: ukulele shapes on a baritone, baritone shapes on a ukulele', level: 'all' }, // 4.99
     { id: 'tempoTime', app: 'desktop', where: 'Song', name: 'Tempo and time', level: 'simple' },
     { id: 'songStrum', app: 'desktop', where: 'Song', name: 'The song\'s strum', level: 'all' },
-    { id: 'songPractice', app: 'both', where: 'Learn → Practise this song; Practise in the song list; My Practice → Songs', name: 'Practise a song: a plan of My Practice exercises from the song', level: 'simple' }, // 4.99.6
+    { id: 'songPractice', app: 'both', where: 'Practise this song; Practise in the song list; My Practice → Songs', name: 'Practise a song: a plan of My Practice exercises from the song', level: 'simple' }, // 4.99.6
     { id: 'strumBuilder', app: 'both', where: 'Song → Build a strum…, Help → Strum Builder, the strum library; web: the song\'s Strum menu', name: 'The strum builder and My strums', level: 'all' }, // 4.99.4
     // ── Desktop: Display ──
     { id: 'style', app: 'desktop', where: 'Display', name: 'Style sets, the Stage look, the stylesheet', level: 'all' },
@@ -71,7 +72,7 @@
     // ── Desktop: Learn ──
     { id: 'learnMemory', app: 'desktop', where: 'Learn', name: 'Play from memory', level: 'simple' },
     { id: 'learnQuiz', app: 'desktop', where: 'Learn', name: 'Test yourself: Next chord?', level: 'simple' },
-    { id: 'learnFingers', app: 'desktop', where: 'Learn', name: 'Chord changes, drills', level: 'simple' },
+    { id: 'learnFingers', app: 'both', where: 'My Practice → Songs', name: 'Chord changes, drills', level: 'simple' },
     { id: 'learnNumbers', app: 'desktop', where: 'Learn', name: 'Chords as numbers', level: 'all' },
     { id: 'learnKey', app: 'desktop', where: 'Learn', name: 'Learn it in another key', level: 'all' },
     { id: 'learnTheory', app: 'desktop', where: 'Learn', name: 'How the song works: learn sheet, circle, patterns', level: 'all' },

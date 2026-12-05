@@ -30,8 +30,7 @@ test('the analysis is the desktop app\'s own (src/learn.js through the bundle)',
 });
 
 test('the web player\'s learn sheet names the web player\'s menus', () => {
-  assert.ok(app.includes(".replace(' (Learn → Changes)', ' (My Practice → Chord switching)')"));
-  assert.ok(require('../src/learn').learnSheetHtml({ title: 'T' }).includes(' (Learn → Changes)'), 'the text it replaces is still there');
+  assert.ok(require('../src/learn').learnSheetHtml({ title: 'T' }).includes(' (Practise this song)'), 'the song’s practice entry point is named');
 });
 
 test('on a phone the play bar fits (4.99.11: one row, the rest behind ⋯)', () => {
@@ -74,10 +73,9 @@ test('the AI prompt describes the format the app reads', () => {
   const song = '--START MUSIC--\n{D-DU-UDU}\n[[Intro]] | C | G | Am | F |\n\n[[Verse 1]]\n[C]Oh my [G7]darling, [Em:2]oh my [Am]darling\n[C x3] (x2)\n\n[[Chorus]]\n[C↓]Gone for [N.C.]ever | C G |\n--END MUSIC--\n';
   const warnings = parse(song).flatMap((n) => n.warnings || []);
   assert.deepStrictEqual(warnings, []);
-  assert.ok(require('../web/pages').SONGS_PAGE.body().includes('id="aiPrompt"'));
 });
 
-test('Copy AI prompt in Paste from website: the same prompt as the website', () => {
+test('Copy AI prompt in Paste from website uses the app’s shared prompt', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert.ok(html.includes('id="convertAiPrompt"') && html.includes('window.ukemusic.copyText(window.ukemusic.aiPrompt)'));
   const preload = fs.readFileSync(path.join(ROOT, 'src', 'preload.js'), 'utf8');

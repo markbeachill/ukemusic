@@ -303,7 +303,7 @@ async function launch() {
     await shot('R4', 'Next chord? An answer chosen');
     await closeDialogs();
   });
-  await dialog('#learnChangesButton', 'R5', 'Changes: the hardest first, with what each finger does', 'learnChangesDialog');
+  await safe('R5', async () => { await page.click('#songPracticeButton'); await page.click('#prSongDrills summary'); await page.locator('#prSongDrills').scrollIntoViewIfNeeded(); await shot('R5', 'Changes: the hardest first, with what each finger does'); await page.click('#practiceClose'); });
   await dialog('#learnPatternsButton', 'R6', 'Chord patterns: the chords as numbers, the parts and the patterns', 'patternsDialog');
   await dialog('#learnCircleButton', 'R7', 'The circle of fifths', 'learnCircleDialog');
   await dialog('#learnTroubleButton', 'R8', 'Trouble spots', 'learnTroubleDialog');
@@ -332,7 +332,7 @@ async function launch() {
     await page.evaluate(() => document.getElementById('prSongEditDone').click()); await page.waitForTimeout(800);
     await page.evaluate(() => document.getElementById('practiceClose').click()); await page.waitForTimeout(600);
   });
-  await safe('R12', async () => { await tab('Learn'); await page.click('#learnDrillButton'); await page.waitForTimeout(1500); await shot('R12', 'Shapes: drill this song\'s chord shapes in My Practice'); await page.click('#practiceClose').catch(() => page.keyboard.press('Escape')); await page.waitForTimeout(600); });
+  await safe('R12', async () => { await page.click('#songPracticeButton'); await page.click('#prSongDrills summary'); await page.click('#prSongShapes'); await page.waitForTimeout(1500); await closeDialogs(); await shot('R12', 'Shapes: drill this song\'s chord shapes in My Practice'); await page.click('#practiceClose').catch(() => page.keyboard.press('Escape')); await page.waitForTimeout(600); });
 
   // ── A: Picking (the Accompaniment button on the web player) ──
   await safe('A1', async () => { await open("Brahms' Lullaby"); await tab('Pick'); await shot('A1', 'Picking: choose a picking pattern'); });

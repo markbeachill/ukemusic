@@ -857,6 +857,7 @@
         // 5.8: the song's page, on the Songs tab (null: the list of songs)
         function prShowSong(title) {
           if (pr.planEditing && pr.planEditing !== title) prSongEditDone();
+          if (pr.openSong !== title) $p('prSongDrills').open = false;
           pr.openSong = title && prSongEntry(title) ? title : null;
           prMineTab('songs');
           prRenderSongPlans();
@@ -919,6 +920,7 @@
           $p('prSongEditTitle').hidden = !editing;
           $p('prSongHint').textContent = editing ? 'Change the steps below, then press Done.' : 'Switch a step off to skip it. ▶ plays just that one.';
           $p('prSongSteps').hidden = editing;
+          prRenderSongDrills(p.routine.drills, editing);
           $p('prSongFoot').hidden = editing;
           $p('prSongEditBox').hidden = !editing;
           const add = $p('prSongRoutine');
@@ -959,6 +961,43 @@
           $p('prSongEditSimple').hidden = canEdit;
           $p('prSongEditTitle').textContent = 'Editing its steps';
         }
+        function prRenderSongDrills(drills, editing) {
+          const chords = Array.isArray(drills?.chords) ? drills.chords : [];
+          const shapes = $p('prSongShapes');
+          $p('prSongDrills').hidden = editing || !chords.length;
+          shapes.onclick = () => prOpen('shape-drill', { settings: { prDrillSet: chords.join(' '), prDrillOrder: 'mix' } });
+          const changes = Array.isArray(drills?.changes) ? drills.changes : [];
+          $p('prSongChanges').replaceChildren(...changes.map((change) => {
+            const row = document.createElement('li');
+            const title = document.createElement('strong');
+            const tip = document.createElement('p');
+            title.textContent = `${change.from} → ${change.to} · ${change.count === 1 ? 'once' : `${change.count} times`} in the song`;
+            tip.textContent = change.missing ? 'A chord shape is missing for this instrument.' : change.tip;
+            const diagrams = document.createElement('div');
+            diagrams.className = 'pr-song-change-shapes';
+            for (const name of [change.from, change.to]) {
+              const shape = drills?.shapes?.[name];
+              if (Array.isArray(shape?.frets)) diagrams.insertAdjacentHTML('beforeend', prDiagram(name, shape.frets, shape.fingers, { named: true }));
+            }
+            const detail = document.createElement('div');
+            const actions = document.createElement('div');
+            actions.className = 'pr-song-change-actions';
+            detail.append(tip, actions);
+            row.append(title, diagrams, detail);
+            for (const [exercise, label] of [['one-minute', 'One-minute changes'], ['change-beat', 'To a beat']]) {
+              const button = Object.assign(document.createElement('button'), { type: 'button', textContent: label, disabled: Boolean(change.missing) });
+              button.setAttribute('aria-label', `${label}: ${change.from} to ${change.to}`);
+              button.addEventListener('click', () => {
+                prOpen(exercise);
+                prSetExerciseChange(change.from, change.to);
+                prPreview();
+              });
+              actions.append(button);
+            }
+            return row;
+          }));
+        }
+
         // 5.8: Edit, on the song's page: the app puts its plan editor (with the song loaded) in prPlanHost
         async function prSongEdit() {
           const p = prSongEntry(pr.openSong);
@@ -1023,6 +1062,12 @@
           else if (r.songTitle && r.step === r.routine.steps.length - 1) key = prMyItems().find((it) => it.song === r.songTitle)?.key;
           if (key) { PP.markDone(pr.progress, key, { date, time: prNowTime() }); prSaveProgress(); }
         }
+        function prSetExerciseChange(from, to) {
+          prChordSelects($p('prFromRoot'), $p('prFromType'), from);
+          prChordSelects($p('prToRoot'), $p('prToType'), to);
+          for (const id of ['prFromRoot', 'prFromType', 'prToRoot', 'prToType']) $p(id).dispatchEvent(new Event('change'));
+        }
+
         function prRoutineStep() {
           const r = pr.routine;
           if (!r) return;
@@ -1039,11 +1084,7 @@
           if (step.label) prSettingsOpen(false);   // 4.99.20: a song's step: the exercise's settings out of the way (Settings shows them)
           prShowPlanNote(r, step);   // 4.99.17
           // 4.99.6: Practise a song: a step can bring its change (from, to) and the song's strum
-          if (step.from && step.to) {
-            prChordSelects($p('prFromRoot'), $p('prFromType'), step.from);
-            prChordSelects($p('prToRoot'), $p('prToType'), step.to);
-            for (const id of ['prFromRoot', 'prFromType', 'prToRoot', 'prToType']) $p(id).dispatchEvent(new Event('change'));
-          }
+          if (step.from && step.to) prSetExerciseChange(step.from, step.to);
           if (step.strum) {
             const sel = $p('prStrum');
             if ([...sel.options].some((o) => o.value === step.strum)) sel.value = step.strum;

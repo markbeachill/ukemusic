@@ -2449,7 +2449,19 @@
 .pr-song-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .pr-song-step { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-bg); }
 .pr-song-step.off { background: var(--toolbar-bg); }
-.pr-song-step.off .pr-song-step-text { opacity: 0.55; }
+.pr-song-step.off #prSongDrills { margin-block: 12px; border-block: 1px solid var(--border); padding-block: 10px; }
+#prSongDrills summary { cursor: pointer; font-weight: 600; }
+#prSongShapes { margin-top: 8px; }
+#prSongChanges { list-style: none; padding: 0; margin: 0; }
+#prSongChanges li { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding-block: 8px; border-top: 1px solid var(--border); }
+#prSongChanges strong { grid-column: 1 / -1; }
+#prSongChanges p { margin: 4px 0; }
+.pr-song-change-shapes { display: flex; align-self: start; gap: 4px; --diagram-size: 58px; --rhythm-color: var(--muted, var(--text)); --text-color: var(--text); --chord-color: var(--text); --bg-color: var(--panel-bg); }
+.pr-song-change-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 560px) {
+  #prSongChanges li { grid-template-columns: 1fr; }
+}
+.pr-song-step-text { opacity: 0.55; }
 .pr-song-step.off .pr-song-step-text strong { text-decoration: line-through; }
 .pr-song-step-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
 .pr-song-step-text strong { font-size: 15px; line-height: 1.25; }
@@ -2867,6 +2879,7 @@
             <button id="ribbonTabExport" class="ribbon-tab" type="button" role="tab" data-ribbon="export" title="PDFs, web pages, lyrics and ChordPro files, into the song's exports folder">Export</button>
             <button id="ribbonTabPlay" class="ribbon-tab" type="button" role="tab" data-ribbon="play" title="Play, stop, karaoke, tempo and how playback sounds">Play</button>
             <button id="ribbonTabLearn" class="ribbon-tab" type="button" role="tab" data-ribbon="learn" title="Learn the song: from memory, its changes, chord numbers and a learn sheet">Learn</button>
+            <button id="songPracticeButton" data-feature="songPractice" class="ribbon-tab" type="button" data-icon="metronome" title="Open this song’s plan, chord shapes and hardest changes in My Practice">Practise this song</button>
             <button id="ribbonTabPick" data-feature="picking" class="ribbon-tab" type="button" role="tab" data-ribbon="pick" title="Fingerpick the song: choose a pattern, play it, make a pick sheet, learn tab">Picking</button>
             <button id="moreFeaturesButton" class="ribbon-tab ribbon-more" type="button" data-simple-only title="Show every feature (choose what the simple view shows in Settings → Features)">More features</button>
             <span class="ribbon-end">
@@ -2966,6 +2979,15 @@
           </div>
 
           <div class="ribbon-panel" data-ribbon-panel="thissong" role="tabpanel" hidden>
+            <div class="rib-group" data-feature="writtenKey">
+              <div class="rib-items">
+                <div class="rib-col">
+                  <div class="rib-field"><select id="writtenKeySelect" aria-label="Written key" title="The key as written. Used for chord numbers and spelling" data-config-path="song.key" data-scope="song"></select></div>
+                  <button id="writtenKeySuggest" class="rib-small" type="button" title="Work out the written key from the chords">Suggest</button>
+                </div>
+              </div>
+              <span class="rib-label">Written key</span>
+            </div>
             <div class="rib-group" data-feature="key">
               <div class="rib-items">
                 <div class="rib-col" title="The key you see and play in: the original, or a version you saved in another key">
@@ -3084,6 +3106,7 @@
                       <option value="none">None</option>
                     </select>
                   </div>
+                  <div class="rib-field"><select id="viewSkipCommon" aria-label="Common chord diagrams for this song" title="Show or hide diagrams for common chords in this song"><option value="default">Common: default</option><option value="show">Show common</option><option value="hide">Hide common</option></select></div>
                 </div>
               </div>
               <span class="rib-label" data-scope-label="song">Chord diagrams</span>
@@ -3107,7 +3130,6 @@
               <div class="rib-items">
                 <div class="rib-col">
                   <label class="rib-check" data-feature="diagrams" title="Mirror the diagrams for a left-handed instrument; applies to all songs"><input id="viewLeftHanded" type="checkbox" /> Left-handed</label>
-                  <label class="rib-check" data-feature="diagrams" title="No diagram for chords everyone knows: C, G, Am, F… (all songs; see Settings)"><input id="viewSkipCommon" type="checkbox" /> Hide common</label>
                 </div>
                 <div class="rib-col">
                   <label class="rib-check" data-feature="textSize" title="Atkinson Hyperlegible, easy to read with low vision. Every song, screen, print"><input id="viewEasyRead" type="checkbox" data-config-path="general.easy_read" /> Easy to read</label>
@@ -3414,26 +3436,12 @@
               </div>
               <span class="rib-label">Play from memory</span>
             </div>
-            <!-- 4.99.6: Practise a song (src/song-practice.js) -->
-            <div class="rib-group" data-feature="songPractice">
-              <div class="rib-items">
-                <button id="songPracticeButton" class="rib-button rib-button-wide" type="button" data-icon="metronome" title="A practice plan from this song: shapes, hard changes, strum, then chords">Practise this song</button>
-              </div>
-              <span class="rib-label">Practise</span>
-            </div>
             <div class="rib-group" data-feature="learnQuiz">
               <div class="rib-items">
                 <button id="learnQuizButton" class="rib-button" type="button" data-icon="quiz" title="What comes next? Pick the next chord at each change, and hear each answer">Next chord?</button>
                 <button id="learnTroubleButton" class="rib-button rib-button-wide" type="button" data-icon="flag" title="Trouble spots: where you stumble, to loop slowly (from memory, quiz, karaoke)">Practise trouble spots</button>
               </div>
               <span class="rib-label">Test yourself</span>
-            </div>
-            <div class="rib-group" data-feature="learnFingers">
-              <div class="rib-items">
-                <button id="learnChangesButton" class="rib-button" type="button" data-icon="convert" title="The song's changes, hardest first, with what each finger does, to practise">Changes</button>
-                <button id="learnDrillButton" class="rib-button" type="button" data-icon="sliders" title="My Practice's shapes drill, with this song's chords">Shapes</button>
-              </div>
-              <span class="rib-label">Chord changes</span>
             </div>
             <div class="rib-group" data-feature="learnNumbers">
               <div class="rib-items">
@@ -3446,9 +3454,9 @@
             <div class="rib-group" data-feature="learnKey">
               <div class="rib-items">
                 <div class="rib-col">
-                  <div class="rib-field"><select id="learnKey" aria-label="New key" title="Choose a new key for playing with chord numbers"></select></div>
+                  <div class="rib-field"><select id="learnKey" aria-label="New key" title="Other major keys for a major song, or other minor keys for a minor song"></select></div>
                 </div>
-                <button id="learnKeyButton" class="rib-button" type="button" data-icon="key" title="Play in the selected new key, with the chords shown as numbers">Play in new key</button>
+                <button id="learnKeyButton" class="rib-button" type="button" data-icon="key" title="Try this key in karaoke with chord numbers. The saved key stays the same">Play in new key</button>
               </div>
               <span class="rib-label">Another key</span>
             </div>
@@ -3467,12 +3475,12 @@
               <div class="rib-items">
                 <div class="rib-col">
                   <div class="rib-field" title="How this song is picked instead of strummed. Saved with the song">
-                    <select id="pickPattern" aria-label="Picking pattern" title="How this song is picked instead of strummed. Saved with the song"></select>
+                    <select id="pickPattern" aria-label="Start with" title="How the song starts: strummed, or a picking pattern"></select>
                   </div>
                   <span id="pickPatternText" class="pick-pattern-text rib-note"></span>
                 </div>
               </div>
-              <span class="rib-label">Picking pattern</span>
+              <span class="rib-label">Start with</span>
             </div>
             <div class="rib-group">
               <div class="rib-items">
@@ -3500,8 +3508,8 @@
             </div>
             <div class="rib-group">
               <div class="rib-items">
-                <details class="rib-menu" id="pickChangeMenu" title="Change the pattern from the cursor's line: adds a {pick} line you can edit">
-                  <summary class="rib-button" data-icon="sliders">Choose picking ▾</summary>
+                <details class="rib-menu" id="pickChangeMenu" title="Change from the cursor onward. Adds a {pick} line to the song">
+                  <summary class="rib-button" data-icon="sliders">Change picking here ▾</summary>
                   <div class="rib-menu-items" id="pickChangeItems"></div>
                 </details>
                 <details class="rib-menu" id="pickWriteMenu" title="Write the picking out as tab to change note by note: this line, or a new song">
@@ -3705,7 +3713,7 @@
                 <section>
                   <h3>The music</h3>
                   <div class="details-grid">
-                    <label for="detailsKey" title="The key the song is written in. The key you play it in is on This song.">Written in</label>
+                    <label for="detailsKey" title="The key the song is written in. The key you play it in is on the Song tab.">Written in</label>
                     <div class="details-row">
                       <select id="detailsKey" data-config-path="song.key" data-scope="song" data-key-select></select>
                       <button id="detailsGuessKey" type="button" title="Suggest the key from the chords, with the reasons and how sure it is">Guess the key…</button>
@@ -4508,7 +4516,7 @@
             <fieldset>
               <legend>To learn from</legend>
               <label title="The chords and how they feel, the song's parts with their words, the chord map with its patterns, the changes to practise, the circle of fifths and your trouble spots. In the song's learn folder"><input type="checkbox" name="format" value="learn_sheet" /> Learn sheet (PDF and web page)</label>
-              <label title="The song set out for fingerpicking: the pattern counted out, the chord shapes, and the song as tab with the chords over it and the words under it. Uses the song's picking pattern (Picking → Picking pattern), or One string a beat. In the song's learn folder"><input type="checkbox" name="format" value="pick_sheet" /> Pick sheet (PDF and web page)</label>
+              <label title="The song set out for fingerpicking: the pattern counted out, the chord shapes, and the song as tab with the chords over it and the words under it. Uses the song's picking pattern (Picking → Start with), or One string a beat. In the song's learn folder"><input type="checkbox" name="format" value="pick_sheet" /> Pick sheet (PDF and web page)</label>
             </fieldset>
           </div>
         </details>
@@ -4603,7 +4611,7 @@
         <p id="keyOthers" class="dialog-note"></p>
         <p id="keyNow" class="dialog-note"></p>
         <menu class="dialog-buttons">
-          <button id="keyUse" type="button" title="Used to spell chords correctly when you change key">Use as the song's key</button>
+          <button id="keyUse" type="button" title="Sets the written key for chord numbers and spelling">Use as written key</button>
           <button id="keyClose" type="button">Close</button>
         </menu>
       </form>
@@ -4819,7 +4827,7 @@
         </ol>
         <p><b>Tab and chord boxes.</b> Tab is the usual way to write picking: one line per string (the top line is the A string), and a number says which fret to hold as you pick that string (0 is open). Chord boxes show the shape for your left hand. With picked chords, the two go together: hold the whole chord shape, and every number in the tab is already under a finger. So you read the chord, and let the tab tell your right hand which strings and when.</p>
         <p><b>The pick sheet</b> sets the song out like a fingerstyle songbook: the pattern counted out, the chord boxes, then each line as tab with the chord over the bar where it starts and the words underneath. It's in the song's learn folder, and in Export.</p>
-        <p><b>Changing the pattern part-way.</b> The pattern chosen here is where the song starts. To change it for a verse, a chorus or a single line, put the cursor there and use <b>Choose picking</b>: it adds a line to the song, which you can edit like a strum line:</p>
+        <p><b>Changing the pattern part-way.</b> Choose <b>None: strummed</b> under <b>Start with</b>. To pick the chorus, put the cursor at the chorus and choose a pattern under <b>Change picking here</b>. At the next verse choose <b>Strum from here</b>. Each change adds a line to the song:</p>
         <pre class="pick-help-code">{pick: up and back}        a pattern by name
 {pick: g C E A E C}        your own, by string (g+A together, - a rest)
 {pick: p i m a m i}        your own, by finger
@@ -4896,15 +4904,6 @@
       </div>
     </dialog>
 
-    <dialog id="learnChangesDialog" class="learn-changes-dialog">
-      <h2>The changes in this song</h2>
-      <p class="dialog-note" id="learnChangesNote">The hardest first. Practise a change on its own until it's smooth, then play the song.</p>
-      <div id="learnChangesList" class="learn-changes"></div>
-      <div class="dialog-actions">
-        <button id="learnChangesDrill" type="button" title="My Practice's shapes drill, with this song's chords">Drill all the shapes</button>
-        <div class="right"><button id="learnChangesClose" class="primary" type="button">Close</button></div>
-      </div>
-    </dialog>
 
     <!-- 4.59: first run: the instrument you play, before choosing the songs folder -->
     <dialog id="instrumentDialog">
@@ -5028,7 +5027,7 @@
               <!-- 5.8: the songs, a row each; a song's own page has its steps (a switch and ▶ on each), Practise all and Edit -->
               <div id="prSongList" class="pr-song-list-view">
                 <div class="pr-mine-head"><h2 id="prSongsHeading">Songs I'm working on</h2></div>
-                <div id="prSongPlansNote" class="pr-song-empty"><p class="muted">No songs yet. In your songs, press <b>Practise</b> beside a song, or open one and press <b>Learn → Practise this song</b>. It comes here, with its steps: its shapes, its hardest changes, its strum, then the song.</p><button type="button" id="prGoSongs">Go to my songs</button></div>
+                <div id="prSongPlansNote" class="pr-song-empty"><p class="muted">No songs yet. In your songs, press <b>Practise</b> beside a song, or open one and press <b>Practise this song</b>. It comes here, with its steps: its shapes, its hardest changes, its strum, then the song.</p><button type="button" id="prGoSongs">Go to my songs</button></div>
                 <ul id="prSongPlanCards" class="pr-song-list"></ul>
               </div>
               <div id="prSongPage" class="pr-song-page" hidden>
@@ -5037,6 +5036,12 @@
                 <div class="pr-song-actions"><button type="button" id="prSongPlayAll" class="primary">▶ Practise all</button><strong id="prSongEditTitle" class="pr-song-edit-title" hidden>Editing</strong><button type="button" id="prSongEdit">Edit</button><button type="button" id="prSongEditDone" class="primary" hidden>Done</button></div><!-- 5.10: Edit becomes Done in the same place -->
                 <p id="prSongHint" class="muted pr-song-hint">Switch a step off to skip it. ▶ plays just that one.</p>
                 <ol id="prSongSteps" class="pr-song-steps"></ol>
+                <details id="prSongDrills" data-feature="learnFingers" hidden>
+                  <summary>Practise shapes and chord changes</summary>
+                  <button type="button" id="prSongShapes" data-feature="learnFingers">Practise chord shapes</button>
+                  <p>Hardest changes first. Pick one to practise.</p>
+                  <ul id="prSongChanges"></ul>
+                </details>
                 <div id="prSongFoot" class="pr-song-foot"><button type="button" id="prSongRoutine">+ Add to my routine</button></div>
                 <div id="prSongEditBox" class="pr-song-edit" hidden>
                   <div id="prPlanHost" class="pr-plan-host"></div>
@@ -5476,6 +5481,9 @@
 
 
 
+
+
+
     <div id="karaoke" class="karaoke" hidden role="dialog" aria-label="Karaoke view">
       <div class="karaoke-bar">
         <div class="k-heading-block">
@@ -5631,24 +5639,17 @@
         }
 
         function updateKeySetting() {
-          const select = document.getElementById('detailsKey');
-          if (!select) return;
-          if (!select.options.length) {
-            const auto = document.createElement('option');
-            auto.value = 'auto';
-            select.appendChild(auto);
-            for (const name of window.ukemusic.keys.choices()) {
-              const option = document.createElement('option');
-              option.value = name;
-              option.textContent = window.ukemusic.keys.describe(window.ukemusic.keys.parse(name));
-              select.appendChild(option);
-            }
-          }
+          const keys = window.ukemusic.keys;
           const detected = window.ukemusic.progressions.songKeyGuess(window.ukemusic.parseSong(getEditorValue(), getParserOptions()));
-          select.options[0].textContent = detected
-            ? `Auto: from the chords (${window.ukemusic.keys.describe(detected)})`
-            : 'Auto: from the chords';
-          select.value = effectiveConfig()?.song?.key || 'auto';
+          for (const id of ['detailsKey', 'writtenKeySelect']) {
+            const select = document.getElementById(id);
+            if (!select.options.length) {
+              select.replaceChildren(new Option('', 'auto'), ...keys.choices().map((name) => new Option(keys.describe(keys.parse(name)), name)));
+            }
+            select.options[0].textContent = detected ? `Auto (${keys.describe(detected)})` : 'Auto';
+            const chosen = keys.parse(effectiveConfig()?.song?.key);
+            select.value = chosen?.name || 'auto';
+          }
           // 4.85: Details has the title (Rename…), and the tempo and time themselves (as the Song tab has)
           const shownTitle = document.getElementById('detailsTitle');
           if (shownTitle) shownTitle.textContent = state.song?.title || document.getElementById('songTitle').textContent;
@@ -6079,7 +6080,6 @@
         function populateSettingsForm() {
           const config = effectiveConfig();
           try { refreshExportPlaces(); } catch (_e) { /* not ready yet */ }
-          updateKeySetting();
           const capoSelect = document.getElementById('capoSelect');
           if (capoSelect) capoSelect.value = String(songCapo(config));
           document.getElementById('detailsFields').disabled = !state.song;
@@ -6102,6 +6102,7 @@
               element.value = value ?? '';
             }
           });
+          updateKeySetting();
           syncStyleControlsFromStylesheet();
           applyEditorCssVars();
           renderSongSettings();
@@ -8549,9 +8550,10 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           if (capo) bits.push(`With capo ${capo} you play shapes in ${window.ukemusic.keys.describe(window.ukemusic.keys.transpose(best.key, state.transpose - capo))}.`);
           now.textContent = bits.join(' ');
           const chosen = effectiveConfig()?.song?.key;
-          use.hidden = !state.song || chosen === home;
+          use.hidden = chosen === home;
           use.onclick = async () => {
             dialog.close();
+            state.songSettings = state.songSettings || {};
             state.songSettings.song = { ...(state.songSettings.song || {}), key: home };
             await persistSongSettings();
             populateSettingsForm();
@@ -11056,6 +11058,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         // 5.8: the song's page, on the Songs tab (null: the list of songs)
         function prShowSong(title) {
           if (pr.planEditing && pr.planEditing !== title) prSongEditDone();
+          if (pr.openSong !== title) $p('prSongDrills').open = false;
           pr.openSong = title && prSongEntry(title) ? title : null;
           prMineTab('songs');
           prRenderSongPlans();
@@ -11118,6 +11121,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           $p('prSongEditTitle').hidden = !editing;
           $p('prSongHint').textContent = editing ? 'Change the steps below, then press Done.' : 'Switch a step off to skip it. ▶ plays just that one.';
           $p('prSongSteps').hidden = editing;
+          prRenderSongDrills(p.routine.drills, editing);
           $p('prSongFoot').hidden = editing;
           $p('prSongEditBox').hidden = !editing;
           const add = $p('prSongRoutine');
@@ -11158,6 +11162,43 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           $p('prSongEditSimple').hidden = canEdit;
           $p('prSongEditTitle').textContent = 'Editing its steps';
         }
+        function prRenderSongDrills(drills, editing) {
+          const chords = Array.isArray(drills?.chords) ? drills.chords : [];
+          const shapes = $p('prSongShapes');
+          $p('prSongDrills').hidden = editing || !chords.length;
+          shapes.onclick = () => prOpen('shape-drill', { settings: { prDrillSet: chords.join(' '), prDrillOrder: 'mix' } });
+          const changes = Array.isArray(drills?.changes) ? drills.changes : [];
+          $p('prSongChanges').replaceChildren(...changes.map((change) => {
+            const row = document.createElement('li');
+            const title = document.createElement('strong');
+            const tip = document.createElement('p');
+            title.textContent = `${change.from} → ${change.to} · ${change.count === 1 ? 'once' : `${change.count} times`} in the song`;
+            tip.textContent = change.missing ? 'A chord shape is missing for this instrument.' : change.tip;
+            const diagrams = document.createElement('div');
+            diagrams.className = 'pr-song-change-shapes';
+            for (const name of [change.from, change.to]) {
+              const shape = drills?.shapes?.[name];
+              if (Array.isArray(shape?.frets)) diagrams.insertAdjacentHTML('beforeend', prDiagram(name, shape.frets, shape.fingers, { named: true }));
+            }
+            const detail = document.createElement('div');
+            const actions = document.createElement('div');
+            actions.className = 'pr-song-change-actions';
+            detail.append(tip, actions);
+            row.append(title, diagrams, detail);
+            for (const [exercise, label] of [['one-minute', 'One-minute changes'], ['change-beat', 'To a beat']]) {
+              const button = Object.assign(document.createElement('button'), { type: 'button', textContent: label, disabled: Boolean(change.missing) });
+              button.setAttribute('aria-label', `${label}: ${change.from} to ${change.to}`);
+              button.addEventListener('click', () => {
+                prOpen(exercise);
+                prSetExerciseChange(change.from, change.to);
+                prPreview();
+              });
+              actions.append(button);
+            }
+            return row;
+          }));
+        }
+
         // 5.8: Edit, on the song's page: the app puts its plan editor (with the song loaded) in prPlanHost
         async function prSongEdit() {
           const p = prSongEntry(pr.openSong);
@@ -11222,6 +11263,12 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           else if (r.songTitle && r.step === r.routine.steps.length - 1) key = prMyItems().find((it) => it.song === r.songTitle)?.key;
           if (key) { PP.markDone(pr.progress, key, { date, time: prNowTime() }); prSaveProgress(); }
         }
+        function prSetExerciseChange(from, to) {
+          prChordSelects($p('prFromRoot'), $p('prFromType'), from);
+          prChordSelects($p('prToRoot'), $p('prToType'), to);
+          for (const id of ['prFromRoot', 'prFromType', 'prToRoot', 'prToType']) $p(id).dispatchEvent(new Event('change'));
+        }
+
         function prRoutineStep() {
           const r = pr.routine;
           if (!r) return;
@@ -11238,11 +11285,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           if (step.label) prSettingsOpen(false);   // 4.99.20: a song's step: the exercise's settings out of the way (Settings shows them)
           prShowPlanNote(r, step);   // 4.99.17
           // 4.99.6: Practise a song: a step can bring its change (from, to) and the song's strum
-          if (step.from && step.to) {
-            prChordSelects($p('prFromRoot'), $p('prFromType'), step.from);
-            prChordSelects($p('prToRoot'), $p('prToType'), step.to);
-            for (const id of ['prFromRoot', 'prFromType', 'prToRoot', 'prToType']) $p(id).dispatchEvent(new Event('change'));
-          }
+          if (step.from && step.to) prSetExerciseChange(step.from, step.to);
           if (step.strum) {
             const sel = $p('prStrum');
             if ([...sel.options].some((o) => o.value === step.strum)) sel.value = step.strum;
@@ -13355,9 +13398,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         // 4.39: Learn → practise one of the song's changes, or its shapes
         function practiseChange(exId, from, to) {
           openPractice(exId);
-          prChordSelects($p('prFromRoot'), $p('prFromType'), from);
-          prChordSelects($p('prToRoot'), $p('prToType'), to);
-          for (const id of ['prFromRoot', 'prFromType', 'prToRoot', 'prToType']) $p(id).dispatchEvent(new Event('change'));
+          prSetExerciseChange(from, to);
           prPreview();
         }
         function practiseShapes(chords) {
@@ -14036,7 +14077,7 @@ function showTab(tab) {
         function openPicking() {
           const L = learnSong();
           if (!/^\s*```\s*tab(?:\s+\d+\s*\/\s*\d+)?\s*$/im.test(getEditorValue())) {
-            setStatusMessage('This song has no tab of its own. To pick its chords, choose a pattern (Picking → Picking pattern); Tab in steps is for songs with a ```tab block.');
+            setStatusMessage('This song has no tab of its own. To pick its chords, choose a pattern (Picking → Start with); Tab in steps is for songs with a ```tab block.');
             return;
           }
           const opts = { instrument: L.instrument.id };
@@ -14078,12 +14119,6 @@ function showTab(tab) {
           state.learnNumbers = event.target.checked;
           renderPreviewNow();
         });
-        document.getElementById('learnDrillButton').addEventListener('click', () => {
-          const chords = songChordList(learnSong().ir);
-          if (!chords.length) { setStatusMessage('No chords in this song yet.'); return; }
-          practiseShapes(chords);
-        });
-
         // Another key: the keys of the song's kind (major or minor), the song's own key not offered
         function fillLearnKeys() {
           const select = document.getElementById('learnKey');
@@ -14099,59 +14134,12 @@ function showTab(tab) {
         document.getElementById('learnKeyButton').addEventListener('click', () => {
           const written = songKey();
           const target = window.ukemusic.keys.parse(document.getElementById('learnKey').value);
-          if (!written || !target) { setStatusMessage('Set the song\'s key first (Info → Written in), so the numbers mean something.'); return; }
+          if (!written || !target) { setStatusMessage('Set the written key on the Song tab before playing by numbers.'); return; }
           let shift = ((target.tonic - written.tonic) % 12 + 12) % 12;
           if (shift > 6) shift -= 12;
           playSong({ karaoke: true, learn: { stage: 'numbers', transpose: shift, legend: true } });
         });
 
-        // The changes, the hardest first, with what each finger does
-        function openLearnChanges() {
-          const L = learnSong();
-          const changes = window.ukemusic.learn.songChanges(L.ir, L.library, { tuningName: L.instrument.tuningName });
-          const list = document.getElementById('learnChangesList');
-          list.replaceChildren();
-          if (!changes.length) {
-            list.appendChild(Object.assign(document.createElement('p'), { textContent: 'No chord changes in this song yet.' }));
-          }
-          for (const c of changes.slice(0, 14)) {
-            const row = document.createElement('div');
-            row.className = 'learn-change';
-            const shapes = document.createElement('div');
-            shapes.className = 'lc-shapes';
-            shapes.innerHTML = `${learnDiagram(L.library, c.from)}<span class="lc-arrow">→</span>${learnDiagram(L.library, c.to)}`;
-            const text = document.createElement('div');
-            const title = document.createElement('div');
-            title.className = 'lc-title';
-            title.textContent = `${c.from} → ${c.to} `;
-            const count = document.createElement('span');
-            count.className = 'lc-count';
-            count.textContent = c.count > 1 ? `${c.count} times in the song` : 'once in the song';
-            title.appendChild(count);
-            const tip = document.createElement('div');
-            tip.className = 'lc-tip';
-            tip.textContent = c.missing ? 'No shape for one of these chords on this instrument.' : c.tip;
-            text.append(title, tip);
-            const actions = document.createElement('div');
-            actions.className = 'lc-actions';
-            // 5.2.1: Practise is One-minute changes (it listens and gives tips after); the beat is the other button
-            const minute = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Practise', className: 'primary' });
-            minute.title = `One-minute changes: how many clean changes from ${c.from} to ${c.to} in a minute? It listens, counts them and gives tips after. Your scores are kept`;
-            minute.addEventListener('click', () => { document.getElementById('learnChangesDialog').close(); practiseChange('one-minute', c.from, c.to); });
-            const practise = Object.assign(document.createElement('button'), { type: 'button', textContent: 'To a beat' });
-            practise.title = `Changes on the beat: one strum of ${c.from} on beat 1, change, one strum of ${c.to} on the next beat 1, in time with a click`;
-            practise.addEventListener('click', () => { document.getElementById('learnChangesDialog').close(); practiseChange('change-beat', c.from, c.to); });   // 5.3
-            if (c.missing) { practise.disabled = true; minute.disabled = true; }
-            actions.append(minute, practise);
-            row.append(shapes, text, actions);
-            list.appendChild(row);
-          }
-          document.getElementById('learnChangesNote').textContent = changes.length > 14
-            ? `The hardest 14 of ${changes.length}. Practise a change on its own until it's smooth, then play the song.`
-            : 'The hardest first. Practise a change on its own until it\'s smooth, then play the song.';
-          document.getElementById('learnChangesDialog').showModal();
-        }
-        document.getElementById('learnChangesButton').addEventListener('click', openLearnChanges);
         // 4.99.6: Practise a song: a plan of My Practice exercises from this song (src/song-practice.js)
         // 4.99.17: the song's own plan (the Practice tab, learn/practice-plan.txt) if it has one
         const PLAN_FILE = 'practice-plan.txt';
@@ -14178,6 +14166,7 @@ function showTab(tab) {
             trouble,
             song: state.song ? { folder: state.song.folder, transpose: state.transpose } : null,
             title: state.song?.title || state.song?.folder || 'this song',
+            library: L.library,
             ir: L.ir,
             changes: window.ukemusic.learn.songChanges(L.ir, L.library, { tuningName: L.instrument.tuningName }),
             strum: window.ukemusic.defaultStrumPattern ? window.ukemusic.defaultStrumPattern(Number(config?.song?.beats_per_bar) || 4, config?.playback?.default_strum || 'simple', config?.playback?.custom_strum || '') : '',
@@ -14368,12 +14357,6 @@ function showTab(tab) {
           document.getElementById('learnStage').dispatchEvent(new Event('change'));
           playSong({ karaoke: true, learn: { stage: 'repeats' } });
         };
-        document.getElementById('learnChangesClose').addEventListener('click', () => document.getElementById('learnChangesDialog').close());
-        document.getElementById('learnChangesDrill').addEventListener('click', () => {
-          document.getElementById('learnChangesDialog').close();
-          practiseShapes(songChordList(learnSong().ir));
-        });
-
         // ── 4.40: the circle of fifths, What comes next?, trouble spots ──
         function openLearnCircle() {
           const L = learnSong();
@@ -14662,7 +14645,7 @@ function showTab(tab) {
               const half = shown.length % 2 === 0 && shown.slice(0, shown.length / 2).join(' ') === shown.slice(shown.length / 2).join(' ') ? shown.slice(0, shown.length / 2) : shown;
               text = half.length ? `${half.join(' ')} (${pk.fingerText(own, beats, beats === 6).split(' ').slice(0, half.length).join(' ')})` : pk.pattern(own).strings;
             } catch (_e) { text = pk.pattern(own).strings; }
-          } else text = 'Choose one to pick the song';
+          } else text = 'Starts strummed';
           const tuned = window.ukemusic.melody.hasMelody(window.ukemusic.parseSong(getEditorValue(), getParserOptions()));
           if (own === 'melody') text = tuned ? 'The tune on top, the chord under it' : 'Needs the tune: add {melody} lines (Picking → How it works)';
           if (own && /^\s*```\s*tab\s+\d+\s*\/\s*\d+\s*$/im.test(getEditorValue())) text = 'Tab plays as written; the pattern picks the chords';
@@ -14694,7 +14677,7 @@ function showTab(tab) {
         });
         const needPattern = () => {
           if (songPick()) return false;
-          setStatusMessage('Choose a picking pattern first (Picking → Picking pattern): start with 1, One string a beat.');
+          setStatusMessage('Choose a picking pattern first (Picking → Start with): start with 1, One string a beat.');
           document.getElementById('pickPattern').focus();
           return true;
         };
@@ -14889,7 +14872,7 @@ function showTab(tab) {
           const playedHere = schedule.bars.filter((b) => b.line === lineNo);
           if (!playedHere.length) { setStatusMessage('Put the cursor on a line of chords to write it out.'); return; }
           if (!playedHere.every((b) => b.pickNotes && b.pickNotes.length)) {
-            setStatusMessage('This line is strummed (or has a stop or N.C.): choose a pattern first (Picking → Picking pattern, or Choose picking), then write it out.');
+            setStatusMessage('This line is strummed (or has a stop or N.C.): choose a pattern first (Picking → Start with, or Change picking here), then write it out.');
             return;
           }
           const out = window.ukemusic.pickSong.writePickedSong(text, L.ir, schedule, { instrument: L.instrument.id, beats, compound: beats === 6, only: new Set([lineNo]) });
@@ -15304,8 +15287,8 @@ function showTab(tab) {
           thissong: 'Song settings are saved with the song; trying another key is temporary.',
           view: 'Choose how the song is shown on screen and on paper.',
           play: 'Loop repeats the current section. Practice speed leaves the saved tempo unchanged.',
-          learn: 'Choose chord help, practise changes or play in a new key.',
-          pick: 'Choose a picking pattern. In the song writes a pattern change at the cursor.',
+          learn: 'Try another major or minor key to match your song. C–F–G and G–C–D are both I–IV–V.',
+          pick: 'Start with strumming or a picking pattern. Change picking here switches from the cursor onward.',
           export: 'Make files to print, share or use elsewhere.',
           settings: 'Choose settings for this song or defaults for all songs.'
         };
@@ -15363,6 +15346,7 @@ function showTab(tab) {
 
         // ── New buttons ──
         document.getElementById('importButton').addEventListener('click', () => importTextFile());
+        document.getElementById('writtenKeySuggest').addEventListener('click', () => openKeyDialog());
         document.getElementById('guessKeyButton').addEventListener('click', () => openKeyDialog());
         document.getElementById('convertLinesButton').addEventListener('click', () => convertCurrentSong());
         // Bold / italic / underline the selected words (src/rich-text.js)
@@ -15875,10 +15859,11 @@ function showTab(tab) {
         function sessionSong({ title, content, config, semitones = 0, folder = '' }) {
           const instrument = window.ukemusic.instrument(config?.song?.instrument);
           const chosen = config?.song?.key && config.song.key !== 'auto' ? window.ukemusic.keys.parse(config.song.key) : null;
-          return window.ukemusic.sessionSongFromText(content, {
+          const shown = window.ukemusic.sessionSongFromText(content, {
             parserOptions: getParserOptions(), chorusOnce: config?.export?.stage_chorus === 'once', key: chosen, semitones, capo: songCapo(config), instrument: instrument.id,
             title, credit: creditText(config), folder, library: chordLibraryFor(instrument.id, config), common: config?.diagrams?.common_chords, leftHanded: Boolean(state.config?.diagrams?.left_handed)
           });
+          return { ...shown, hideCommon: [true, 'true'].includes(config?.diagrams?.skip_common) };
         }
         async function sessionSongFromLine(line) {
           const folder = folderOf(line);
@@ -17741,9 +17726,13 @@ ${entries.some((e) => e.missing) ? `<p class="missing">Not found (renamed or del
             : [['diagrams.enable', true], ['diagrams.placement', value]]);
         });
         document.getElementById('viewSkipCommon').addEventListener('change', async (event) => {
-          state.config.diagrams = { ...(state.config.diagrams || {}), skip_common: event.target.checked };
-          await persistConfig();
-          renderPreviewNow();
+          const value = event.target.value;
+          if (value === 'default') {
+            if (state.songSettings) deleteAt(state.songSettings, 'diagrams.skip_common');
+            await saveSongSettingChange();
+          } else {
+            await setLookSetting([['diagrams.skip_common', value === 'hide']]);
+          }
         });
         document.getElementById('viewLeftHanded').addEventListener('change', async (event) => {
           state.config.diagrams = { ...(state.config.diagrams || {}), left_handed: event.target.checked };
@@ -17805,7 +17794,11 @@ ${entries.some((e) => e.missing) ? `<p class="missing">Not found (renamed or del
           const diagrams = config?.diagrams || {};
           document.getElementById('viewDiagrams').value = diagrams.enable === false || diagrams.placement === 'none' ? 'none' : (diagrams.placement || 'song_start');
           document.getElementById('viewLeftHanded').checked = state.config?.diagrams?.left_handed === true;
-          document.getElementById('viewSkipCommon').checked = state.config?.diagrams?.skip_common === true || state.config?.diagrams?.skip_common === 'true';
+          const common = document.getElementById('viewSkipCommon');
+          const ownCommon = state.songSettings?.diagrams?.skip_common;
+          const hideByDefault = [true, 'true'].includes(state.config?.diagrams?.skip_common);
+          common.options[0].textContent = hideByDefault ? 'Default: hide common' : 'Default: show common';
+          common.value = ownCommon === undefined ? 'default' : [true, 'true'].includes(ownCommon) ? 'hide' : 'show';
           document.getElementById('viewStrumStyle').value = config?.rhythm?.style || 'compact';
           document.getElementById('viewLayout').value = config?.export?.layout || 'lines';
           document.getElementById('viewTune').value = ['strip', 'lines', 'off'].includes(config?.export?.tune_notation) ? config.export.tune_notation : 'strip';

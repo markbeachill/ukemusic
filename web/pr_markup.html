@@ -61,7 +61,7 @@
               <!-- 5.8: the songs, a row each; a song's own page has its steps (a switch and ▶ on each), Practise all and Edit -->
               <div id="prSongList" class="pr-song-list-view">
                 <div class="pr-mine-head"><h2 id="prSongsHeading">Songs I'm working on</h2></div>
-                <div id="prSongPlansNote" class="pr-song-empty"><p class="muted">No songs yet. In your songs, press <b>Practise</b> beside a song, or open one and press <b>Learn → Practise this song</b>. It comes here, with its steps: its shapes, its hardest changes, its strum, then the song.</p><button type="button" id="prGoSongs">Go to my songs</button></div>
+                <div id="prSongPlansNote" class="pr-song-empty"><p class="muted">No songs yet. In your songs, press <b>Practise</b> beside a song, or open one and press <b>Practise this song</b>. It comes here, with its steps: its shapes, its hardest changes, its strum, then the song.</p><button type="button" id="prGoSongs">Go to my songs</button></div>
                 <ul id="prSongPlanCards" class="pr-song-list"></ul>
               </div>
               <div id="prSongPage" class="pr-song-page" hidden>
@@ -70,6 +70,12 @@
                 <div class="pr-song-actions"><button type="button" id="prSongPlayAll" class="primary">▶ Practise all</button><strong id="prSongEditTitle" class="pr-song-edit-title" hidden>Editing</strong><button type="button" id="prSongEdit">Edit</button><button type="button" id="prSongEditDone" class="primary" hidden>Done</button></div><!-- 5.10: Edit becomes Done in the same place -->
                 <p id="prSongHint" class="muted pr-song-hint">Switch a step off to skip it. ▶ plays just that one.</p>
                 <ol id="prSongSteps" class="pr-song-steps"></ol>
+                <details id="prSongDrills" data-feature="learnFingers" hidden>
+                  <summary>Practise shapes and chord changes</summary>
+                  <button type="button" id="prSongShapes" data-feature="learnFingers">Practise chord shapes</button>
+                  <p>Hardest changes first. Pick one to practise.</p>
+                  <ul id="prSongChanges"></ul>
+                </details>
                 <div id="prSongFoot" class="pr-song-foot"><button type="button" id="prSongRoutine">+ Add to my routine</button></div>
                 <div id="prSongEditBox" class="pr-song-edit" hidden>
                   <div id="prPlanHost" class="pr-plan-host"></div>

@@ -30,13 +30,9 @@ test('the desktop app: both prompts and a link in Paste from website', () => {
   assert.match(read('main.js'), /setWindowOpenHandler\(\(\{ url \}\) => \{\s*if \(\/\^https\?:\\\/\\\/\/\.test\(url\)\) shell\.openExternal\(url\)/);
 });
 
-test('the web player and the website: both prompts and the link', () => {
+test('the web player offers both prompts and the chat link', () => {
   const app = read('web/app.html');
   for (const t of ['id="aiPromptBtn"', 'id="aiPracticeBtn"', 'href="https://claude.ai/new"']) assert.ok(app.includes(t), t);
-  const pages = require('../web/pages');
-  const body = pages.SONGS_PAGE.body();
-  assert.ok(body.includes('id="aiPracticePrompt"') && body.includes('data-copy="aiPracticePrompt"'));
-  assert.ok(body.includes(`href="${ai.AI_CHAT_URL}"`));
 });
 
 test('no double gap before a part\'s heading, whatever the style set', () => {

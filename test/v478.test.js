@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..');
 // Windows checks files out with \r\n line endings (core.autocrlf): read them as \n, as the build writes them
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 const DESKTOP = read('index.html');
-const WEB = read('web/app.html');
+const WEB = read('web/app.html') + read('web/pr_markup.html');
 const F = require('../src/feature-levels');
 const used = (html) => new Set([...html.matchAll(/data-feature="([\w ]+)"/g)].flatMap((m) => m[1].split(' ')));
 

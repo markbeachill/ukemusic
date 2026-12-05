@@ -527,7 +527,7 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
 }
 /* 4.86: while it plays on a narrow screen, the player is Pause and Stop: more of the song shows */
 @media (max-width: 640px) { .edit-long { display: none; } } /* 4.93: "✎ Edit" on a phone */
-@media (max-width: 640px) { .player.active #restartBtn, .player.active #accompanimentBtn, .player.active #karaokeButton, .player.active #learnBtn, .player.active #sessionBtn, .player.active #standBtn, .player.active #addToSetlistBtn { display: none; } .player.active .now-shapes { zoom: 0.72; } .player.active .now-shapes > :nth-child(n+3) { display: none; } .player.active .tempo { margin-left: auto; } .player.active .player-row { flex-wrap: nowrap; } .player.active .now { min-width: 0; flex: 1 1 auto; overflow: hidden; } .player.active .tempo .val { display: none; } }
+@media (max-width: 640px) { .player.active #restartBtn, .player.active #accompanimentBtn, .player.active #karaokeButton, .player.active #learnBtn, .player.active #learnPracticeBtn, .player.active #sessionBtn, .player.active #standBtn, .player.active #addToSetlistBtn { display: none; } .player.active .now-shapes { zoom: 0.72; } .player.active .now-shapes > :nth-child(n+3) { display: none; } .player.active .tempo { margin-left: auto; } .player.active .player-row { flex-wrap: nowrap; } .player.active .now { min-width: 0; flex: 1 1 auto; overflow: hidden; } .player.active .tempo .val { display: none; } }
 /* 4.83: on a touch screen, nothing to tap is under 44px and nothing to read under 13px */
 @media (pointer: coarse), (max-width: 640px) {
   .tool button, .tool select { min-width: 44px; min-height: 44px; }
@@ -630,7 +630,7 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
         <div class="tool"><span class="lab">Key</span><button id="keyDown" type="button" aria-label="Key down">−</button><span id="keyVal" class="val"></span><button id="keyUp" type="button" aria-label="Key up">+</button></div>
         <div class="tool"><span class="lab">Capo</span><button id="capoDown" type="button" aria-label="Capo down">−</button><span id="capoVal" class="val"></span><button id="capoUp" type="button" aria-label="Capo up">+</button></div>
         <div class="tool" data-wide data-feature="instrument"><label for="instrument">Instrument</label><select id="instrument"></select><button id="instrumentHelpBtn" type="button" title="Playing this song on another instrument, and keeping the chord shapes you know" aria-label="Help: playing on another instrument">?</button></div>
-        <div class="tool" data-wide data-feature="accompaniment"><label for="strumSel">Strum or pick</label><select id="strumSel" title="The strum it plays: the song's own, or one from the strum library (strong strokes marked &gt;)"></select></div>
+        <div class="tool" data-wide data-feature="accompaniment"><label for="strumSel">Strum or pick</label><select id="strumSel" title="How the song starts: a strum or a picking pattern"></select></div>
         <div class="tool" data-display data-feature="textSize"><span class="lab">Text</span><button id="textDown" type="button" aria-label="Smaller text">A−</button><button id="textUp" type="button" aria-label="Bigger text">A+</button></div>
         <div class="tool more"><button id="moreBtn" type="button" aria-expanded="false" aria-controls="moreTools">Settings <span aria-hidden="true">▾</span></button></div>
       </div>
@@ -638,11 +638,12 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
         <p class="settings-scope">Playing choices · this song on this device</p><button id="resetPlaying" data-feature="playingReset" class="btn" type="button">Reset playing choices</button><div id="moreFirst"></div>
         <div class="tool" data-feature="sound"><label for="timeSel">Time</label><select id="timeSel"><option value="2">2/4</option><option value="3">3/4</option><option value="4">4/4</option><option value="6">6/8</option></select></div>
         <div class="tool" data-feature="sound"><select id="feelSel" aria-label="Rhythmic feel" title="Auto feel follows the song; Even uses equal beat divisions"><option value="auto">Auto feel</option><option value="straight">Even</option><option value="light">Light swing</option><option value="swing">Swing</option><option value="shuffle">Shuffle</option></select></div>
+        <div id="songCommonTool" class="tool" data-feature="diagrams"><label for="songCommon">Common diagrams</label><select id="songCommon"><option value="default">Use default</option><option value="show">Show common</option><option value="hide">Hide common</option></select></div>
         <details id="displaySettings"><summary>Display · all songs on this device</summary><div id="displayText"></div><div class="tool" id="layoutTool" data-feature="layout"><label for="layout">Layout</label><select id="layout">
           <option value="lines">Chords above</option><option value="inline">Chords in the words</option><option value="raised">Chords raised in the words</option><option value="table">Columns</option><option value="chords">Chords only</option></select></div>
         <div class="tool" data-feature="diagrams"><label for="diagrams">Chord diagrams</label><select id="diagrams">
           <option value="song_start">At the top</option><option value="first_use">Where used</option><option value="side">Right-hand side</option><option value="none">None</option></select></div>
-        <label class="check-row look-check" data-feature="diagrams" title="No diagrams for the chords everyone knows: C, G, Am, F…"><input id="commonBtn" type="checkbox"> Hide common</label>
+        <label class="check-row look-check" data-feature="diagrams" title="No diagrams for the chords everyone knows: C, G, Am, F…"><input id="commonBtn" type="checkbox"> Hide common by default</label>
         <label class="check-row look-check" data-feature="diagrams" title="Mirror every chord diagram for a left-handed instrument (My Practice too)"><input id="leftBtn" type="checkbox"> Left-handed</label>
         <label class="check-row look-check" title="Song sheets and Stage copies in Atkinson Hyperlegible, a typeface made for readers with low vision: I, l and 1, O and 0, b and d are easy to tell apart. On screen and in downloads"><input id="easyBtn" type="checkbox"> Easy to read</label>
         <div class="tool" data-feature="tune"><label for="tuneSel">Tune</label><select id="tuneSel" title="Songs with their tune written in: the tune as notes on a staff"><option value="strip">A strip at the top</option><option value="lines">Over every line</option><option value="off">Hidden</option></select></div>
@@ -663,6 +664,7 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
           <button id="playBtn" data-feature="play" class="btn primary" type="button">▶ Play</button>
           <button id="restartBtn" data-feature="restart" class="btn player-extra" type="button">Restart</button><button id="stopBtn" class="btn" type="button" hidden>Stop</button><button id="accompanimentBtn" data-feature="accompaniment" class="btn player-extra" type="button">Strum or pick</button><button id="karaokeButton" data-feature="karaoke" class="btn" type="button" title="Full screen, big words that light up as you sing, with the chord shapes">Karaoke</button>
           <button id="learnBtn" data-feature="learn" class="btn" type="button" title="Learn the song by heart: play from memory, a quiz on the changes, the learn sheet, its chord patterns and the circle of fifths">Learn</button>
+          <button id="learnPracticeBtn" data-feature="songPractice" class="btn" type="button" title="Open this song’s plan, chord shapes and hardest changes in My Practice">Practise this song</button>
           <button id="standBtn" data-feature="musicStand" class="btn player-extra" type="button" title="Music stand: the song full screen at one steady size, for reading from an iPad on a stand. Tap the right half for the next page or song, the left half to go back, the top for the menu. It goes through the songs as listed in your library.">Music stand</button>
           <button id="addToSetlistBtn" data-feature="setlists" class="btn player-extra" type="button" title="Put this song in a setlist (the songs for a gig, in order): then Music stand goes through them">+ Setlist</button>
           <button id="sessionBtn" data-feature="session" class="btn player-extra" type="button" title="Session screen: the whole song on one screen for a group to play from (a TV or projector). Arrow keys, a clicker or a tap go to the next song in the list">Session screen</button>
@@ -893,7 +895,6 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
   </div>
   <p class="note">Karaoke with the chords fading: each part's chords the first time it comes and a <b>?</b> after that, then numbers only, then none. Tap a <b>?</b> to see the chord.</p>
   <div class="choice-list">
-    <button type="button" id="learnPracticeBtn" data-feature="songPractice"><strong>Practise this song</strong><span>A plan in My Practice: its shapes, its two hardest changes, its strum in steps, then its chords in order, a few minutes each</span></button>
     <button type="button" id="learnQuizBtn"><strong>Next chord?</strong><span>The song's changes one at a time: which chord comes next? Hear each answer</span></button>
     <button type="button" id="learnSheetBtn"><strong>Learn sheet</strong><span>One page: the chords and how they feel, the song's parts, the chord map, the changes to practise and the circle. Print it or save it</span></button>
     <button type="button" id="learnPatternsBtn"><strong>Chord patterns</strong><span>The chords as numbers, the parts and the familiar patterns in them</span></button>
@@ -905,7 +906,7 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
 
 <dialog id="pickDialog">
   <h2>Strum or pick</h2>
-  <p class="note">Fingerpick the song instead of strumming: the chords stay, your right hand picks a pattern. Start at 1 and move up when it's easy. The one you choose is kept for this song on this device. <button id="pickHelpBtn" class="link-button" type="button">How picking works</button></p>
+  <p class="note">Choose how the song starts. To fingerpick, hold the chords as usual and pick the strings in a pattern. Start at 1 and move up when it's easy. The one you choose is kept for this song on this device. <button id="pickHelpBtn" class="link-button" type="button">How picking works</button></p>
   <div id="pickSong" class="choice-list"></div>
   <div class="pick-sheet-row"><button id="pickStrumBtn" class="btn" type="button">Strum it again</button><button id="pickSheetBtn" class="btn" type="button">Pick sheet</button><label id="pickTuneRow"><input id="pickTune" type="checkbox"> Play the tune</label></div>
   <div id="pickTab">
@@ -939,7 +940,7 @@ dialog h2 { margin: 0 0 8px; font-size: 20px; }
     <p><b>Tab and chord boxes.</b> Tab is the usual way to write picking: one line per string (the top line is A), and a number says which fret to hold as you pick that string (0 is open). With picked chords, hold the whole chord shape: every number in the tab is already under a finger. So read the chord, and let the tab tell your right hand which strings and when.</p>
     <p><b>The pick sheet</b> sets the song out like a fingerstyle songbook: the pattern counted out, the chord boxes, then each line as tab with the chord over the bar where it starts and the words underneath.</p>
     <p><b>The tune.</b> A song can carry its tune on a line above the words, by note name in the written key: <code>{melody: E E F G | G F E D | C C D E | E. D/2 D2}</code>. E2 is two beats, E/2 half a beat, E. a beat and a half, r a rest; each note is the nearest to the one before (' up an octave, , down). Lines with the same chords share the tune. Then <b>Play the tune</b> plays it quietly over the chords, and <b>Chord melody</b> makes a picked solo from it.</p>
-    <p><b>Changing the pattern part-way.</b> A song can change pattern with a line like <code>{pick: travis}</code> or its own pattern, <code>{pick: g C E A E C}</code> (by string) or <code>{pick: p i m a}</code> (by finger); <code>{pick: strum}</code> goes back to strumming. Write them in the desktop app (Picking → Choose picking).</p>
+    <p><b>Changing the pattern part-way.</b> To start strummed and pick the chorus, choose a strum first. In <b>Edit</b>, add <code>{pick: travis}</code> above the chorus and <code>{pick: strum}</code> above the next verse to go back. Each change applies from that line onward.</p>
     <p><b>Learning it.</b> Hold one chord and play the pattern until your picking hand does it on its own. Then change chords on beat 1. Then the song, slowly, a little faster each day.</p>
   </div>
 </dialog>
@@ -1928,6 +1929,8 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
   $('featuresReset').addEventListener('click', () => { delete look.featureLevels; local.set('look', look); applyFeatures(); });
   applyFeatures();
   const S = () => (devicePrefs[view.song.id] = devicePrefs[view.song.id] || {});
+  const commonChoice = () => devicePrefs[view.song.id]?.hideCommon ?? (view.song.settings?.diagrams?.skip_common === undefined ? 'default' : [true, 'true'].includes(view.song.settings.diagrams.skip_common) ? 'hide' : 'show');
+  const hideCommon = () => commonChoice() === 'default' ? look.hideCommon === true : commonChoice() === 'hide';
   // 4.99.28: the song's tempo, time and strum are lines in its text ({tempo: 84}, {time: 3/4}, its
   // first {pattern}: src/song-header.js), as on the desktop. This device's own tempo (+ and −) still wins.
   let headCache = { text: null, head: null };
@@ -2425,7 +2428,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
       strumStyle: 'compact',
       beatsPerBar: p.beats,
       tempo: p.tempo,
-      diagrams: { enable: look.diagrams !== 'none', placement: look.diagrams, show_fingers: true, skip_common: look.hideCommon === true, left_handed: look.leftHanded === true },
+      diagrams: { enable: look.diagrams !== 'none', placement: look.diagrams, show_fingers: true, skip_common: hideCommon(), left_handed: look.leftHanded === true },
       chordLibrary: library(),
       soundShift: soundShiftNow(), // 4.99.3: the shapes you know on another instrument: what each sounds as
       maxLineChars: ['lines', 'table'].includes(look.layout) ? charsAcross(sheet) : 0, // 4.86.2: In columns too
@@ -2486,6 +2489,9 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     $('lookSel').value = look.style || 'standard';
     // tick boxes with fixed labels (they were buttons whose label was their state)
     $('commonBtn').checked = look.hideCommon === true;
+    $('songCommonTool').hidden = !view.song;
+    $('songCommon').value = view.song ? commonChoice() : 'default';
+    $('songCommon').options[0].textContent = look.hideCommon ? 'Default: hide common' : 'Default: show common';
     $('leftBtn').checked = look.leftHanded === true;
     $('easyBtn').checked = look.easyRead === true;
     applyEasyRead();
@@ -2545,7 +2551,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
     state.config.song.instrument = prefs().instrument;
     if (player && player.playing) restart(); else renderSong();
   };
-  $('resetPlaying').addEventListener('click', change(() => { delete devicePrefs[view.song.id]; }));
+  $('resetPlaying').addEventListener('click', change(() => { const { hideCommon } = S(); if (hideCommon === undefined) delete devicePrefs[view.song.id]; else devicePrefs[view.song.id] = { hideCommon }; }));
   $('keyDown').addEventListener('click', change(() => { S().transpose = Math.max(-11, prefs().transpose - 1); }));
   $('keyUp').addEventListener('click', change(() => { S().transpose = Math.min(11, prefs().transpose + 1); }));
   $('capoDown').addEventListener('click', change(() => { S().capo = Math.max(0, prefs().capo - 1); }));
@@ -2555,6 +2561,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
   $('diagrams').addEventListener('change', change(() => { look.diagrams = $('diagrams').value; }, { song: false }));
   $('tuneSel').addEventListener('change', change(() => { look.tune = $('tuneSel').value; }, { song: false }));
   $('lookSel').addEventListener('change', change(() => { look.style = $('lookSel').value; }, { song: false }));
+  $('songCommon').addEventListener('change', change(() => { S().hideCommon = $('songCommon').value; }));
   $('commonBtn').addEventListener('click', change(() => { look.hideCommon = !look.hideCommon; }, { song: false }));
   // 4.64: left-handed diagrams, on this device: the song sheets, prints and My Practice
   $('leftBtn').addEventListener('click', change(() => { look.leftHanded = !look.leftHanded; state.config.diagrams = { ...(state.config.diagrams || {}), left_handed: look.leftHanded }; }, { song: false }));
@@ -2709,7 +2716,7 @@ window.__k = { learnOpts: () => (karaokeView.learn ? karaokeView.learn.opts : nu
   function sheetDocument(stage) {
     const p = prefs();
     const lib = library();
-    const base = { soundShift: soundShiftNow(), tune: tuneOptions(), layout: stage ? 'lines' : look.layout, strumStyle: 'compact', beatsPerBar: p.beats, tempo: p.tempo, diagrams: { enable: true, placement: 'song_start', show_fingers: true, skip_common: look.hideCommon === true, left_handed: look.leftHanded === true }, chordLibrary: lib, maxLineChars: stage ? 48 : 0 };
+    const base = { soundShift: soundShiftNow(), tune: tuneOptions(), layout: stage ? 'lines' : look.layout, strumStyle: 'compact', beatsPerBar: p.beats, tempo: p.tempo, diagrams: { enable: true, placement: 'song_start', show_fingers: true, skip_common: hideCommon(), left_handed: look.leftHanded === true }, chordLibrary: lib, maxLineChars: stage ? 48 : 0 };
     const ir = currentIr(stage ? stageText(played(view.song.text)) : played(view.song.text));
     const body = U.renderHTML(ir, stage ? stageOptions(base, 48, 680, 20, false) : base) + (U.shorthandKeyHtml ? U.shorthandKeyHtml(ir) : '');
     const k = keyText();
@@ -2789,11 +2796,12 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
     view.song = song;   // prefs() and played() go by the song shown
     try {
       const p = prefs();
-      return U.sessionSongFromText(played(song.text), {
+      const shown = U.sessionSongFromText(played(song.text), {
         parserOptions, chorusOnce: p.stageChorus === 'once', key: songKey(song), semitones: shift ?? p.transpose, capo: p.capo, instrument: p.instrument,
         title: song.title, credit: [song.settings?.song?.artist, song.settings?.song?.year].filter(Boolean).join(', '), folder: song.id,
         library: library(), common: song.settings?.diagrams?.common_chords, leftHanded: look.leftHanded === true
       });
+      return { ...shown, hideCommon: hideCommon() };
     } catch (error) {
       return { title: song.title, sub: '', diagrams: [], html: { over: `<p>This song couldn’t be shown: ${esc(error.message)}</p>`, inline: '' } };
     } finally { view.song = saved; }
@@ -2843,7 +2851,7 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
     const lazy = entries.map(({ song, shift }) => {
       let made = null;
       const get = () => (made = made || sessionSong(song, shift));
-      return { title: song.title, folder: song.id, get sub() { return get().sub; }, get diagrams() { return get().diagrams; }, get html() { return get().html; } };
+      return { title: song.title, folder: song.id, get sub() { return get().sub; }, get diagrams() { return get().diagrams; }, get hideCommon() { return get().hideCommon; }, get html() { return get().html; } };
     });
     session.show({ songs: lazy, start: list ? 0 : Math.max(0, ids.indexOf(view.song.id)), hideCommon: look.hideCommon === true, theme: look.sessionTheme || (isDark() ? 'dark' : 'light'), minPx: Math.round(Math.max(13, Math.min(18, Math.min(innerWidth, innerHeight) / 45))), size: stand ? 'book' : (look.sessionSize || 'fit'), same: look.sessionSame || 4.5, bookPx: look.standPx || 0, showTaps: stand && !look.standSeen });
     if (stand && !look.standSeen) { look.standSeen = true; local.set('look', look); }
@@ -3523,6 +3531,7 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
       text: played(view.song.text),
       parse: { options: parserOptions, transpose: { spelling: 'key', key: songKey(view.song), instrument: L.p.instrument } },
       title: view.song?.title || 'this song',
+      library: L.lib,
       ir: L.ir,
       changes: U.learn.songChanges(L.ir, L.lib, { tuningName: L.inst.tuningName }),
       strum: writtenStrum()?.pattern || '',
@@ -3723,7 +3732,7 @@ ${SHEET_CSS_TEXT}${stageCss}${stage ? STAGE_CSS : ''}.shorthand-key{margin-top:1
       picking: U.learn.pickingSummary(L.ir, L.lib, { instrument: L.p.instrument }),
       plan: (() => { try { return songPlanFor(); } catch (_e) { return null; } })(),   // 4.99.18: the song's own practice plan, when it has one
       made: new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
-    }).replace(' (Learn → Changes)', ' (My Practice → Chord switching)').replace('(Picking → Tab in steps)', '(Learn → Picking in steps)');   // the web player's names
+    }).replace('(Picking → Tab in steps)', '(Learn → Picking in steps)');   // the web player's names
   }
   $('learnSheetBtn').addEventListener('click', () => {
     try { learnSheet = { html: learnSheetHtml(), name: `${view.song.title.replace(/[\\/:*?"<>|]+/g, '').trim() || 'song'} (learn${keyText().shift ? ` in ${keyText().name}` : ''}).html` }; }

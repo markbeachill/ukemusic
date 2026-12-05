@@ -192,6 +192,24 @@ const log = (...a) => console.log(which, ...a);
     await shot('R4', 'Next chord? An answer chosen');
     await closeDialogs();
   });
+  await safe('R5', async () => {
+    await open("It's a Long Way to Tipperary");
+    await p.click('#learnPracticeBtn');
+    await p.click('#prSongDrills summary');
+    await p.locator('#prSongDrills').scrollIntoViewIfNeeded();
+    await shot('R5', 'Changes: the hardest first, with what each finger does');
+    await p.click('#practiceClose');
+  });
+  await safe('R12', async () => {
+    await open("It's a Long Way to Tipperary");
+    await p.click('#learnPracticeBtn');
+    await p.click('#prSongDrills summary');
+    await p.click('#prSongShapes');
+    await p.waitForSelector('#practice[data-view="player"]');
+    await closeDialogs();
+    await shot('R12', "Shapes: drill this song's chord shapes in My Practice");
+    await p.click('#practiceClose');
+  });
   for (const [btn, id, cap] of [['#learnPatternsBtn', 'R6', 'Chord patterns: the chords as numbers, the parts and the patterns'], ['#learnCircleBtn', 'R7', 'The circle of fifths']]) {
     await safe(id, async () => { await p.click('#learnBtn'); await p.waitForTimeout(500); await p.click(btn); await p.waitForTimeout(900); await shot(id, cap); await closeDialogs(); await p.waitForTimeout(300); });
   }

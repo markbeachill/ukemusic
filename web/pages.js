@@ -4,7 +4,6 @@
 // stands on its own, so some things are said on more than one page.
 const fs = require('fs');
 const path = require('path');
-const { AI_PROMPT, AI_PRACTICE_PROMPT, AI_CHAT_URL } = require('../src/ai-prompt');
 
 const APP = path.join(__dirname, '..');
 const SITE = path.join(APP, 'site');
@@ -37,10 +36,10 @@ function siteHeader(current = '', base = '') {
 </header>`;
 }
 
-function onThisPage(links) {
+function onThisPage(links, { fold = true } = {}) {
   if (links.length < 2) return '';
   const items = `<ul>${links.map(({ id, title }) => `<li><a href="#${esc(id)}">${esc(title)}</a></li>`).join('')}</ul>`;
-  return links.length > 8
+  return fold && links.length > 8
     ? `<nav class="page-links" aria-label="On this page"><details><summary>On this page</summary>${items}</details></nav>`
     : `<nav class="page-links" aria-label="On this page"><strong>On this page</strong>${items}</nav>`;
 }
@@ -64,7 +63,7 @@ function withPageContents(body) {
     return `<h${level}${attrs}>${inner}</h${level}>`;
   });
   return headings.replace(/(<div class="page-hero"><div class="wrap">[\s\S]*?)(\n<\/div><\/div>)/,
-    (_all, hero, end) => `${hero}\n  ${onThisPage(links)}${end}`);
+    (_all, hero, end) => `${hero}\n  ${onThisPage(links, { fold: false })}${end}`);
 }
 
 /** The footer: the reference pages, and the light/dark switch */
@@ -86,14 +85,6 @@ const THEME_SCRIPT = `<script>
     root.dataset.theme = dark ? 'light' : 'dark';
     try { localStorage.setItem('ukemusic-site-theme', root.dataset.theme); } catch (_e) { /* not kept */ }
   });
-  for (const b of document.querySelectorAll('[data-copy]')) {
-    b.addEventListener('click', async () => {
-      const text = document.getElementById(b.dataset.copy).textContent;
-      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
-      catch (_e) { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected: press Ctrl+C'; }
-      setTimeout(() => { b.textContent = 'Copy the prompt'; }, 2500);
-    });
-  }
 })();
 </script>`;
 
@@ -107,8 +98,6 @@ table.course th, table.course td, table.compare th, table.compare td { padding: 
 table.course thead th, table.compare thead th { border-bottom: 2px solid var(--ink); }
 table.course td { color: var(--muted); }
 table.compare tbody th { color: var(--muted); font-weight: 600; width: 7em; }
-.prompt-box pre { border: 1px solid var(--line); padding: 14px; font: 14px/1.55 var(--mono); white-space: pre-wrap; margin: 0; max-height: 460px; overflow: auto; }
-.prompt-box .btn { margin: 10px 0 0; }
 .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; margin-top: 12px; }
 .g-card { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); }
 .g-thumb { display: block; background: #fff; border: 1px solid var(--line); overflow: hidden; aspect-ratio: 210 / 297; }
@@ -181,7 +170,7 @@ const PAGES = [
       { h3: 'In time? The app can hear it', p: ['Changes on the beat is one strum on each beat 1, then change. With the microphone on, each strum is a dot on a lane: early, on time or late, by how many milliseconds, and whether it was the right chord with every string ringing. Five clean in a row and the tempo goes up, then partly back: 60, 64, 62, 66.', 'Every device hears a little late, Bluetooth most of all, so a 20-second check the first time measures yours.'], img: 'beat-heard.webp', alt: 'Changes on the beat: the last strum on time, four clean in a row' },
       { h3: 'Your strum, stroke by stroke', p: ['In the strumming exercises the app plays the click and listens to you: every stroke of the bar, played, missed or added, and whether you\'re ahead or behind. Accents should stand out and chucks should stop dead; when they don\'t, a tip says what to try.'], img: 'strum-heard.webp', alt: 'The island strum heard: one up-stroke missed in a bar, a tip to keep the hand moving' },
       { h3: 'Practise your songs', p: ['Press Play and hear the song on a real ukulele, the way it\'s written. Slow it down, loop the part you\'re learning, or have it speed up a little each time round.'], list: ['Waltzes, swing and shuffle feel, picked out from the strum', 'Tap the tempo, or count yourself in', 'The strum lit up as it plays, with the next chord shapes'], img: 'playing.webp', alt: 'A song playing, the current line and its strum lit' },
-      { h3: 'Practise the hard changes', p: ['Learn → Changes lists every change in the song, hardest first, with what each finger does. One click turns any of them into a one-minute challenge that listens, counts your clean changes and keeps your best score, or a drill to a beat.'], img: 'changes.webp', h: 860, alt: 'The changes in a song, hardest first, each with Practise and To a beat buttons' }
+      { h3: 'Practise the hard changes', p: ['Open Practise this song and choose Practise shapes and chord changes. The list starts with the hardest changes and shows what each finger does. One click turns any of them into a one-minute challenge that listens, counts your clean changes and keeps your best score, or a drill to a beat.'], img: 'changes.webp', h: 860, alt: 'The changes in a song, hardest first, each with One-minute changes and To a beat buttons' }
     ],
     best: 'web',
     web: ['All of My Practice, routines and progress', 'Play along with your songs: slower, looped, faster'],
@@ -307,48 +296,29 @@ const SONGS_PAGE = {
     <li><span><strong>Copy the song</strong> from the website: select from the title to the last chord, and copy (Ctrl+C, or Copy on a phone).</span></li>
     <li><span><strong>Paste it into ukemusic.</strong> <b>New song → Paste from a website</b>, on the Songs page of the web player or the desktop app (in a song you're editing, also File → Paste from a website).</span></li>
     <li><span><strong>Give it a title</strong> and look it over: the chords sit in the words, and the parts have headings.</span></li>
-    <li><span><strong>Press Play</strong> and listen alongside the recording. Most sheets don't say how many bars each chord lasts, or the strum and tempo: the <a href="#ai">ready-to-practise AI prompt</a> fills them in.</span></li>
+    <li><span><strong>Press Play</strong> and listen alongside the recording. Most sheets don't say how many bars each chord lasts, or the strum and tempo: use <a href="#ai">AI Helper</a> to fill them in.</span></li>
   </ol>
+</div></section>
+<section id="ai"><div class="wrap">
+  <h2>Get the song ready to play with AI Helper</h2>
+  <p>Many chord sheets show roughly where the chords change. To play along or run karaoke, ukemusic also needs to know how long the chords last, the tempo, the time and the strum. AI Helper sends the song to a chat you choose and lets you review what comes back.</p>
+  <ol class="steps">
+    <li><span><strong>Open the song in ukemusic.</strong> On desktop, open the song's <b>AI Helper</b> tab. In the web player, open <b>Edit → Help from an AI chat</b>. If the tools are hidden, turn on all features.</span></li>
+    <li><span><strong>Choose what to ask for.</strong> Start with <b>Fill in what's missing</b> and copy the request with the song. Choose <b>Full review</b> if you want the chat to check the existing timing, chords and strums too.</span></li>
+    <li><span><strong>Paste it into your AI chat.</strong> Send it and copy the full reply, including any notes.</span></li>
+    <li><span><strong>Review the reply in ukemusic.</strong> On desktop, choose <b>Bring back the answer</b>. In the web player, choose <b>Paste what the chat wrote</b>. Check the suggested changes and tick the ones you want, including <b>Notes</b> if you want to keep them. Use the ticked changes and save the song.</span></li>
+    <li><span><strong>Press Play and listen.</strong> Check the suggested timing and strum against the recording, especially where the chat says it guessed.</span></li>
+  </ol>
+  <p>If a PDF or scan pastes with its chords out of place, use the app's <b>Tidy a sheet</b> option first to put it into ukemusic's format.</p>
 </div></section>
 <section><div class="wrap">
   <h2>More ways in</h2>
   <div class="grid two">
     <div class="card"><h3>Your club's songbook</h3><p>A whole folder of ChordPro songs comes in at once, one song each, with tags and links; on the desktop each subfolder becomes a setlist. The web player takes the files, or the folder zipped. Sharing songs with a club or band? <a href="dropbox.html">Use a shared Dropbox folder</a>.</p></div>
-    <div class="card"><h3>Sheets that leave out the timing</h3><p>Most chord sheets give the chords but not how long each lasts, the strum or the tempo. An AI chat can fill those in, so the song plays right and you can practise it; it tidies PDFs and scans too. <a href="#ai">How, with prompts to copy</a>.</p></div>
     <div class="card"><h3>Songs to start with</h3><p>Public-domain songs come with ukemusic, words, chords and strums, ready to play: Amazing Grace, Danny Boy, The Wild Rover and more.</p></div>
     <div class="card"><h3>Change one, or write your own</h3><p>Every song is words with the chords in square brackets, <code>[C]Oh my [G7]darling</code>, so changing a chord or writing a song of your own is just typing. Or turn on <b>Edit chords on the sheet</b> and drag each chord to the word where it's played, or click it to change it. The <a href="guide.html">How to write songs</a> has the rest: strums, timings, tab.</p></div>
   </div>
   <div class="note-box" style="margin-top:20px"><p><b>On a phone or tablet?</b> The web player pastes from websites too, and takes song files, ChordPro, a zipped songs folder or the desktop app's file. <a href="phone.html">How to put it on your Home Screen and keep your songs safe</a>.</p></div>
-</div></section>
-<section id="ai"><div class="wrap">
-  <h2>Fill in what the chord sheet leaves out, with an AI chat</h2>
-  <p class="intro"><b>Sheets from the web very often don't work in ukemusic as they are.</b> They're written for people who already know the song, so they give the chords and roughly where they change, and leave out how long each chord lasts, the strum, the tempo and the time. ukemusic needs those to play along with you, run karaoke, and make practice from the song, so a sheet has to be fixed for timing first. An AI chat such as Claude, ChatGPT or Gemini can do that from what it knows of the song, and tell you what it guessed so you can check it by ear.</p>
-  <ol class="steps">
-    <li><span><strong>Get the song into ukemusic</strong> first, usually with <b>Paste from a website</b>, or have the sheet ready to paste into the chat.</span></li>
-    <li><span><strong>Copy the ready-to-practise prompt below</strong> (it's in the apps too: in the desktop app <b>File → Paste from a website</b>, in the web player <b>Edit → Help from an AI chat</b>, both of which fill in the song for you) and <strong><a href="${AI_CHAT_URL}" target="_blank" rel="noopener">open an AI chat</a></strong>.</span></li>
-    <li><span><strong>Paste the prompt</strong> with the sheet, choose what you want from its menu, and copy its answer back into ukemusic.</span></li>
-    <li><span><strong>Press Play and check it</strong> against the recording. The bars and the strum are guesses from what the AI knows of the song: its list of <b>what it changed or guessed</b> says where to listen.</span></li>
-  </ol>
-  <p><b>A sheet that won't paste cleanly?</b> A PDF where the chords have lost their places, a sheet that says "two bars of Dm" in words, or chords at the top and words somewhere else: the <b>tidy a sheet</b> prompt puts it into ukemusic's format first.</p>
-  <h3 id="ai-prompts" style="margin-top:32px">The prompts, to copy</h3>
-  <p><b>Which one?</b> To fill in the timing, so the song is right for playing along, practising and learning, use <b>ready to practise</b>. To get a messy sheet into ukemusic's format and nothing more, use <b>tidy a sheet</b>. Both keep to the words you give them.</p>
-  <h3 style="margin-top:24px">The prompt: ready to practise</h3>
-  <p>Fills in what the sheet leaves out, for a song you want to practise, play along with and learn, from a website or already in ukemusic. Fill in the first few lines about you and the song, and paste the sheet at the end. <b>The AI then shows a menu and waits</b>: answer <code>F</code> to fill in only what the song is missing (its strum, tempo, time and chord lengths), <code>A</code> for a full review (a table of changes for you to approve first), or the numbers you want (for example <code>2 5</code>; 1 and 6 always come with them), so you can do a little at a time. In the desktop app the song's <b>AI Helper</b> tab answers the menu for you.</p>
-  <ul class="facts" style="margin:14px 0 18px">
-    <li><strong>1. Format</strong>the song in ukemusic's format, your words kept exactly (always done)</li>
-    <li><strong>2. Timing</strong>every chord's length, so playback follows the recording</li>
-    <li><strong>3. Parts</strong>the same name for the same part, so repeats are recognised</li>
-    <li><strong>4. Chords</strong>checked against the song, with any change explained</li>
-    <li><strong>5. Strums</strong>patterns for your level</li>
-    <li><strong>6. What it changed or guessed</strong>so you can play along and check it (always done)</li>
-    <li><strong>7. Practice notes</strong>the hard changes, easier shapes, a tempo to start at</li>
-  </ul>
-  <p>The answer: the song in a box to copy into ukemusic, the song's key, time, tempo and strums for its Info tab, then the checks and practice notes, which are worth keeping on the song's Notes tab.</p>
-  <div class="prompt-box"><pre id="aiPracticePrompt">${esc(AI_PRACTICE_PROMPT)}</pre><button class="btn primary" type="button" data-copy="aiPracticePrompt">Copy the prompt</button></div>
-  <h3 style="margin-top:32px">The prompt: tidy a sheet</h3>
-  <p>For a sheet that won't paste cleanly. It puts the sheet into ukemusic's format, and nothing more: the chords in their places, the parts named, a strum if the sheet gives one. At the end it lists anything it wasn't sure of. Copy it, paste your sheet where it says, and copy the answer into ukemusic.</p>
-  <div class="prompt-box"><pre id="aiPrompt">${esc(AI_PROMPT)}</pre><button class="btn primary" type="button" data-copy="aiPrompt">Copy the prompt</button></div>
-  <div class="note-box" style="margin-top:28px"><p><b>Your sheet, your responsibility.</b> Use songs you have the right to use: your own copy, for your own practice or your club's. The prompt asks the AI to work only from the sheet you give it, and not to add or invent any words. ukemusic itself only ships songs that are out of copyright, and your songs stay on your computer.</p></div>
 </div></section>
 <section><div class="wrap">
   <h2>Then what?</h2>
