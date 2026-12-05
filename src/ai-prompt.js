@@ -19,11 +19,12 @@ const AI_CHAT_URL = 'https://claude.ai/new';
 
 /**
  * 5.7: "What I've chosen", from the AI Helper: 'F' (fill in what's missing), 'A' (the full review)
- * or the numbers ([1, 2, 5]); missing: what the song lacks, in words (['a strum', 'a tempo'])
+ * or the numbers ([2, 5]: 1 and 6 always come with them; none: just those two); missing: what the song lacks, in words (['a strum', 'a tempo'])
  */
 function choiceLine(choice, missing = []) {
-  if (!choice || (Array.isArray(choice) && !choice.length)) return '';
-  const nums = Array.isArray(choice) ? [...new Set([1, ...choice.map(Number).filter((n) => n >= 1 && n <= 7)])].sort((a, b) => a - b) : null;
+  if (!choice) return '';
+  // 5.13: the numbers always with 1 (the rest need it) and 6 (what it changed or guessed, to check)
+  const nums = Array.isArray(choice) ? [...new Set([1, 6, ...choice.map(Number).filter((n) => n >= 1 && n <= 7)])].sort((a, b) => a - b) : null;
   let line = nums ? nums.join(' ') : String(choice).toUpperCase();
   if (line === 'F') line += missing.length ? `. This song has no ${listWords(missing)} yet.` : '. The song looks complete: check what it has and fill any gap you find.';
   else if (line === 'A') line += '. The full review, with the table first.';

@@ -31,7 +31,7 @@ Each row is something a web sheet often leaves out or gets wrong, what ukemusic 
 | 9 | **Informal timing marks** | Slashes `G / / /`, `C///`, dots for claps or rests, "2 bars each" | Dropped, or kept as words (see [findings](the-chord-sheet-gap.md#6a-findings-what-ukemusic-does-with-a-sheets-timing-marks)) | Turn them into lengths, bar lines or `[N.C.]` |
 | 10 | **Intros, instrumentals, endings** | "Intro: C G" with no length, or nothing | Text, or one bar each | A line of bars: `[[Intro]] \| C \| C \| G \| G \|` |
 | 11 | **Instructions in prose** | "Clap at the appropriate times", "let ring" | Words on the sheet | `[N.C.]` bars, `{stop}`, `[C↓]`, or a note |
-| 12 | **Wrong or simplified chords** | Common: tabs average about 62% of chords right [2] | Kept | Check by ear; say what changed and why |
+| 12 | **Wrong or simplified chords** | Common: tabs average about 62% of chords right [2] | Kept | List what changed or was guessed, and why |
 | 13 | **Chord summaries, second endings** | A list of chords at the end | Played as part of the song | Take them out of the song, into the notes |
 | 14 | **Alignment lost in copying** | Chord line spacing broken by the website's markup | Chords spread over the words as best it can | Re-place them; a PDF or a clean copy |
 | 15 | **Typos in the words** | "spend" for "spent" | Kept | Leave them unless the owner fixes them: the prompts never change the words |
@@ -110,16 +110,16 @@ This is the case the **tidy a sheet** prompt was written for: the AI can place t
 | | **Tidy a sheet** | **Ready to practise** | **Ready to practise, with the song's files** (the in-app system) |
 |---|---|---|---|
 | File | `src/ai-prompts/ai-convert.txt` (31 lines) | `src/ai-prompts/ai-practice.txt` (125 lines) | `ai-practice.txt` plus `src/ai-bundle.js`; checked by `src/ai-review.js` |
-| Where | Website (Adding songs); desktop: Paste from a website → Copy AI prompt; web player: Edit → Help from an AI chat | Website; desktop: Copy AI prompt: ready to practise; web player: same place | Desktop: Export → Copy for AI chat / AI chat zip, then Bring back; web player: Copy song for an AI chat / Download (zip), Bring back from an AI chat |
+| Where | Website (Adding songs); desktop: Paste from a website → Copy AI prompt; web player: Edit → Help from an AI chat | Website; desktop: Copy AI prompt: ready to practise; web player: same place | Desktop: the song's AI Helper tab (Copy the prompt with the song / Save the song as a zip, then Bring back the answer); web player: Copy song for an AI chat / Download (zip), Bring back from an AI chat |
 | Input | A sheet | A sheet or a song from ukemusic, filled in by the app, with a few lines about the player | The song, its song.ini, notes and practice plan, as text or a zip |
-| Starts with | Converting | A menu: 1 Format, 2 Timing, 3 Parts, 4 Chords, 5 Strums, 6 Check by ear, 7 Practice notes, A all | The same menu |
-| Output | The song between `--START MUSIC--` lines, then what it wasn't sure of | The song, then a list of details (key, time, tempo, capo, first note, strum), Check by ear, practice notes | The same, or the changed files as a zip; **Bring back** checks words, chords, key, bars per part, settings, notes and plan before anything is used |
+| Starts with | Converting | A menu: 1 Format, 2 Timing, 3 Parts, 4 Chords, 5 Strums, 6 What it changed or guessed, 7 Practice notes, A all | The same menu |
+| Output | The song between `--START MUSIC--` lines, then what it wasn't sure of | The song, then a list of details (key, time, tempo, capo, first note, strum), what it changed or guessed, practice notes | The same, or the changed files as a zip; **Bring back** checks words, chords, key, bars per part, settings, notes and plan before anything is used |
 
 ### How well each fills the gap (rows 1–15)
 
 **Tidy a sheet** doesn't try to, by design. It says *"A chord lasts one bar unless the sheet says otherwise"* and *"If no strum is given, leave it out"*, so it writes the app's silent defaults into the song. It handles rows 5, 8, 10 and 14 (placement, `(x2)`, lines of bars for intros, lost alignment), and lists what it's unsure of. It doesn't ask for the time or tempo. On The Wild Rover it is told to keep one bar per chord and no strum, so it would play much as Paste does, with the chords perhaps better placed.
 
-**Ready to practise** is the one that fixes the gap. Option 2 asks for *"every chord its length in bars or beats, so each line adds up to whole bars"*, intros and endings as lines of bars, and takes chord summaries out (rows 4, 10, 13). Option 5 gives strums (row 3), the details list gives time and tempo (rows 1, 2), option 4 checks chords (row 12), and Check by ear says what was guessed. It's careful in the right way: it keeps the sheet's timing unless confident, and won't claim a tempo is "as on the recording" unless it's sure.
+**Ready to practise** is the one that fixes the gap. Option 2 asks for *"every chord its length in bars or beats, so each line adds up to whole bars"*, intros and endings as lines of bars, and takes chord summaries out (rows 4, 10, 13). Option 5 gives strums (row 3), the details list gives time and tempo (rows 1, 2), option 4 checks chords (row 12), and option 6 (what it changed or guessed) says what was guessed. It's careful in the right way: it keeps the sheet's timing unless confident, and won't claim a tempo is "as on the recording" unless it's sure.
 
 What it doesn't cover, judged against The Wild Rover:
 - **Repeats by name (row 7).** Option 3 asks for the same name and the same text for a repeated chorus, but doesn't say a bare `[Chorus]` means "write the chorus out here". The likely result is right, but it isn't asked for.
@@ -136,7 +136,7 @@ What it doesn't cover, judged against The Wild Rover:
 
 ## 4a. SongFix2: the full review the in-app system connects to
 
-SongFix2 is the owner's own review system, kept in a local `SongFix2` folder beside the app and deliberately **not** in Git: a long prompt (`SONGFIX.md`), a Python script (`songfix2.py`) and a casebook of lessons (`lessons/`). The in-app system is its front door: the **AI chat zip** is one of SongFix2's inputs, and **Bring back** reads what SongFix2 returns (`REVIEW.md`, an edit list `EDITS.txt`). Described here from its README and `SONGFIX.md` as of 3 December 2026.
+SongFix2 is the owner's own review system, kept in a local `SongFix2` folder beside the app and deliberately **not** in Git: a long prompt (`SONGFIX.md`), a Python script (`songfix2.py`) and a casebook of lessons (`lessons/`). The in-app system is its front door: the AI chat zip (**Save the song as a zip** on the AI Helper tab) is one of SongFix2's inputs, and **Bring back the answer** reads what SongFix2 returns (`REVIEW.md`, an edit list `EDITS.txt`). Described here from its README and `SONGFIX.md` as of 3 December 2026.
 
 **What it does differently from the two prompts.** It reviews a chart that is already in ukemusic, against **written references** (a score of the original, one or more ukulele arrangements, audio only when asked), and changes nothing without approval:
 

@@ -39,7 +39,7 @@ test('the prompt: F and A in the menu, the full review in two steps, and the ans
   const f = ai.practicePrompt({ choice: 'F', missing: ['strum', 'tempo', 'chord lengths'] });
   assert.ok(f.includes("What I've chosen: F. This song has no strum, tempo or chord lengths yet."));
   assert.ok(ai.practicePrompt({ choice: 'A' }).includes("What I've chosen: A. The full review, with the table first."));
-  assert.ok(ai.practicePrompt({ choice: [5, 2] }).includes("What I've chosen: 1 2 5"), 'always with 1');
+  assert.ok(ai.practicePrompt({ choice: [5, 2] }).includes("What I've chosen: 1 2 5 6"), 'always with 1 and (5.13) 6');
   assert.ok(ai.practicePrompt().includes("What I've chosen:\n"), 'nothing chosen: the AI asks');
   const text = B.text({ title: 'Evening Walk', text: '[C]x', choice: 'F', missing: ['tempo'] });
   assert.ok(text.includes("What I've chosen: F. This song has no tempo yet."));
@@ -63,7 +63,7 @@ test('the AI chat zip is the song\'s files only; its prompt is copied', () => {
   }
   assert.deepStrictEqual(entries, ['Evening Walk/Evening Walk-song.txt', 'Evening Walk/notes.txt']);
   assert.ok(B.zipPrompt(song).includes('The song is in the zip file attached'));
-  assert.match(desk, /const copied = await copyAiText\(window\.ukemusic\.aiBundle\.zipPrompt\(song\)\);/);
+  assert.match(desk, /copyAiText\(window\.ukemusic\.aiBundle\.zipPrompt\(await aiHelperSong\(\)\)\)/);
   assert.ok(web.includes('<button id="aiZipPromptBtn" class="btn" type="button">Copy the prompt for the zip</button>'));
   assert.ok(web.includes("U.aiBundle.zipPrompt(aiSong())"));
 });

@@ -3195,14 +3195,6 @@
               </div>
               <span class="rib-label">Export</span>
             </div>
-            <div class="rib-group" data-feature="aiChat">
-              <div class="rib-items">
-                <button id="aiCopyButton" class="rib-button" type="button" data-icon="paste" title="Copy the song, its settings, notes and plan, with the prompt, for an AI chat">Copy for AI chat</button>
-                <button id="aiZipButton" class="rib-button" type="button" data-icon="export" title="Save the song's files as a zip, and copy the prompt to paste with it">AI chat zip</button>
-                <button id="aiBackButton" class="rib-button" type="button" data-icon="import" title="Bring back what an AI chat returned: see what would change, use what you tick">Bring back</button>
-              </div>
-              <span class="rib-label">AI chat</span>
-            </div>
             <div class="rib-group" data-feature="pdfs">
               <div class="rib-items">
                 <div class="rib-col">
@@ -3606,16 +3598,16 @@
               <div class="ai-helper-choice" role="radiogroup" aria-label="What the AI should do">
                 <label><input type="radio" name="aiHelperChoice" value="F" checked> <b>Fill in what's missing</b>, and nothing else</label>
                 <label><input type="radio" name="aiHelperChoice" value="A"> <b>Full review</b>: timing, parts, chords, strums, holds, tempo and details, with a table of changes to approve first</label>
-                <label><input type="radio" name="aiHelperChoice" value="pick"> <b>Pick checks</b>:</label>
+                <label><input type="radio" name="aiHelperChoice" value="pick"> <b>Choose the jobs</b>:</label>
                 <div id="aiHelperPicks" class="ai-helper-picks">
                   <label><input type="checkbox" value="2"> Timing</label>
                   <label><input type="checkbox" value="3"> Parts</label>
                   <label><input type="checkbox" value="4"> Chords</label>
                   <label><input type="checkbox" value="5"> Strums</label>
-                  <label><input type="checkbox" value="6" checked> Check by ear</label>
                   <label><input type="checkbox" value="7"> Practice notes</label>
                 </div>
               </div>
+              <p class="details-hint">Every answer ends with a list of what the AI changed or guessed, so you can play along and check those spots yourself.</p>
               <h4>Then</h4>
               <ol class="ai-helper-steps">
                 <li><button id="aiHelperCopy" type="button" class="primary">Copy the prompt with the song</button> to paste it all in. Or, for a chat that takes files: <button id="aiHelperZip" type="button">Save the song as a zip</button> (its files only) and <button id="aiHelperZipPrompt" type="button">Copy the prompt for the zip</button></li>
@@ -4299,10 +4291,10 @@
           </div>
         </div>
         <p id="convertReport" class="dialog-note"></p>
-        <p class="dialog-note" id="convertAiNote">Help from an AI chat (Claude, ChatGPT, Gemini…): copy a prompt, <a href="https://claude.ai/new" target="_blank" rel="noopener" id="convertAiOpen" title="Opens Claude in your browser; any AI chat will do">open an AI chat</a>, paste the prompt with the chord sheet, then paste its answer here. Most sheets leave out how long each chord lasts, the strum and the tempo: <b>Ready to practise</b> fills them in, names the parts, and lists what to check by ear and how to practise it; with a song open and nothing pasted here, it takes that song. <b>Copy AI prompt</b> only tidies a sheet that won't paste cleanly (a PDF, a scan, the timing written in words) into ukemusic's format. Check the timing when you play it.</p>
+        <p class="dialog-note" id="convertAiNote">Help from an AI chat (Claude, ChatGPT, Gemini…): copy a prompt, <a href="https://claude.ai/new" target="_blank" rel="noopener" id="convertAiOpen" title="Opens Claude in your browser; any AI chat will do">open an AI chat</a>, paste the prompt with the chord sheet, then paste its answer here. Most sheets leave out how long each chord lasts, the strum and the tempo: <b>Ready to practise</b> fills them in, names the parts, and lists what it changed or guessed (for you to check by playing along) and how to practise it; with a song open and nothing pasted here, it takes that song. <b>Copy AI prompt</b> only tidies a sheet that won't paste cleanly (a PDF, a scan, the timing written in words) into ukemusic's format. Check the timing when you play it.</p>
         <div class="dialog-actions">
           <div class="ai-buttons" style="display:flex;gap:8px;flex-wrap:wrap">
-          <button id="convertAiPractice" type="button" title="Copy a prompt that gets the song ready to practise, play along with and learn: the timing, the parts, strums, what to check by ear (with the sheet pasted here, or the song that's open)">Copy AI prompt: ready to practise</button>
+          <button id="convertAiPractice" type="button" title="Copy a prompt that gets the song ready to practise, play along with and learn: the timing, the parts, strums, what it changed or guessed (with the sheet pasted here, or the song that's open)">Copy AI prompt: ready to practise</button>
           <button id="convertAiPrompt" type="button" title="Copy a prompt that tells an AI chat ukemusic's song format, to tidy a difficult chord sheet">Copy AI prompt</button>
           </div>
           <div class="right">
@@ -17557,27 +17549,18 @@ ${entries.some((e) => e.missing) ? `<p class="missing">Not found (renamed or del
             instrument: shapesKey(inst) === 'baritone' ? 'baritone ukulele (DGBE)' : shapesKey(inst) === 'guitar' ? 'guitar (EADGBE)' : ''
           };
         }
-        document.getElementById('aiCopyButton').addEventListener('click', async (event) => {
-          const button = event.currentTarget;
-          if (!state.song) { setStatusMessage('Open a song first.'); return; }
-          const text = window.ukemusic.aiBundle.text(await aiBundleSong());
-          let done = window.ukemusic.copyText(text);
-          if (!done) { try { await navigator.clipboard.writeText(text); done = true; } catch (_e) { /* no clipboard */ } }
-          setStatusMessage(done ? 'Copied for an AI chat: paste it into the chat (Claude, ChatGPT, Gemini…).' : 'Couldn\'t copy to the clipboard.');
-          button.classList.add('done');
-          setTimeout(() => button.classList.remove('done'), 1500);
-        });
         // 4.99.25: bring back what the chat returned, checked first (src/ai-review.js)
         let aiReviewView = null;
         const aiReviewDialog = document.getElementById('aiReviewDialog');
-        document.getElementById('aiBackButton').addEventListener('click', () => {
+        // 5.13: opened from the AI Helper tab (Bring back the answer); the Export tab's AI chat group went
+        function openAiReview() {
           if (!state.song) { setStatusMessage('Open a song first.'); return; }
           aiReviewView = null;
           document.getElementById('aiReviewBody').replaceChildren();
           document.getElementById('aiReviewPaste').value = '';
           document.getElementById('aiReviewUse').disabled = true;
           aiReviewDialog.showModal();
-        });
+        }
         document.getElementById('aiReviewPick').addEventListener('click', () => document.getElementById('aiReviewFiles').click());
         document.getElementById('aiReviewCancel').addEventListener('click', () => aiReviewDialog.close());
         async function showAiReview(files) {
@@ -17622,19 +17605,6 @@ ${entries.some((e) => e.missing) ? `<p class="missing">Not found (renamed or del
             ? `Used ${done.join(', ')}.${use.some((x) => x === 'chart' || x === 'ini') ? ' Save to keep the song and its settings (the version before stays in its history).' : ''}${use.some((x) => x === 'notes' || x === 'plan') ? ' The notes and plan are saved already.' : ''}`
             : 'Nothing used.');
         });
-        document.getElementById('aiZipButton').addEventListener('click', async () => {
-          if (!state.song) { setStatusMessage('Open a song first.'); return; }
-          try {
-            const song = await aiBundleSong();
-            const file = await window.ukemusic.saveAiZip({ folder: state.song.folder, fileName: window.ukemusic.aiBundle.zipName(song), bytes: window.ukemusic.aiBundle.zip(song) });
-            // 5.7: the zip is the song's files only; its prompt goes on the clipboard
-            const copied = await copyAiText(window.ukemusic.aiBundle.zipPrompt(song));
-            setStatusMessage(`Saved ${String(file).split(/[\\/]/).pop()} in the song's exports folder.${copied ? ' The prompt is copied: paste it into an AI chat and attach the zip.' : ''}`);
-          } catch (error) {
-            setStatusMessage(`Couldn't save the zip: ${error.message}`);
-          }
-        });
-
         // 5.7: the AI Helper tab: what the song is missing (src/ai-helper.js), and the prompt with the
         // menu answered (F: fill in what's missing; A: the full review; or the checks picked)
         function aiHelperChoice() {
@@ -17698,7 +17668,7 @@ ${entries.some((e) => e.missing) ? `<p class="missing">Not found (renamed or del
           if (!done) { try { await navigator.clipboard.writeText(text); done = true; } catch (_e) { /* no clipboard */ } }
           return done;
         }
-        document.getElementById('aiHelperBack').addEventListener('click', () => document.getElementById('aiBackButton').click());
+        document.getElementById('aiHelperBack').addEventListener('click', openAiReview);
 
         // ── View tab: how the song looks ──
         // 4.33: the ribbon always changes *this song* (Settings → All songs sets the defaults).

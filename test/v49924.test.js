@@ -54,16 +54,15 @@ const SONG = {
     assert.strictEqual(B.crc32(new TextEncoder().encode('123456789')), 0xcbf43926, 'the zip checksum');
   });
 
-  await t('the desktop app (Export → AI chat) and the web player (Edit → Help from an AI chat) have it', () => {
+  await t('the desktop app (5.13: the AI Helper tab) and the web player (Edit → Help from an AI chat) have it', () => {
     const html = read('index.html');
-    assert.match(html, /<div class="rib-group" data-feature="aiChat">[\s\S]*?id="aiCopyButton"[\s\S]*?>Copy for AI chat<\/button>[\s\S]*?id="aiZipButton"[\s\S]*?>AI chat zip<\/button>/);
-    assert.ok(html.includes('window.ukemusic.aiBundle.text(await aiBundleSong())') && html.includes('window.ukemusic.saveAiZip({'));
+    assert.ok(html.includes('window.ukemusic.aiBundle.text(await aiHelperSong())') && html.includes('window.ukemusic.saveAiZip({'));
     assert.match(read('main.js'), /handle\('song:aiZip'/);
     assert.match(read('src/preload.js'), /aiBundle: require\('\.\/ai-bundle'\)/);
     const web = read('web/app.html');
-    assert.ok(web.includes('<div class="add-row" data-feature="aiChat"><button id="aiCopyBtn"') && web.includes('U.aiBundle.zip(song)'));
+    assert.ok(web.includes('<div class="add-row" data-feature="aiChat"><button id="aiZipBtn"') && web.includes('U.aiBundle.zip(song)'));
     const row = F.FEATURES ? F.FEATURES.find((f) => f.id === 'aiChat') : null;
-    assert.ok(read('src/feature-levels.js').includes("id: 'aiChat', app: 'both'"), 'a feature-levels row');
+    assert.ok(read('src/feature-levels.js').includes("id: 'aiChat', app: 'web'"), 'a feature-levels row');
     if (row) assert.strictEqual(row.level, 'all');
     assert.ok(!/AI chat zip…|Copy for AI chat…/.test(html), 'no … on ribbon buttons');
   });

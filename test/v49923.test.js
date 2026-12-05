@@ -16,7 +16,7 @@ assert.ok(flat.includes('a chord summary or a second version of the ending at th
 assert.ok(flat.includes("saying if it's your estimate; keep it apart from the slower tempo to practise at"));
 assert.ok(flat.includes('what it rests on (the sheet, what you know of the song, or a guess)'));
 // the menu, the words rule and what the apps fill in are as they were
-for (const item of ['1. Format', '2. Timing', '3. Parts', '4. Chords', '5. Strums', '6. Check by ear', '7. Practice notes', 'A. All of them']) assert.ok(P.includes(item), item);
+for (const item of ['1. Format', '2. Timing', '3. Parts', '4. Chords', '5. Strums', '6. What you changed or guessed', '7. Practice notes', 'A. All of them']) assert.ok(P.includes(item), item);
 assert.match(P, /Don't add, change, fix or\s+complete any words/);
 const filled = ai.practicePrompt({ title: 'Danny Boy', instrument: 'guitar (EADGBE)', text: '[C]x' });
 assert.ok(filled.includes('- Song and artist: Danny Boy') && filled.includes('- Instrument: guitar (EADGBE)') && filled.endsWith('[C]x'));

@@ -48,7 +48,7 @@ test('the practice prompt starts with a menu of what to do, with All', () => {
   const ai = require('../src/ai-prompt');
   const top = ai.AI_PRACTICE_PROMPT.split('About me and the song')[0];
   assert.match(top, /FIRST, ASK ME WHAT TO DO\nBefore you do anything else, show me this menu and wait for my answer\./);
-  for (const item of ['1. Format', '2. Timing', '3. Parts', '4. Chords', '5. Strums', '6. Check by ear', '7. Practice notes', 'A. All of them']) assert.ok(top.includes(item), item);
+  for (const item of ['1. Format', '2. Timing', '3. Parts', '4. Chords', '5. Strums', '6. What you changed or guessed', '7. Practice notes', 'A. All of them']) assert.ok(top.includes(item), item);
   // what the apps fill in is still there
   const filled = ai.practicePrompt({ title: 'Danny Boy', instrument: 'baritone ukulele (DGBE)', text: '[C]x' });
   assert.ok(filled.includes('- Song and artist: Danny Boy') && filled.includes('- Instrument: baritone ukulele (DGBE)') && filled.endsWith('[C]x'));

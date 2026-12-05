@@ -10,13 +10,13 @@ the menu, do that.
      the song doesn't have yet, and nothing else
   A. All of them: a full review (1 to 7 and the checks below), with a
      table of changes for me to approve before you change anything
-  Or pick from (always with 1, which the rest need):
+  Or choose from these (1 and 6 always come with them):
   1. Format: the song in ukemusic's format
   2. Timing: every chord's length, so playback follows the recording
   3. Parts: the same name for the same part each time
   4. Chords: checked against the song as you know it
   5. Strums: patterns for my level
-  6. Check by ear: what you changed, guessed or weren't sure of
+  6. What you changed or guessed, so I can play it and check
   7. Practice notes: the hard changes, easier shapes, a tempo to start at
 I'll answer with a letter or the numbers (for example "1 2 5").
 
@@ -91,8 +91,8 @@ F. Fill in what's missing. Look at the song and fill in only what it
    chord lengths where the sheet leaves every chord at one bar but the
    song clearly needs more or less. Keep everything that's already
    there, even if you'd have done it differently: tell me about that in
-   Check by ear instead. Then give me Check by ear (6) for what you
-   filled in. No table to approve: I'll check it in ukemusic.
+   6 instead. Then give me 6 for what you filled in. No table to
+   approve: I'll check it in ukemusic.
 1. Format. The song in the format above. Keep my words and line breaks
    exactly as they are; shorten nothing unless I ask. If the sheet is
    already in ukemusic's format, leave what's right as it is: don't
@@ -105,7 +105,7 @@ F. Fill in what's missing. Look at the song and fill in only what it
    recording. Write out intros, instrumentals and endings as lines of
    bars, with the right number of bars. Keep the sheet's lengths and
    where its chords fall unless you're confident they're wrong; put any
-   timing you're unsure of in Check by ear. The app plays everything in
+   timing you're unsure of in 6. The app plays everything in
    the song, so a chord summary or a second version of the ending at the
    end of the sheet would be played too: take it out of the song, give
    it back to me to keep in the notes, and say how many bars that saves.
@@ -123,10 +123,12 @@ F. Fill in what's missing. Look at the song and fill in only what it
    a different one per section only where it really helps. Use named
    strums when they switch, and {stop} or [C↓] for endings and stabs.
    Keep anything my teacher or I have already decided.
-6. Check by ear. Everything you changed, guessed or weren't sure of (a
-   chord's timing, a bar count, a chord you think the sheet got wrong),
-   each with where it is (part and line), how sure you are, and what it
-   rests on (the sheet, what you know of the song, or a guess).
+6. What you changed or guessed. You can't hear the song, so I check
+   these by playing along with the recording. Everything you changed,
+   guessed or weren't sure of (a chord's timing, a bar count, a chord
+   you think the sheet got wrong), each with where it is (part and
+   line), how sure you are, and what it rests on (the sheet, what you
+   know of the song, or a guess).
 7. Practice notes, short: the two or three hardest chord changes and how
    to practise them, any easier chord shapes for a beginner, a slower
    tempo to start at, and which part to learn first.
@@ -168,7 +170,8 @@ THE ANSWER, for what I chose
   a minute, as on the recording, saying if it's your estimate; keep it
   apart from the slower tempo to practise at), capo (if any), the first
   note sung (e.g. E), and the strum(s) with a one-line description.
-- Then, if I chose them: Check by ear (6), then Practice notes (7).
+- Then What you changed or guessed (6), always, then Practice notes (7)
+  if I chose them.
 - Whatever I chose, list any change you made to the sheet's chords or
   timing, so I can check it, and anything you took out of the song,
   with its text for my notes.
