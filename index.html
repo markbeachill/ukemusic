@@ -435,16 +435,21 @@
       .library-songs.tiles .library-table { background: transparent; border: 0; border-radius: 0; overflow: visible; }
       .library-songs.tiles .library-row-head, .library-songs.tiles .library-row.key-row { display: none; }
       .library-songs.tiles #libList { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-      .library-songs.tiles .library-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto 1fr; gap: 6px 8px; align-items: start; align-content: start; min-height: 150px; padding: 14px 14px 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel-bg); box-shadow: inset 0 4px 0 var(--accent-soft); }
+      /* 5.13.1: the title has the tile's full width at the top; the badges and tags sit above the foot, and Practise and ⋯ at the foot, on the right */
+      .library-songs.tiles .library-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto 1fr auto; gap: 6px 8px; align-items: start; align-content: start; min-height: 150px; padding: 14px 14px 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel-bg); box-shadow: inset 0 4px 0 var(--accent-soft); }
       .library-songs.tiles .library-row:hover, .library-songs.tiles .library-row:focus-visible { border-color: var(--accent); box-shadow: inset 0 4px 0 var(--accent); }
       .library-songs.tiles .library-row.current { box-shadow: inset 0 4px 0 var(--accent); }
-      .library-songs.tiles .library-row > :nth-child(1) { grid-column: 1; grid-row: 1; font-size: 17px; }
-      .library-songs.tiles .library-row > :nth-child(1) .title-main span:first-child { white-space: normal; }
+      .library-songs.tiles .library-row > :nth-child(1) { grid-column: 1 / 3; grid-row: 1; font-size: 17px; line-height: 1.3; }
+      .library-songs.tiles .library-row > :nth-child(1) .title-main span:first-child { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+      .library-songs.tiles .library-row .title-main .starter-chip, .library-songs.tiles .library-row .title-main .difficulty-chip, .library-songs.tiles .library-row .title > .artist { display: none; }
       .library-songs.tiles .library-row > :nth-child(2) { grid-column: 1 / 3; grid-row: 2; color: var(--muted); font-size: 14px; }
       .library-songs.tiles .library-row > :nth-child(3) { grid-column: 1 / 3; grid-row: 3; font-size: 13px; font-weight: 700; color: var(--accent-dark); }
       .library-songs.tiles .library-row > :nth-child(4), .library-songs.tiles .library-row > :nth-child(6) { display: none; }
-      .library-songs.tiles .library-row > :nth-child(5) { grid-column: 1 / 3; grid-row: 4; align-self: end; }
-      .library-songs.tiles .library-row > :nth-child(7) { grid-column: 2; grid-row: 1; }
+      .library-songs.tiles .library-row > :nth-child(5) { grid-column: 1 / 3; grid-row: 4; align-self: end; margin-top: 4px; }
+      .library-songs.tiles .library-row > :nth-child(7) { grid-column: 1 / 3; grid-row: 5; justify-self: end; }
+      .library-row .tile-only { display: none; }
+      .library-songs.tiles .library-row .tile-only { display: inline; }
+      .library-songs.tiles .library-row .tags-cell .starter-chip, .library-songs.tiles .library-row .tags-cell .difficulty-chip { display: inline-block; margin: 0 4px 3px 0; }
       .library-songs.tiles .library-empty { grid-column: 1 / -1; }
       /* Session screen (4.35) */
       .session-cta { border-color: #0e6b64; color: #0e6b64; }
@@ -16482,6 +16487,12 @@ function showTab(tab) {
               year.textContent = song.artist ? ` (${song.year})` : String(song.year);
               artist.appendChild(year);
             }
+            if (song.versions?.length) {   // 5.13.1: a tile shows "Also in C" on the artist line
+              const also = document.createElement('span');
+              also.className = 'tile-only';
+              also.textContent = `${song.artist || song.year ? ' · ' : ''}Also in ${song.versions.map((v) => v.key || v.name).join(', ')}`;
+              artist.appendChild(also);
+            }
             const key = document.createElement('span');
             key.textContent = keyText(song) || '—';
             const instrument = document.createElement('span');
@@ -16489,6 +16500,20 @@ function showTab(tab) {
             if (song.instrument) instrument.textContent = instrumentText(song);
             else { instrument.textContent = defaultInstrumentLabel(); instrument.className = 'follows'; instrument.title = 'Follows your instrument (Settings → All songs → Your instrument)'; }
             const tags = document.createElement('span');
+            tags.className = 'tags-cell';
+            // 5.13.1: on a tile the badges sit with the tags, at the foot, so the title has the whole width
+            if (song.starter) {
+              const chip = document.createElement('span');
+              chip.className = 'starter-chip tile-only';
+              chip.textContent = 'Starter song';
+              tags.appendChild(chip);
+            }
+            if (song.difficulty) {
+              const chip = document.createElement('span');
+              chip.className = 'difficulty-chip tile-only';
+              chip.textContent = song.difficulty[0].toUpperCase() + song.difficulty.slice(1);
+              tags.appendChild(chip);
+            }
             for (const tag of songTags(song)) {
               const chip = document.createElement('span');
               chip.className = 'tag-chip';

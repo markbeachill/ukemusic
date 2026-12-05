@@ -1,5 +1,10 @@
 # Changelog
 
+## v5.13.1 · Minor updates: song titles have room on the tiles
+
+- **Song titles get the whole width of a tile.** On the Songs screen's tiles, **Practise** and **⋯** sat beside the title, so titles wrapped early, and a title with a **Starter song** badge was cut short ("C…"). Now the title is at the top on its own, the badges and tags sit near the bottom, and **Practise** and **⋯** are at the bottom right of every tile, in line from tile to tile.
+- **"Also in G"** is on the artist line on a tile. The list view is as it was.
+
 ## v5.13.0 · AI Helper: clearer choices, and the AI chat buttons leave the Export tab
 
 - **The AI chat buttons are only on the AI Helper tab now.** The Export tab's **AI chat** group (Copy for AI chat, AI chat zip, Bring back) did the same as the song's **AI Helper** tab, which also says what the song is missing and answers the AI's questions for you. Helping with the song is writing, not exporting, so it's all on the AI Helper tab: copy the prompt with the song, save the song as a zip, and **Bring back the answer**.
