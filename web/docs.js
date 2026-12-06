@@ -103,6 +103,12 @@ ${siteCss}
 .doc .fold-body { padding: 0 0 16px; }
 .doc .fold-all { margin: 0 0 10px; text-align: right; }
 .doc details.fold > summary h2 .ver { flex: none; min-width: 5.5em; font-variant-numeric: tabular-nums; }
+.doc .release-date { flex: none; min-width: 7.8em; font-size: 14px; font-weight: 400; color: var(--muted); }
+.doc .headline { min-width: 0; }
+@media (max-width: 640px) {
+  .doc details.fold > summary h2:has(.headline) { flex-wrap: wrap; column-gap: 10px; row-gap: 2px; }
+  .doc h2:has(.release-date) .headline { flex-basis: 100%; }
+}
 .doc details.fold > summary h2:has(.headline) { display: flex; gap: 12px; align-items: baseline; font-size: 16px; }
 .doc .headline { font-weight: 400; }
 .doc .headline.minor { color: var(--muted); }
@@ -160,10 +166,11 @@ ${siteFooter()}
  * The anchor stays the version's alone (#guide-v4-99-6), so links to a version keep working.
  */
 function headlines(html) {
-  return String(html).replace(/<h2 id="guide-[^"]*">(v[\d.]+)\s+·\s+([\s\S]*?)<\/h2>/g, (m, ver, line) => {
+  return String(html).replace(/<h2 id="guide-[^"]*">(v[\d.]+)\s+·\s+([\s\S]*?)<\/h2>(?:\s*<p><em>((?:By )?\d{1,2} [A-Z][a-z]{2,3} \d{4})<\/em><\/p>)?/g, (_match, ver, line, date) => {
     const id = ver.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const minor = /^Minor\b/.test(line);
-    return `<h2 id="guide-${id}"><span class="ver">${ver}</span> <span class="headline${minor ? ' minor' : ''}">${line}</span></h2>`;
+    const when = date ? `<span class="release-date">${date}</span> ` : '';
+    return `<h2 id="guide-${id}"><span class="ver">${ver}</span> ${when}<span class="headline${minor ? ' minor' : ''}">${line}</span></h2>`;
   });
 }
 

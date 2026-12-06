@@ -276,6 +276,7 @@
 .practice-bar > button, .practice-bar > .pr-timer, .practice-bar > .pr-today { flex: none; }
 .practice-bar .k-spacer { flex: 1 1 0; min-width: 0; }
 .pr-routine-bar button { white-space: nowrap; flex: none; }
+.practice[data-view="player"] #prSetupMic { display: none; }
 .practice-bar .pr-icon-button { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; white-space: nowrap; }
 .practice[data-view="home"] #prTimer, .practice[data-view="home"] #prToday { display: none; }
 .pr-routine-bar { min-width: 0; flex: 0 100 auto; }
@@ -500,6 +501,7 @@
 @media (max-width: 760px) {
   .practice-bar { padding: 8px 10px; gap: 6px; }
   .practice-bar .pr-wide-label { display: none; }
+  .practice-bar #prSetupMic { font-size: 13px; }
   .practice-bar .pr-icon-button { min-width: 44px; min-height: 44px; justify-content: center; padding: 6px 10px; font-size: 18px; }
   .practice-bar .pr-title { font-size: 16px; }
   .pr-heading { flex: 1 1 0; }

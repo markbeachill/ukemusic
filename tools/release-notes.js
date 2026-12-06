@@ -17,6 +17,7 @@ function notesFor(changelog, tag) {
   // 4.99.7: the version's headline ("## v4.99.6 · Practise a song…") leads, unless it's a minor one
   const headline = (lines[start].match(/·\s*(.+)$/) || [])[1];
   const body = lines.slice(start + 1, end).join('\n').trim()
+    .replace(/^\*(?:By )?\d{1,2} [A-Z][a-z]{2,3} \d{4}\*\s*/, '') // the release already has its own publication date
     .replace(/^### /gm, '## '); // one level up: the release page has its own title
   return headline && !/^Minor\b/.test(headline) ? `**${headline.trim()}**\n\n${body}` : body;
 }

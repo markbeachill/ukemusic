@@ -28,6 +28,8 @@
     { id: 'formatWords', app: 'desktop', where: 'Write', name: 'Bold, italic, underline', level: 'all' },
     { id: 'writeCheck', app: 'desktop', where: 'Write', name: 'Key and patterns: guess the key, chord patterns', level: 'all' },
     { id: 'writeEdit', app: 'desktop', where: 'Write', name: 'Undo, Redo', level: 'simple' },
+    { id: 'userGuide', app: 'desktop', where: 'Songs → Guide', name: 'Open the user guide', level: 'simple' },
+    { id: 'micSetup', app: 'both', where: 'My Practice → Setup mic', name: 'Set up and test the microphone', level: 'simple' },
     { id: 'writeHelp', app: 'desktop', where: 'Write', name: 'How to write songs', level: 'simple' },
     // ── Desktop: Song ──
     { id: 'key', app: 'desktop', where: 'Song', name: 'Key: try it higher or lower, other keys', level: 'simple' },
@@ -90,7 +92,7 @@
     { id: 'songPracticePlan', app: 'both', where: 'My Practice → Songs → a song → Edit (the song\'s Practice tab opens its page)', name: 'A song\'s own practice plan, to change', level: 'all' }, // 4.99.17
     { id: 'songExports', app: 'desktop', where: 'the song: Exports tab', name: 'Exports', level: 'simple' },
     { id: 'songChordPro', app: 'desktop', where: 'the song: ChordPro tab', name: 'ChordPro fields', level: 'simple' },
-    { id: 'aiHelper', app: 'both', where: 'the song: AI Helper tab; web: Edit → Help from an AI chat', name: 'AI Helper: what the song is missing (strum, tempo, time, chord lengths), filled in with an AI chat', level: 'all' }, // 5.7
+    { id: 'aiHelper', app: 'both', where: 'Write → AI Helper or the song’s AI Helper tab; web: Edit → Help from an AI chat', name: 'AI Helper: what the song is missing (strum, tempo, time, chord lengths), filled in with an AI chat', level: 'all' }, // 5.7
     // ── Settings (greyed in the simple view, not hidden) ──
     { id: 'setSongCustom', app: 'desktop', where: 'Settings', name: 'Settings: custom for this song', level: 'all', grey: true },
     { id: 'setSongFonts', app: 'desktop', where: 'Settings', name: 'Settings: font for this song', level: 'all', grey: true },

@@ -50,6 +50,13 @@ module.exports = async function practiceShots(p, shot, log, { phone = false } = 
     await p.waitForTimeout(300);
   });
   await safe('home', async () => { await jsClick('prTabRoutine'); await p.waitForTimeout(300); await shot('F1', 'My Practice: the tabs Today, Exercises, Songs and History; Today is your routine'); });
+  await safe('F19', async () => {
+    await p.click('#prSetupMic');
+    await p.click('#prSetupTiming');
+    await p.locator('#prDelayHome #prDelayCheck').scrollIntoViewIfNeeded();
+    await shot('F19', 'Setup mic: test what the microphone hears and check its timing');
+    await p.click('#prSetupMic');
+  });
   await safe('start', async () => {
     await jsClick('prTabExercises'); await p.waitForTimeout(400);   // 5.6: the exercises have a tab of their own
     await shot('F2', 'Exercises: Getting started first, then a colour and a picture for each kind, each with + Add');

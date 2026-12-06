@@ -108,6 +108,9 @@ The full plan is in My Practice from the song: its shapes, its two hardest chang
 
 ## Writing a song: the basics
 
+If you already have an AI reply for this song, choose **Edit → Help from an AI chat**, then **Paste what the chat wrote**. Review the suggested changes to the song, settings and notes before choosing what to keep. [Adding songs and using AI Helper](https://markbeachill.github.io/ukemusic/songs.html#ai).
+
+
 A song is plain text: the words, with each chord in square brackets just before the word where it changes. A few more marks give the parts and the strum:
 
 ```
@@ -139,6 +142,8 @@ Tap **✎ Edit**. Changes save on this device as you type: there's no Save butto
 ![Details: the song's capo, tempo, time and tags](../site/img/guide/iphone-E2.jpg)
 
 ## My Practice
+
+On My Practice home, tap **Setup mic** and then **Start listening** to check what the microphone hears. Tap **Check timing** to measure this device’s delay for exercises that check your timing.
 
 Tap **My Practice** at the top. It has 43 exercises with no song needed: warm-ups, chord changes, strumming, fingerpicking, scales and making up tunes.
 

@@ -36,6 +36,8 @@ On the desktop:
 
 ## Adding a song
 
+Use **Guide** beside **Library** to open this guide in your browser.
+
 Press **New song**. It asks how:
 
 ![New song: paste from a website, write your own, or import a file](../site/img/guide/desktop-L4.jpg)
@@ -51,6 +53,9 @@ After pasting, check the result: the chords should sit in the words, and the par
 A new, pasted or imported song opens ready to edit. Press **Save** to keep it.
 
 ## Writing a song: the basics
+
+Bringing work back from an AI chat? Open **Write → AI Helper**, then **Bring back the answer**. Review the suggested changes to the song, settings and notes before choosing what to keep. [Adding songs and using AI Helper](https://markbeachill.github.io/ukemusic/songs.html#ai).
+
 
 A song is plain text: the words, with each chord in square brackets just before the word where it changes. A few more marks give the parts and the strum:
 
@@ -304,6 +309,8 @@ A song with tab? **Tab in steps** teaches it in four steps: the chords strummed,
 
 ![My Practice: the tabs Today, Exercises, Songs and History, on Exercises: the chord exercises, each with + Add](../site/img/practice.webp)
 
+**Setup mic** at the top opens the chord listener. Press **Start listening** and strum a chord to see what the app hears. Use **Check timing** to measure this device’s delay before an exercise that checks when you strum.
+
 Four tabs, the same on a computer and a phone: **Today**, **Exercises**, **Songs** and **History**.
 
 - **My routine** is your own list of exercises and songs. Tick what to play today and press **Play my routine**: the ticked ones play one after another, top to bottom. An item finished today shows **✓ done** with the time, and the button then says **Carry on**. Click an item to open it with its settings; **Save these settings to my routine** keeps a change. **+ Add an exercise** and **+ Add a song** go to the Exercises and Songs tabs, and ↑ ↓ ✕ move or remove an item.
@@ -390,7 +397,7 @@ Open it from a song (**Play → Session screen**, with all features) or a setlis
 - **More formats:** a web page, words only, Markdown, ChordPro, and learn and pick sheets.
 - Tick **Make these my usual** to have the same ones ticked next time.
 
-**The AI Helper tab**, beside the song (with Notes and Practice), is where an AI chat (Claude, ChatGPT, Gemini…) helps with the song. It shows what the song is missing for playing along: a strum, a tempo, the time, or chord lengths (when every chord plays one bar). Choose **Fill in what's missing**, a **Full review** (the chat first lists its changes in a table for you to say yes or no to), or **Choose the jobs** (timing, parts, chords, strums, practice notes). Every answer ends with a list of what the AI changed or guessed, so you can play along and check those spots yourself. **Copy the prompt with the song** copies the prompt with the song and its other files (its settings, notes and practice plan) to paste into the chat; for a chat that takes files, **Save the song as a zip** puts the song's files in its exports folder and **Copy the prompt for the zip** copies the prompt to paste with it. In the web player it's all under **Edit → Help from an AI chat**, and its **Add songs from files** opens the zip.
+**Write → AI Helper** opens the song’s **AI Helper** tab, beside Notes and Practice. It’s where an AI chat (Claude, ChatGPT, Gemini…) helps with the song. It shows what the song is missing for playing along: a strum, a tempo, the time, or chord lengths (when every chord plays one bar). Choose **Fill in what's missing**, a **Full review** (the chat first lists its changes in a table for you to say yes or no to), or **Choose the jobs** (timing, parts, chords, strums, practice notes). Every answer ends with a list of what the AI changed or guessed, so you can play along and check those spots yourself. **Copy the prompt with the song** copies the prompt with the song and its other files (its settings, notes and practice plan) to paste into the chat; for a chat that takes files, **Save the song as a zip** puts the song's files in its exports folder and **Copy the prompt for the zip** copies the prompt to paste with it. In the web player it's all under **Edit → Help from an AI chat**, and its **Add songs from files** opens the zip.
 
 When the chat gives you something back (a zip, the song's files, an edit list, `EDITS.txt`, or just its answer: paste it in), **Bring back the answer** (web player: **Bring back from an AI chat**) checks it against the song before anything changes. Paste the whole reply, including any **Notes** or **Practice notes** section. Tick **Notes** in the check to keep it with the song. A song pasted from the chat keeps your song's lines above `--START MUSIC--`. It says whether the words change, whether the chords change or move to another key, how many bars each part plays before and after, which settings change, whether any of your notes would be lost (they're kept), and whether ukemusic can run the practice plan. Each file has a tick: anything to look at starts unticked. **Use the ticked files** puts them in the song; Save keeps the song and its settings, and the version before stays in its history. With an edit list, tick the rows you agreed with in the chat.
 

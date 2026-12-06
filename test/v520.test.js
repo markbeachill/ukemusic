@@ -76,7 +76,7 @@ test('About is at the foot of Settings\' list, not a button in its header', () =
 
 test('Library, beside Settings, opens a screen; the folder and the switcher are gone from the top', () => {
   const bar = DESKTOP.match(/<header class="library-bar">[\s\S]*?<\/header>/)[0];
-  assert.match(bar, /<button id="libLibraryButton" class="appbar-button" type="button" data-icon="folder"[^>]*>Library<\/button>\n\s*<button id="libSettingsButton"/);
+  assert.match(bar, /<button id="libLibraryButton" class="appbar-button" type="button" data-icon="folder"[^>]*>Library<\/button>\n\s*<button id="libGuideButton"[^>]*>Guide<\/button>\n\s*<button id="libSettingsButton"/);
   assert.ok(!/data-feature/.test(bar.match(/<button id="libLibraryButton"[^>]*>/)[0]), 'in the simple view too');
   assert.ok(!bar.includes('libFolder') && !DESKTOP.includes('id="libSwitch"'));
   const screen = DESKTOP.match(/<dialog id="libraryScreen"[\s\S]*?<\/dialog>/)[0];

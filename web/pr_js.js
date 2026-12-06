@@ -695,7 +695,7 @@
           if (!PL.EXERCISES.some((x) => x.id === exId)) return;
           pr.passage = null;   // 4.99.21: a song's passage is only for its plan step
           if (!reset) prSaveSettings();
-          prEarTestStop();
+          prEarTestShow(false);
           prCancelAttempt();
           prSessionEnd();
           pr.editItem = pr.routine ? null : item;   // 5.3: opened from My routine (its settings), or trying it out
@@ -1279,7 +1279,14 @@
             else if (event.key === 'ArrowLeft') { event.preventDefault(); prSlide(pr.slide - 1); }
           });
           $p('prTourButton').addEventListener('click', () => prHelp());
-          $p('prEarTestButton').addEventListener('click', () => prEarTestShow($p('prEarTest').hidden));
+          for (const id of ['prSetupMic', 'prEarTestButton']) {
+            $p(id).addEventListener('click', () => prEarTestShow($p('prEarTest').hidden));
+          }
+          $p('prSetupTiming').addEventListener('click', () => {
+            prEarTestStop();
+            prDelayShow($p('prDelayCheck').hidden);
+            if (!$p('prDelayCheck').hidden) $p('prDelayStart').focus();
+          });
           $p('prEarTestStart').addEventListener('click', () => prEarTestStart());
           $p('prEarTestStop').addEventListener('click', () => prEarTestStop());
           $p('prEarTestClear').addEventListener('click', () => { $p('prEarTestList').replaceChildren(); pr.earTestCount = 0; });
@@ -1333,7 +1340,12 @@
           $p('prListen').addEventListener('change', () => { prListenSave(); prListenShow(); prShowClean(); prChanged(); });
           // 5.4: the timing check: offered at Start, and again from the settings or the listening box
           $p('prDelayStart').addEventListener('click', () => prDelayStart());
-          $p('prDelaySkip').addEventListener('click', () => { pr.delaySkipped = true; prDelayShow(false); if (pr.view === 'player' && prNeedsTiming()) prStart(); });
+          $p('prDelaySkip').addEventListener('click', () => {
+            prDelayShow(false);
+            if (pr.view === 'home') { $p('prSetupTiming').focus(); return; }
+            pr.delaySkipped = true;
+            if (prNeedsTiming()) prStart();
+          });
           $p('prDelayRedo').addEventListener('click', () => { if (player?.playing) prStop(); prDelayShow(true); });
           $p('prBeatHeard').addEventListener('click', (event) => { if (!event.target.closest?.('[data-delay-check]')) return; if (player?.playing) prStop(); prDelayShow(true); });
           $p('prBack').addEventListener('click', () => { if (pr.routine) prRoutineEnd(); else prShowHome(); });
@@ -2485,8 +2497,13 @@
         // { name (null if not sure), guess, score, next, notes, at }.
         async function prEarStart({ listenFor = null } = {}) {
           prEarStop();
+          const request = pr.earRequest;
           if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser can’t use the microphone.');
           const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+          if (request !== pr.earRequest) {
+            for (const track of stream.getTracks()) track.stop();
+            throw new Error('Microphone setup cancelled.');
+          }
           const Ctx = window.AudioContext || window.webkitAudioContext;
           const ctx = new Ctx();
           const analyser = ctx.createAnalyser();
@@ -2546,6 +2563,7 @@
           return inst.shapesFrom && inst.shapesFrom === prInstrument() ? (Number(inst.soundShift) || 0) : 0;
         }
         function prEarStop() {
+          pr.earRequest = (pr.earRequest || 0) + 1;
           const ear = pr.ear;
           if (!ear) return;
           pr.ear = null;
@@ -2838,8 +2856,16 @@
           return player.position() - (performance.now() - perfMs) / 1000;
         }
         function prDelayShow(open) {
+          clearTimeout(pr.delayResume);
           if (!open) prDelayCancel();
-          $p('prDelayCheck').hidden = !open;
+          const inSetup = pr.view === 'home';
+          const panel = $p('prDelayCheck');
+          const home = $p('prDelayHome');
+          if (open && inSetup) home.append(panel);
+          else if (panel.parentElement === home) $p('prDelayExercise').append(panel);
+          panel.hidden = !open;
+          $p('prSetupTiming').setAttribute('aria-expanded', String(open && inSetup));
+          $p('prDelaySkip').textContent = inSetup ? 'Close timing check' : 'Not now';
           if (open) {
             $p('prDelayStatus').textContent = prDelay() ? `Now: ${prDelay().ms} ms late, measured ${prDelay().date || 'before'}.` : '';
             $p('prDelayStart').disabled = false;
@@ -2852,7 +2878,7 @@
           if (!c) return;
           c.cancelled = true;
           pr.delayCheck = null;
-          if (player?.playing) player.stop();
+          player?.stop();
           prEarStop();
         }
         async function prDelayStart() {
@@ -2870,12 +2896,13 @@
           let ear;
           try { ear = await prEarStart({ listenFor: CE.TEST_CHORDS }); }
           catch (error) {
+            if (pr.delayCheck !== check) return;
             pr.delayCheck = null;
             $p('prDelayStart').disabled = false;
             $p('prDelayStatus').textContent = `The microphone isn’t available (${String(error.message || error.name || error).slice(0, 90)}).`;
             return;
           }
-          if (check.cancelled) { prEarStop(); return; }
+          if (check.cancelled) { if (pr.ear === ear) prEarStop(); return; }
           $p('prDelayStatus').textContent = 'Get ready: two bars of clicks, then chuck on each silent beat 1.';
           ear.onStrum = (_n, at) => {
             if (pr.delayCheck !== check || !player?.playing) return;
@@ -2905,28 +2932,38 @@
           }
           const ms = Math.round(result.delay * 1000);
           prDelaySave({ ms, spread: Math.round(result.spread * 1000), date: todayKey() });
-          $p('prDelayStatus').textContent = `This device hears ${ms} ms late. Saved on this device: starting the exercise.`;
-          setTimeout(() => { $p('prDelayCheck').hidden = true; if (pr.view === 'player' && prNeedsTiming()) prStart(); }, 1500);
+          $p('prDelayStatus').textContent = `This device hears ${ms} ms late. Timing saved on this device.`;
+          if (pr.view === 'player') pr.delayResume = setTimeout(() => { prDelayShow(false); if (pr.view === 'player' && prNeedsTiming()) prStart(); }, 1500);
         }
         // ── 5.1: Test the chord listener (the foot of the home screen) ──
         // Each strum, listed with the chord heard: to see whether the microphone hears your chords
         function prEarTestShow(open) {
           $p('prEarTest').hidden = !open;
-          $p('prEarTestButton').setAttribute('aria-expanded', String(open));
+          for (const id of ['prSetupMic', 'prEarTestButton']) $p(id).setAttribute('aria-expanded', String(open));
+          if (!open && $p('prDelayCheck').parentElement === $p('prDelayHome')) prDelayShow(false);
           if (open) { $p('prEarTest').scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); $p('prEarTestStart').focus(); } else prEarTestStop();
         }
         async function prEarTestStart() {
-          if (pr.oneMinute?.running) return;
+          if (pr.oneMinute?.running || pr.earTestRequest) return;
+          if ($p('prDelayCheck').parentElement === $p('prDelayHome')) prDelayShow(false);
           const shift = prSoundShift();
           const typed = $p('prEarTestChords').value.split(/[\s,]+/).filter((c) => CE.isKnownChord(c));
           const listenFor = typed.length ? typed.map((c) => CE.shiftChord(c, shift)) : CE.TEST_CHORDS;
           $p('prEarTestNote').textContent = 'Asking for the microphone…';
+          const request = {};
+          pr.earTestRequest = request;
+          $p('prEarTestStart').disabled = true;
           let ear;
           try { ear = await prEarStart({ listenFor }); }
           catch (error) {
+            if (pr.earTestRequest !== request) return;
+            pr.earTestRequest = null;
+            $p('prEarTestStart').disabled = false;
             $p('prEarTestNote').textContent = `The microphone isn’t available (${String(error.message || error.name || error).slice(0, 90)}).`;
             return;
           }
+          if (pr.earTestRequest !== request) { if (pr.ear === ear) prEarStop(); return; }
+          pr.earTestRequest = null;
           pr.earTest = ear;
           pr.earTestCount = pr.earTestCount || 0;
           $p('prEarTestStart').disabled = true;
@@ -2957,8 +2994,9 @@
           };
         }
         function prEarTestStop() {
-          if (!pr.earTest) return;
-          if (pr.ear === pr.earTest) prEarStop();
+          if (!pr.earTest && !pr.earTestRequest) return;
+          if (pr.earTestRequest || pr.ear === pr.earTest) prEarStop();
+          pr.earTestRequest = null;
           pr.earTest = null;
           $p('prEarTestStart').disabled = false;
           $p('prEarTestStop').disabled = true;
@@ -3178,7 +3216,8 @@
         }
         function closePractice() {
           prKeepAwake(false);
-          prEarTestStop();
+          prEarTestShow(false);
+          prDelayShow(false);
           prSaveSettings();
           pr.sessionInstrument = null; // next time: your instrument again
           prCancelAttempt();

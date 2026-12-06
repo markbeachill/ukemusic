@@ -234,7 +234,7 @@ Don't use `git add -A` or `git add .`: the folder holds things that must stay ou
 
 1.  **The version and its notes** (as in AGENTS.md):
     -   raise `"version"` in `package.json`, and in both places at the top of `package-lock.json`;
-    -   add a section to the top of `CHANGELOG.md`. Its heading is the version and a headline, one line saying what's new in plain words: `## v4.63.0 · Bar lines and songbook marks in ChordPro`. If the version only fixes or tidies things, the headline is `Minor updates: fixes and small changes` (the website's What's new page shows it in grey). Under the heading, what changed in plain words (a test fails without the section, or without its headline);
+    -   add a section to the top of `CHANGELOG.md`. Its heading is the version and a headline, one line saying what's new in plain words: `## v4.63.0 · Bar lines and songbook marks in ChordPro`. If the version only fixes or tidies things, the headline is `Minor updates: fixes and small changes` (the website's What's new page shows it in grey). Below the heading, put the date on its own italic line, for example `*6 Dec 2026*`, followed by what changed in plain words;
     -   add a row to the table in `HANDOVER.md`;
     -   add `test/vNNN.test.js` for what changed, and list it in the `test` script.
 2.  `npm test`, then commit and push.
@@ -270,5 +270,5 @@ After a release that changes the website, or now and then:
 | GitHub's automatic runs                  | `.github/workflows/` (`test.yml`, `web.yml`, `release.yml`)                                                     |
 | Which file to change for what            | `AGENTS.md`                                                                                                     |
 | The AI prompts (to change their wording) | `src/ai-prompts/` (plain text; see its README)                                                                  |
-| Every version's changes, for people      | `CHANGELOG.md` (also the website's What's new page: one line a version, its headline, the details a click away) |
+| Every version's changes, for people      | `CHANGELOG.md` (also the website's What's new page: one line a version, with its date and headline, and the details a click away) |
 | Every version's changes, for developers  | `HANDOVER.md`                                                                                                   |

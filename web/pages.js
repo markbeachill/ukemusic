@@ -242,7 +242,7 @@ const PAGES = [
     best: 'desktop',
     web: ['Read your songs in any key, capo or instrument', 'Download a sheet as a web page or ChordPro'],
     desk: ['Write and edit songs', 'Every export and print format', 'Libraries, setlists, versions and history'],
-    more: '<p>Everything you can type: <a href="guide.html">How to write songs</a>.</p>'
+    more: '<p>See <a href="guide.html">How to write songs</a> for the format, or learn how to <a href="songs.html#ai">bring back an AI reply</a> for review.</p>'
   }
 ];
 
@@ -303,7 +303,7 @@ const SONGS_PAGE = {
   <h2>Get the song ready to play with AI Helper</h2>
   <p>Many chord sheets show roughly where the chords change. To play along or run karaoke, ukemusic also needs to know how long the chords last, the tempo, the time and the strum. AI Helper sends the song to a chat you choose and lets you review what comes back.</p>
   <ol class="steps">
-    <li><span><strong>Open the song in ukemusic.</strong> On desktop, open the song's <b>AI Helper</b> tab. In the web player, open <b>Edit → Help from an AI chat</b>. If the tools are hidden, turn on all features.</span></li>
+    <li><span><strong>Open the song in ukemusic.</strong> On desktop, choose <b>Write → AI Helper</b> or open the song's <b>AI Helper</b> tab. In the web player, open <b>Edit → Help from an AI chat</b>. If the tools are hidden, turn on all features.</span></li>
     <li><span><strong>Choose what to ask for.</strong> Start with <b>Fill in what's missing</b> and copy the request with the song. Choose <b>Full review</b> if you want the chat to check the existing timing, chords and strums too.</span></li>
     <li><span><strong>Paste it into your AI chat.</strong> Send it and copy the full reply, including any notes.</span></li>
     <li><span><strong>Review the reply in ukemusic.</strong> On desktop, choose <b>Bring back the answer</b>. In the web player, choose <b>Paste what the chat wrote</b>. Check the suggested changes and tick the ones you want, including <b>Notes</b> if you want to keep them. Use the ticked changes and save the song.</span></li>
@@ -316,7 +316,7 @@ const SONGS_PAGE = {
   <div class="grid two">
     <div class="card"><h3>Your club's songbook</h3><p>A whole folder of ChordPro songs comes in at once, one song each, with tags and links; on the desktop each subfolder becomes a setlist. The web player takes the files, or the folder zipped. Sharing songs with a club or band? <a href="dropbox.html">Use a shared Dropbox folder</a>.</p></div>
     <div class="card"><h3>Songs to start with</h3><p>Public-domain songs come with ukemusic, words, chords and strums, ready to play: Amazing Grace, Danny Boy, The Wild Rover and more.</p></div>
-    <div class="card"><h3>Change one, or write your own</h3><p>Every song is words with the chords in square brackets, <code>[C]Oh my [G7]darling</code>, so changing a chord or writing a song of your own is just typing. Or turn on <b>Edit chords on the sheet</b> and drag each chord to the word where it's played, or click it to change it. The <a href="guide.html">How to write songs</a> has the rest: strums, timings, tab.</p></div>
+    <div class="card"><h3>Change one, or write your own</h3><p>Every song is words with the chords in square brackets, <code>[C]Oh my [G7]darling</code>, so changing a chord or writing a song of your own is just typing. Or turn on <b>Edit chords on the sheet</b> and drag each chord to the word where it's played, or click it to change it. The <a href="guide.html">How to write songs</a> covers strums, timings and tab. If you have an AI reply for an open song, <a href="#ai">bring it back through AI Helper</a> and review it before applying changes.</p></div>
   </div>
   <div class="note-box" style="margin-top:20px"><p><b>On a phone or tablet?</b> The web player pastes from websites too, and takes song files, ChordPro, a zipped songs folder or the desktop app's file. <a href="phone.html">How to put it on your Home Screen and keep your songs safe</a>.</p></div>
 </div></section>
@@ -376,7 +376,7 @@ const PHONE_PAGE = {
 <section><div class="wrap">
   <h2>3. Write and change songs</h2>
   <div class="feature text-only"><div class="text">
-    <p><strong>New song</strong> starts one; <strong>✎ Edit words &amp; chords</strong> on any song changes it. Type the words with the chords in square brackets, as in the <a href="guide.html">How to write songs</a>. On an iPad the chord sheet is beside the words as you type; on a phone, press <strong>Preview</strong>.</p>
+    <p><strong>New song</strong> starts one; <strong>✎ Edit words &amp; chords</strong> on any song changes it. Type the words with the chords in square brackets, as in the <a href="guide.html">How to write songs</a>. On an iPad the chord sheet is beside the words as you type; on a phone, press <strong>Preview</strong>. To review an AI reply, open <strong>Edit → Help from an AI chat</strong> and choose <strong>Paste what the chat wrote</strong>. <a href="songs.html#ai">Using AI Helper</a>.</p>
     <ul>
       <li>Buttons type what touch keyboards hide: <code>[&nbsp;]</code> a chord, <code>[[&nbsp;]]</code> a heading, <code>{&nbsp;}</code> a strum, <code>|</code> a bar line, ♪ a tune line</li>
       <li><strong>Details</strong>: title, artist, year, key, capo, tempo, time and tags</li>
@@ -852,7 +852,7 @@ ${p.course ? courseSection() : ''}
   <h2>The web player or the desktop app</h2>
   ${versionsBlock(p.best, p.web, p.desk)}
   ${p.more ? `<div style="margin-top:28px">${p.more}</div>` : ''}
-  <p style="margin-top:28px;color:var(--muted)">Your songs come in from websites, songbooks, ChordPro files or an AI chat: <a href="songs.html">add songs from the web</a>.</p>
+  <p style="margin-top:28px;color:var(--muted)">Bring in a chord sheet, write your own, or review a reply from an AI chat in the app. <a href="songs.html">Adding songs</a>.</p>
 </div></section>`;
 }
 

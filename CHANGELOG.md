@@ -1,6 +1,19 @@
 # Changelog
 
+Dates come from Git tags where available, or from when the entry first appears in Git. “By” marks older entries already present when the project was imported.
+
+## v5.13.6 · Set up your microphone and find writing help
+
+*6 Dec 2026*
+
+- **Setup mic** on My Practice home opens the chord listener and timing check.
+- **Guide** beside Library opens the online user guide. **Help → ukemusic website** opens the site.
+- **Write → AI Helper** opens the current song’s AI tools. Undo and Redo take less room, and the ribbon’s group names are easier to read.
+- The writing guides show where to bring back an AI reply, and What’s new shows a date for each version.
+
 ## v5.13.5 · Bring in a song and practise its hard changes
+
+*5 Dec 2026*
 
 - **Practise this song** now sits beside Learn in both apps. Open the practice plan, drill its chord shapes, or pick any change from the hardest-first list.
 - On desktop, **Song → Suggest** under Written key explains the key guess. Learn explains how to try another key, and Picking separates how the song starts from where a pattern changes.
@@ -9,14 +22,20 @@
 
 ## v5.13.4 · Minor updates: easier to close help and find your place on the website
 
+*5 Dec 2026*
+
 - **Close** stays at the top of About and the long help windows while you read.
 - The website menu stays visible while you scroll. On a phone it fits behind **Menu**. Pages start with a short introduction, with **On this page** links where there are several sections to find.
 
 ## v5.13.3 · Minor updates: bring back Notes from an AI chat
 
+*5 Dec 2026*
+
 - **Bring back the answer** now picks up **Notes** and **Practice notes** from a pasted reply. The AI Helper prompt asks for a separate notes.txt block when you request an update. You can check the Notes before keeping them with the song.
 
 ## v5.13.2 · Minor updates: safer saves and imports, fixes for playback and practice
+
+*5 Dec 2026*
 
 - Songs keep separate Earlier versions even when you save twice in one minute. A failed desktop save leaves the original file in place. Closing the app waits for Notes to save.
 - The web player keeps older browser songs until they have been copied to the new storage. Imports pick up changes to saved settings and keep different song titles that happen to have similar names. Dropbox retries an archive that failed.
@@ -27,10 +46,14 @@
 
 ## v5.13.1 · Minor updates: song titles have room on the tiles
 
+*5 Dec 2026*
+
 - **Song titles get the whole width of a tile.** On the Songs screen's tiles, **Practise** and **⋯** sat beside the title, so titles wrapped early, and a title with a **Starter song** badge was cut short ("C…"). Now the title is at the top on its own, the badges and tags sit near the bottom, and **Practise** and **⋯** are at the bottom right of every tile, in line from tile to tile.
 - **"Also in G"** is on the artist line on a tile. The list view is as it was.
 
 ## v5.13.0 · AI Helper: clearer choices, and the AI chat buttons leave the Export tab
+
+*5 Dec 2026*
 
 - **The AI chat buttons are only on the AI Helper tab now.** The Export tab's **AI chat** group (Copy for AI chat, AI chat zip, Bring back) did the same as the song's **AI Helper** tab, which also says what the song is missing and answers the AI's questions for you. Helping with the song is writing, not exporting, so it's all on the AI Helper tab: copy the prompt with the song, save the song as a zip, and **Bring back the answer**.
 - **Choose the jobs** (it was **Pick checks**): tick Timing, Parts, Chords, Strums or Practice notes. "Pick" sounded like fingerpicking, and not all of them are checks.
@@ -40,6 +63,8 @@
 
 ## v5.12.0 · Stage PDFs on 1 or 2 pages fill the page, with plain words and bold chords
 
+*4 Dec 2026*
+
 - **Bigger text when there's room.** **Stage PDF, 2 pages** and **Stage PDF, 1 page** used to stop at your Stage text size, even with half a page left over. They now make the text bigger (up to 30 pt) while every line still fits on one line, so a short song reads from further away.
 - **Down to the bottom margin.** Whatever room is still left is shared out between the lines, so the song reaches the foot of the page instead of stopping part-way down. On 2 pages the parts move over to the second page as the first opens out. The margins stay as they were.
 - **Plain words, bold chords.** On these two copies the words are now in ordinary type and only the chords are bold, so the chords stand out and the words are easier to read when the text is small. The Heavy Stage format keeps its all-bold look.
@@ -48,6 +73,8 @@
 - **The strum box stays on one line.** With the bigger text, a strum box wider than the page is made a little smaller to fit, rather than breaking onto two lines.
 
 ## v5.11.0 · A clearer song plan editor, and the microphone's timing check keeps still
+
+*4 Dec 2026*
 
 - **Start again is at the top.** On a song's plan (**Edit** on its page in My Practice, or the song's Practice tab), **↺ Start again with automatic choices** now sits beside **Practise this plan**, instead of at the foot of the page.
 - **Steps or Text.** Two buttons at the top switch between the steps as rows and the plan as text. How to write a plan as text (each step word, the speed, notes, **Then:**) shows only with the text, under its own heading, and the text stands out in a box of its own.
@@ -60,11 +87,15 @@
 
 ## v5.10.1 · Chord diagrams keep still, and how Hard changes picks its pairs
 
+*4 Dec 2026*
+
 - **Chord diagrams are all one size.** In My Practice a chord that needs four frets (B on a ukulele, say) drew a taller diagram than one that needs three (C), so the tips and everything under the diagram moved down and back as the chords changed, in the shape drill and wherever a diagram changes while you play. Every diagram on the practice screens is now four frets high. When there's no next chord, or the chord is N.C., the diagram's room is kept, empty, so nothing moves.
 - **The check plays awkward chords.** `npm run practice-steady` now plays C, B, E7 and Bb in the shape drill, quickly enough to see all four, and counts a chord diagram that changes size as a jump.
 - **How a song's plan picks its hard changes.** The user guide and *How ukemusic helps you learn a song* now say how **Hard changes 2** chooses its pairs (the finger-movement score, ties to the change played more often), why one line shows two names, and how to pick a pair yourself (**Change Am to F**). The gaps found so far are listed there too: the rule's reasons aren't shown, the Songs tab's copy of a plan goes stale after a capo or chord change, and a Hard changes line's minutes do nothing.
 
 ## v5.10.0 · My Practice keeps still: one layout for every exercise
+
+*4 Dec 2026*
 
 - **Nothing jumps when you press Start.** Every exercise now has the same five parts, in the same order: the aim, the microphone, the picture (the chords, the fretboard, the 12 bars or the count), the beat with where you are, and the tips. Each part keeps its size from the moment the exercise opens, so pressing Start, playing and Stop change what's shown, not where it is. Before, the aim shrank, the key to the dots vanished and what the microphone heard pushed everything down.
 - **Noodling keeps its shape.** Noodling, the scales, picking and the finger exercises had no layout of their own, so their strum boxes floated to one side. They now use the same layout as everything else: the fretboard on top, the strum and the beat centred under it.
@@ -75,11 +106,15 @@
 
 ## v5.9.0 · A check that the practice screens keep still
 
+*4 Dec 2026*
+
 - **A check for jumping and spilling over.** A new check opens every My Practice exercise at a PC window's size and an iPhone's, presses Start and watches for six seconds. It notes any part of the screen that moves, anything cut off or wider than the screen, and what moves when you press **+ Add to my routine** or **Save these settings to my routine**. It also switches the home screen's tabs and opens a song's page with **Edit** and **Done**. Run it with `npm run practice-steady`.
 - **Steadiness in the UI review.** The UI review measures the same with the iPad and iPhone pictures, and its page has a new **Steadiness** view: each screen in green when it keeps still and fits, or in red with what moved and by how much.
 - Nothing on the screens has changed yet: this is the starting point for making every practice screen keep still.
 
 ## v5.8.3 · Minor updates: My Practice's tabs line up, and a song's page is simpler
+
+*4 Dec 2026*
 
 - **Every My Practice tab is the same width.** Today, Songs and History were narrower than the tabs above them, and only Exercises lined up. All four now fill the width of the tabs. On a phone, those three no longer poke past the edge of the screen.
 - **A song's page has one button for the song.** **← Song practice** has gone: press **Songs** at the top to go back to the list. The song's button now sits beside its title. It says **Back to the song** when you came from that song, and **Open the song** when you came from the list.
@@ -87,10 +122,14 @@
 
 ## v5.8.2 · Minor updates: windows over My Practice can be clicked again
 
+*4 Dec 2026*
+
 - **About, Settings and the rest work over My Practice.** With My Practice open, a window opened on top of it (Help → About from the menu, Settings, Learn, the strum builder, a chord's help and so on) showed but took no clicks and no keys, so the app looked frozen and had to be closed. Every such window now works, in the desktop app and the web player.
 - **About opens more than once.** In the desktop app, About (Help → About, or Settings → About ukemusic) opened the first time only; after you'd closed it once it didn't open again until you restarted the app.
 
 ## v5.8.1 · Minor updates: How it works can be clicked again, and My Practice tidied
+
+*4 Dec 2026*
 
 - **How it works works on the web again.** In the web player, opening My Practice from its tab left the How it works slides on screen but not clickable (Next, Back and Close did nothing, so the first-visit slides could only be closed by reloading). The slides, and the Ask dialog, now stay clickable. The desktop app wasn't affected.
 - **The slides say what My Practice does now.** The tour no longer says the app can't hear you: with the microphone ticked, One-minute changes, Changes on the beat and the strumming exercises listen, and That was clean is for the rest. It mentions the Songs tab, and that your practice goes with Dropbox. The website's My Practice guide says the same.
@@ -101,6 +140,8 @@
 
 ## v5.8.0 · A page for each song in My Practice: skip a step, play just one, edit in place
 
+*4 Dec 2026*
+
 - **Songs is a list, and each song has its own page.** Tap a song in My Practice → **Songs** to open its page: its steps, one under another, with **▶ Practise all** at the top. A song's **Practise** (beside it in the song list, **Learn → Practise this song**, or its **Practice** tab) goes straight to this page.
 - **Skip a step, or play just one.** Each step has a switch: switch it off and **Practise all** leaves it out, this time and next time. **▶** on a step plays just that step, then comes back to the page.
 - **Two ways back.** **← Song practice** goes back to the list of songs; **Back to the song** closes My Practice on that song, in the key you practise it in. A run, a single step or **End plan** all come back to the song's page.
@@ -109,12 +150,16 @@
 
 ## v5.7.0 · AI Helper fills in what a song is missing, and the Stage PDF on 1 page or 2
 
+*4 Dec 2026*
+
 - **AI Helper, a new tab beside the song** (desktop; in the web player, Edit → Help from an AI chat). It shows what the song is missing for playing along: a strum, a tempo, the time, or chord lengths (when every chord just plays one bar). Choose what the AI chat should do: **Fill in what's missing** (and nothing else), a **Full review**, or **Pick checks**. **Copy the prompt with the song** puts it all on the clipboard to paste into Claude, ChatGPT or Gemini; then **Bring back the answer** shows what would change before anything does.
 - **One prompt for getting a song right.** The ready-to-practise prompt now takes in the owner's SongFix review: its menu starts with **F. Fill in what's missing** and **A. All of them**, a full review that first gives a lettered table of changes, each marked VERIFIED, INFERRED, PROPOSED or UNRESOLVED, and changes only what you say yes to. The full review also checks the holds between parts, the same fix in every verse, the tempo and the first note sung. The chat can answer with the whole song or an edit list, and Bring back reads both. **Tidy a sheet** is unchanged.
 - **The AI chat zip is the song's files only.** The prompt isn't inside it any more: saving the zip copies the prompt for it, to paste into the chat with the zip attached (web player: **Copy the prompt for the zip**).
 - **Stage PDF, 1 page and Stage PDF, 2 pages** (Export; they replace the Two-page Stage PDF). **2 pages** is the biggest text that fits on two pages or fewer; it no longer squeezes a song onto one page with smaller text. **1 page** always fits the song on one page. In turn it closes the gaps, goes to two columns, prints a repeated chorus once, puts the chords in the words, makes the chord diagrams smaller, and puts the part names in the margin. If that still isn't enough, it makes the text smaller and the export says so ("the text is small, 8.5 pt"). The ribbon group is now **Export → Stage on 1 or 2 pages**.
 
 ## v5.6.0 · My Practice in four tabs, exercises you add from a catalogue, songs from where songs are
+
+*3 Dec 2026*
 
 - **Four tabs, the same on a computer and a phone:** **Today** (your routine), **Exercises**, **Songs** and **History**. Each tab shows one thing; nothing hangs underneath it, and the tabs stay at the top as you scroll. It opens on Today.
 - **Exercises is a catalogue.** Every exercise, by kind, with its picture and a line on what it's for. **Getting started** is the first kind until you've done it. **+ Add** puts an exercise in your routine, and you can add the same one again with other settings: One-minute changes for Am → F and again for C → G7, say. Each card says how many are in your routine (**✓ In my routine ×2**). **Add and set it up…** adds it and opens it, to choose its chords and tempo. The long **+ Add an exercise** list is gone: that button now opens the Exercises tab.
@@ -123,6 +168,8 @@
 - **Keep your practice safe** is in History; **How My Practice works**, the guide to print and the chord listener test are at the foot of Exercises.
 
 ## v5.5.0 · The strumming exercises hear your strum: every stroke, played, missed or added
+
+*3 Dec 2026*
 
 - **Every stroke heard.** In the Strumming & rhythm exercises, with **🎤 Use the microphone** ticked, a new listener hears each stroke as it happens, down to about 70 ms apart (eighths at any tempo you'd strum, sixteenths up to about 100 bpm). It runs on every block of sound in the background, so nothing is missed while the screen is busy.
 - **The bar, stroke by stroke.** Under the strum, the last two bars are drawn as eighths (or sixteenths): **green** played, **red dashed** missed, **orange** added, **grey dashed** couldn't hear (a light up-stroke on a quiet uke). Hover a stroke for how early or late it was. A line says how many of the bar's strokes you played and whether you're ahead or behind.
@@ -135,6 +182,8 @@
 
 ## v5.4.0 · Changes on the beat hears whether you're in time, and My Practice goes with Dropbox
 
+*3 Dec 2026*
+
 - **In time, heard.** In **Changes on the beat**, with the microphone on, each strum is a dot on a lane: early, on time or late, and by how many milliseconds. The app times the start of the strum to a millisecond or two, on the music's own clock.
 - **A 20-second timing check, once a device.** Every device hears a little late (Bluetooth most of all), so the first time you press Start with the microphone on, the app asks you to chuck on six silent beats. It keeps the answer on that device; **Check the microphone's timing again** is in the exercise's settings. **Not now** keeps the 5.3 listening (the chord only).
 - **Clean is heard, not pressed.** A strum is clean when it's the chord due, in time (within 60 ms to start, 40 or 25 when you're ready) and no string is quiet or extra. A strum the app can't place is a grey ring: it neither counts nor breaks a run. With the microphone off, **✓ That was clean** is there as before.
@@ -143,6 +192,8 @@
 - **My Practice goes with Dropbox.** Your routine, song plans and history are in `practice.json` in the songs folder. The web player's Dropbox sync now carries it both ways, and the desktop app no longer overwrites what another computer saved there: the two are merged, with every session from both and the routine as you last changed it. Dropbox's "conflicted copy" files are merged in too.
 
 ## v5.3.0 · My Practice: your own routine, the songs you're working on, your history
+
+*3 Dec 2026*
 
 - **Free Practice is now My Practice**, and its home screen is yours to shape. **Today's practice** (three exercises the app picked) is gone; in its place:
   - **My routine**: one list of exercises and songs that you choose. Tick what to play today and press **Play my routine**: the ticked ones play one after another, top to bottom, with the same bar as before (Step back, Next step, End). An item you've played today shows **✓ done** with the time, and the button then says **Carry on**. Move items with ↑ ↓, take them out with ✕, change their minutes, and click one to open it with its settings: **Save these settings to my routine** keeps a change.
@@ -161,6 +212,8 @@
 
 ## v5.2.1 · Practising a change is One-minute changes, listening; what an update keeps, explained
 
+*3 Dec 2026*
+
 - **Practising a chord change now opens One-minute changes**, with **Count by listening** on: a minute of changes, counted by the microphone, with tips after the minute (a string that was often quiet, an extra note) and your score kept. It used to open Chord switching, back and forth to a beat. Where:
   - **Learn → Changes**: **Practise** on a change is One-minute changes; **To a beat** is the old drill.
   - **Right-click a chord** in the editor: **Practise changing C to F (one minute)**, or **… to a beat**.
@@ -173,6 +226,8 @@
 
 ## v5.2.0 · A Library screen, zoom for the chord sheet, and Check for new versions
 
+*2 Dec 2026*
+
 - **Library**, beside **Settings** on the home screen, opens a screen of its own: this library's name, how many songs it has, its folder and **Open library folder**. With all features on, it also lists your other libraries to switch to, and has New library, Add a library folder, library packs, Import ChordPro files, Check songs fit one screen and **Export every song**. The folder's name and the library's ▾ menu are no longer at the top, and Open library folder and Export every song have moved here from above your songs. Library is there in the simple view too.
 - **Zoom the chord sheet** on screen, as in a word processor: **− 100% +** at the bottom right, or hold **Ctrl** and turn the mouse wheel over the sheet. It only changes how big the sheet looks on this computer: the song, its PDFs and exports keep their own size (**Display → Text** still changes that).
 - **The column beside the sheet** (Details, Links, Notes…) is hidden when you open a song, so the chord sheet has the width. Press **Show** (or any of its tabs) to see it; ukemusic remembers what you chose.
@@ -181,6 +236,8 @@
 - **Web player:** the copy kept for using it offline no longer downloads everything again after each website update. Only the files that changed are fetched, so the sounds are downloaded once.
 
 ## v5.1.0 · One-minute changes hears which chord you play
+
+*2 Dec 2026*
 
 - **Count by listening** in One-minute changes now hears *which* chord each strum is, not just that you strummed. A change counts only when the chord heard is the other one of the pair, so strumming C, C, C counts nothing. As you play, the chords it hears line up beside the count (C F C F ? …); at the end it shows them all (C 12 · F 11 · not sure 1) and the total to check before you save.
 - It works on any instrument: a C chord is the same notes on a ukulele, a baritone or a guitar. Playing your ukulele shapes on a baritone (the instrument **Baritone, ukulele shapes**), it listens for the chords as they sound there, a fourth lower.
@@ -199,6 +256,8 @@
 
 ## v5.0.0 · ukemusic 5: checked from end to end, and easier to start
 
+*1 Dec 2026*
+
 Version 5 follows a review of the code, both apps' screens and the website. The 4.99 versions added a lot (other instruments, a practice plan for each song, help from an AI chat, the strum builder, the song's tempo, time and strum kept in the song itself). This version tidies and checks all of it.
 
 - **New here?** Above your songs, the first few times: **New here? Open Amazing Grace and press Play.** It goes once you've played a song, or with its **✕**. In both apps.
@@ -212,6 +271,8 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.99.28 · A song's tempo, time and strum are kept in the song itself
 
+*1 Dec 2026*
+
 - The song's **tempo**, **time** and **strum** are now lines at the top of the song, not hidden away in song.ini: `{tempo: 84}`, `{time: 3/4}` and its first strum pattern, like `{D-DU-UDU}`. What the sheet shows, what plays and what the buttons say can no longer disagree.
 - **Song → Tempo** and **Time**, **Info → Tempo** and **Time**, and **This song → Strum** change those lines for you. A line you type changes the buttons. Either way gives the same song.
 - Your songs move over by themselves the first time each one is opened: the tempo and time from song.ini become the lines at the top. Where the song's words already had a strum or a time, the song's own words win. The song as it was is kept in its earlier versions.
@@ -224,9 +285,13 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.99.27 · Minor updates: clearer About credits
 
+*26 Nov 2026*
+
 - A shorter **About** box in both apps credits the FreePats nylon-string guitar recordings used for guitar and baritone ukulele, credits the music and Easy to read fonts, and links to the full licence details.
 
 ## v4.99.26 · AI chat: leave what works, and paste the answer into Bring back
+
+*22 Nov 2026*
 
 - **Ready to practise prompt**, after a real answer for Amazing Grace:
   - it leaves notation that already works as it is (`[Cx3]` and `[C x3]` are the same; a chat had rewritten every one);
@@ -237,6 +302,8 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 - Bring back says when chord markers were only written another way that plays the same, so you know that change wasn't needed.
 
 ## v4.99.25 · Bring back from an AI chat, checked first
+
+*22 Nov 2026*
 
 - **Bring back** (desktop: Export → AI chat; web player: Edit → Help from an AI chat → **Bring back from an AI chat**): choose what the chat gave you, a zip, the song's files, or an edit list (`EDITS.txt`), and ukemusic checks it against the song **before anything changes**:
   - whether the **words** change, or only the chords and directions;
@@ -249,11 +316,15 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.99.24 · The song for an AI chat, with its settings, notes and plan
 
+*22 Nov 2026*
+
 - **Export → AI chat** (desktop) and **Edit → Help from an AI chat** (web player): the song for an AI chat (Claude, ChatGPT, Gemini…) with the ready-to-practise prompt **and the song's other files**: its settings (tempo, key, time, capo, credits), its notes and its practice plan, so the chat sees all of it, not only the sheet.
 - **Copy for AI chat** copies it all as one text to paste, each file under its own heading.
 - **AI chat zip** saves the song's folder as a zip (the song, song.ini, notes.txt, learn/practice-plan.txt) with the prompt in `ai-prompt.txt`, to attach to a chat. The desktop app puts it in the song's exports folder; the web player downloads it. The web player's **Add songs from files** opens the zip as the song again, leaving the prompt out.
 
 ## v4.99.23 · Ready to practise: the AI says what each change rests on
+
+*22 Nov 2026*
 
 - **Copy AI prompt: ready to practise** now asks the AI to say what each change rests on: the sheet, what it knows of the song, or a guess. It can't hear the recording, so it no longer calls a timing or tempo "as on the recording" unless it's sure, and an estimated tempo is marked as one, apart from the slower tempo to practise at.
 - **Timing:** the AI keeps the sheet's chord lengths and where its chords fall unless it's confident they're wrong, and lists anything it's unsure of under **Check by ear**.
@@ -262,11 +333,15 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.99.22 · Change a practice plan row by row
 
+*20 Nov 2026*
+
 - **The plan as rows** (the Practice tab; web: ✎ Edit → Practice): each step is a row with its minutes, its tempo (60, or 70% of the song's; empty for the usual) and its note, and **▲ ▼ ✕** to move it up, down or remove it. **+ Add step** puts one in at the end. Fits a phone.
 - **Edit as text** shows the whole plan as text, for writing or pasting one in. A row's change rewrites its own line, so plans written by hand, sharing a song and the learn sheet are as they were.
 - The user guide's picture of the Practice tab shows the rows.
 
 ## v4.99.21 · Plan steps play the song itself, until it's clean
+
+*20 Nov 2026*
 
 - **A section, as the song plays it:** a plan's **Section Chorus** and **Chords in order** steps now play that part of the song itself: its own bars, strum and timing (a chord held for two bars stays held; two changes in a bar stay two), with its words, round and round. They used to turn it into a list of chords, a bar each.
 - **Again, Slower, That was clean:** under the passage, **↺ Again** starts it from the top, **Slower** takes 5 bpm off, and **✓ That was clean** marks a clean time round (once it's been right through).
@@ -274,6 +349,8 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 - In the desktop app and the web player. Plans kept from before (without the song's text) work as they did.
 
 ## v4.99.20 · Practise this song: a preview, clearer steps, and the right trouble spot
+
+*20 Nov 2026*
 
 - **Your trouble spot's own change:** a trouble spot now practises the change at the line you marked (an F marked in the chorus after G is G → F, though the verse comes to F from C).
 - **A preview first:** Practise this song shows the plan before it starts (how many steps, about how long, each step), with **Start**, a step to begin at, and **Edit plan** (with all features: the song's Practice tab, or ✎ Edit → Practice).
@@ -284,16 +361,22 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.99.19 · Practice plans travel with their songs
 
+*20 Nov 2026*
+
 - **A song's own practice plan goes wherever the song goes:** through **Dropbox** between the web player and the desktop app (learn/practice-plan.txt in the song's folder), in the web player's **backups** and the desktop's **Songs for the web**, in a **zipped songs folder** brought in, in **library packs** (a club's songs come with the leader's plans; the learn sheets stay behind), and when a song is **copied to another library**.
 - Bringing songs in from the web player, a different plan is a change like the notes ("practice plan"), and comes in when you choose it.
 - A song with no plan of its own syncs exactly as before.
 
 ## v4.99.18 · + Add step from the song; your plan on the learn sheet
 
+*20 Nov 2026*
+
 - **+ Add step** (the Practice tab; web: ✎ Edit → Practice) now offers the song itself: its first chords as a Shapes line, each of its hardest changes (Change Am to G7…), its strum, and each of its sections, written in the song's own key; as well as every Free Practice exercise.
 - **The learn sheet prints your plan:** a song with its own plan has it on the learn sheet, under **Practising it**, in place of the usual steps: the opening words, each step with its minutes, tempo and note, the ending, and how long it takes. A handout for the group.
 
 ## v4.99.17 · A song's own practice plan, to change and keep with the song
+
+*20 Nov 2026*
 
 - **A Practice tab on a song** (all features; in the web player, **✎ Edit → Practice**): the plan **Learn → Practise this song** runs, as steps and as text to change. Until you change it, ukemusic makes it from the song each time. Change a line, or press **Keep this plan**, and it's yours: kept with the song (learn/practice-plan.txt in its folder) and never rewritten unless you press **Start again from the song**.
 - **One line per step:** minutes, what to do, **at** a tempo (60, or 70% of the song's) and **;** a note. **Shapes**, **Trouble spots**, **Hard changes 2**, **Change G7 to C**, **Strum** (or **Strum D-DU-UDU**), **Chords in order**, **Section Chorus**, and **Exercise:** any of Free Practice's 42 exercises by name. **+ Add step** puts in a ready-made line.
@@ -303,6 +386,8 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.99.16 · Accents and palm mutes show in every strum display
 
+*20 Nov 2026*
+
 - **Strums, everywhere they're drawn:** the player's strip (desktop and web), karaoke, the Music stand, Free Practice, the strum menus and the sheet now share one list of symbols (`src/strum-symbols.js`). A palm-muted stroke shows as ⇣ everywhere, not the letter M.
 - **Accents** (a `>` after a stroke: Amazing Grace's `D>DD`, the heavy first strum of a waltz) look as they do in the sheet's strum box: in the chord colour and underlined. The web player's strip didn't show them at all; the others only made the arrow a little bolder.
 - The strum menus keep the accent: Waltz (simple) is ↓>↓↓.
@@ -310,23 +395,33 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.99.15 · Minor updates: fixes and small changes
 
+*20 Nov 2026*
+
 - **User guide:** a picture of **Gig check** (the UI review takes it: step X4).
 - **Website:** the Perform page lists Gig check under the desktop app; the Features page's first line read wrongly ("runs on Windows, Mac and Linux" without saying what did).
 
 ## v4.99.14 · Minor updates: fixes and small changes
 
+*20 Nov 2026*
+
 - **Desktop:** the tools, once hidden (the arrow at the right of the tabs), stay hidden, next time too, until you click a tab or the arrow. Opening the app and **Done** editing used to bring them back.
 
 ## v4.99.13 · The home page starts from what you want to do
+
+*20 Nov 2026*
 
 - **Website:** the home page is shorter at the top, and its nine feature cards are now four routes, each with its links: **Play along**, **Practise**, **Run a club night** and **Print a chord sheet**. Everything else is still on the Features page and further down.
 
 ## v4.99.12 · Gig check: a setlist's keys, capos and problems before the gig
 
+*20 Nov 2026*
+
 - **Setlists → Gig check** (desktop): the set in order with each song's key and capo. It marks what to look at before the gig: a song no longer in the songs folder, one in the set twice, one written for another instrument, one that needs a page turn (or the smallest text) on the Session screen. Capo changes between songs are noted. **Next to look at** goes through them; **Open** opens a song in the setlist's key.
 - The user guide and the Features page say so.
 
 ## v4.99.11 · One row of play buttons on a phone, and Repeat a section in the web player
+
+*20 Nov 2026*
 
 - **Web player, on a phone:** the player is one row: **Play**, **Karaoke**, **Learn**, **⋯** and the tempo. **⋯** shows the rest (Restart, Strum or pick, Music stand, + Setlist, Session screen) on a row below. More of the song shows above it.
 - **Web player:** **Repeat it**, beside **Jump to section** (all features): Play plays that section round and round until Stop, like the desktop's Loop current section.
@@ -335,11 +430,15 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.99.10 · Straight into a song from the home page
 
+*20 Nov 2026*
+
 - **Website:** the home page and the Features page said the desktop app adds setlists, Stage copies and learn sheets, which the web player has too. The sentence is now written from the features list itself, so it can't drift: looping a part, songs kept in several keys, songbook PDFs, exporting every song, the Session screen on a second screen and your own chord shapes.
 - **Website:** "Or straight in: ▶ Play Amazing Grace · Start Free Practice" under the home page's buttons. The song opens in the web player, ready to play; what you play is asked afterwards, back in the song list.
 - **Web player:** `app/#song=<song>` opens one of the built-in songs.
 
 ## v4.99.9 · Practise a song ends at the song: play it from memory; your trouble spots come first
+
+*20 Nov 2026*
 
 - **Practise this song** ends at the song: **Play it from memory** takes you back to it, in the key you practised it in, and starts Play from memory (chords the first time each part comes). **Go through a step again** picks any step to do once more.
 - **◀ Back** on the plan's bar goes back a step.
@@ -347,27 +446,37 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.99.8 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - The website's feature list, its home page and the README now include 4.99's: the strum builder and My strums, Learn a strum, Practise this song, and your ukulele shapes on a baritone.
 - The user guide has pictures of each: the strum builder, Learn a strum, a Practise this song plan running, and the chords with what they sound as on a baritone. The Free Practice home and the Song tab pictures are new too.
 - Song tab: **Build a strum** and what the song's strum is as written sit on one line (they overlapped the group's name).
 
 ## v4.99.7 · What's new: a headline for each version
 
+*19 Nov 2026*
+
 - **What's new** (the website's changes page) is easier to look down: each version is one line, its number and a headline saying what's new in it, with the details a click away. Versions with only fixes and small changes say **Minor updates**, in grey.
 - The release notes on GitHub start with the version's headline.
 
 ## v4.99.6 · Practise a song: a Free Practice plan made from the song
+
+*19 Nov 2026*
 
 - **Practise this song** (Learn tab; the web player: Learn): a plan in Free Practice made from the song, run one step after another like a routine, a few minutes each: its chord shapes (the shapes drill), its two hardest changes (chord switching), its strum in steps (Learn a strum, at 70% of the song's tempo, on its first chords), then its chords in order with its strum (85%). The bar at the top says which step it's on; **Next ▶** skips one. At the end it says what's next: the song itself, from memory, at its own speed.
 - **Practise a song** on Free Practice's home screen lists the last six songs you've practised: press one to go through its plan again. They're kept with your practice progress.
 
 ## v4.99.5 · Free Practice: Learn a strum in steps, and Strum switch
 
+*19 Nov 2026*
+
 - **Learn a strum** (Free Practice → Strumming & rhythm): any strum, from the library or My strums, in four steps: **Listen** (2 bars, the app louder), **Muted** (4 bars of chucks: copy the hand's movement on muted strings), **On one chord** (4), then **With the changes** (8). The step shows under the bar as it comes. With **Add 5 bpm after a clean round**, each **That was clean** makes the next round faster. **Learn it in steps** is a setting, so it works for any strum.
 - **Strum switch:** two strums in turn, two bars each (**Switch with** under Pattern): change the strum without losing the beat.
 - Free Practice now has 42 exercises; its strum lists name 6/8 strums correctly.
 
 ## v4.99.4 · Strum builder and My strums; bass-note and muted strums; nine more strums
+
+*19 Nov 2026*
 
 - **The strum builder** (Song → **Build a strum**, Help → Strum Builder, **Build your own…** in the strum library; the web player: **Build a strum…** in a song's Strum menu). A bar as a row of slots counted 1 & 2 & …: choose the time (4/4, 3/4, 6/8, 2/4) and the slots in a beat (beats, eighths, triplets, sixteenths), pick a stroke (down, up, chuck, muted, bass, other bass, rest, or an accent) and tap the slots to place it, or type the letters. It shows the strum as it looks on the sheet, says how to play it (down on the numbers, up on the "&"s; anything that breaks the down-up motion), and **Hear it** plays a few bars on the song's instrument.
 - **My strums:** name it and save it. They're kept in your settings (the web player: on this device) and show wherever you choose a strum: the song's strum and Free Practice. **Use for this song** makes it the song's strum where none is written; **Add to the words** puts it in as a {…} line. A song keeps the pattern itself, so it plays the same on another computer.
@@ -377,25 +486,35 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.99.3 · Both chord names on the sheet; help on keeping your shapes on another instrument
 
+*19 Nov 2026*
+
 - **Both names on the sheet.** With **Bari, uke shapes** or **Uke, bari shapes**, each chord diagram says what the shape sounds as under its name (**C**, *sounds G*): on the sheet, in prints and exports, on the Music stand and Session screen, and in the web player. A capo is counted in.
 - **Your shapes?** under the Instrument menu (the web player: **?** beside it): playing a song on another instrument, and how to keep the shapes you know by moving the key yourself, for every pair of instruments (ukulele to baritone or guitar: five down; back: five up; baritone and guitar, high and low G: nothing).
 - The user guides explain it by hand too: a table in Switching instruments, and a new section in the phone guide, Playing it on another instrument.
 
 ## v4.99.2 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - **Bari, uke shapes and Uke, bari shapes:** Free Practice from such a song opens for the instrument the shapes belong to (it showed a blank instrument), and **First note** sounds and names the note as it sounds on the instrument you're holding.
 - INSTRUMENTS.md: "Bari, uke shapes" is a baritone with the key five down, named as on a ukulele; and what to know (Free Practice, string names, export names, older versions).
 
 ## v4.99.1 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - **User guide: Switching instruments** (under Key, capo, instrument and tempo): what changes when you switch, where the choices are (one song, every song, the web player), C–D7–F–C on each instrument, keeping the shapes you know (Bari, uke shapes and Uke, bari shapes), and moving the key yourself, and why: to sing it higher or lower, for easier shapes, or to keep your ukulele shapes on a guitar (five down, C to G). The phone guide links to it.
 
 ## v4.99.0 · Your ukulele shapes on a baritone (and baritone shapes on a ukulele)
+
+*19 Nov 2026*
 
 - **The shapes you know, on the other instrument** (all features). A song's **Instrument** menu has two more: **Bari, uke shapes** plays your ukulele shapes on a baritone (the sheet keeps the ukulele chords and shapes, and it sounds a fourth lower: C–D7–F–C sounds as G–A7–C–G), and **Uke, bari shapes** plays your baritone (or guitar) shapes on a ukulele, a fourth higher. Playback sounds as the instrument you're holding, the tune too, and the line under the song says the key it sounds in (Key C · sounds in G). Settings → Your instrument has them too; the first-time question and Free Practice keep to the four instruments.
 - INSTRUMENTS.md explains it, with what the familiar shapes become (the ukulele's F shape on a baritone is C with E at the bottom).
 
 ## v4.98.0 · A song's tabs as a strip down the left; hide the column while reading
+
+*19 Nov 2026*
 
 - **The song's tabs are a rail down the left edge.** Details, Links, Exports, Notes and ChordPro are a narrow strip of icons with their names, so the column beside the sheet keeps its width for the words (Words & chords joins the top while you edit).
 - **Hide the column while reading.** Click the open tab again, or **Hide** at the bottom of the strip, and the sheet has the whole width; any tab (or **Show**) brings it back. It stays the way you left it from song to song; until you choose, it shows for a song with notes.
@@ -404,11 +523,15 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.97.1 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - The guide to everything you can type in a song now has one name everywhere: **How to write songs**. Before, it was "the song guide" on the website, "Writing" on the Write tab, and "How to write songs" in Help and the web player. The Write tab's button is now **How to write** (F1).
 - Both user guides have a new section, **Writing a song: the basics**: chords in square brackets, parts and strums, with an example.
 - Both user guides open with a line linking to the other user guide, How to write songs and ukemusic and ChordPro. ChordPro is also linked where songs come in from files.
 
 ## v4.97.0 · A user guide for phones and tablets
+
+*18 Nov 2026*
 
 - New: **a user guide for phones and tablets** (`user-guide-phone.html`, from `docs/user-guide-phone.md`). It covers the web player step by step, with 17 pictures from an iPhone:
   - putting it on the Home Screen, your songs, adding a song;
@@ -419,6 +542,8 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 - `npm run guide-pictures` copies the pictures both guides use from the UI review.
 
 ## v4.96.0 · Simple view reviewed; Settings starts with your instrument
+
+*19 Nov 2026*
 
 - **The simple view, reviewed.** Comparing the two views tab by tab, some hidden items made little difference, so they're now in the simple view:
   - the song's **Links**, **Exports** and **ChordPro** tabs, and its other details (album, source, difficulty, licence);
@@ -432,11 +557,15 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.95.1 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - When you're reading a song (not editing), its **Details**, **Links**, **Exports**, **Notes** and **ChordPro** tabs now stay beside the sheet, in a narrower column. Before, they were only there while editing. Only **Words & chords** waits for **✎ Edit words & chords**.
 - The column opens on the song's notes if it has any (otherwise Details), and after that on the tab you last looked at. **Done** goes back to it.
 - The user guide, the README, and the guide's and website's pictures of a song open have been updated.
 
 ## v4.95.0 · A plainer website, and a user guide with pictures
+
+*18 Nov 2026*
 
 - The website has a plainer design, closer to a manual than an advert:
   - Four text sizes (28, 20, 16 and 14px), the system font, and one column of text with pictures and captions under the words.
@@ -449,16 +578,22 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.94.2 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - Opening Free Practice when it was already open (an exercise straight from its home) took the page behind it twice, so after Close the rest of the app stayed unclickable. Now the page behind is only taken the first time. In site-pictures this made the exports (gallery files, the Stage, learn and pick sheet pictures, the songbook) time out.
 - site-pictures and the UI review close Free Practice before going back to the library. The UI review uses New song's choices (L12: write your own; L6: paste), shows the Write tab while editing (B3), and S1's caption describes the song opening as the sheet.
 
 ## v4.94.1 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 - The home screen's **Songs** and **Free Practice** are now tab shapes on the top bar's edge. The one in use is joined to the page under it, in its colour with a coloured top edge (blue for Songs, orange for Free Practice). The other is a grey tab. The web player is the same.
 - Switching between **Songs** and **Setlists** no longer shifts the page sideways. The scroll bar's room is always kept, so the page doesn't move when the scroll bar comes and goes.
 - Website pictures of the home screen and Free Practice retaken.
 
 ## v4.94.0 · Home screen: Songs and Free Practice tabs, songs as tiles
+
+*19 Nov 2026*
 
 - Home screen: **Songs** and **Free Practice** are tabs at the top. Free Practice opens under them, so Songs takes you straight back. The orange Free Practice button has gone.
 - The songs show as **tiles** (title, artist, key, tags), or as the **list** with every detail. Tiles sort A to Z, by artist, by key or by last changed. The choice is kept.
@@ -470,6 +605,8 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.93.0 · Edit words & chords: a song opens as the sheet, with Save and Discard
 
+*19 Nov 2026*
+
 - A song now opens as the sheet to play from, the whole width of the window, without the editor. **✎ Edit words & chords** (at the top, or F2, or Edit → Edit Words and Chords) shows the words and chords beside the sheet, and **Done** puts them away. The Write tab, Tidy chords and Edit chords on the sheet come with editing.
 - **Save** and **Discard** appear beside "Not saved" whenever anything is unsaved, editing or not. A tempo, picking pattern or other song setting changed while playing waits for Save the same way as the words. Discard (after asking) takes the song back to how it was last saved.
 - New songs, pasted and imported songs open ready to change. To have every song open that way, tick Settings → Opening a song.
@@ -478,10 +615,14 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 
 ## v4.92.1 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - Music stand on a laptop, or an iPad on its side: a song with a long line or two was shown in one column over more pages, with half the screen empty. Now it uses two columns and wraps only those long lines (the chords stay over their words), on no more pages than one column would need. On an upright iPad it is still one column of whole lines.
 - Music stand: the tap hint no longer sits on top of the page dots.
 
 ## v4.92.0 · Minor updates: fixes and small changes
+
+*18 Nov 2026*
 
 - The feature list gives the Music stand its own section, "Read from a tablet", instead of mixing it with printing and playing together. Printing is now "Stage copies to print".
 - The Perform page starts with a "Which one?" table that compares the Music stand (your own tablet), the Session screen (the room's TV) and the Stage copy (paper). Each has its own heading, and each heading links to the other two.
@@ -489,6 +630,8 @@ Version 5 follows a review of the code, both apps' screens and the website. The 
 - WRITING.md: "Which to use at a gig".
 
 ## v4.91.0 · Music stand: a guide the first time, a menu in the corner, jump between songs
+
+*18 Nov 2026*
 
 The Music stand made easier to find your way in and out of, and to use with setlists. Web player and desktop.
 
@@ -502,6 +645,8 @@ The Music stand made easier to find your way in and out of, and to use with setl
 
 ## v4.90.1 · Minor updates: fixes and small changes
 
+*18 Nov 2026*
+
 - **Website pictures.** The Free Practice picture had been taken with the first-visit slides open in front of it: the picture script now closes them. New pictures, on the Practise and Perform pages:
   - one-minute changes with Count by listening on (`site/img/one-minute.webp`)
   - the Music stand on an iPad on its side (`site/img/music-stand.webp`)
@@ -509,6 +654,8 @@ The Music stand made easier to find your way in and out of, and to use with setl
 - **Music stand:** the chord shapes go in a row across the top on a wide screen too, so the words have the whole width. On an iPad on its side, Danny Boy's two verses now sit side by side on one page instead of turning a page after the first.
 
 ## v4.90.0 · Setlists in the web player, synced with the desktop app
+
+*19 Nov 2026*
 
 **Setlists in the web player**, so an iPad can read a set in your own order with Music stand. Same format and folder as the desktop app.
 
@@ -519,6 +666,8 @@ The Music stand made easier to find your way in and out of, and to use with setl
 - **Desktop:** nothing changes; its setlist files are written as before (the format is now one shared file, `src/setlist-text.js`).
 
 ## v4.89.0 · Music stand: read songs from a tablet on a stand, a page at a time
+
+*18 Nov 2026*
 
 **Music stand**: a new way to read songs yourself, from an iPad (or a laptop) on a music stand. It uses the Session screen's machinery, which was made for a TV across a room: there, each song is made as big as fits, so the text changed size from song to song (18 to 46px on an iPad) and long songs were squeezed into three narrow columns.
 
@@ -533,12 +682,16 @@ The Music stand made easier to find your way in and out of, and to use with setl
 
 ## v4.88.1 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 Web player and desktop: two count-in faults.
 
 - **Web player: Play had no count-in when you'd tapped a line.** Play plays from the line you last tapped, and tapping the sheet (to scroll, or the first line of words) selects a line, so Play then started straight in with no count-in. Starting again from the top had one, which is why it seemed to come and go. Play now always counts in, from any line, as the desktop app does, and karaoke started from a line does too. A restart in the middle of a song (changing a setting while it plays) still carries straight on.
 - **Desktop and web: the sung first note was late.** A song's first note to sing (`first_note`) is meant to sound with the first click of the count-in; it sounded with the last one. The player now plays everything in time order.
 
 ## v4.88.0 · Free Practice hands-free: one-minute changes with beeps, strums counted by listening
+
+*19 Nov 2026*
 
 Free Practice reviewed for practising with your hands on the instrument, where you can't press anything. Desktop and web player alike.
 
@@ -555,6 +708,8 @@ Free Practice reviewed for practising with your hands on the instrument, where y
 - **Mac:** the app says why it asks for the microphone (Count by listening).
 
 ## v4.87.0 · Free Practice redesigned: Today's practice, Getting started, pictures
+
+*17 Nov 2026*
 
 Free Practice has a new home screen, a cleaner exercise screen and instructions in pictures. The 40 exercises, your progress, your routines and your settings are unchanged. Desktop and web player alike.
 
@@ -573,6 +728,8 @@ The website's Free Practice picture (`site/img/practice.webp`) shows the old scr
 
 ## v4.86.3 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 From a review of the code. Nothing changes in how the app looks.
 
 - **Desktop: a file dropped on the window can't replace the app.** Dropping a file (a PDF, a web page) on the window, or a link inside a page, could take the window off the app's own page: an unsaved song would have gone, and the new page would have had the app's access to your files. Windows now stay on the app's pages; web links open in the browser.
@@ -582,16 +739,22 @@ From a review of the code. Nothing changes in how the app looks.
 
 ## v4.86.2 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - **Desktop: the preview breaks long lines to fit it**, in "Chords above" and "In columns". A song written with a verse on one long line ran off the right of the preview, so it scrolled sideways. The preview now fits the lines again when you resize it or change the text size. PDFs and printing are unchanged: they already split lines to fit the page.
 - **Web player: "In columns" breaks long lines to fit** too, as "Chords above" already did.
 
 ## v4.86.1 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 - **Web player: long lines wrap on a phone again.** If the display settings kept on the device didn't include a layout (as could happen, and did in the UI review), long lines ran off the right of the sheet instead of wrapping: The Wild Rover showed it. The settings kept on a device are now filled in from the defaults and checked.
 - **`@playwright/test` is out of the app's dependencies** (it would have been packed into the installer); the UI review uses the Playwright in `tools/node_modules`.
 - **For maintainers:** `npm run ui-review` works on a computer without Playwright's own browser (it uses Edge or Chrome, as `npm run site-pictures` does); it answers "You have unsaved changes" itself (Discard), which had left the Learn and Picking pictures showing the wrong song; and each section can be run on its own.
 
 ## v4.86.0 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 Polish from the UI review (C5, D3, D4, W1, W2, W4, A2, A3, L9, part of E4).
 
@@ -607,6 +770,8 @@ Polish from the UI review (C5, D3, D4, W1, W2, W4, A2, A3, L9, part of E4).
 
 ## v4.85.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 Where settings live (UI review L5, L6, L7, L8).
 
 - **Each group of settings on Display and Export says what it's for:** "· this song" or "· all songs", in its name. Before, you had to point at each control to find out. Left-handed, Hide common and Easy to read, which are for every song, have a group of their own ("For every song") instead of sitting among this song's settings.
@@ -617,6 +782,8 @@ Where settings live (UI review L5, L6, L7, L8).
 
 ## v4.84.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 The desktop app: one of each (UI review L1, L3, L4, C3, D2).
 
 - **Chord, Heading, Strum, Bar line and Tune buttons on Write → Put in**, as the web player has: each writes the brackets at the cursor, with the cursor inside, so nobody has to hunt for [ ] and { } to start a song.
@@ -626,6 +793,8 @@ The desktop app: one of each (UI review L1, L3, L4, C3, D2).
 - **The top bar's button says Play** (then Pause, then Resume). It read "Play / Pause" until first pressed. Play and Stop stay on the Play and Picking tabs too.
 
 ## v4.83.0 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 The web player's library and phone layout (UI review C7, S7, E1, E2, E3, C2).
 
@@ -639,6 +808,8 @@ The web player's library and phone layout (UI review C7, S7, E1, E2, E3, C2).
 
 ## v4.82.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 One name for each thing (UI review C1, C4, C6, W3).
 
 - **Session screen** is its name everywhere: the desktop's Play tab and the web player both said "Group screen" on the button while the rest of the app, the guide and the website said Session screen.
@@ -649,6 +820,8 @@ One name for each thing (UI review C1, C4, C6, W3).
 - **For maintainers:** `AGENTS.md` has "The names we use"; a test keeps the retired names out and checks every "Tab → Button" in the app and the guide against the ribbon. The website's pictures show the old labels until `npm run site-pictures` is run again.
 
 ## v4.81.0 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 The simple view, sealed, and a shorter menu bar (UI review S3, S5, S6, S8, S9, L2).
 
@@ -661,6 +834,8 @@ The simple view, sealed, and a shorter menu bar (UI review S3, S5, S6, S8, S9, L
 
 ## v4.80.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 First of the changes from the UI review (`docs/ui-improvements.md`): the simple view, fixed.
 
 - **Ribbon groups no longer stay folded in the simple view:** the ribbon was fitted while every group was still there, so a group could sit folded behind a ▾ button with half the ribbon empty. It's now fitted again after the simple view hides things, and when a song brings a feature back.
@@ -671,28 +846,40 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.79.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - **Edit chords on the sheet is on the Write tab:** **Write → Edit chords → On the sheet** turns it on or off (the button stays pressed while it's on), in the simple view too. It has left the Display tab.
 - **Or right-click the sheet:** right-click the preview (desktop) or the sheet on the web Edit page for a small menu with **Edit chords on the sheet**, ticked when it's on. On a Stage copy, or with the chords shown as numbers, the menu says why it can't be used.
 - **The song guide (WRITING.md), the Features list and the website say so:** the Songs and Chord sheets pages describe it, and Chord sheets has a new picture (`site/img/chord-edit.webp`, a new `chord-edit` scene in `npm run site-pictures`).
 
 ## v4.78.4 · Minor updates: fixes and small changes
 
+*10 Nov 2026*
+
 - **`npm run site-pictures` needs less setting up.** Without Playwright's own browser downloaded, it uses the Microsoft Edge or Google Chrome already on the computer. Its two helpers (Playwright and pdf.js) can be kept in `tools/node_modules`, apart from the app's own packages.
 
 ## v4.78.3 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - **Display → Layout and tab:** **Tab look** sits beside the layout choice again, instead of below Edit chords on the sheet, where it covered the group's name.
 
 ## v4.78.2 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 - **`npm run site-pictures` works with newer pdf.js.** pdf.js 5 and later no longer open a PDF from its address alone, so the Stage, learn-sheet and gallery pictures stopped with a getDocument error. The website's pictures and gallery are retaken from v4.78.
 - **PDFs, pictures, fonts and sounds are marked as binary for git** (`.gitattributes`), so git never changes their line endings, which can spoil a PDF.
 
 ## v4.78.1 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - **`npm run site-check` builds the site first.** Some pages (Features, Instruments) are made by the build and not kept in git, so on a computer where the build hadn't been run, the check reported links to them as broken. Run on its own (`node tools/site-check.js`), it now says that the build is needed instead.
 
 ## v4.78.0 · Simple view: ukemusic starts simple, with more features to turn on
+
+*19 Nov 2026*
 
 ### A simple view for beginners
 - **ukemusic now starts simple for someone new.** It shows what you need to **play a song** and **add a song**: open, save, paste or import, key, capo, instrument, layout, chord diagrams, text size, play, karaoke, tempo, play from memory, Next chord?, PDF and print.
@@ -715,6 +902,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.77.0 · Edit chords on the sheet: drag a chord to move it
 
+*19 Nov 2026*
+
 ### Edit chords on the sheet (an option)
 - **Turn it on:**
   - **Desktop:** Display → **Edit chords on the sheet**.
@@ -730,6 +919,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 - **Not on a Stage copy, or with the chords shown as numbers,** because those aren't the song as written.
 
 ## v4.76.0 · Chords raised in the words; your club's logo on printed sheets
+
+*19 Nov 2026*
 
 ### For clubs: sheets that look like your songbook
 - **New layout: Chords raised in the words.** Each chord sits in bold, a little above the start of its word, with no brackets and no line of its own. It's as compact as Chords in the words, and the chords stand out more, as in many club songbooks.
@@ -751,6 +942,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.75.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 ### Desktop and web player: one copy of the shared parts
 - **Fixed: left-handed chord shapes on the web player's Group screen.** With Left-handed on, the song sheet's shapes were flipped but the Group screen's weren't. Now they are.
 - **Four parts that each app had its own copy of are now one copy, shared by both,** so they can't drift apart:
@@ -764,6 +957,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
   - The web player's downloaded and printed sheets stay plainer than the desktop's.
 
 ## v4.74.0 · Karaoke the same in both apps, with the chord now and next
+
+*19 Nov 2026*
 
 ### The Session screen follows the music
 - **The line being played lights up** on the Session screen (pale yellow), and the page turns to it by itself.
@@ -790,6 +985,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.73.0 · Karaoke full screen, with words sized to the screen
 
+*19 Nov 2026*
+
 ### Big screens for a club
 - **Karaoke has a full screen button** (⛶, or press F). The words fill the whole screen, and the bar slides away when the mouse is still; move the mouse to bring it back. Esc leaves full screen first, then closes karaoke.
 - **Karaoke words are sized to the screen.** They're bigger on a TV, smaller on a phone, and resize when the window does. A− and A+ now make them relatively smaller or bigger, and that's kept. A size you'd set before is carried over.
@@ -799,6 +996,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
   - Your choice is kept for next time.
 
 ## v4.72.0 · Real guitar recordings for the guitar and baritone
+
+*19 Nov 2026*
 
 ### A real guitar to play along with
 - **The guitar plays real recordings now:** 18 notes, from the low E up to C6, of a Spanish classical (nylon-string) guitar from FreePats. Before, it had only the app's own steel or nylon sound. Real guitar is the new default. Anyone on Steel strings, the old default, moves to it once; anything chosen since is kept. Steel and nylon strings are still there: Play → Sound, or Settings → Playback → Guitar sound.
@@ -814,6 +1013,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.71.0 · Easy to read: a setting for a clearer font
 
+*9 Nov 2026*
+
 ### Easy to read text
 - **New setting: Easy to read.** It puts song sheets, Stage copies and the Session screen in **Atkinson Hyperlegible**, a typeface the Braille Institute made for readers with low vision. Letters that are easily confused are easy to tell apart: I, l and 1; O and 0; b and d. That helps at arm's length on a music stand, or on a tablet under stage lights.
   - **Desktop:** Display → Text → **Easy to read**, beside Usual.
@@ -823,6 +1024,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 - **The fonts are free,** under the SIL Open Font License. The licences are in `src/fonts/` and in the third-party notices.
 
 ## v4.70.0 · Stage copies: Auto picks the layout
+
+*19 Nov 2026*
 
 ### Stage copies: chords above on screen
 - **Auto is the new default for Stage copies:** the chords go above the words on screen, which is easiest to read on a phone or tablet at a gig. When printed, they go in the words, which takes the fewest pages. If you had Compact, the old default, you're moved to Auto once: printing is the same, and the screen now has the chords above. A layout chosen since is kept, and so is a song's own.
@@ -838,6 +1041,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 - Stage copies stay black on white: that's what makes them easy to read at a gig and copy cleanly.
 
 ## v4.69.0 · Web player: the built-in songs always there beside yours
+
+*19 Nov 2026*
 
 ### Built-in songs and your own, together (web player)
 - **The built-in songs are always there, beside your own.** Before, the web player showed the public-domain songs only until you had songs of your own:
@@ -855,10 +1060,14 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.68.2 · Minor updates: fixes and small changes
 
+*7 Nov 2026*
+
 ### The beginner songs, in time
 - **The six beginner songs play in time with their tunes.** They'd come in without chord lengths, so playback gave every chord one bar. Drunken Sailor gained an extra bar at "Early in the morning", which, with its slow practice tempo, made it plod. Each chord now has its length: Drunken Sailor is 120 with G and Am sharing that last bar, and an accented strum. The Saints have their classic 16 bars, and Oh! Susanna, Buffalo Gals, Down by the Riverside and Auld Lang Syne follow their tunes too. The tempos are livelier (Buffalo Gals, Oh! Susanna and the Saints 100; Down by the Riverside 104). Use the tempo control to slow down while learning.
 
 ## v4.68.1 · Minor updates: fixes and small changes
+
+*7 Nov 2026*
 
 ### The installers build again
 - **The v4.67.0 installers didn't build:** the Windows build stopped at its tests. Windows checks the files out with Windows line endings (`\r\n`), and three of the newest tests (4.66–4.68) compared file contents as if they had Unix ones (`\n`). The tests now read files the same way on any system. The Mac and Linux builds were fine.
@@ -868,6 +1077,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 - **GitHub Actions:** checkout, setup-node and upload-artifact move to their current versions, which run on Node 24. GitHub has deprecated Node 20, and the builds were showing warnings.
 
 ## v4.68.0 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 ### Features, with more colour
 - **The home page shows the features as eight cards,** with headings that say what you get:
@@ -888,6 +1099,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.67.0 · Six beginner songs, also as ChordPro files
 
+*7 Nov 2026*
+
 ### Six beginner songs
 - **The Public Domain Songs library has six new beginner songs, in teaching order:**
   - Buffalo Gals (C, G7)
@@ -904,6 +1117,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.66.0 · Paste from a website in the web player; a Features page
 
+*19 Nov 2026*
+
 ### Any chord sheet from the web
 - **The website and README lead with what most people do: paste a chord sheet from a website.** New headline: "Any chord sheet from the web, ready to play along, learn and practise." Under the buttons: free and open source, works offline, no account, no adverts.
 - **"Your songs" is now "Add songs"** in the website's menu. Its page, **Add songs from the web**, starts with pasting from a website in four steps. Then come the other ways in: your club's songbook, difficult sheets and PDFs (with the AI prompts), the songs to start with, and writing your own.
@@ -917,6 +1132,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.65.0 · Minor updates: fixes and small changes
 
+*7 Nov 2026*
+
 ### Default, or the song's own instrument
 - **The Instrument menu now starts with Default (Uke), Default (Low G), Default (Baritone) or Default (Guitar)**, naming your instrument. It means the song follows yours. The other choices are the song's own instrument, saved with it. Before, the menu showed your instrument in both cases, so you couldn't tell them apart. You couldn't choose your own instrument for a song either, or switch a song back to following yours from the ribbon.
 - **The public-domain songs show Default (…)**: they're for whatever you play. Amazing Grace had been saved as baritone by mistake; it follows yours again.
@@ -924,6 +1141,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 - The labels are short so the menu doesn't get wider: "Default (Low G)" rather than "Default (Low G Uke)".
 
 ## v4.64.0 · Left-handed in the web player; an Instruments page on the website
+
+*6 Nov 2026*
 
 ### Ukulele, baritone or guitar, left- or right-handed
 - **The website's home page and the README now say it up front**: for ukulele, baritone ukulele and guitar, left- or right-handed. Both link to a new page, **Ukulele, baritone or guitar** (`instruments.html`). It explains the four instruments, choosing yours, songs with their own instrument, song sheets, playback and exports, Free Practice, and left-handed diagrams.
@@ -935,6 +1154,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 - **The website's Bring your songs page** explains which prompt to use, the menu and what comes back. It links straight to them at `songs.html#ai-prompts`, as the README does.
 
 ## v4.63.0 · ChordPro: bar lines, songbook marks and bold or italic words come and go
+
+*6 Nov 2026*
 
 ### ChordPro export: closer to what other apps understand
 - **Bar lines** (`| C | G D | % |`) go out as a ChordPro chord grid, a cell for each beat: `| C . . . | G . D . | % |`. Chord lengths come across exactly (`| D:3 A:1 |` is `| D . . A |`), with the line's label and `(x2)`. Before, they went out as a line of text.
@@ -951,6 +1172,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.62.0 · Web player: your instrument for every song
 
+*6 Nov 2026*
+
 ### Your instrument in the web player
 - **Under Your songs there's now Your instrument**, and on your first visit the web player asks what you play. Songs that don't have an instrument of their own use it, new songs are made for it, and Free Practice opened from Your songs is for it.
 
@@ -958,6 +1181,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 - **The Free Practice page** says it follows your instrument (ukulele with high or low G, baritone ukulele or guitar) and mentions the Chords by key sheet. "Is it only for ukulele?" has a fuller answer, and the README says the same.
 
 ## v4.61.0 · Free Practice: chords by key, and progressions from memory
+
+*19 Nov 2026*
 
 ### Chords by key, to print
 - **Free Practice → Chords & changes → Chords by key, to print**: two pages made for your instrument (and left-handed, if you've set that).
@@ -975,6 +1200,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.60.0 · Free Practice follows your instrument, baritone and guitar too
 
+*19 Nov 2026*
+
 ### Free Practice for your instrument
 - **Free Practice now uses your instrument**: the one in Settings → All songs, or the open song's if you come from a song. Before, it kept the instrument it was first opened with, so most people only ever had standard ukulele. All 39 exercises work on ukulele, ukulele with low G, baritone ukulele and guitar: chord shapes, the fretboard, scales, tunes and the backing all follow the instrument.
 - **Instrument / tuning** in an exercise tries another instrument until you close Free Practice; the exercise starts again for it.
@@ -985,12 +1212,16 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.59.0 · ukemusic asks what you play, the first time
 
+*19 Nov 2026*
+
 ### Your instrument
 - **The first time ukemusic starts, it asks what you play**: ukulele (soprano, concert or tenor), ukulele with low G, baritone ukulele or guitar. Then it asks where to keep your songs, as before.
 - **Settings → All songs starts with Your instrument.** It's the default for every song that hasn't been given an instrument of its own.
 - **A new song is made for your instrument, and keeps it.** If you change the default later, songs you've already made stay as they are. A song saved as a new song, or written out with a picking pattern, keeps the instrument of the song it came from. A folder of ChordPro files is imported for your instrument.
 
 ## v4.58.0 · Right-click menus
+
+*6 Nov 2026*
 
 ### Right-click menus
 - **Right-click wherever you can type** (the song, your notes, a song's details, Settings) for **Undo, Redo, Cut, Copy, Paste and Select all**. A misspelt word in your notes or details shows spelling suggestions and **Add to dictionary**. Right-click text you've selected in the preview to **Copy** it.
@@ -1004,12 +1235,16 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.57.0 · A song's settings are kept when you Save
 
+*19 Nov 2026*
+
 ### A song's settings are saved with the song
 - **Changing the instrument, tempo, time, key shift, the song's details or any of its settings now counts as an unsaved change**, the same as changing its words. The badge says **Unsaved changes**, **Save** keeps them, and closing the song or the app asks **Save, Discard or Cancel**. Before, these changes were written into the song straight away, so closing never asked and it looked as if they hadn't been kept.
 - **Save version** and **Remove version** still keep the version at once.
 - **A new song you haven't saved yet keeps its own settings.** Choosing an instrument (or tempo, or a ribbon setting) for it used to change the default for all songs; now it goes with the song when you save it. The defaults are in Settings → All songs, which still saves as you change them.
 
 ## v4.56.0 · Paste from a website, with help from an AI chat
+
+*4 Nov 2026*
 
 ### Help from an AI chat, in more places
 - **File → Paste from website** has a second prompt, **Copy AI prompt: ready to practise**: as well as putting a sheet into ukemusic's format, it asks the AI to give each chord its length (so playback follows the recording), name the parts the same way each time, suggest strums for your level, and list what to check by ear and how to practise the hard bits. It takes the sheet you've pasted in the window or, if that's empty, the song that's open, with its title.
@@ -1024,6 +1259,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 - Every picture on the website and in the gallery is retaken from the app as it is now (`npm run site-pictures`), and the gallery has the Two-page Stage PDF.
 
 ## v4.55.0 · Strum patterns on one line; songs try to fit one page
+
+*4 Nov 2026*
 
 ### The one-line strum box for every song
 - **Strum patterns are shown on one line by default**: the time, arrows, letters and the pattern's name, and now **the tempo** on the song's first pattern (`3/4  120 bpm  ↓ · ↓ ↑ ↓ ↑  D>-DUDU  Waltz`). The info boxes, with the count under the arrows, are still in Display → Strum patterns → Show as, and in Settings.
@@ -1043,6 +1280,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.54.0 · Minor updates: fixes and small changes
 
+*2 Nov 2026*
+
 ### Three PDFs to choose from: Chord sheet, Stage, Two-page Stage
 - **The Export box now has three separate choices at the top**: the **Chord sheet PDF** (your style set, for printing), the **Stage PDF** (big and bold, for playing from) and the **Two-page Stage PDF** (for a music stand). The Stage PDF used to come with the chord sheet PDF every time; now you tick the ones you want. The web page (under More formats) still comes as both copies.
 - If you'd saved "Make these my usual" with the chord sheet PDF ticked, the Stage PDF stays ticked too, as before. Until you choose, the chord sheet and Stage PDFs are ticked.
@@ -1055,6 +1294,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 - A song too long for two pages even then takes a third page, rather than going smaller (the export message says so, and suggests chords in the words or a smaller size on the ribbon).
 
 ## v4.53.0 · Minor updates: fixes and small changes
+
+*2 Nov 2026*
 
 ### Tidier ribbon buttons
 - Ribbon buttons size to their text with a small minimum, wrap longer labels, and align icons and controls at the top. Dropdowns keep the room their choices need.
@@ -1073,6 +1314,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.52.0 · Minor updates: fixes and small changes
 
+*30 Oct 2026*
+
 ### Compact Stage copies by default
 - **Compact** (the chords in the words, the fewest pages) is now the Stage format for every song, unless you choose another. Settings from before this version move to Compact once; choose Clear, Brackets or Heavy again in Settings → Export, or for one song in Export → Stage, and it's kept. Compact is first in the lists.
 
@@ -1086,6 +1329,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 - The home page heading has no stray "C" over "songs".
 
 ## v4.51.0 · A clearer song page in the web player; safer saving
+
+*30 Oct 2026*
 
 ### A clearer song workspace
 - The web song sheet opens with the words visible. Introductory chord shapes, tune notation and rhythm sit in an optional Song overview; the stopped player is compact on a phone.
@@ -1101,6 +1346,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 - The Group screen previews its song queue. Download includes Print / Save PDF, and editing provides optional insertion-button help while preserving the editing position when returning from Preview.
 
 ## v4.50.0 · Free Practice easier to start and come back to; your practice kept
+
+*30 Oct 2026*
 
 ### Free Practice: easier to start and return to
 - Exercises open straight away. Optional **Help** contains instructions and a goal for that exercise only, with a **Close help** button that stays visible on a phone.
@@ -1127,6 +1374,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.49.1 · Minor updates: fixes and small changes
 
+*29 Oct 2026*
+
 ### Learn sheets for songs that change key
 - A `{key: G}` above the song's first chord is the key the song is in, not a key change (a song with `{key: G}` before verse 1 and `{key: A}` before verse 3 was said to be in D).
 - The chords are listed in each key: "The chords in G", then "After the key change: the chords in A". A chord that comes in both (E7) is listed in both, with what it does in each: in G it leads into A, the new key.
@@ -1136,6 +1385,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 
 ## v4.49.0 · Key changes in songs
 
+*29 Oct 2026*
+
 ### Key changes
 - **`{key: A}`** on a line of its own: the song changes key there ("Folsom Prison Blues" moves from G up to A). The sheet shows a small **Key change: A** mark; karaoke says it as it comes; changing the key you play in, or rewriting the song in another key, moves it too; ChordPro saves it as `{key: A}` mid-song, and a second `{key}` in a ChordPro file comes in as a key change.
 - **Learn counts the chords after a key change in the new key**, so a verse a tone up is still the same verse (one pattern to learn, and the learn sheet says so: "Verse 3 is Verse 1's chords, up a tone"). The chords on the learn sheet are numbered in the key they come in, and its key reads "G major, then A major (Verse 3)". The song's key is guessed from the part before the change (a song half in G and half in A was being called D).
@@ -1144,6 +1395,8 @@ First of the changes from the UI review (`docs/ui-improvements.md`): the simple 
 - Fixed: a `{melody}` or `{pick}` line inside a verse no longer splits it into separate parts in Learn.
 
 ## v4.48.0 · Eight more chord progressions recognised; sync through Dropbox
+
+*29 Oct 2026*
 
 ### Learn: more of the chord patterns players know
 - **Eight standard progressions added**, so Learn, the learn sheet and Chord patterns name them: **Eight Days a Week** (I – II7 – IV – I), the **garage-rock riff** (I – IV – V – IV: "Wild Thing", "Twist and Shout"), **Pachelbel's Canon** (I – V – vi – iii – IV – I – IV – V: "Streets of London"), **Salty Dog** (VI7 – II7 – V7 – I: "Sweet Georgia Brown"), the **minor four** (I – IV – iv – I), **Creep** (I – III – IV – iv), **minor rock** (i – VI – VII – i) and **Watchtower** (i – VII – VI – VII).
@@ -1163,6 +1416,8 @@ The web player can keep its songs in the desktop app's own songs folder, in Drop
 
 ## v4.46.0 · The words colour in as they're sung; the shapes drill in order
 
+*28 Oct 2026*
+
 ### Playing beside the editor
 - **The words being sung colour in word by word**, in the desktop preview and now in the web player too. Before, a coloured band swept across the line's whole box, so a line that wraps onto two rows (a long line, or Chords in the words) filled both rows at once. Now each word is coloured as it's begun, along the first row and on into the second, as you read it.
 
@@ -1171,6 +1426,8 @@ The web player can keep its songs in the desktop app's own songs folder, in Drop
 
 
 ## v4.45.0 · The web player keeps and edits your songs
+
+*28 Oct 2026*
 
 ### The web player: write and keep your songs on a phone or tablet
 The web player (ukemusic in the browser: iPad, iPhone, Android, or any computer) now keeps your songs on the device and lets you write and change them, not just play them.
@@ -1186,6 +1443,8 @@ The web player (ukemusic in the browser: iPad, iPhone, Android, or any computer)
 - **Phone and tablet…** in the library (beside Export every song…): **Save songs for the web player…** (every song in one file, as before, when the button had gone missing) and **Bring in songs from the web player…**: choose the web player's backup and see the songs written or changed there, each with a tick box. New songs are added; changed songs are updated, keeping the earlier version in the song's history and a line in its notes. A song that's only different because it changed on the computer since is left alone.
 
 ## v4.44.0 · Pick: fingerpick a song, with five patterns and a pick sheet
+
+*28 Oct 2026*
 
 ### Pick: fingerpick a song instead of strumming
 A new **Pick** tab. The chords stay; your right hand picks a pattern instead of strumming.
@@ -1218,6 +1477,8 @@ A new **Pick** tab. The chords stay; your right hand picks a pattern instead of 
 
 ## v4.43.0 · Fingerstyle: picking from a song's tab
 
+*19 Nov 2026*
+
 ### Fingerstyle: learning tab
 - **Learn → Picking…** (and **Learn → Picking in steps** in the web player) learns a song's tab in layers, each step played in karaoke:
   1. **The chords, strummed:** each bar of tab played as the chord shape it sits in, so your fretting hand learns the changes first.
@@ -1233,6 +1494,8 @@ A new **Pick** tab. The chords stay; your right hand picks a pattern instead of 
 - **Learn → The changes…** is now **Changes…**, so the Learn tab still fits on one row.
 
 ## v4.42.0 · Learn in the web player
+
+*27 Oct 2026*
 
 ### Learn in the web player
 The web player has a **Learn** button beside Karaoke, with the same analysis as the desktop app:
@@ -1258,6 +1521,8 @@ Trouble spots, exporting learn sheets and the Exports tab stay in the desktop ap
 - How Learn works moved to `how-learn-works.html`; the song guide, ChordPro, How Learn works and What's new are linked from every page's footer. On a phone, the menu is a row under the name.
 
 ## v4.41.0 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 ### Learn sheets, checked against eight songs
 We made learn sheets for eight songs (four traditional, four from a songbook) and checked every part against the song. These are the fixes.
@@ -1290,12 +1555,18 @@ We made learn sheets for eight songs (four traditional, four from a songbook) an
 - Chord diagrams that reach the 4th fret line up with the rest.
 
 ## v4.40.5 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 - **The Exports tab lists the learn sheets**, under *Learn sheets*: look at them there, open them, and see "old" on one made before the song last changed. **Delete all** and **Delete old ones** include them; your trouble spots are never deleted.
 
 ## v4.40.4 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 - **Learn sheets from Export:** Export → More formats has **Learn sheet (PDF and web page)**. Tick it and Export makes the song's learn sheet too, in its learn folder; with *every saved key* ticked, one for each key. **Library → Export every song…** does it for the whole library in one go.
 
 ## v4.40.3 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 ### The learn sheet takes the best of Chord patterns
 - It starts with **the chords and how they feel**: each shape with its number and what it does ("home", "tension (wants to go home)", "the sad home", "rock / Celtic colour"), home first, then IV and V, then the minors, then the ones from outside the key.
@@ -1306,6 +1577,8 @@ We made learn sheets for eight songs (four traditional, four from a songbook) an
 
 ## v4.40.2 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 ### The learn sheet's chord map: words, patterns where they are, and what's really new
 - **The words as cues:** each row of the chord map starts with the first words of its line ("Baby love, my baby love…"), so you can find your place and tie the chords to the singing. A part that comes more than once says whether it has **the same words each time** (learn them once) or **new words each time**.
 - **Named patterns where they happen:** the bars of a familiar progression are shaded and numbered ①②, with a line under the part: "① Circle: Em Am D G (back to the start), vi ii V I, in the line “tell me, what did I do…”. Each chord a fourth up from the last, round to home." Each pattern is explained the first time and just named after that, so you learn the names as you go.
@@ -1314,11 +1587,15 @@ We made learn sheets for eight songs (four traditional, four from a songbook) an
 - **Chord patterns** shows the same: each named pattern with its chords and the line it's in (explained once), "the same words / new words each time", "= the start of C" on a part that's only a bit of another, and a line at the top saying which parts aren't really new.
 
 ## v4.40.1 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 - Fixed: Learn made its own guess at the key instead of using the one the app shows, and could get it wrong: Baby Love (in G) was called C major, and moved to C it came out as a learn sheet "in F" with the wrong numbers. The learn sheet, the numbers, playing from memory, the circle, the quiz and **Chord patterns** now all use the song's key (Info → Written in, or the app's guess shown in the status bar), moved with the chords. Chord patterns also follows the key you've moved the song to with − and + (it used to show the written chords).
 - **Circle:** turned so the song's home chord is at the top, ringed, with "Key of G" in the middle and the key's chords numbered round it (IV to the left, V to the right, ii vi iii inside). It used to have C at the top whatever the key, a circle with no start.
 - Fixed: the status bar's key ignored the key set in Info → Written in and always showed the guess from the chords.
 
 ## v4.40.0 · Learn: the circle of fifths, Next chord? and trouble spots
+
+*19 Nov 2026*
 
 ### Learn: understand it, test yourself, fix the hard bits
 - **Circle:** the circle of fifths with the song's chords lit, the key's family shaded and arrows for how the song moves, with plain notes: which chords are outside the family, and each change with its numbers ("G7 → C (V7 → I), 4 times: one step anticlockwise and home").
@@ -1328,6 +1605,8 @@ We made learn sheets for eight songs (four traditional, four from a songbook) an
 - The Learn tab's labels are shorter so it all fits: From memory, Next chord?, Trouble, Shapes, Numbers, Play it, Circle, Patterns.
 
 ## v4.39.0 · Learn: play from memory, the changes, numbers on the sheet, a learn sheet
+
+*19 Nov 2026*
 
 ### Learn: get a song into your head and your fingers
 A new **Learn** tab, from the research on how musicians memorise: recalling a song beats reading it again, and fingers, ears and understanding all help.
@@ -1340,6 +1619,8 @@ A new **Learn** tab, from the research on how musicians memorise: recalling a so
 
 ## v4.38.0 · Minor updates: fixes and small changes
 
+*26 Oct 2026*
+
 ### Chords in the words, with their timing
 - **Words templates:** a line where every letter is a dot and the chords sit in brackets at their letter (`[Dm:2]······· [F:1][G:1]····`). Paste the words on the line underneath and Tidy fills them in, every chord on its syllable however long it's written.
 - **Tidy chords above words** understands chords written with strum marks and lengths (`Dm↓:2`), and several run together (`F:1G:1`) go in at the same place, in order. Chords landing on the same spot used to come out in reverse order.
@@ -1351,10 +1632,14 @@ A new **Learn** tab, from the research on how musicians memorise: recalling a so
 
 ## v4.37.0 · Minor updates: fixes and small changes
 
+*23 Oct 2026*
+
 ### Web player
 - **No more hidden settings in the web player.** The row above the song used to scroll sideways, which a mouse can't do. Now the row holds the everyday ones (Key, Capo, Plays, Strum and Text) and **More** opens the rest: Time, Feel, Sheet, Shapes, Common, Look and the Stage options. On a phone the row is just Key and Capo, with More beside the song's title. More stays open or closed as you left it.
 
 ## v4.36.0 · Web player: strum, time and feel
+
+*23 Oct 2026*
 
 From feedback on Reddit.
 
@@ -1380,6 +1665,8 @@ From feedback on Reddit.
 
 ## v4.35.0 · Session screen: songs on a TV for the room
 
+*23 Oct 2026*
+
 ### The Session screen, for playing together
 - **Play → Session** (the Session screen) puts the song on one screen for a group to play from (a club night on the TV or projector): the whole song, as big as it will go, laid out for you so nobody scrolls.
   - Verses, choruses and the rest are arranged in one, two or three columns and never split across them; ukemusic picks the largest text that fits (at least 18px).
@@ -1392,6 +1679,8 @@ From feedback on Reddit.
 - **The web player has it too:** Session beside Karaoke, full screen, going through the songs as listed (so search first for tonight's songs). Works on a laptop plugged into a TV, or a tablet.
 
 ## v4.34.0 · Songbook marks in songs; import ChordPro files
+
+*19 Nov 2026*
 
 ### Club songbooks
 - **Songbook marks are part of the song format,** as the North Shore Ukulele Circle writes them, and show on the sheet as written:
@@ -1417,6 +1706,8 @@ From feedback on Reddit.
 
 ## v4.33.1 · A public project: the website, the web version and public-domain songs
 
+*22 Oct 2026*
+
 ### Ready for a public repository
 - **No copyrighted words anywhere in the app, the guide or the tests.** Examples now use Oh! Susanna, Clementine and other public-domain songs, or words written for the test.
 - **The Public Domain Songs library** (`public domain songs/`) is part of the project.
@@ -1432,6 +1723,8 @@ From feedback on Reddit.
 - `.gitignore` keeps your songs, exports, history and working files out of the repository; MIT `LICENSE` added.
 
 ## v4.33.0 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 ### Clearer for a beginner (from the review: U1–U9)
 - **One name per action**, the same in the menus, the ribbon and the hints:
@@ -1456,6 +1749,8 @@ From feedback on Reddit.
 
 ## v4.32.0 · Exports know when they're out of date
 
+*19 Nov 2026*
+
 ### Printed output (from the review: B8, P1–P5)
 - **Exports know when they're out of date.** "Old" on the Exports tab now also means made by an earlier version of ukemusic, made before the look changed (style, Stage format, layout, section names, diagrams), or named after the song's old name, not just made before the song changed. Point at "old" to see why. After an update, Export every song brings everything up to date, including the Stage PDFs made by 4.28.
 - **Renaming a song offers to tidy the old exports** still named after its old name.
@@ -1466,6 +1761,8 @@ From feedback on Reddit.
 - **Fewer half-empty pages on Stage copies:** only short parts are kept whole on a page.
 
 ## v4.31.0 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 ### Protecting your songs and settings (from the review, REVIEW.md B1–B9)
 - **Undo works after a pause.** The editor rebuilt itself 0.3 seconds after every edit to reapply its colours, which threw the undo history away (Ctrl+Z after a pause did nothing). The colours now change without a rebuild. Opening another song starts a fresh undo history, so Undo can never bring back the song you had open before.
@@ -1480,6 +1777,8 @@ From feedback on Reddit.
 
 ## v4.30.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 ### Stage copies: choruses
 - **Every chorus is printed in full** unless you choose otherwise. 4.29 shortened repeats by default.
 - **Settings → Stage copies → Repeated choruses** is the explicit choice: "Print every chorus in full" (the default) or "Don't repeat: print it once, then 'Chorus — as before'". A song can have its own (This song).
@@ -1487,6 +1786,8 @@ From feedback on Reddit.
 - **Stage copies have their own Settings section:** format, repeated choruses, shrink to fit, font and size, gig folder.
 
 ## v4.29.0 · Stage copies in four formats
+
+*19 Nov 2026*
 
 ### Stage formats (Stage copies for a gig or practice at home)
 - 4.28's squeezed Stage look is gone: printed, it was readable but not scannable. Your Stage style is put back as it was.
@@ -1504,12 +1805,16 @@ From feedback on Reddit.
 
 ## v4.28.0 · Minor updates: fixes and small changes
 
+*By 22 Oct 2026*
+
 ### Stage copies on fewer pages
 - **Chords in the words** on Stage copies use an ordinary bold font (Segoe UI or Arial) instead of the fixed-width one. Nothing has to line up in that layout, and the fixed-width font made almost every line wrap. Lines are closer (1.45 instead of 1.7) and the white-on-black chords are slimmer. Baby Love's Stage copy goes from two pages to one at full size. Chords above the words keep the fixed-width font, which they need.
 - **Shrink to fit** (Settings → Stage: shrink to fit fewer pages, on by default): a Stage PDF that runs onto another page is printed again a little smaller, no smaller than 14px, and kept smaller only if that saves a page (Let It Be: 3 pages to 2).
 - Your Stage style (styles/stage.css) is updated for this; if you edited those lines yourself, they're left alone.
 
 ## v4.27.0 · ChordPro: a song's details come and go
+
+*19 Nov 2026*
 
 ### ChordPro tab: nothing from a ChordPro file is lost
 - A new **ChordPro** tab beside Notes lists every ChordPro field the song has: {title}, {subtitle}, {artist}, {composer}, {lyricist}, {arranger}, {album}, {year}, {copyright}, {key}, {capo}, {tempo}, {time}, {duration}, {sorttitle}, plus any {meta: …} or {x_…} fields, and the file's other lines (# comments, {textfont}, {columns}, {new_page}…).
@@ -1521,10 +1826,14 @@ From feedback on Reddit.
 
 ## v4.26.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - **Section names: Default.** Export → Section names now has **Default**, which follows Settings (it shows which: "Default (Show)"), plus Show, Small and Hide for this song only. The general setting is back in Settings → Section names, as the default for every song. Choosing Default takes the song's own choice away.
 - Fixed: a heading line with a stray space after it ("[[Chorus]] ") wasn't treated as the start of a section, so Small and Hide missed it (the first Chorus in Mull of Kintyre).
 
 ## v4.25.0 · Libraries: more than one songs library, and packs to share
+
+*19 Nov 2026*
 
 ### Libraries (as in Calibre)
 - A **library** is a folder of songs with its own setlists and archive. Your songs folder is your first library. The **library button** at the top left of Your songs (and **File → Library**) lists your libraries with their song counts: click one to switch.
@@ -1542,6 +1851,8 @@ From feedback on Reddit.
 
 ## v4.24.0 · The song, part by part, with part names written in
 
+*19 Nov 2026*
+
 ### Chord patterns: with the words, and better part names
 - Each part shows **how it goes**: the chords over the words, the first time it's sung, with the numbers beside each chord. A chord in brackets, like (G), is still sounding from the line before.
 - **The song, part by part**: each step of the route shows its first words ("B Verse — I come from Alabama…"), and each part says where it **comes** — click one to go there in the song.
@@ -1557,6 +1868,8 @@ From feedback on Reddit.
 
 ## v4.23.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 ### Chord patterns that make sense of real songs
 - The song is split into its parts at **blank lines** as well as [[headings]], so songs without headings (most pasted ones) come out as verses and choruses, not one long block.
 - Parts with the same chords share a letter, even when one goes round once and another twice. Unlabelled parts are named from how they behave: the same opening words every time is the **chorus**, new words with the same chords is a **verse**, a part heard once is the **intro**, **ending** or **bridge**. Songs without words still split, by their chords.
@@ -1566,6 +1879,8 @@ From feedback on Reddit.
 - A guessed key now prefers the chord the song starts and ends on (I Can See Clearly Now is in D, not G).
 
 ## v4.22.0 · Exports list: out-of-date exports, gig and setlist folders
+
+*19 Nov 2026*
 
 ### Exports tab (Song, Info, Links, Exports, Notes)
 - Every file exported for the song, by folder (Song, saved keys, Stage, Lyrics), with when it was made and **how**: the style set or Stage style, the key, paper size, section names.
@@ -1585,6 +1900,8 @@ From feedback on Reddit.
 
 ## v4.21.0 · Chord progressions explained; archived songs; export every song
 
+*19 Nov 2026*
+
 ### Chord patterns (Write → Chord patterns, or Song → Chord Patterns…)
 - The song's chords as numbers in its key (**I IV V**, **vi** for the minor six…), with what each one does (home, away, tension, the sad home).
 - Each section's progression, line by line (a line played twice straight off shows as ×2), with the chord names under it.
@@ -1603,6 +1920,8 @@ From feedback on Reddit.
 
 ## v4.20.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 ### Your songs (the home page)
 - Just **New song** beside the heading. Paste from a website and Import a file are on the song page (File tab); with no song open, **Paste from website** starts a new song. Songs for the web… has gone from here.
 - **Practice** and **Settings** are at the top right. **Settings now opens from Your songs** (it was opening behind it).
@@ -1615,6 +1934,8 @@ From feedback on Reddit.
 - **Play → Voice ▾** (and Settings → Playback), each on or off: **Count in out loud** ("one, two, three, four"; in 6/8 "one, two"), **Say what's next** ("Chorus", "Verse 2", about a bar ahead), **Say the next chord** ("G seven", "F sharp minor", just before it changes; with a capo, the shapes you play). Uses your computer's own voice. Nothing talks over the count-in, and a chord that would come late is left out.
 
 ## v4.19.0 · Stage look: big, clear copies to play from
+
+*19 Nov 2026*
 
 ### Stage is a style of its own
 - Every **Stage** copy (exports, stage songbooks, View → Look: Stage) now uses the **Stage style** (styles/stage.css), whatever style set your song copies use. So you can make Songbook copies and still get the usual Stage copies, without switching back and forth.
@@ -1640,6 +1961,8 @@ From feedback on Reddit.
 
 ## v4.18.0 · Swing and shuffle
 
+*19 Nov 2026*
+
 ### Swing
 - **Play → Feel**: Auto, Straight, Light swing, Swing, Shuffle (for this song, or all songs in Settings → Playback). Swung, the beats stay where they are and each in-between strum (the "&") comes a little late (58%, 62% or 67% of the way), so the strum goes long-short; the tempo and bar lengths don't change, and the strokes on the beat lean a little harder.
 - **Auto** (the default) gives the Island strum a light swing and plays everything else straight.
@@ -1654,6 +1977,8 @@ From feedback on Reddit.
 
 ## v4.17.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 ### Section names: Show, Small or Hide (fewer pages)
 - **Export → Section names** (also in Settings, and per song under This song's settings): **Show** as before, **Small**, or **Hide**. Hidden, "Verse 1", "Chorus" and so on are left out and the sections are just a line apart, so a song prints on fewer pages; a long test song went from 4 pages to 3.
 - A heading with nothing under it, such as a lone "Chorus" telling you to play it again, is a cue: it **always stays** (smaller), so you still know what to play. "[[Chorus]] x2" on a line of its own shows as before.
@@ -1661,10 +1986,14 @@ From feedback on Reddit.
 
 ## v4.16.2 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - **Strum boxes are back to their 4.16.0 size.**
 - **Plain strum patterns** (View → Strum patterns: Plain) are now bold, in the words' colour, and bigger than the words: 1.2 × by default. **View → Plain strums** (As the words, Bigger, Large, Extra large) changes this; it's kept in the style set as `--plain-strum-scale`. Your style sets are updated the first time 4.16.2 starts.
 
 ## v4.16.1 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 - **×** at the right of the tabs now **closes the song** (as File → Close). The **⌄** beside it hides the tools; press it again (it turns to ⌃), or click any tab, to show them.
 - Strum boxes were made bigger here (View → Strum size); 4.16.2 puts them back and makes the plain strum patterns bigger instead.
@@ -1672,6 +2001,8 @@ From feedback on Reddit.
 - View: the Tab look menu sits with the Sheet tools, so View fits on one row again.
 
 ## v4.16.0 · Style sets: choose and edit the look
+
+*19 Nov 2026*
 
 ### Style sets
 - **View → Style set** picks the look of every song: **Classic** (as before), **Big and clear** (large, dark text, big diagrams), **Songbook** (warm paper, serif headings, boxed chord diagrams) and **Ink saver** (black only, for black-and-white printing). The preview, exports and PDFs all follow it.
@@ -1692,11 +2023,15 @@ From feedback on Reddit.
 
 ## v4.15.1 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 ### Tempo, time and key: one place each
 - **Tempo and time** are set on **This song** only. **Info** shows them as a fact ("80 bpm · 3/4") with a **Change on This song** button that takes you there.
 - Info's **Key** is now **Written in** (the key the song is written in, used for the key name and capo hints). It is no longer repeated in the song settings box.
 
 ## v4.15.0 · Stage copies, and songs for the web version
+
+*19 Nov 2026*
 
 ### More of the look lives in style.css
 - **Stage** is now a section of **style.css**, used for the "(stage)" PDFs and web pages, stage songbooks and the lyrics' stage versions. Its font, size and colour are `--stage-font`, `--stage-size` and `--stage-color` at the top of style.css; Settings → Export changes the font and size there.
@@ -1713,12 +2048,16 @@ From feedback on Reddit.
 
 ## v4.14.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 ### Help → About
 - **About** (Settings tab → Help, or the menu Help → About ukemusic) shows the version and thanks everything ukemusic uses, with its licence and a link: the FreePats ukulele recordings (CC0), the chord shapes from chords-db (MIT), the editor (CodeMirror, MIT), ini (ISC), Electron, and the public-domain starter songs and practice tunes. The web version has the same page, listing what it uses.
 - THIRD_PARTY_NOTICES.md now has the licence texts for the editor and ini as well.
 - Links open in your web browser.
 
 ## v4.13.0 · Export everything at once; bold and italic words; tab styles
+
+*19 Nov 2026*
 
 ### Exporting
 - **Export now** opens one more step, the export list, with **everything ticked**: the chord sheet as a PDF, a web page, Markdown and ChordPro, and the lyrics as a PDF, text and a web page. Untick what you don't need this time, then Export. (Choose… and the Print style list are gone.)
@@ -1744,6 +2083,8 @@ From feedback on Reddit.
 
 ## v4.12.0 · Practice: 39 exercises in 7 categories
 
+*19 Nov 2026*
+
 ### Practice is now its own section
 - **Practice opens on a menu**: categories on the left (Warm-ups & finger work, Chords & changes, Strumming & rhythm, Fingerpicking, Scales & melody, Noodling & creativity, My routine), and a card for each exercise with a **difficulty badge** (Beginner, Improver, Intermediate), its aim, and when you last did it, at what tempo. A card opens the trainer, already set up; **← All exercises** (or Esc) goes back.
 - **39 exercises**. Everything that was there before, plus:
@@ -1758,6 +2099,8 @@ From feedback on Reddit.
 - The help (? How this works) has a section for each kind of exercise.
 
 ## v4.11.0 · Minor updates: fixes and small changes
+
+*19 Nov 2026*
 
 ### Tidier tabs and clearer names
 - The song's tabs are **Song · Info · Notes** (Details is now Info). A song always opens on the **Song** tab; the "show notes when opening" setting is gone.
@@ -1776,6 +2119,8 @@ From feedback on Reddit.
 
 ## v4.10.0 · Play along in the editor: the chord, the strum and the next shapes
 
+*19 Nov 2026*
+
 ### Play in the editor, closer to karaoke
 - **Play** (in the editor) shows a band above the preview while it plays:
   - the chord now, big;
@@ -1788,6 +2133,8 @@ From feedback on Reddit.
 
 ## v4.9.0 · Karaoke shows the chord shapes
 
+*19 Nov 2026*
+
 ### Karaoke: chord shapes
 - A column on the right of the karaoke view shows the chord diagrams: **now** (big), **next** and **then**. "Next" and "then" are the next two *different* chords, so a chord repeated over several bars doesn't fill the list. Before playing, the first chord is shown.
 - Tab and N.C. bars are named rather than drawn. Left-handed diagrams follow the setting.
@@ -1796,6 +2143,8 @@ From feedback on Reddit.
 
 ## v4.8.1 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 ### Finger exercises: clearer picture
 - **The next note is blue** (dashed), so it stands apart from the red note to play now. A key under the fretboard explains the colours: red = play now, blue = next, faint red = finger still down, arrow = the string to pluck.
 - **A drawn fretting hand** above the neck, with knuckles numbered 1–4. The finger in use reaches down to its string, fingers still down stay down, and the others hover. The hand slides when the position moves up the neck.
@@ -1803,6 +2152,8 @@ From feedback on Reddit.
 - **? How this works** (and "How does this work?" under the picture): a pop-up explaining the picture, the colours, both hands, the tab, how to practise and the sound options, with short sections for the other trainers. It opens by itself the first time you open the finger exercises.
 
 ## v4.8.0 · Finger exercises: the spider walk, on an animated fretboard
+
+*19 Nov 2026*
 
 ### Practice → Finger exercises (the spider walk)
 - A fourth Practice mode for the fretting hand: one finger per fret, string by string. It's also called the spider crawl, finger walking, the chromatic walk, the 1-2-3-4 exercise or the moonwalker.
@@ -1827,6 +2178,8 @@ From feedback on Reddit.
 
 ## v4.7.0 · Practice: strum trainer, 12-bar blues and chord changes
 
+*19 Nov 2026*
+
 ### Practice
 A **Practice** window, opened from the library or **Play → Practice…**. It works without a song open. Three trainers share one set of controls and one display.
 
@@ -1839,6 +2192,8 @@ A **Practice** window, opened from the library or **Play → Practice…**. It w
 
 ## v4.6.0 · Chords shorter than a bar, and N.C. pauses
 
+*19 Nov 2026*
+
 ### Chords shorter than a bar, and pauses
 - **`[Em:2]`**: Em for 2 beats, shown **Em:2**. Any number of beats works (`[C:1]`, `[C:3]`, `[C:6]`).
 - **A plain chord after a short one fills the rest of the bar**: `[Em:2]gone for[Am]ever` is Em then Am, 2 beats each.
@@ -1849,6 +2204,8 @@ A **Practice** window, opened from the library or **Play → Practice…**. It w
 - The How to write guide has new sections: Chords shorter than a bar, and Pauses: no chord.
 
 ## v4.5.0 · Shorthand: repeats, bar lines and named strums
+
+*19 Nov 2026*
 
 ### Writing shorthand
 - **`[C x3]`**: C for three bars, shown **C×3**. The same as `[C][][]`.
@@ -1878,6 +2235,8 @@ A **Practice** window, opened from the library or **Play → Practice…**. It w
 - **Write → How to write** (or F1) opens a guide to everything you can type, with examples. The same guide is `WRITING.md` in the app folder.
 
 ## v4.4.0 · View and Export tabs; saved keys in setlists
+
+*19 Nov 2026*
 
 ### Tabs: View and Export
 - Tabs are now **File · Write · This song · View · Export · Play · Settings**.
@@ -1916,6 +2275,8 @@ A **Practice** window, opened from the library or **Play → Practice…**. It w
 
 ## v4.3.0 · Song details: artist, year, tags and more, searchable
 
+*19 Nov 2026*
+
 ### Song details: fields, not notes
 - A **Details** tab beside Song and Notes holds the song's facts as proper fields, kept in song.ini:
   - **About the song**: Artist, Year, Written by, Album, Source (website, book, teacher…), Tags, Difficulty (beginner / intermediate / advanced).
@@ -1928,6 +2289,8 @@ A **Practice** window, opened from the library or **Play → Practice…**. It w
 - **Starter songs** now come with artist, year and tags. Starters added by 4.0 get them filled in once.
 
 ## v4.2.0 · Strum patterns in boxes, with the count; time changes in a song
+
+*19 Nov 2026*
 
 ### Strum info boxes
 Strumming carries a ukulele song (it makes up for the small range of notes and gives the rhythm its bounce), so a `{strum pattern}` now gets an info box on the sheet instead of a small grey line:
@@ -1959,6 +2322,8 @@ More styles can be added in one place (`src/strum-box.js`).
 - 238 unit tests (new: strum boxes, counts, names, time changes in playback and karaoke); end-to-end checks for the styles and time changes.
 
 ## v4.1.0 · Low-G ukulele, setlists and songbooks, practice loops
+
+*19 Nov 2026*
 
 ### Low-G ukulele
 - New instrument **Ukulele (low G)** (This song → Instrument, or Settings for new songs): concert or tenor ukulele with the G string an octave lower.
@@ -2001,6 +2366,8 @@ More styles can be added in one place (`src/strum-box.js`).
 - 231 unit tests (new: low G, chord shapes, setlists, section playback, artist/tags); new end-to-end phase `v41`.
 
 ## v4.0.0 · A new look: a song library home screen and ribbon tabs
+
+*19 Nov 2026*
 
 A new layout, made for someone opening ukemusic for the first time.
 
@@ -2057,6 +2424,8 @@ A new layout, made for someone opening ukemusic for the first time.
 
 ## v3.2.0 · Strum library: country, rock, blues and funk
 
+*19 Nov 2026*
+
 ### Strum library: country, rock, blues and funk
 - Five new patterns:
   - **Rock push (3-3-2)**
@@ -2082,6 +2451,8 @@ A new layout, made for someone opening ukemusic for the first time.
 
 ## v3.1.0 · Guess the key
 
+*19 Nov 2026*
+
 ### Guess the key
 - New **Song** menu → **Guess the Key…** (Ctrl+K). A pop-up names the song's most likely key and says how sure it is (very likely / fairly likely / a guess). It explains why:
   - which chords belong to the key, and which come from outside it;
@@ -2102,6 +2473,8 @@ A new layout, made for someone opening ukemusic for the first time.
 - 208 unit tests. End-to-end: new key phase (pop-up opened from the real menu command); 194 checks in all.
 
 ## v3.0.0 · Baritone and guitar, as well as ukulele
+
+*19 Nov 2026*
 
 ukemusic is still a ukulele app first, but the same songs now work for the **baritone ukulele** and the **guitar**. Full description: **INSTRUMENTS.md**.
 
@@ -2141,6 +2514,8 @@ ukemusic is still a ukulele app first, but the same songs now work for the **bar
 
 ## v2.18.0 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 ### Karaoke: tab notes light up as they're played
 - In the karaoke view, each note in a tab block lights up as it's picked, and notes already played turn blue. The strip at the top names the note (e.g. C5), or several notes if they're played together.
 - Timing matches playback exactly: both use the same bar count and note times from `src/tab.js`.
@@ -2152,6 +2527,8 @@ ukemusic is still a ukulele app first, but the same songs now work for the **bar
 - 186 unit tests. End-to-end: tab notes light in order and the strip names them; 157 checks in all.
 
 ## v2.17.0 · Tablature
+
+*19 Nov 2026*
 
 ### Tablature
 Tab stays as readable text in the song (```tab blocks). The app now also reads it into a model of strings, frets and pitches, and uses that to check, display, transpose and play it. New `src/tab.js`.
@@ -2173,6 +2550,8 @@ Tab stays as readable text in the song (```tab blocks). The app now also reads i
 
 ## v2.16.0 · Settings in a full window, in plain English
 
+*19 Nov 2026*
+
 ### Settings: full window, easier to follow
 - Settings now fill the window. The **This song / All songs** tabs and Close stay at the top however far you scroll; a list of sections on the left jumps to each one (and shows where you are); **↑ Top** appears once you scroll down; **Esc** closes.
 - Reorganised by what each setting affects: Songs folder · Instrument and chord diagrams · How the chord sheet looks · Fonts, colours and printing · Playback and karaoke · App appearance.
@@ -2191,6 +2570,8 @@ Tab stays as readable text in the song (```tab blocks). The app now also reads i
 
 ## v2.15.0 · Karaoke
 
+*19 Nov 2026*
+
 ### Karaoke view
 - New **🎤 Karaoke** button next to Play. It plays the song with the words filling the window: several lines at once, so you can see what came before and what's next; the current line is lit and kept about a third of the way down.
 - Chords sit above the words they go with. A line under each chord's words lengthens as that chord's bar plays; finished words turn blue.
@@ -2206,6 +2587,8 @@ Tab stays as readable text in the song (```tab blocks). The app now also reads i
 - 163 unit tests (new `test/karaoke.test.js`). End-to-end: new karaoke phase; 131 checks in all.
 
 ## v2.14.0 · Default strum (Simple, Island or your own) and accents
+
+*19 Nov 2026*
 
 ### Strum when the song has none
 - New setting, Settings → All songs → Playback: **Strum when the song has no {pattern}**:
@@ -2226,6 +2609,8 @@ Tab stays as readable text in the song (```tab blocks). The app now also reads i
 - 157 unit tests (new: simple/island/custom default strum, accents). End-to-end: hollow-body render, default strum saved and offered per song.
 
 ## v2.13.0 · Settings for all songs, and for one song
+
+*19 Nov 2026*
 
 ### Labels at the start of a line
 - `[[Label]]` followed by anything on the same line prints the label **in bold** at the start of that line, e.g. `[[Intro:]] [Am] [F] [D]` or `[[Chorus]] [C]Lost and gone…`. Nothing is moved or guessed: a `[[Label]]` on a line of its own is still a section heading, and you make the line breaks yourself.
@@ -2252,6 +2637,8 @@ Tab stays as readable text in the song (```tab blocks). The app now also reads i
 
 ## v2.12.0 · Print styles: Standard and Stage
 
+*19 Nov 2026*
+
 ### Print styles
 - **Print style** in the Export dialog: **Standard** (your stylesheet) or **Stage** — for reading off a music stand at a gig, printed on a black-and-white printer. The choice is remembered as the default.
 - Stage: everything black (lyrics, chords, strum patterns, headings, diagram lines, page header/footer), bold, in a sturdy monospace font — Consolas by default, 18px. Font and size are in Settings → Export. Applies to chord-sheet and lyrics PDFs and HTML.
@@ -2268,11 +2655,15 @@ Tab stays as readable text in the song (```tab blocks). The app now also reads i
 
 ## v2.11.1 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 ### Fixes
 - Chords separated by single spaces ran together: `[C] [F] [C]` printed as `CFC` (in the preview, HTML, PDF and Markdown). The minimum gap between chords was only applied when a chord had been pushed right by a longer name; it now always applies. Present since v2.6; it affected every chords-only/instrumental line, including those made by the chord-sheet converter.
 - PDFs no longer leave pages half empty: only short sections (up to 60% of a page) are kept on one page; longer sections can break between lines (a chord line always stays with its lyric line, and a heading stays with what follows). Baby Love: 3 pages → 2.
 
 ## v2.11.0 · ChordPro import and export; chords spelt for the key
+
+*19 Nov 2026*
 
 ### ChordPro import and export
 - **Import**: Paste chord sheet… and Import Text File recognise ChordPro automatically (and `.cho .chordpro .chopro .crd .pro` files). `{title}` becomes the suggested song name; `{key}`, `{tempo}` and `{time}` become the song's settings; artist, capo etc. are added to the notes; verse/chorus/bridge sections become `[[headings]]` (unlabelled verses are numbered); `{chorus}` repeats, tabs, grids, `[|]` bar lines and `{comment: Strum …}` patterns are converted; `[*annotations]`, `[N.C.]` and `{define}` are dropped (and listed).
@@ -2289,6 +2680,8 @@ Tab stays as readable text in the song (```tab blocks). The app now also reads i
 - New `test/keys.test.js` (11) and `test/chordpro.test.js` (7). 128 unit tests. End-to-end: 96 checks across all features.
 
 ## v2.10.0 · 540-chord libraries for ukulele and baritone
+
+*19 Nov 2026*
 
 ### Chord library: 28 → 540 chords per instrument
 - Soprano/concert/tenor and baritone libraries now cover 12 roots × 45 chord types: 6ths, 7ths, maj7, m7, m7b5, dim7, aug, sus2/4, add9, 9ths, 11ths, 13ths and altered chords (7b9, 7#9, alt…).
@@ -2307,6 +2700,8 @@ Tab stays as readable text in the song (```tab blocks). The app now also reads i
 - Every fingering in both libraries (1,080) is verified in `test/chord-library.test.js`; new `test/chord-names.test.js`. 110 unit tests. End-to-end: a 21-chord song renders real diagrams for every chord on both instruments.
 
 ## v2.9.0 · Paste a chord sheet and convert it
+
+*19 Nov 2026*
 
 ### Chord sheets (chords above the words)
 - **Paste chord sheet…** (toolbar, Edit menu, Ctrl+Shift+V): paste a song laid out with chords on the line above the lyrics and see it converted to `[C]hord` format as you type. Insert at the cursor or replace the song (wrapped in START/END MUSIC).
@@ -2328,6 +2723,8 @@ Tab stays as readable text in the song (```tab blocks). The app now also reads i
 - New `test/chord-sheet.test.js` (11), plus lyrics and playback additions: 100 unit tests. End-to-end: 71 checks.
 
 ## v2.8.0 · Versions in other keys, PDF export, strum playback
+
+*19 Nov 2026*
 
 ### Transposed versions
 - **Save key as version…**: pick any chord in the song and what it should become ("C becomes F"); the app works out the shift (+5) and shows every chord change before saving. No need to know the song's key.
@@ -2365,6 +2762,8 @@ Tab stays as readable text in the song (```tab blocks). The app now also reads i
 - End-to-end run of the real app (54 checks) covering versions, notes, all export formats incl. PDF page layout, and playback.
 
 ## v2.7.0 · Song library: a folder for each song
+
+*19 Nov 2026*
 
 ### Song Library
 
@@ -2410,6 +2809,8 @@ Tab stays as readable text in the song (```tab blocks). The app now also reads i
 
 ## v2.6.0 · Transpose; table layout
 
+*19 Nov 2026*
+
 ### New Features
 
 - **Transpose**: toolbar +/- buttons shift all chords up or down by semitones (range -11 to +11). Handles sharps, flats, slash chords, and complex suffixes. Transpose applies to preview and HTML export. Does not modify source text.
@@ -2447,8 +2848,12 @@ Tab stays as readable text in the song (```tab blocks). The app now also reads i
 
 ## v2.5.5 · Minor updates: fixes and small changes
 
+*19 Nov 2026*
+
 - Version bump, layout dropdown moved to General settings, font labels clarified.
 
 ## v2.5.0 · The first release
+
+*19 Nov 2026*
 
 - Initial release with parser, HTML/Markdown renderers, Electron UI, CodeMirror editor, live preview, fingering diagrams, tablature, INI config, editable stylesheet.

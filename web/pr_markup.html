@@ -15,6 +15,7 @@
         <span id="prToday" class="pr-today" title="Practice today, and how many days in a row"></span>
         <span id="prTimer" class="pr-timer" title="Time on this exercise" hidden>⏱ 0:00</span>
         <button id="prHelpButton" type="button" class="pr-icon-button" title="How this works, in pictures" aria-label="How this works"><span aria-hidden="true">?</span><span class="pr-wide-label"> How it works</span></button>
+        <button id="prSetupMic" type="button" class="pr-icon-button" data-feature="micSetup" aria-controls="prEarTest" aria-expanded="false" title="Test the microphone and check timing">Setup mic</button>
         <button id="prSettingsToggle" type="button" class="pr-icon-button" title="Chords, speed, sound and the other settings for this exercise" hidden aria-expanded="false" aria-controls="prControls"><span aria-hidden="true">⚙</span><span class="pr-wide-label" id="prSettingsLabel"> Settings</span></button>
         <button id="practiceClose" type="button" class="pr-icon-button" title="Close My Practice" aria-label="Close My Practice"><span aria-hidden="true">✕</span><span class="pr-wide-label"> Close</span></button>
       </div>
@@ -100,10 +101,12 @@
               <button type="button" id="prEarTestStart" class="primary">🎤 Start listening</button>
               <button type="button" id="prEarTestStop" disabled>Stop</button>
               <button type="button" id="prEarTestClear">Clear the list</button>
+              <button type="button" id="prSetupTiming" data-feature="micSetup" aria-controls="prDelayCheck" aria-expanded="false">Check timing</button>
             </div>
             <label class="pr-field pr-ear-for">Listen for these chords <input id="prEarTestChords" type="text" placeholder="such as C F (empty: any major, minor or 7th chord)" autocomplete="off" spellcheck="false"></label>
             <div id="prEarTestNow" class="pr-ear-now" aria-live="polite"><span class="pr-ear-chord">–</span><span id="prEarTestNote" class="muted">Press Start listening, then strum.</span></div>
             <ol id="prEarTestList" class="pr-ear-list"></ol>
+            <div id="prDelayHome"></div>
           </section>
         </div>
       </div>
@@ -373,12 +376,12 @@
               <div id="prSteps" class="k-steps pr-steps" aria-hidden="true"></div>
               <div id="prBeats" class="pr-beats" aria-hidden="true"></div>
             </div>
-            <div class="pr-area-heard">
+            <div id="prDelayExercise" class="pr-area-heard">
               <div id="prBeatHeard" class="pr-heard pr-beat-heard" hidden aria-live="polite"></div><!-- 5.3: Changes on the beat: the chord heard at each strum -->
               <div id="prRhythm" class="pr-heard pr-rhythm" hidden aria-live="polite"></div><!-- 5.5: your strum, heard: each stroke of the bar -->
               <!-- 5.4: the strum-along check, once a device: how late this device hears (speakers, Bluetooth, the microphone) -->
               <div id="prDelayCheck" class="pr-delay" hidden>
-                <h3>First, a 20-second timing check</h3>
+                <h3>20-second timing check</h3>
                 <p>Every device hears a little late (Bluetooth most of all), so the app needs to know by how much before it can say whether you're in time. You do this once on each device.</p>
                 <p><strong>Rest your hand on the strings so they don't ring, and chuck once on each silent beat 1.</strong> The clicks play on 2, 3 and 4: two bars to get ready, then six chucks.</p>
                 <p id="prDelayStatus" class="pr-delay-status" aria-live="polite"></p>

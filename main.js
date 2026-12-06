@@ -24,6 +24,7 @@ const {
   shell
 } = require('electron');
 const log = require('./src/logger');
+const SITE_URL = 'https://markbeachill.github.io/ukemusic/';
 
 // Tools such as the UI review (tools/ui-review) can run the app with a settings folder of its own,
 // so your own settings, songs folder and recent songs are left alone
@@ -455,7 +456,8 @@ function buildMenu() {
         {
           label: 'About ukemusic',
           click: () => sendMenuAction('about')
-        }
+        },
+        { label: 'ukemusic website', click: () => shell.openExternal(SITE_URL) }
       ]
     }
   ];
@@ -1357,6 +1359,8 @@ function registerIpc() {
       return { ok: false, current, message: 'Couldn’t check just now: are you online? You can also look on the website.', url: updates.DOWNLOAD_PAGE };
     }
   });
+
+  handle('help:userGuide', () => shell.openExternal(new URL('user-guide.html', SITE_URL).href));
 
   handle('shell:openExternal', async (_event, targetPath) => {
     const openPath = targetPath || await activeStylePath();

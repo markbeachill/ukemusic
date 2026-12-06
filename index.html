@@ -194,7 +194,7 @@
       .rib-label {
         text-align: center;
         font-size: 12px;
-        color: var(--muted);
+        color: var(--text);
         padding-bottom: 3px;
       }
 
@@ -1974,6 +1974,7 @@
 .practice-bar > button, .practice-bar > .pr-timer, .practice-bar > .pr-today { flex: none; }
 .practice-bar .k-spacer { flex: 1 1 0; min-width: 0; }
 .pr-routine-bar button { white-space: nowrap; flex: none; }
+.practice[data-view="player"] #prSetupMic { display: none; }
 .practice-bar .pr-icon-button { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; white-space: nowrap; }
 .practice[data-view="home"] #prTimer, .practice[data-view="home"] #prToday { display: none; }
 .pr-routine-bar { min-width: 0; flex: 0 100 auto; }
@@ -2198,6 +2199,7 @@
 @media (max-width: 760px) {
   .practice-bar { padding: 8px 10px; gap: 6px; }
   .practice-bar .pr-wide-label { display: none; }
+  .practice-bar #prSetupMic { font-size: 13px; }
   .practice-bar .pr-icon-button { min-width: 44px; min-height: 44px; justify-content: center; padding: 6px 10px; font-size: 18px; }
   .practice-bar .pr-title { font-size: 16px; }
   .pr-heading { flex: 1 1 0; }
@@ -2964,10 +2966,18 @@
             </div>
             <div class="rib-group" data-feature="writeEdit">
               <div class="rib-items">
-                <button id="undoButton" class="rib-button" type="button" data-icon="undo" title="Undo (Ctrl+Z)">Undo</button>
-                <button id="redoButton" class="rib-button" type="button" data-icon="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+                <div class="rib-col">
+                  <button id="undoButton" class="rib-small" type="button" data-icon="undo" title="Undo (Ctrl+Z)">Undo</button>
+                  <button id="redoButton" class="rib-small" type="button" data-icon="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+                </div>
               </div>
               <span class="rib-label">Edit</span>
+            </div>
+            <div class="rib-group" data-feature="aiHelper">
+              <div class="rib-items">
+                <button id="writeAiHelperButton" class="rib-button" type="button" data-icon="convert" title="Open AI Helper for this song and review replies from an AI chat">AI Helper</button>
+              </div>
+              <span class="rib-label">AI Helper</span>
             </div>
             <div class="rib-group" data-feature="writeHelp">
               <div class="rib-items">
@@ -4213,6 +4223,7 @@
         <span class="appbar-spacer"></span>
         <!-- 5.2: the library's folder and choices on a screen of their own, not at the top -->
         <button id="libLibraryButton" class="appbar-button" type="button" data-icon="folder" title="This library: its folder and songs; with all features, your other libraries, library packs and tools">Library</button>
+        <button id="libGuideButton" class="appbar-button" type="button" data-feature="userGuide" data-icon="help" title="Open the ukemusic user guide in your browser">Guide</button>
         <button id="libSettingsButton" class="appbar-button" type="button" data-icon="gear" title="Defaults for all songs">Settings</button>
         <button id="libBackButton" class="appbar-button" type="button" data-icon="back" title="Go back to the song you were working on" hidden>Back to song</button>
       </header>
@@ -4329,6 +4340,7 @@
       <form method="dialog" class="info-dialog-head"><h2 id="aboutTitle">About ukemusic</h2><button type="submit" class="primary">Close</button></form>
       <div class="info-dialog-body">
         <div id="aboutBody" class="about-body"></div>
+        <p><a href="https://markbeachill.github.io/ukemusic/" target="_blank" rel="noopener">ukemusic website</a></p>
         <!-- 5.2: Check for new versions (also Help → Check for New Versions…) -->
         <div id="aboutCheckRow" class="about-check-row">
           <button id="aboutCheckButton" type="button" title="Ask GitHub, where ukemusic is published, for the newest version">Check for new versions</button>
@@ -4981,6 +4993,7 @@
         <span id="prToday" class="pr-today" title="Practice today, and how many days in a row"></span>
         <span id="prTimer" class="pr-timer" title="Time on this exercise" hidden>⏱ 0:00</span>
         <button id="prHelpButton" type="button" class="pr-icon-button" title="How this works, in pictures" aria-label="How this works"><span aria-hidden="true">?</span><span class="pr-wide-label"> How it works</span></button>
+        <button id="prSetupMic" type="button" class="pr-icon-button" data-feature="micSetup" aria-controls="prEarTest" aria-expanded="false" title="Test the microphone and check timing">Setup mic</button>
         <button id="prSettingsToggle" type="button" class="pr-icon-button" title="Chords, speed, sound and the other settings for this exercise" hidden aria-expanded="false" aria-controls="prControls"><span aria-hidden="true">⚙</span><span class="pr-wide-label" id="prSettingsLabel"> Settings</span></button>
         <button id="practiceClose" type="button" class="pr-icon-button" title="Close My Practice" aria-label="Close My Practice"><span aria-hidden="true">✕</span><span class="pr-wide-label"> Close</span></button>
       </div>
@@ -5066,10 +5079,12 @@
               <button type="button" id="prEarTestStart" class="primary">🎤 Start listening</button>
               <button type="button" id="prEarTestStop" disabled>Stop</button>
               <button type="button" id="prEarTestClear">Clear the list</button>
+              <button type="button" id="prSetupTiming" data-feature="micSetup" aria-controls="prDelayCheck" aria-expanded="false">Check timing</button>
             </div>
             <label class="pr-field pr-ear-for">Listen for these chords <input id="prEarTestChords" type="text" placeholder="such as C F (empty: any major, minor or 7th chord)" autocomplete="off" spellcheck="false"></label>
             <div id="prEarTestNow" class="pr-ear-now" aria-live="polite"><span class="pr-ear-chord">–</span><span id="prEarTestNote" class="muted">Press Start listening, then strum.</span></div>
             <ol id="prEarTestList" class="pr-ear-list"></ol>
+            <div id="prDelayHome"></div>
           </section>
         </div>
       </div>
@@ -5339,12 +5354,12 @@
               <div id="prSteps" class="k-steps pr-steps" aria-hidden="true"></div>
               <div id="prBeats" class="pr-beats" aria-hidden="true"></div>
             </div>
-            <div class="pr-area-heard">
+            <div id="prDelayExercise" class="pr-area-heard">
               <div id="prBeatHeard" class="pr-heard pr-beat-heard" hidden aria-live="polite"></div><!-- 5.3: Changes on the beat: the chord heard at each strum -->
               <div id="prRhythm" class="pr-heard pr-rhythm" hidden aria-live="polite"></div><!-- 5.5: your strum, heard: each stroke of the bar -->
               <!-- 5.4: the strum-along check, once a device: how late this device hears (speakers, Bluetooth, the microphone) -->
               <div id="prDelayCheck" class="pr-delay" hidden>
-                <h3>First, a 20-second timing check</h3>
+                <h3>20-second timing check</h3>
                 <p>Every device hears a little late (Bluetooth most of all), so the app needs to know by how much before it can say whether you're in time. You do this once on each device.</p>
                 <p><strong>Rest your hand on the strings so they don't ring, and chuck once on each silent beat 1.</strong> The clicks play on 2, 3 and 4: two bars to get ready, then six chucks.</p>
                 <p id="prDelayStatus" class="pr-delay-status" aria-live="polite"></p>
@@ -5368,6 +5383,10 @@
         <div class="pr-slide-nav"><button type="button" id="prSlideBack">← Back</button><span id="prSlideDots" class="pr-slide-dots" aria-hidden="true"></span><button type="button" id="prSlideNext" class="primary" autofocus>Next →</button></div>
       </form>
     </dialog>
+
+
+
+
 
 
 
@@ -10896,7 +10915,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           if (!PL.EXERCISES.some((x) => x.id === exId)) return;
           pr.passage = null;   // 4.99.21: a song's passage is only for its plan step
           if (!reset) prSaveSettings();
-          prEarTestStop();
+          prEarTestShow(false);
           prCancelAttempt();
           prSessionEnd();
           pr.editItem = pr.routine ? null : item;   // 5.3: opened from My routine (its settings), or trying it out
@@ -11480,7 +11499,14 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
             else if (event.key === 'ArrowLeft') { event.preventDefault(); prSlide(pr.slide - 1); }
           });
           $p('prTourButton').addEventListener('click', () => prHelp());
-          $p('prEarTestButton').addEventListener('click', () => prEarTestShow($p('prEarTest').hidden));
+          for (const id of ['prSetupMic', 'prEarTestButton']) {
+            $p(id).addEventListener('click', () => prEarTestShow($p('prEarTest').hidden));
+          }
+          $p('prSetupTiming').addEventListener('click', () => {
+            prEarTestStop();
+            prDelayShow($p('prDelayCheck').hidden);
+            if (!$p('prDelayCheck').hidden) $p('prDelayStart').focus();
+          });
           $p('prEarTestStart').addEventListener('click', () => prEarTestStart());
           $p('prEarTestStop').addEventListener('click', () => prEarTestStop());
           $p('prEarTestClear').addEventListener('click', () => { $p('prEarTestList').replaceChildren(); pr.earTestCount = 0; });
@@ -11534,7 +11560,12 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           $p('prListen').addEventListener('change', () => { prListenSave(); prListenShow(); prShowClean(); prChanged(); });
           // 5.4: the timing check: offered at Start, and again from the settings or the listening box
           $p('prDelayStart').addEventListener('click', () => prDelayStart());
-          $p('prDelaySkip').addEventListener('click', () => { pr.delaySkipped = true; prDelayShow(false); if (pr.view === 'player' && prNeedsTiming()) prStart(); });
+          $p('prDelaySkip').addEventListener('click', () => {
+            prDelayShow(false);
+            if (pr.view === 'home') { $p('prSetupTiming').focus(); return; }
+            pr.delaySkipped = true;
+            if (prNeedsTiming()) prStart();
+          });
           $p('prDelayRedo').addEventListener('click', () => { if (player?.playing) prStop(); prDelayShow(true); });
           $p('prBeatHeard').addEventListener('click', (event) => { if (!event.target.closest?.('[data-delay-check]')) return; if (player?.playing) prStop(); prDelayShow(true); });
           $p('prBack').addEventListener('click', () => { if (pr.routine) prRoutineEnd(); else prShowHome(); });
@@ -12686,8 +12717,13 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         // { name (null if not sure), guess, score, next, notes, at }.
         async function prEarStart({ listenFor = null } = {}) {
           prEarStop();
+          const request = pr.earRequest;
           if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser can’t use the microphone.');
           const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+          if (request !== pr.earRequest) {
+            for (const track of stream.getTracks()) track.stop();
+            throw new Error('Microphone setup cancelled.');
+          }
           const Ctx = window.AudioContext || window.webkitAudioContext;
           const ctx = new Ctx();
           const analyser = ctx.createAnalyser();
@@ -12747,6 +12783,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           return inst.shapesFrom && inst.shapesFrom === prInstrument() ? (Number(inst.soundShift) || 0) : 0;
         }
         function prEarStop() {
+          pr.earRequest = (pr.earRequest || 0) + 1;
           const ear = pr.ear;
           if (!ear) return;
           pr.ear = null;
@@ -13039,8 +13076,16 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           return player.position() - (performance.now() - perfMs) / 1000;
         }
         function prDelayShow(open) {
+          clearTimeout(pr.delayResume);
           if (!open) prDelayCancel();
-          $p('prDelayCheck').hidden = !open;
+          const inSetup = pr.view === 'home';
+          const panel = $p('prDelayCheck');
+          const home = $p('prDelayHome');
+          if (open && inSetup) home.append(panel);
+          else if (panel.parentElement === home) $p('prDelayExercise').append(panel);
+          panel.hidden = !open;
+          $p('prSetupTiming').setAttribute('aria-expanded', String(open && inSetup));
+          $p('prDelaySkip').textContent = inSetup ? 'Close timing check' : 'Not now';
           if (open) {
             $p('prDelayStatus').textContent = prDelay() ? `Now: ${prDelay().ms} ms late, measured ${prDelay().date || 'before'}.` : '';
             $p('prDelayStart').disabled = false;
@@ -13053,7 +13098,7 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           if (!c) return;
           c.cancelled = true;
           pr.delayCheck = null;
-          if (player?.playing) player.stop();
+          player?.stop();
           prEarStop();
         }
         async function prDelayStart() {
@@ -13071,12 +13116,13 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           let ear;
           try { ear = await prEarStart({ listenFor: CE.TEST_CHORDS }); }
           catch (error) {
+            if (pr.delayCheck !== check) return;
             pr.delayCheck = null;
             $p('prDelayStart').disabled = false;
             $p('prDelayStatus').textContent = `The microphone isn’t available (${String(error.message || error.name || error).slice(0, 90)}).`;
             return;
           }
-          if (check.cancelled) { prEarStop(); return; }
+          if (check.cancelled) { if (pr.ear === ear) prEarStop(); return; }
           $p('prDelayStatus').textContent = 'Get ready: two bars of clicks, then chuck on each silent beat 1.';
           ear.onStrum = (_n, at) => {
             if (pr.delayCheck !== check || !player?.playing) return;
@@ -13106,28 +13152,38 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           }
           const ms = Math.round(result.delay * 1000);
           prDelaySave({ ms, spread: Math.round(result.spread * 1000), date: todayKey() });
-          $p('prDelayStatus').textContent = `This device hears ${ms} ms late. Saved on this device: starting the exercise.`;
-          setTimeout(() => { $p('prDelayCheck').hidden = true; if (pr.view === 'player' && prNeedsTiming()) prStart(); }, 1500);
+          $p('prDelayStatus').textContent = `This device hears ${ms} ms late. Timing saved on this device.`;
+          if (pr.view === 'player') pr.delayResume = setTimeout(() => { prDelayShow(false); if (pr.view === 'player' && prNeedsTiming()) prStart(); }, 1500);
         }
         // ── 5.1: Test the chord listener (the foot of the home screen) ──
         // Each strum, listed with the chord heard: to see whether the microphone hears your chords
         function prEarTestShow(open) {
           $p('prEarTest').hidden = !open;
-          $p('prEarTestButton').setAttribute('aria-expanded', String(open));
+          for (const id of ['prSetupMic', 'prEarTestButton']) $p(id).setAttribute('aria-expanded', String(open));
+          if (!open && $p('prDelayCheck').parentElement === $p('prDelayHome')) prDelayShow(false);
           if (open) { $p('prEarTest').scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); $p('prEarTestStart').focus(); } else prEarTestStop();
         }
         async function prEarTestStart() {
-          if (pr.oneMinute?.running) return;
+          if (pr.oneMinute?.running || pr.earTestRequest) return;
+          if ($p('prDelayCheck').parentElement === $p('prDelayHome')) prDelayShow(false);
           const shift = prSoundShift();
           const typed = $p('prEarTestChords').value.split(/[\s,]+/).filter((c) => CE.isKnownChord(c));
           const listenFor = typed.length ? typed.map((c) => CE.shiftChord(c, shift)) : CE.TEST_CHORDS;
           $p('prEarTestNote').textContent = 'Asking for the microphone…';
+          const request = {};
+          pr.earTestRequest = request;
+          $p('prEarTestStart').disabled = true;
           let ear;
           try { ear = await prEarStart({ listenFor }); }
           catch (error) {
+            if (pr.earTestRequest !== request) return;
+            pr.earTestRequest = null;
+            $p('prEarTestStart').disabled = false;
             $p('prEarTestNote').textContent = `The microphone isn’t available (${String(error.message || error.name || error).slice(0, 90)}).`;
             return;
           }
+          if (pr.earTestRequest !== request) { if (pr.ear === ear) prEarStop(); return; }
+          pr.earTestRequest = null;
           pr.earTest = ear;
           pr.earTestCount = pr.earTestCount || 0;
           $p('prEarTestStart').disabled = true;
@@ -13158,8 +13214,9 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
           };
         }
         function prEarTestStop() {
-          if (!pr.earTest) return;
-          if (pr.ear === pr.earTest) prEarStop();
+          if (!pr.earTest && !pr.earTestRequest) return;
+          if (pr.earTestRequest || pr.ear === pr.earTest) prEarStop();
+          pr.earTestRequest = null;
           pr.earTest = null;
           $p('prEarTestStart').disabled = false;
           $p('prEarTestStop').disabled = true;
@@ -13379,7 +13436,8 @@ The [F]curly brackets at the top set the [C]tempo, time and strum: D down, U up.
         }
         function closePractice() {
           prKeepAwake(false);
-          prEarTestStop();
+          prEarTestShow(false);
+          prDelayShow(false);
           prSaveSettings();
           pr.sessionInstrument = null; // next time: your instrument again
           prCancelAttempt();
@@ -13495,6 +13553,10 @@ function showTab(tab) {
         document.getElementById('tabChordPro').addEventListener('click', () => showTab('chordpro'));
         document.getElementById('tabPractice').addEventListener('click', () => showTab('plan'));
         document.getElementById('tabAiHelper').addEventListener('click', () => showTab('aihelper'));
+        document.getElementById('writeAiHelperButton').addEventListener('click', () => {
+          showTab('aihelper');
+          document.getElementById('tabAiHelper').focus();
+        });
 
         // 4.98: reading, the song's column can be hidden so the sheet has the width. Click the open
         // tab (or Hide) to hide it; any tab shows it again. Kept between songs; until you choose, it
@@ -15752,6 +15814,7 @@ function showTab(tab) {
           if (!libraryScreen.open) libraryScreen.showModal();
         }
         const fromLibraryScreen = (fn) => () => { libraryScreen.close(); fn(); };
+        document.getElementById('libGuideButton').addEventListener('click', () => window.ukemusic.openUserGuide());
         document.getElementById('libLibraryButton').addEventListener('click', openLibraryScreen);
         document.getElementById('libScreenBack').addEventListener('click', () => libraryScreen.close());
         document.getElementById('libScreenInfo').addEventListener('click', fromLibraryScreen(() => openLibraryDialog('edit')));

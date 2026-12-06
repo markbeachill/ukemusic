@@ -4,6 +4,8 @@ A guide for anyone writing or editing songs. It covers everything you can type, 
 
 A song is plain text. Chords go in square brackets inside the words, and a few other kinds of brackets add sections, strums and repeats. ukemusic turns that into a chord sheet, plays it, and prints it.
 
+Have a reply from an AI chat? See [Bringing back an AI reply](#bringing-back-an-ai-reply) to review it before putting it in your song.
+
 ---
 
 ## The quick reference
@@ -417,7 +419,7 @@ When some lines are a harmony part sung with (or over) the main line, put `{harm
 ## Pasting songs from websites
 
 - **New song → Paste from a website** (on Songs; while editing a song, also **File → Paste from a website**) takes a song copied from a chord website and turns it into ukemusic's format.
-- **Most sheets leave out the timing:** how long each chord lasts, the strum, the tempo and the time. **Copy AI prompt: ready to practise** in the same window copies a prompt for an AI chat (Claude, ChatGPT, Gemini…) that fills them in: each chord's length (so playback follows the recording), strums for your level, the parts named the same way each time, a list of what it changed or guessed (for you to check by playing along), and practice notes. It takes the sheet pasted in the window or, if that's empty, the song that's open. The window's **open an AI chat** link opens one; paste the answer back here, and check the timing by ear when you play it.
+- **Most sheets leave out the timing:** how long each chord lasts, the strum, the tempo and the time. **Copy AI prompt: ready to practise** in the same window copies a prompt for an AI chat (Claude, ChatGPT, Gemini…) that fills them in: each chord's length (so playback follows the recording), strums for your level, the parts named the same way each time, a list of what it changed or guessed (for you to check by playing along), and practice notes. It takes the sheet pasted in the window or, if that's empty, the song that's open. The window’s **open an AI chat** link opens one. For a new song, paste the formatted song into ukemusic. For a song already open, use [Bringing back an AI reply](#bringing-back-an-ai-reply) so you can review the changes first. Check the timing by ear when you play it.
 - **A sheet that won't paste cleanly** (a PDF or scan where the chords have lost their places, or the timing written in words): **Copy AI prompt** copies a prompt that only puts it into ukemusic's format. In the web player both prompts are under **Edit → Help from an AI chat**.
 - Many websites put the chords **on a line above the words**. **File → Tidy chords** moves them into the words as `[chords]`. Check lines it marks: where a website has lost the spacing, it has to guess.
 - ChordPro files (`.cho`, `.chopro`) can be imported with **File → Import file**. A whole folder of them (a club's songbook, say) comes in at once with **the library’s ▾ menu → Import ChordPro files…** (or the library button): one song each, with their tags and links, and each subfolder becomes a setlist.
@@ -427,6 +429,12 @@ When some lines are a harmony part sung with (or over) the main line, put `{harm
 - **Words templates:** a line where each letter is a dot and the chords sit in brackets at their letter, `[Dm:2]······· [F:1][G:1]····`. Paste the line of words underneath and **File → Tidy chords** fills them in, each chord on its syllable. Handy when you have the chords and their places, and the words are in another document.
 
 ---
+
+## Bringing back an AI reply
+
+On the desktop, open the song and choose **Write → AI Helper**, then **Bring back the answer**. In the web player, choose **Edit → Help from an AI chat**, then **Paste what the chat wrote**. Paste the whole reply, including any Notes or Practice notes. If the chat returned files, use **Bring back the answer** on desktop or **Bring back from an AI chat** on web.
+
+Read the review before applying the changes. You can see which parts of the song, settings and notes would change, then keep the parts you tick. Save the song when you’re happy with it. See [Adding songs and using AI Helper](https://markbeachill.github.io/ukemusic/songs.html#ai) for the full walkthrough.
 
 ## Key changes
 

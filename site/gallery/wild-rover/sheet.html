@@ -372,58 +372,8 @@ body {
     .section { break-after: avoid; page-break-after: avoid; }
   }
     </style>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- site-navigation:style -->
-<style>
-/* The top of every page */
-html { scroll-padding-top: 64px; }
-header.top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: var(--bg); }
-.top .wrap { display: flex; align-items: center; gap: 16px; min-height: 52px; }
-.top .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; text-decoration: none; }
-.top .brand img { width: 24px; height: 24px; }
-.top nav.links { margin-left: auto; display: flex; gap: 4px 16px; }
-.top a { color: var(--ink); text-decoration: none; }
-.top a:hover { text-decoration: underline; }
-.top a[aria-current] { color: var(--teal-ink); font-weight: 700; }
-.top .mobile-nav { display: none; }
-@media (max-width: 900px) {
-  .top nav.links { display: none; }
-  .top .mobile-nav { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-  .top .mobile-nav > a, .top .site-menu summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
-  .top .site-menu summary { cursor: pointer; list-style: none; }
-  .top .site-menu summary::-webkit-details-marker { display: none; }
-  .top .site-menu summary::after { content: ""; border: solid currentColor; border-width: 0 1px 1px 0; padding: 3px; transform: rotate(45deg); margin-top: -3px; }
-  .top .site-menu[open] summary::after { transform: rotate(225deg); margin-top: 3px; }
-  .top .site-menu nav { position: absolute; top: 100%; right: 16px; width: min(280px, 100% - 32px); max-height: calc(100dvh - 64px); overflow: auto; padding: 6px 12px; border: 1px solid var(--line); background: var(--bg); }
-  .top .site-menu a { display: flex; align-items: center; min-height: 44px; }
-}
-.page-links { max-width: 70ch; margin: 16px 0; font-size: 14px; }
-.page-links summary { cursor: pointer; font-weight: 700; }
-.page-links ul { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; padding: 0; margin: 4px 0 0; }
-.page-links a { display: inline-block; padding-block: 3px; }
-@media print { header.top { display: none; } }
-
-
-header.top { --bg: var(--bg-color, #fff); --ink: var(--text-color, #111); --teal-ink: #0f766e; --line: #becaca; font: 16px/1.6 system-ui, sans-serif; }
-.top .wrap { width: min(1000px, 100% - 32px); margin-inline: auto; }
-@media print { .sheet-summary { display: none; } }
-</style>
-<!-- /site-navigation:style -->
-</head>
-  <body>
-<!-- site-navigation:header -->
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="../../"><img src="../../img/icon-64.png" alt="">ukemusic</a>
-    <nav class="links" aria-label="Site navigation"><a class="opt" href="../../features.html">Features</a><a class="opt" href="../../learn.html">Learn</a><a class="opt" href="../../practise.html">Practise</a><a class="opt" href="../../perform.html">Perform</a><a class="opt" href="../../teach.html">Teach</a><a class="opt" href="../../chord-sheets.html">Chord sheets</a><a class="opt" href="../../songs.html">Add songs</a><a class="opt" href="../../user-guide.html">User guide</a><a href="../../#get">Get it</a></nav>
-    <div class="mobile-nav">
-      <details class="site-menu"><summary>Menu</summary><nav aria-label="Site navigation"><a class="opt" href="../../features.html">Features</a><a class="opt" href="../../learn.html">Learn</a><a class="opt" href="../../practise.html">Practise</a><a class="opt" href="../../perform.html">Perform</a><a class="opt" href="../../teach.html">Teach</a><a class="opt" href="../../chord-sheets.html">Chord sheets</a><a class="opt" href="../../songs.html">Add songs</a><a class="opt" href="../../user-guide.html">User guide</a></nav></details>
-      <a href="../../#get">Get it</a>
-    </div>
-  </div>
-</header>
-<!-- /site-navigation:header -->
-<h1 class="song-title">The Wild Rover</h1><p class="sheet-summary">An example chord sheet from ukemusic, with chord shapes and strumming. <a href="../../gallery.html">See more examples</a>.</p><p class="song-artist">Traditional</p>
+  </head>
+  <body><h1 class="song-title">The Wild Rover</h1><p class="song-artist">Traditional</p>
 <p class="song-subtitle">Original key · C major · Ukulele</p><div class="chord-diagrams"><div class="chord-diagram" data-chord="C"><svg viewBox="0 0 100 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="C chord diagram" style="width: var(--diagram-size); height: auto;"><line class="line" x1="24" y1="34" x2="24" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="44" y1="34" x2="44" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="64" y1="34" x2="64" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="84" y1="34" x2="84" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="24" y1="34" x2="84" y2="34" stroke="var(--rhythm-color)" stroke-width="4" /><line class="line" x1="24" y1="58" x2="84" y2="58" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="24" y1="82" x2="84" y2="82" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="24" y1="106" x2="84" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><circle class="open" cx="24" cy="16" r="5" fill="none" stroke="var(--text-color)" stroke-width="1.5" data-open="true" /><circle class="open" cx="44" cy="16" r="5" fill="none" stroke="var(--text-color)" stroke-width="1.5" data-open="true" /><circle class="open" cx="64" cy="16" r="5" fill="none" stroke="var(--text-color)" stroke-width="1.5" data-open="true" /><circle class="dot" cx="84" cy="94" r="7" fill="var(--text-color)" data-dot="true" /><text class="finger" x="84" y="98" text-anchor="middle" font-size="9" fill="var(--bg-color)" data-finger="true">3</text><text class="name" x="54" y="138" text-anchor="middle" font-size="18" font-weight="600" fill="var(--chord-color)">C</text></svg></div><div class="chord-diagram" data-chord="F"><svg viewBox="0 0 100 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F chord diagram" style="width: var(--diagram-size); height: auto;"><line class="line" x1="24" y1="34" x2="24" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="44" y1="34" x2="44" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="64" y1="34" x2="64" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="84" y1="34" x2="84" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="24" y1="34" x2="84" y2="34" stroke="var(--rhythm-color)" stroke-width="4" /><line class="line" x1="24" y1="58" x2="84" y2="58" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="24" y1="82" x2="84" y2="82" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="24" y1="106" x2="84" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><circle class="dot" cx="24" cy="70" r="7" fill="var(--text-color)" data-dot="true" /><text class="finger" x="24" y="74" text-anchor="middle" font-size="9" fill="var(--bg-color)" data-finger="true">2</text><circle class="open" cx="44" cy="16" r="5" fill="none" stroke="var(--text-color)" stroke-width="1.5" data-open="true" /><circle class="dot" cx="64" cy="46" r="7" fill="var(--text-color)" data-dot="true" /><text class="finger" x="64" y="50" text-anchor="middle" font-size="9" fill="var(--bg-color)" data-finger="true">1</text><circle class="open" cx="84" cy="16" r="5" fill="none" stroke="var(--text-color)" stroke-width="1.5" data-open="true" /><text class="name" x="54" y="138" text-anchor="middle" font-size="18" font-weight="600" fill="var(--chord-color)">F</text></svg></div><div class="chord-diagram" data-chord="G7"><svg viewBox="0 0 100 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="G7 chord diagram" style="width: var(--diagram-size); height: auto;"><line class="line" x1="24" y1="34" x2="24" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="44" y1="34" x2="44" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="64" y1="34" x2="64" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="84" y1="34" x2="84" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="24" y1="34" x2="84" y2="34" stroke="var(--rhythm-color)" stroke-width="4" /><line class="line" x1="24" y1="58" x2="84" y2="58" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="24" y1="82" x2="84" y2="82" stroke="var(--rhythm-color)" stroke-width="1.5" /><line class="line" x1="24" y1="106" x2="84" y2="106" stroke="var(--rhythm-color)" stroke-width="1.5" /><circle class="open" cx="24" cy="16" r="5" fill="none" stroke="var(--text-color)" stroke-width="1.5" data-open="true" /><circle class="dot" cx="44" cy="70" r="7" fill="var(--text-color)" data-dot="true" /><text class="finger" x="44" y="74" text-anchor="middle" font-size="9" fill="var(--bg-color)" data-finger="true">2</text><circle class="dot" cx="64" cy="46" r="7" fill="var(--text-color)" data-dot="true" /><text class="finger" x="64" y="50" text-anchor="middle" font-size="9" fill="var(--bg-color)" data-finger="true">1</text><circle class="dot" cx="84" cy="70" r="7" fill="var(--text-color)" data-dot="true" /><text class="finger" x="84" y="74" text-anchor="middle" font-size="9" fill="var(--bg-color)" data-finger="true">3</text><text class="name" x="54" y="138" text-anchor="middle" font-size="18" font-weight="600" fill="var(--chord-color)">G7</text></svg></div></div>
 <div class="line-group" data-line="4"><div class="strum-box style-compact"><span class="sb-time">3/4 <span class="sb-bpm">120 bpm</span></span><span class="sb-arrows"><span class="sb-a acc">↓</span><span class="sb-a rest">·</span><span class="sb-a">↓</span><span class="sb-a">↑</span><span class="sb-a">↓</span><span class="sb-a">↑</span></span><span class="sb-letters">D&gt;-DUDU</span><span class="sb-name">Waltz</span></div></div>
 <section class="song-section">
