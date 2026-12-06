@@ -1,0 +1,158 @@
+There are several guitar apps that offer ukulele-style songbooks, chord diagrams, lyrics, transposition and play-along features. The best equivalent depends on whether you mainly want to play and sing songs, practise chord changes or build a personal songbook.
+
+## 1\. What Ukemusic actually offers
+
+I found the specific [Ukemusic project by Mark Beachill](https://markbeachill.github.io/ukemusic/)\. It is free and open source, and interestingly, **it already supports guitar as well as ukulele**\.
+
+Its main features include\:
+
+- Chord and lyric sheets.
+- Interactive play-along.
+- Karaoke using song sheets.
+- Learning songs by heart.
+- Group performance display.
+- 40 free practice exercises.
+- Chord sheet editing in the desktop version.
+- Web, Windows, Mac and Linux versions.
+
+[Source code on GitHub](https://github.com/markbeachill/ukemusic)\. [githubhelp.com](https://githubhelp.com/markbeachill)[reddit.com](https://www.reddit.com/r/ukulele/comments/1xcfjcx/ukemusic_chord_sheets_for_ukulele/)
+
+What makes Ukemusic interesting is that it combines a songbook, rehearsal environment, performance tool and learning aid rather than concentrating on just one of those areas.
+
+The current GitHub documentation actually goes further than the original announcement: it now lists **42 practice exercises, 27 strumming patterns, nylon-string guitar sounds and browser-based song editing**\. It also supports offline use without advertising, accounts or subscriptions. [github.com](https://github.com/markbeachill/ukemusic)
+
+## 2\. Closest guitar competitors
+
+**ChordAid**
+
+Probably the closest competitor for interactive song practice. It plays arrangements with strumming and fingerpicking, adjustable tempo, looping and chord variations.
+
+Free with in-app purchases · iPhone/iPad
+
+[Visit ChordAid](https://apps.apple.com/gb/app/chordaid-chords-and-songs/id1165713713) [apps.apple.com](https://apps.apple.com/gb/app/chordaid-chords-and-songs/id1165713713)
+
+---
+
+**smartChord**
+
+A comprehensive guitar toolkit with songbooks, scales, ear training, chord references, drum machine and practice tools.
+
+Free with paid upgrades · Android
+
+[Visit smartChord](https://smartchord.de/) [play.google.com](https://play.google.com/store/apps/details?hl=en_GB\&id=de.smartchord.droid.plug.songbook)
+
+---
+
+**Ultimate Guitar**
+
+Much larger song and tablature library, interactive tabs, backing tracks and chord simplification. Strong for finding existing arrangements.
+
+Freemium · Web, iOS, Android
+
+[Visit Ultimate Guitar](https://www.ultimate-guitar.com/) [play.google.com](https://play.google.com/store/apps/details?gl=gb\&hl=en-GB\&id=com.ultimateguitar.tabs)
+
+---
+
+**Chordify**
+
+Automatically identifies chords from music and synchronises them with playback. Particularly good for playing along with recordings.
+
+Freemium · Web, iOS, Android
+
+[Visit Chordify](https://chordify.net/) [play.google.com](https://play.google.com/store/apps/details?hl=en_GB\&id=net.chordify.chordify)
+
+---
+
+**SongbookPro**
+
+Excellent for organising personal chord sheets, importing songs, adjusting keys and managing live performances.
+
+Free to try, paid unlock
+
+[Visit SongbookPro](https://songbook-pro.com/) [play.google.com](https://play.google.com/store/apps/details?gl=US\&hl=en-GB\&id=com.songbookpro.songbookpro)
+
+---
+
+**OpenSongApp**
+
+A particularly relevant free competitor. Supports chord sheets, backing tracks, editing, transposition, guitar diagrams and projecting lyrics for groups.
+
+Free · Android
+
+[Visit OpenSongApp](https://www.opensongapp.com/) [play.google.com](https://play.google.com/store/apps/details?hl=en_GB\&id=com.garethevans.church.opensongtablet)[opensongapp.com](https://www.opensongapp.com/home)
+
+## 3\. Feature comparison
+
+Based on documented features rather than hands-on testing.
+
+| Feature | Ukemusic | ChordAid | smartChord | Ultimate Guitar | Chordify | SongbookPro |
+|--------|--------|--------|--------|--------|--------|--------|
+| Guitar support | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Personal songbook | ✓ | ✓ | ✓ | ✓ | Partial | ✓ |
+| Chord diagrams | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| Transposition | ✓ | — | ✓ | ✓ | ✓ | ✓ |
+| Generated accompaniment | ✓ | ✓ | Partial | — | — | — |
+| Synchronized play-along | ✓ | ✓ | Partial | ✓ | ✓ | — |
+| Progressive chord hiding | ✓ | — | — | — | — | — |
+| Song-specific practice plan | ✓ | — | — | — | — | — |
+| General practice exercises | ✓ | Partial | ✓ | ✓ | Partial | — |
+| Printable chord sheets | ✓ | — | ✓ | ✓ | — | — |
+| Completely free | ✓ | No | No | No | No | No |
+| Open source | ✓ | — | — | — | — | — |
+
+✓ = supported; — = not established from the documentation reviewed, rather than necessarily absent.
+
+## 4\. Where Ukemusic stands out
+
+There are four particularly interesting differentiators for guitar players.
+
+**Learning songs by heart.** Progressively removing chords as the player becomes more confident is a much more educational approach than simply scrolling through a song sheet.
+
+**Turning any song into a practice programme.** Identifying difficult chord transitions, practising the rhythm and learning the progression separately makes the song itself a teaching resource.
+
+**Generating accompaniment from chord sheets.** Unlike systems that primarily rely on existing recordings, Ukemusic can create accompaniment for an imported arrangement.
+
+**Combining learning and performing.** The same song can be imported, edited, practised, memorised, printed and performed with a group.
+
+I haven't found another guitar app in this comparison that clearly documents all four capabilities together.
+
+## 5\. Where competitors are stronger
+
+| Area | Stronger competitor |
+|--------|--------|
+| Extensive commercial song catalogue | Ultimate Guitar |
+| Automatic chord recognition from recordings | Chordify |
+| Advanced guitar chord theory | smartChord |
+| Alternative guitar tunings | ChordAid / smartChord |
+| Established live performance workflow | SongbookPro |
+| Projection and presentation | OpenSongApp |
+| Song memorisation and personalised rehearsal | Ukemusic stands out |
+
+## 6\. Is there an opportunity for a guitar version?
+
+Yes. If Ukemusic were marketed specifically towards guitarists, I think it could occupy a distinctive position between conventional guitar teaching apps and digital songbooks.
+
+The most valuable additions to investigate would be\:
+
+- Guitar-specific practice routines for barre chords, open chords and power chords.
+- CAGED system exercises.
+- Pentatonic scales and blues improvisation.
+- Guitar-specific fingerpicking patterns.
+- Alternative tunings such as Drop D and DADGAD.
+- Intelligent capo placement and easier chord substitutions.
+- Guitar tablature and riff-based practice.
+- Microphone-based feedback on playing accuracy.
+
+Some of these may already be partially implemented; I have not audited the underlying source code.
+
+## Overall assessment
+
+Ukemusic's biggest potential weakness in the guitar market may actually be **its name rather than its functionality**\. A guitarist encountering a product called Ukemusic would reasonably assume it was exclusively for ukulele.
+
+A guitar-branded version using the same underlying software could address that without requiring an entirely separate application.
+
+I would position it as\:
+
+> **A free, open-source guitar songbook that teaches you how to play, practise, memorise and perform any song.**
+
+Rather than competing directly with Ultimate Guitar on catalogue size, I would focus on what happens *after* someone finds a chord sheet. That is where Ukemusic appears to offer its most distinctive combination of features.

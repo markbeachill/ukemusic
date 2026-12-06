@@ -1,0 +1,496 @@
+# **How Long – Ace (1974)**
+
+**Review: format, guitar-style strumming and two-beat chord endings, adapted for baritone ukulele.**
+
+I've followed your selection of **1, 5 and 6**, with particular attention to your additional instructions about guitar strumming and the two-beat endings.
+
+I would move away from the standard Calypso (Island) strum for this song. *How Long* has a smooth, syncopated, soul-influenced soft-rock groove. On a baritone ukulele, a more controlled guitar-style rhythm should suit the song better than the rolling sound of the Island strum.
+
+## **1. Choosing a better strum**
+
+Here are four patterns worth comparing.
+
+**Existing Calypso strum**
+
+1
+
+↓
+
+&
+
+·
+
+2
+
+↓
+
+&
+
+↑
+
+3
+
+·
+
+&
+
+↑
+
+4
+
+↓
+
+&
+
+↑
+
+D-DU-UDU — Rolling and flowing, but rather ukulele-like for this song.
+
+**Straight guitar-style strum**
+
+1
+
+↓
+
+&
+
+·
+
+2
+
+↓
+
+&
+
+·
+
+3
+
+↓
+
+&
+
+·
+
+4
+
+↓
+
+&
+
+↑
+
+D-D-D-DU — Steady, restrained, with a little lift at the end.
+
+**Syncopated guitar-style strum**
+
+1
+
+↓
+
+&
+
+·
+
+2
+
+↓
+
+&
+
+↑
+
+3
+
+·
+
+&
+
+·
+
+4
+
+↓
+
+&
+
+↑
+
+D-DU--DU — More space in the second half of the bar, allowing the bass and vocals through.
+
+**Light continuous guitar strum**
+
+1
+
+↓
+
+&
+
+·
+
+2
+
+↓
+
+&
+
+↑
+
+3
+
+↓
+
+&
+
+·
+
+4
+
+↓
+
+&
+
+↑
+
+D-DUD-DU — A fuller soft-rock accompaniment without the characteristic Island-strum emphasis.
+
+My preferred starting point is `{D-DUD-DU}`, played lightly, with slightly stronger downstrokes on beats 2 and 4.
+
+It gives you a recognisable guitar accompaniment, keeps the rhythm moving and divides naturally into two-beat units.
+
+The guitar research also confirms something useful: the existing Calypso pattern is itself widely used by acoustic guitarists. It isn't exclusively a ukulele strum. However, the alternative `D-DUD-DU` is a recognised guitar rhythm with two identical half-bar patterns, which makes it particularly suitable for your arrangement.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.omnesmusic.com\&sz=32)
+
+Omnes+1
+
+
+
+The guitar chord charts confirm the two-chord turnaround in the fourth bar of the chorus. I haven't found a reliable transcription specifying the exact downstrokes and upstrokes of the original rhythm guitar, so my recommendation is an adaptation rather than a transcription.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://erhart.net\&sz=32)
+
+Bb |+1
+
+
+
+## **2. Solving the two-beat endings**
+
+This is probably the most important improvement to your sheet.
+
+Every chorus line ends with:
+
+`[Dm:2] [Em7:2]`
+
+These chords form a turnaround leading into the next chord. They shouldn't sound like two isolated blocks of accompaniment.
+
+The Calypso pattern is asymmetrical when divided in half. The proposed guitar pattern is symmetrical.
+
+Current Calypso pattern
+
+**Dm**
+
+**Em7**
+
+1
+
+# **↓**
+
+&
+
+# **·**
+
+2
+
+# **↓**
+
+&
+
+# **↑**
+
+3
+
+# **·**
+
+&
+
+# **↑**
+
+4
+
+# **↓**
+
+&
+
+# **↑**
+
+Em7 has no downstroke on beat 3 if the pattern runs continuously across the bar.
+
+Proposed guitar-style pattern
+
+**Dm**
+
+**Em7**
+
+1
+
+# **↓**
+
+&
+
+# **·**
+
+2
+
+# **↓**
+
+&
+
+# **↑**
+
+3
+
+# **↓**
+
+&
+
+# **·**
+
+4
+
+# **↓**
+
+&
+
+# **↑**
+
+Both chords receive a clear downstroke followed by a down-up movement.
+
+The rhythm becomes:
+
+**Down, down-up | Down, down-up**
+
+Three strokes per chord, rather than two.
+
+### **An alternative specifically for the turnaround**
+
+You could also make the fourth bar slightly busier, using continuous eighth-note strumming.
+
+**Dm**
+
+**Em7**
+
+1
+
+# **↓**
+
+&
+
+# **↑**
+
+2
+
+# **↓**
+
+&
+
+# **↑**
+
+3
+
+# **↓**
+
+&
+
+# **↑**
+
+4
+
+# **↓**
+
+&
+
+# **↑**
+
+`DUDUDUDU`
+
+Four light strokes per chord, giving the turnaround more forward movement.
+
+I would try the three-stroke version first. The four-stroke version might sound too busy at 116 BPM.
+
+One important technical point: if ukemusic automatically reduces two-beat chords to two downstrokes, rather than playing the appropriate portion of the selected pattern, changing the main strum alone will not solve the playback problem. The app needs to preserve the eighth-note rhythm within those two beats. Your supplied format doesn't specify exactly how its playback engine handles this.
+
+## **3. Revised ukemusic song**
+
+For this first revision, I would use one consistent guitar-style pattern throughout. There is no need to complicate the arrangement with several named strums until you've heard how this works.
+
+All your words, chord positions, durations, sections and final sustained chord are retained.
+
+```
+How Long (Paul Carrack, 1974)
+
+--START MUSIC--
+{tempo: 116}
+{time: 4/4}
+{D-DUD-DU}
+
+[[Intro]]
+| F/G | G | F/G | G |
+| F/G | G | F/G | G |
+
+[[Chorus]]
+[Am7]How long[Em7] has this been [Dm]goin' on? [Dm:2] [Em7:2]
+[Am7]How long[Em7] has this been [Dm]goin' on? [Dm:2] [Em7:2]
+
+[[Verse 1]]
+Well, your [F/G]friends with their fancy [G]persuasion
+Don't ad[F/G]mit that it's part of a [G]scheme,
+But I [F/G]can't help but have my sus[G]picion
+'Cause I [F/G]ain't quite as dumb as I [G]seem.
+And you [F/G]said you was never [G]intendin'
+To [F/G]break up our scene in this [G]way,
+But there [F/G]ain't any use in pre[G]tendin'
+It could [F/G]happen to us any [G]day.
+
+[[Chorus]]
+[Am7]How long[Em7] has this been [Dm]goin' on? [Dm:2] [Em7:2]
+[Am7]How long[Em7] has this been [Dm]goin' on? [Dm:2] [Em7:2]
+
+[[Solo]]
+| Am | G/A | Am | G/A |
+| Am | G/A | Am | G/A |
+| Am | G/A | Am | G/A |
+| Am | G/A | Am | G/A |
+
+[[Verse 2]]
+Well, your [F/G]friends with their fancy [G]persuasion
+Don't ad[F/G]mit that it's part of a [G]scheme,
+But I [F/G]can't help but have my sus[G]picion
+'Cause I [F/G]ain't quite as dumb as I [G]seem.
+And you [F/G]said you was never [G]intendin'
+To [F/G]break up our scene in this [G]way,
+But there [F/G]ain't any use in pre[G]tendin'
+It could [F/G]happen to us any [G]day.
+
+[[Chorus]]
+[Am7]How long[Em7] has this been [Dm]goin' on? [Dm:2] [Em7:2]
+[Am7]How long[Em7] has this been [Dm]goin' on? [Dm:2] [Em7:2]
+[Am7]How long[Em7] has this been [Dm]goin' on? [Dm:2] [Em7:2]
+[Am7]How long[Em7] has this been [Dm]goin' on? [Dm:2] [Em7:2]
+
+[[Outro]]
+[Am7↓]
+--END MUSIC--
+```
+
+## **4. Song details**
+
+| Setting                 | Recommendation            |
+| ----------------------- | ------------------------- |
+| Artist                  | Ace                       |
+| Writer                  | Paul Carrack              |
+| Arrangement key         | A minor                   |
+| Original tonal centre   | C minor                   |
+| Time signature          | 4/4                       |
+| Arrangement tempo       | 116 BPM – retained        |
+| Original recording      | Approximately 123–124 BPM |
+| Practice tempo          | 90–100 BPM                |
+| Instrument              | Baritone ukulele (DGBE)   |
+| Capo                    | None for this arrangement |
+| Capo for original pitch | Fret 3                    |
+| First sung note         | Unconfirmed               |
+| Main strum              | `D-DUD-DU`                |
+| Alternative turnaround  | `DUDUDUDU`                |
+
+A published bass guitar transcription gives the original recording's tempo as 124 BPM, supporting the estimate already in your notes.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://static1.squarespace.com\&sz=32)
+
+Squarespace
+
+
+
+## **5. Taking advantage of the baritone ukulele**
+
+The baritone has an advantage over the standard high-G ukulele for this particular song. Its lower strings allow you to reproduce some of the pedal-bass harmony that gives the song its character.
+
+These are suggested chord shapes in DGBE tuning, from the lowest string to the highest.
+
+**Am7**
+
+2–0–1–0
+
+**Em7**
+
+0–0–0–0
+
+**Dm**
+
+0–2–3–1
+
+**F/G**
+
+5–5–6–5
+
+**G**
+
+0–0–0–3
+
+**G/A**
+
+7–7–8–7
+
+Notice how easy Em7 becomes on the baritone: all four strings open. That makes the two-beat Dm to Em7 change particularly manageable.
+
+The slash chords are more demanding, but they preserve the intended bass notes. If playing alongside a bass player, you can still use the simpler F and G alternatives mentioned in your existing notes.
+
+For the actual strumming technique, I would use:
+
+- Beat 1 and 3: brush the lower strings.
+- Beat 2 and 4: slightly stronger downstroke across the chord.
+- Upstrokes: lightly brush the higher strings.
+- Keep the hand moving through the gaps.
+- Avoid exaggerated chucking or a pronounced reggae feel.
+
+This should produce a more guitar-like accompaniment without making the strumming unnecessarily difficult.
+
+## **6. What I changed or guessed**
+
+| Where                        | Change or finding                                                                  | Confidence               |
+| ---------------------------- | ---------------------------------------------------------------------------------- | ------------------------ |
+| Main strum                   | Calypso replaced with `D-DUD-DU`                                                   | Proposed                 |
+| First chorus, both lines     | Three strokes per two-beat chord intended                                          | Proposed                 |
+| Second chorus, both lines    | Same turnaround treatment                                                          | Proposed                 |
+| Final chorus, all four lines | Same turnaround treatment                                                          | Proposed                 |
+| All eight turnarounds        | Existing two-beat durations retained; guitar charts support the harmonic structure | Supported                |
+| Intro, verses and solo       | New main pattern applied consistently                                              | Proposed                 |
+| Outro                        | Single sustained Am7 retained                                                      | Existing arrangement     |
+| Tempo                        | 116 BPM retained                                                                   | Existing lesson estimate |
+| Instrument                   | Baritone instead of soprano                                                        | Your instruction         |
+| Playback of partial bars     | Exact ukemusic behaviour not established                                           | Unresolved               |
+
+No chords, chord lengths, lyrics or section lengths have been changed. Nothing has been removed. Your existing `song.ini` and `notes.txt` have not been modified, although they still contain soprano-specific settings and chord shapes.
+
+## **7. Comparing the rhythms**
+
+**Beginner**
+
+D-D-D-D- — Four strokes per bar
+
+**Existing Calypso**
+
+D-DU-UDU — Six strokes, uneven half-bars
+
+**Recommended guitar style**
+
+Try first
+
+D-DUD-DU — Six strokes, identical half-bars
+
+**Busier turnaround**
+
+DUDUDUDU — Eight strokes, continuous movement
+
+**My recommendation is to think of this song as a succession of two-beat rhythmic units, rather than four-beat ukulele strums.** That should make the accompaniment more natural, especially in the chorus, and give you a pattern that transfers well to other soft-rock songs on the baritone.
+
+I can also prepare a short ukemusic test sheet containing just the chorus with different turnaround patterns, so you can compare how the app actually plays each one.
